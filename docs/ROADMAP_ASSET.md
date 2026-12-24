@@ -49,7 +49,7 @@
 
 ### Phase 2 — 正典化 = 引用される作法(Phase1と並行可 / 機械化度 ★★★)
 
-- REUSE/SPDX + `LICENSES/` + **NOTICE**(OSM ODbL帰属 / 国土数値情報P03 / TEPCO / **WRI CC-BY**)
+- REUSE/SPDX + `LICENSES/` + **NOTICE**(OSM ODbL帰属 / ~~国土数値情報P03~~(非商用の条件なので 2026-12-24 から不使用) / TEPCO / **WRI CC-BY**)
 - **Zenodo DOI** 連携(concept + version DOI)、CITATION.cff にデータの ODbL 併記
 - **ワンコマンド再生成**(Snakefile/Makefile、raw始点) + **CI 再現性ゲート**(regen→`git diff`ゼロ / CGMES 0 dangling / 全値に出典URL)
 - **データ論文**: 本命 Nature Scientific Data(新規性を評価せず "first" 論争を回避)、負の結果(AI再接続失敗)は Data in Brief

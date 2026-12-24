@@ -32,6 +32,14 @@
 なり、#59 が端をそろえ、#58 が 1 つにまとめる。#58 のあとに、区切りで作った点に同じ枝の 2 つの切れ端しか
 付かなくなったら、つなぎ直す(区切る前の枝に戻る)。
 無効化: 環境変数 AJG_REGION_DEDUP_SPLITS=0 か build_editor_data.py --no-region-dedup-splits。
+
+介入#75(2026-12-22): 変電所の写しは、元の地物の番号(uid = OSM の id か、公表資料から足した設備の番号)で見分ける。
+#58〜#60 は枝の形で写しを見つけるので、枝の無い変電所の写し(線が隣の地域のファイルにしか無い。打保・二本木・穂高など)が
+孤立した点として残り、枝のある写しどうしも、着いた線の頂点が違うと別の点(数 m〜600 m)になっていた。
+  align_substation_copies: 同じ同期系で、どちらにも枝がある写しの点を、領土の地域の写しの点に寄せる(#60 の前)
+  drop_bare_substation_copies: 枝の無い写しを、枝のある写しがあれば消す。どの写しにも枝が無ければ領土の地域の 1 つだけ残す(最後)
+  drop_idle_junctions: 写しの枝を落としたあと、どの線も着かなくなった分岐点を消す(いちばん最後)
+無効化: 環境変数 AJG_SUBSTATION_COPIES=0。
 """
 from __future__ import annotations
 
@@ -45,6 +53,7 @@ REGIONS = ["hokkaido", "tohoku", "tokyo", "chubu", "hokuriku", "kansai", "chugok
 REGION_DEDUP_DEFAULT = (os.environ.get("AJG_REGION_DEDUP", "1") == "1")
 END_ALIGN_DEFAULT = (os.environ.get("AJG_REGION_DEDUP_ENDS", "1") == "1")
 SPLIT_ALIGN_DEFAULT = (os.environ.get("AJG_REGION_DEDUP_SPLITS", "1") == "1")
+SUBSTATION_COPIES_DEFAULT = (os.environ.get("AJG_SUBSTATION_COPIES", "1") == "1")
 # 介入#31 の例外(2026-11-09 に外した): 合成タイのうち東北東京間連系線だけを潮流で通電のまま残していた。相馬双葉幹線の
 # 南いわき地点の 340 m の切れ端(tie_duplication_audit_2026-08-17.md)の代わりをしていたため。#58〜#60 がそろうと、
 # 東京の写しの端が南いわき開閉所に寄ってこの切れ端が縫われ、タイの流れは 0 MW になる
@@ -210,7 +219,7 @@ def align_copy_ends(collected: Dict[str, dict], owner_of=None, island_of=None) -
       無いときの変電所の点だけは動かして残す)。寄せて両端が同じ点になった枝は消す(帳簿に書く)。
     周波数の境: 消すのは、寄せ先に「潮流計算で同じ島(同期系統)に入る」点があるときだけ。島の違う点しか無ければ
       動かして残す(富士市変電所: 東京の点を中部の点にまとめると、東京の線の先が東の島から消えた。2026-11-07 の試算)。
-    island_of: (lat, lon, 地域) → 島。既定は潮流計算と同じ領土の再属性(#5・#38)のあとの島。検査で差し替える。
+    island_of: (lat, lon, 地域) → 島。既定は潮流計算と同じ領土の再属性(#5)のあとの島。検査で差し替える。
     Returns: (書き換えた collected, 帳簿)
     """
     if owner_of is None:
@@ -402,10 +411,10 @@ ISLANDS = {"hokkaido": "hokkaido", "tohoku": "east", "tokyo": "east", "chubu": "
 
 def _island_of(lat: float, lon: float, region: str) -> str:
     """点が潮流計算で入る島(src.powerflow.full_from_built.ISLAND_OF と同じ分け方)。潮流計算の網と同じく、領土で
-    地域を再属性してから(#5。周波数を跨ぐ移動は、県の周波数が一意のときだけ = #38)島を決める。"""
+    地域を再属性してから(#5。周波数を跨ぐ移動はしない = #38 の退役。所属は #66・#67 で決まっている)島を決める。"""
     from src.powerflow.region_attribution import reattribute_node_regions
     n = {"lat": lat, "lon": lon, "region": region}
-    reattribute_node_regions([n], freq_fix=True)
+    reattribute_node_regions([n])
     return ISLANDS.get(n["region"], n["region"])
 
 
@@ -622,3 +631,385 @@ def heal_copy_splits(collected: Dict[str, dict]) -> Tuple[Dict[str, dict], dict]
         out[reg] = dict(v, nodes=nodes, edges=keep)
     n_nodes_left = sum(1 for v in out.values() for n in v["nodes"] if "_jct_split_" in str(n.get("id")))
     return out, {"n_joints_healed": n_heal, "n_pieces_left": n_left, "n_split_nodes_left": n_nodes_left}
+
+
+def _copies_by_uid(collected: Dict[str, dict]):
+    by: Dict[str, Dict[str, List[int]]] = collections.defaultdict(lambda: collections.defaultdict(list))
+    for reg, v in collected.items():
+        for i, n in enumerate(v["nodes"]):
+            if n.get("sub") and n.get("uid"):
+                by[n["uid"]][reg].append(i)
+    ends = {reg: collections.Counter(_k5(*e[x]) for e in v["edges"] if not e.get("tie") for x in ("a", "b"))
+            for reg, v in collected.items()}
+    return {u: r for u, r in by.items() if len(r) > 1}, ends
+
+
+def _keeper(regs, nodes, owner_of) -> str:
+    """残す(寄せる先の)地域: 領土の地域。写しの中に無ければ REGIONS の順の最初。"""
+    order = {r: k for k, r in enumerate(REGIONS)}
+    n = nodes[regs[0]]
+    own = owner_of(n["lat"], n["lon"])
+    return own if own in regs else min(regs, key=lambda r: (order.get(r, 99), r))
+
+
+def align_substation_copies(collected: Dict[str, dict], owner_of=None) -> Tuple[Dict[str, dict], dict]:
+    """介入#75: 同じ設備の写しで、どちらにも枝があるのに点の位置が違うものを、1 つの点に寄せる。"""
+    if owner_of is None:
+        from src.powerflow.region_attribution import area_of_coord as owner_of
+    by, ends = _copies_by_uid(collected)
+    at: Dict[str, Dict[tuple, set]] = {
+        reg: collections.defaultdict(set) for reg in collected}
+    for reg, v in collected.items():
+        for n in v["nodes"]:
+            if n.get("sub"):
+                at[reg][_k5(n["lat"], n["lon"])].add(n.get("uid") or n["id"])
+    move: Dict[str, Dict[tuple, tuple]] = collections.defaultdict(dict)
+    rows = []
+    for uid, regs in sorted(by.items()):
+        for isl in sorted({ISLANDS.get(r, r) for r in regs}):
+            first = {r: collected[r]["nodes"][ix[0]] for r, ix in regs.items()}
+            live = [r for r in regs if ISLANDS.get(r, r) == isl
+                    and ends[r][_k5(first[r]["lat"], first[r]["lon"])]]
+            if len(live) < 2:
+                continue
+            keep = _keeper(live, first, owner_of)
+            t = _k5(first[keep]["lat"], first[keep]["lon"])
+            for r in live:
+                c = _k5(first[r]["lat"], first[r]["lon"])
+                if c == t or _m(c, t) > END_GAP_MAX_M or len(at[r][c]) > 1:
+                    continue
+                move[r][c] = t
+                rows.append([first[r]["id"], first[keep]["id"], round(_m(c, t))])
+    out = {}
+    for reg, v in collected.items():
+        mv = move.get(reg)
+        if not mv:
+            out[reg] = v
+            continue
+        nodes = [dict(n, lat=mv[c][0], lon=mv[c][1]) if (c := _k5(n["lat"], n["lon"])) in mv and n.get("sub") else n
+                 for n in v["nodes"]]
+        edges = []
+        for e in v["edges"]:
+            a, b = mv.get(_k5(*e["a"])), mv.get(_k5(*e["b"]))
+            edges.append(dict(e, a=list(a or e["a"]), b=list(b or e["b"])) if a or b else e)
+        out[reg] = dict(v, nodes=nodes, edges=edges)
+    return out, {"n_aligned": len(rows), "aligned": rows}
+
+
+def drop_bare_substation_copies(collected: Dict[str, dict], owner_of=None) -> Tuple[Dict[str, dict], dict]:
+    """介入#75: 枝の無い変電所の写しを消す。同じ設備の点が別の地域に残るときだけ。"""
+    if owner_of is None:
+        from src.powerflow.region_attribution import area_of_coord as owner_of
+    by, ends = _copies_by_uid(collected)
+    gone: Dict[str, set] = collections.defaultdict(set)
+    rows = []
+    for uid, regs in sorted(by.items()):
+        first = {r: collected[r]["nodes"][ix[0]] for r, ix in regs.items()}
+        live = [r for r in regs if ends[r][_k5(first[r]["lat"], first[r]["lon"])]]
+        keep = live or [_keeper(list(regs), first, owner_of)]
+        for r, ix in regs.items():
+            if r not in keep:
+                gone[r].update(ix)
+                rows.append([first[r]["id"], first[keep[0]]["id"]])
+    out = {reg: (dict(v, nodes=[n for i, n in enumerate(v["nodes"]) if i not in gone[reg]]) if gone.get(reg) else v)
+           for reg, v in collected.items()}
+    return out, {"n_dropped": sum(len(x) for x in gone.values()), "dropped": rows}
+
+
+FRAGMENT_COPY_M = 200.0        # 塊の頂点と、本系統の写しの線形との食い違いの上限(端を結ぶ点の選び方の差まで)
+
+
+def _to_path_m(q: tuple, path: list) -> float:
+    """点 q から折れ線 path までの距離(m)。"""
+    kx, ky = 111320.0 * math.cos(math.radians(q[0])), 110950.0
+    best = float("inf")
+    xy = [((p[1] - q[1]) * kx, (p[0] - q[0]) * ky) for p in path]
+    for (x1, y1), (x2, y2) in zip(xy, xy[1:] or xy):
+        dx, dy = x2 - x1, y2 - y1
+        l2 = dx * dx + dy * dy
+        t = 0.0 if l2 == 0 else max(0.0, min(1.0, -(x1 * dx + y1 * dy) / l2))
+        best = min(best, math.hypot(x1 + t * dx, y1 + t * dy))
+    return best
+
+
+def drop_copied_fragments(collected: Dict[str, dict], main_by_island=None) -> Tuple[Dict[str, dict], dict]:
+    """介入#75: 本系統につながっていない塊のうち、全部の線が、ほかの地域のファイルから本系統に入っているものを消す。
+
+    地域の抜き出しの矩形の端では、同じ線が、片方のファイルでは変電所に着き、もう片方では着かない(その変電所がファイルに
+    入っていないため)。端の点が 600 m 以上違うと #59・#60 では寄らず、線だけの塊が残る。周波数の分からない線は、
+    50 Hz と 60 Hz の両方の網に入り、違うほうの網で塊になる(合っているほうの網には同じ線が本系統として入っている)。
+    同じ線かどうかは、もとの地物の番号(枝の ways)と、塊の頂点が写しの線形から FRAGMENT_COPY_M 以内にあることで見る。
+    1 本でも写しの無い線があれば、塊の全体を残す(同じ way の切れ残りは写しではない)。
+    """
+    if main_by_island is None:
+        from src.powerflow.connectivity import compute_connectivity
+        main_by_island = compute_connectivity(
+            [dict(n, region=r) for r, v in collected.items() for n in v["nodes"]],
+            [e for v in collected.values() for e in v["edges"]])["main_by_island"]
+    twin = collections.defaultdict(list)               # 地物の番号 → 本系統の枝(地域, 線形)
+    par: Dict[tuple, tuple] = {}
+
+    def find(x):
+        while par.setdefault(x, x) != x:
+            par[x] = par[par[x]]
+            x = par[x]
+        return x
+    frag = []
+    for reg, v in collected.items():
+        isl = ISLANDS.get(reg, reg)
+        main = main_by_island.get(isl, set())
+        for i, e in enumerate(v["edges"]):
+            if e.get("tie") or not e.get("a") or not e.get("b"):
+                continue
+            a, b = _k5(*e["a"]), _k5(*e["b"])
+            if a in main and b in main:
+                for w in e.get("ways") or ():
+                    twin[w].append((reg, [a] + _pts(e) + [b] if len(e.get("path") or []) > 2 else [a, b]))
+            elif a not in main and b not in main:
+                par[find((isl, a))] = find((isl, b))
+                frag.append((isl, a, reg, i))
+    comp = collections.defaultdict(list)
+    for isl, a, reg, i in frag:
+        comp[find((isl, a))].append((reg, i))
+
+    def copied(reg, e) -> bool:
+        paths = []
+        for w in e["ways"]:
+            other = [p for r, p in twin.get(w, ()) if r != reg]
+            if not other:
+                return False
+            paths += other
+        return all(min(_to_path_m(q, p) for p in paths) <= FRAGMENT_COPY_M for q in _pts(e))
+    gone = collections.defaultdict(set)
+    rows = []
+    for members in comp.values():
+        real = [(reg, collected[reg]["edges"][i]) for reg, i in members if collected[reg]["edges"][i].get("ways")]
+        if not real or not all(copied(reg, e) for reg, e in real):
+            continue
+        for reg, i in members:
+            gone[reg].add(i)
+        reg, e = real[0]
+        rows.append({"region": reg, "a": list(e["a"]), "b": list(e["b"]), "n_edges": len(members),
+                     "name": e.get("name") or "", "kv": e.get("kv")})
+    out = {}
+    n_nodes = 0
+    for reg, v in collected.items():
+        if not gone.get(reg):
+            out[reg] = v
+            continue
+        edges = [e for i, e in enumerate(v["edges"]) if i not in gone[reg]]
+        was = {_k5(*e[x]) for i, e in enumerate(v["edges"]) if i in gone[reg] for x in ("a", "b")}
+        live = {_k5(*e[x]) for e in edges for x in ("a", "b")}
+        nodes = [n for n in v["nodes"] if n.get("sub") or (c := _k5(n["lat"], n["lon"])) not in was or c in live]
+        n_nodes += len(v["nodes"]) - len(nodes)
+        out[reg] = dict(v, nodes=nodes, edges=edges)
+    return out, {"n_fragments": len(rows), "n_edges": sum(len(x) for x in gone.values()), "n_nodes": n_nodes, "rows": rows}
+
+
+def drop_covered_copies(collected: Dict[str, dict]) -> Tuple[Dict[str, dict], dict]:
+    """介入#75: 全体がほかの地域の枝と重なり、消してもつながりの変わらない写しを消す。
+
+    区切りをそろえる #60 は、電圧の違う線が同じ鉄塔を通る頂点では区切らない(同じ座標に電圧の違う点ができるため)。
+    抜き出しの矩形の端がそこに当たる写しは、#58 でまとまらずに残り、同じ回線を 2 回数えてしまう
+    (例: 六地蔵—本巣の 275 kV が、関西と中部の両方から 121 km ずつ入っていた)。
+    同じ線かどうかは、もとの地物の番号(ways)と線形(FRAGMENT_COPY_M 以内)で見る。消すのは、両端がどちらも次のどれかの
+    ときだけ: 先に同じ電圧の枝が無い端(変電所でもない)、または、重なる相手の枝の端でもある点。
+    """
+    alive: Dict[tuple, tuple] = {}
+    by_way = collections.defaultdict(set)
+    deg = collections.defaultdict(collections.Counter)        # (島, 点) → 電圧 → 枝の端の数
+    subs = set()
+    for reg, v in collected.items():
+        isl = ISLANDS.get(reg, reg)
+        subs |= {(isl, _k5(n["lat"], n["lon"])) for n in v["nodes"] if n.get("sub")}
+        for i, e in enumerate(v["edges"]):
+            if e.get("tie") or not e.get("a") or not e.get("b"):
+                continue
+            a, b, kv = _k5(*e["a"]), _k5(*e["b"]), float(e.get("kv") or 0)
+            deg[(isl, a)][kv] += 1
+            deg[(isl, b)][kv] += 1
+            if e.get("ways") and len(e.get("path") or []) > 1:
+                alive[(reg, i)] = (isl, a, b, _pts(e), tuple(e["ways"]), kv)
+                for w in e["ways"]:
+                    by_way[(isl, w)].add((reg, i))
+
+    def km(path) -> float:
+        return sum(_m(p, q) for p, q in zip(path, path[1:])) / 1000.0
+
+    def dangling(isl, p, kv) -> bool:
+        """この枝のほかに、同じ電圧(どちらかが不明なら合うものとする)の枝が着いていない、変電所でない点か。"""
+        n = sum(c for k, c in deg[(isl, p)].items() if kv == 0 or k in (kv, 0.0))
+        return n <= 1 and (isl, p) not in subs
+    gone = collections.defaultdict(set)
+    rows = []
+    for key in sorted(alive, key=lambda k: (km(alive[k][3]), k)):
+        isl, a, b, path, ways, kv = alive[key]
+        twins = []
+        for w in ways:
+            other = [k for k in by_way[(isl, w)] if k[0] != key[0] and k in alive]
+            if not other:
+                break
+            twins += other
+        else:
+            ends = {p for k in twins for p in alive[k][1:3]}
+            lines = [alive[k][3] for k in dict.fromkeys(twins)]
+            if not all(p in ends or dangling(isl, p, kv) for p in (a, b)):
+                continue
+            if any(min(_to_path_m(q, x) for x in lines) > FRAGMENT_COPY_M for q in path):
+                continue
+            del alive[key]
+            deg[(isl, a)][kv] -= 1
+            deg[(isl, b)][kv] -= 1
+            gone[key[0]].add(key[1])
+            e = collected[key[0]]["edges"][key[1]]
+            rows.append({"region": key[0], "a": list(a), "b": list(b), "km": round(km(path), 3),
+                         "name": e.get("name") or "", "kv": e.get("kv"), "of": sorted({k[0] for k in twins})})
+    out = {}
+    for reg, v in collected.items():
+        if not gone.get(reg):
+            out[reg] = v
+            continue
+        isl = ISLANDS.get(reg, reg)
+        was = {_k5(*e[x]) for i, e in enumerate(v["edges"]) if i in gone[reg] for x in ("a", "b")}
+        nodes = [n for n in v["nodes"] if n.get("sub") or (c := _k5(n["lat"], n["lon"])) not in was
+                 or sum(deg[(isl, c)].values()) > 0]
+        out[reg] = dict(v, nodes=nodes, edges=[e for i, e in enumerate(v["edges"]) if i not in gone[reg]])
+    return out, {"n_edges": len(rows), "km": round(sum(r["km"] for r in rows), 1), "rows": rows}
+
+
+def drop_idle_junctions(collected: Dict[str, dict]) -> Tuple[Dict[str, dict], dict]:
+    """介入#75: 写しの枝を落としたあとに残った、どの線も着かない分岐点を消す。
+
+    正典の枝は座標と電圧で点を指す(connectivity.pick_class)。同じ座標に電圧の違う点が並ぶ所では、片方の電圧の写しの
+    枝だけが落ちると、その電圧の点だけが残る。座標には別の電圧の線が着いているので、座標だけを見る #58 では消えない。
+    変電所の点は、線が無くても設備としてあるので残す。
+    """
+    from src.powerflow.connectivity import pick_class
+    classes = collections.defaultdict(set)                    # (島, 点) → そこにある点の電圧
+    for reg, v in collected.items():
+        for n in v["nodes"]:
+            classes[(ISLANDS.get(reg, reg), _k5(n["lat"], n["lon"]))].add(round(float(n.get("kv") or 0), 1))
+    every = {isl for isl, _ in classes}
+    used = set()
+    for reg, v in collected.items():
+        for e in v["edges"]:
+            for q in (e.get("a"), e.get("b")):
+                if not q:
+                    continue
+                for isl in every if e.get("tie") else (ISLANDS.get(reg, reg),):     # 連系線の相手の端は別の島にある
+                    k = (isl, _k5(*q))
+                    if k in classes:
+                        used.add((*k, pick_class(e.get("kv"), classes[k])))
+    out, rows = {}, []
+    for reg, v in collected.items():
+        idle = {i for i, n in enumerate(v["nodes"]) if not n.get("sub") and (
+            ISLANDS.get(reg, reg), _k5(n["lat"], n["lon"]), round(float(n.get("kv") or 0), 1)) not in used}
+        rows += [v["nodes"][i]["id"] for i in sorted(idle)]
+        out[reg] = dict(v, nodes=[n for i, n in enumerate(v["nodes"]) if i not in idle]) if idle else v
+    return out, {"n_nodes": len(rows), "nodes": rows}
+
+
+def fold_same_place(collected: Dict[str, dict], owner_of=None) -> Tuple[Dict[str, dict], dict]:
+    """介入#75: 同じ同期系で、座標も電圧も同じ点の行を 1 つにまとめる。
+
+    同じ点が 2 行になるのは、変電所の「電圧の分からない母線」に電圧が決まったとき(同じ変電所の行が並ぶ)、線の端が
+    地域ごとに違う点に結ばれたとき(変電所の行と分岐点の行が並ぶ)、枝が両方の地域に残ったとき(分岐点の行が並ぶ)。
+    枝は座標と電圧で点を指すので、2 行あっても線は増えない。けれども潮流の網は、先に並ぶ行の名前と性質を取る。
+    分岐点の行が先に並ぶ変電所は分岐点として扱われ、需要が配られない(豊島 275 kV・蔵前・芳賀・宝積寺で起きた)。
+
+    残すのは、分岐点より変電所の行、領土の地域の行、先に並ぶ行の順。番号(uid)の違う変電所が同じ座標にあるときは
+    別の設備なので、どちらも残す。
+    """
+    if owner_of is None:
+        from src.powerflow.region_attribution import area_of_coord as owner_of
+    at: Dict[tuple, list] = collections.defaultdict(list)     # (島, 点, 電圧) → [(地域, 番目)]
+    for reg, v in collected.items():
+        for i, n in enumerate(v["nodes"]):
+            at[(ISLANDS.get(reg, reg), _k5(n["lat"], n["lon"]), round(float(n.get("kv") or 0), 1))].append((reg, i))
+    made: Dict[tuple, dict] = {}
+    gone: Dict[str, set] = collections.defaultdict(set)
+    rows = []
+    for (_isl, q, _kv), here in at.items():
+        if len(here) < 2:
+            continue
+        node = {k: collected[k[0]]["nodes"][k[1]] for k in here}
+        own = owner_of(*q)
+        here = sorted(here, key=lambda k: k[0] != own)        # 並べ替えは安定。領土の地域が先、あとは元の並び
+        sites: Dict[str, list] = {}
+        for k in here:
+            if node[k].get("sub"):
+                sites.setdefault(node[k].get("uid") or node[k]["id"], []).append(k)
+        points = [k for k in here if not node[k].get("sub")]
+        groups = list(sites.values()) or [[]]
+        groups[0] = groups[0] + points
+        for keep, *rest in groups:
+            if not rest:
+                continue
+            rec = dict(node[keep])
+            for k in rest:
+                n = node[k]
+                if n.get("plants"):
+                    rec["plants"] = list(dict.fromkeys([*(rec.get("plants") or ()), *n["plants"]]))
+                if n.get("src"):
+                    rec["src"] = {**n["src"], **(rec.get("src") or {})}
+                gone[k[0]].add(k[1])
+            if rec.get("no_transformer") and not all(node[k].get("no_transformer") for k in rest if node[k].get("sub")):
+                del rec["no_transformer"]
+            made[keep] = rec
+            rows.append([node[keep]["id"], *(node[k]["id"] for k in rest)])
+    touched = set(gone) | {reg for reg, _ in made}
+    out = {reg: (dict(v, nodes=[made.get((reg, i), n) for i, n in enumerate(v["nodes"]) if i not in gone[reg]])
+                 if reg in touched else v) for reg, v in collected.items()}
+    return out, {"n_folded": sum(len(x) for x in gone.values()), "folded": rows}
+
+
+def merge_region_copies(collected: Dict[str, dict], *, splits: bool = None, ends: bool = None,
+                        subs: bool = None, log=lambda s: None) -> Tuple[Dict[str, dict], dict]:
+    """地域ごとの正典の写しをまとめる全部の手順(#75 → #60 → #59 → #58 → #60 の戻し → #75)。戻り値の 2 つ目は帳簿。"""
+    splits = SPLIT_ALIGN_DEFAULT if splits is None else splits
+    ends = END_ALIGN_DEFAULT if ends is None else ends
+    subs = SUBSTATION_COPIES_DEFAULT if subs is None else subs
+    led_ends = led_splits = led_subs = None
+    if subs:
+        collected, led_subs = align_substation_copies(collected)
+        log(f"  介入#75 substation-copies: 同じ設備の写しの点 {led_subs['n_aligned']} を寄せた")
+    if splits:                                        # 区切りの違う写しの区切りをそろえる(#59・#58 の前)
+        collected, led_splits = align_copy_splits(collected)
+        log(f"  介入#60 region-dedup-splits: 枝 {led_splits['n_edges_split']} を {led_splits['n_pieces']} 本に区切り、"
+            f"点 {led_splits['n_nodes_made']} を作った(電圧の違う頂点 {led_splits['n_points_skipped_kv']}・"
+            f"島の違う区切り {led_splits['n_skipped_island']} は区切らない)")
+    if ends:                                          # 端を結ぶ点だけが違う写しの端の点を寄せてから、#58 でまとめる
+        collected, led_ends = align_copy_ends(collected)
+        log(f"  介入#59 region-dedup-ends: 端の点 {led_ends['n_points_aliased']} を寄せ、枝の端 "
+            f"{led_ends['n_edge_ends_repointed']} を書き換え、両端が同じ点になった枝 {led_ends['n_edges_collapsed']} を消した")
+    collected, led = dedup_region_copies(collected)
+    if led_ends is not None:
+        led["ends"] = led_ends
+    if led_splits is not None:
+        collected, led_heal = heal_copy_splits(collected)
+        led_splits.update(led_heal)
+        led["splits"] = led_splits
+        log(f"  介入#60 region-dedup-splits: 継ぎ目 {led_heal['n_joints_healed']} をつなぎ直し、"
+            f"区切りの点 {led_heal['n_split_nodes_left']} が残った")
+    if led_subs is not None:
+        collected, led_bare = drop_bare_substation_copies(collected)
+        collected, led_frag = drop_copied_fragments(collected)
+        collected, led_cover = drop_covered_copies(collected)
+        collected, led_bare2 = drop_bare_substation_copies(collected)
+        collected, led_idle = drop_idle_junctions(collected)
+        collected, led_same = fold_same_place(collected)
+        led["substations"] = {**led_subs, "n_dropped": led_bare["n_dropped"] + led_bare2["n_dropped"],
+                              "dropped": led_bare["dropped"] + led_bare2["dropped"]}
+        led["fragments"] = led_frag
+        led["covered"] = led_cover
+        led["idle_junctions"] = led_idle
+        led["same_place"] = led_same
+        log(f"  介入#75 copied-fragments: 本系統に写しのある塊 {led_frag['n_fragments']}(枝 {led_frag['n_edges']}・"
+            f"点 {led_frag['n_nodes']})を消した")
+        log(f"  介入#75 covered-copies: ほかの地域の枝に全部重なる写し {led_cover['n_edges']} 本・{led_cover['km']} km を消した")
+        log(f"  介入#75 substation-copies: 枝の無い写し {led['substations']['n_dropped']} を消した")
+        log(f"  介入#75 idle-junctions: 線の着かなくなった分岐点 {led_idle['n_nodes']} を消した")
+        log(f"  介入#75 same-place: 座標も電圧も同じ点の行 {led_same['n_folded']} を、残す行にまとめた")
+    log(f"  介入#58 region-dedup: 写し {led['n_groups']} 組・枝 {led['n_edges_dropped']}・点 {led['n_nodes_dropped']} を落とし、"
+        f"電圧を写しから補った枝 {led['n_kv_filled']}")
+    return collected, led

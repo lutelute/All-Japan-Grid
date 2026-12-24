@@ -3,7 +3,7 @@
  "name": "keitouzu_divergent_candidates",
  "_meta": {
   "source": "open-keitouzu (CC BY 4.0) crosscheck vs AGJ built",
-  "report": "keitouzu_crosscheck_2026-10-24.json",
+  "report": "keitouzu_crosscheck_2026-12-24.json",
   "pinned_commit": "db1c6c6597e7210195b692a15fff4ad7de32a6db",
   "note": "公式系統図のみが主張する接続。built正典には未採用(人間判断待ち)。幾何は両端直線で実経路ではない。"
  },
@@ -14,318 +14,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      139.79044,
-      35.72827
+      139.76155,
+      35.51509
      ],
      [
-      139.75258,
-      35.70051
-     ]
-    ]
-   },
-   "properties": {
-    "line": "上野水道橋線",
-    "voltage_kv": "275",
-    "region": "tokyo",
-    "from_name": "上野",
-    "to_name": "水道橋",
-    "from_alias": "上野",
-    "to_alias": "水道橋",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "↓594; ↑606;ev:同一線名ラベル「上野水道橋線」が 上野 と 水道橋 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "1a1c1f0d-e40f-40bc-bc34-866395268f4a",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 5,
-    "_span_deg": 0.05,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.79044,
-      35.72827
-     ],
-     [
-      139.87106,
-      35.86972
-     ]
-    ]
-   },
-   "properties": {
-    "line": "上野線",
-    "voltage_kv": "275",
-    "region": "tokyo",
-    "from_name": "上野",
-    "to_name": "北葛飾",
-    "from_alias": "上野",
-    "to_alias": "北葛飾",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "↓1007; ↑990; 両端は異なるPDF: 154kv+kikan;ev:同一線名ラベル「上野線」が 上野 と 北葛飾 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "54dcaf8d-9eb0-469f-b307-f2024bd028d3",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 5,
-    "_span_deg": 0.16,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.96214,
-      35.69927
-     ],
-     [
-      140.06954,
-      35.78098
-     ]
-    ]
-   },
-   "properties": {
-    "line": "下総線",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "下総",
-    "to_name": "新京葉",
-    "from_alias": "下総",
-    "to_alias": "新京葉",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "↓209。同上; 両端は異なるページ: 2,3;uncertain;ev:同一線名ラベル「下総線」が 下総 と 新京葉 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "c3c31cf5-44f9-4ab3-ad8f-1ff39b607011",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 5,
-    "_span_deg": 0.13,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.84986,
-      35.70718
-     ],
-     [
-      139.87106,
-      35.86972
-     ]
-    ]
-   },
-   "properties": {
-    "line": "亀戸線",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "亀戸",
-    "to_name": "北葛飾",
-    "from_alias": "亀戸",
-    "to_alias": "北葛飾",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "↓260; 両端は異なるページ: 2,3;ev:同一線名ラベル「亀戸線」が 亀戸 と 北葛飾 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "522afdf2-ef57-4a24-96a0-2dc0cfae2cb5",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 5,
-    "_span_deg": 0.16,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.7855,
-      35.8278
-     ],
-     [
-      139.46626,
-      35.89115
-     ]
-    ]
-   },
-   "properties": {
-    "line": "京北線",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "京北",
-    "to_name": "南川越",
-    "from_alias": "京北",
-    "to_alias": "南川越",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "潮流 0; ↑0;ev:同一線名ラベル「京北線」が 京北 と 南川越 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "738eae25-415e-438a-b121-bc3318ea010d",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 7,
-    "_span_deg": 0.33,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.58872,
-      35.67402
-     ],
-     [
-      139.56386,
-      35.76018
-     ]
-    ]
-   },
-   "properties": {
-    "line": "北多摩線",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "千歳",
-    "to_name": "武蔵野",
-    "from_alias": "千歳",
-    "to_alias": "武蔵野",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "ev:同一線名ラベル「北多摩線」が 千歳 と 武蔵野 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "3e443ef1-9a07-4a17-9e78-96421bb649d4",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 5,
-    "_span_deg": 0.09,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.54987,
-      35.79554
-     ],
-     [
-      139.6475,
-      35.73494
-     ]
-    ]
-   },
-   "properties": {
-    "line": "北武蔵野線",
-    "voltage_kv": "275",
-    "region": "tokyo",
-    "from_name": "新座",
-    "to_name": "練馬",
-    "from_alias": "新座",
-    "to_alias": "練馬",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "↓480; ↑540; 両端は異なるPDF: 154kv+kikan;ev:同一線名ラベル「北武蔵野線」が 新座 と 練馬 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "90ecbfdf-4a82-4ad2-a6e9-02de6ad539e5",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 9,
-    "_span_deg": 0.11,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      140.128,
-      35.56489
-     ],
-     [
-      139.90793,
-      35.66779
-     ]
-    ]
-   },
-   "properties": {
-    "line": "千葉葛南線",
-    "voltage_kv": "275",
-    "region": "tokyo",
-    "from_name": "千葉中央",
-    "to_name": "葛南",
-    "from_alias": "千葉中央",
-    "to_alias": "葛南",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "↓820; ↑830;ev:同一線名ラベル「千葉葛南線」が 千葉中央 と 葛南 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "4a518c64-96e9-48c8-8faf-e948a86d6b37",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 10,
-    "_span_deg": 0.24,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.50031,
-      35.43124
-     ],
-     [
-      139.71186,
-      35.50005
-     ]
-    ]
-   },
-   "properties": {
-    "line": "南川崎線",
-    "voltage_kv": "275",
-    "region": "tokyo",
-    "from_name": "京浜",
-    "to_name": "南川崎",
-    "from_alias": "京浜",
-    "to_alias": "南川崎",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "↑600;ev:同一線名ラベル「南川崎線」が 京浜 と 南川崎 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "111c2eba-6db5-44de-98f7-3925dd828ea2",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 8,
-    "_span_deg": 0.22,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.76196,
-      35.51511
-     ],
-     [
-      139.45697,
-      35.60543
+      139.45713,
+      35.60545
      ]
     ]
    },
@@ -343,7 +37,7 @@
     "keitouzu_uuid": "f29d9e76-d380-4ed0-b083-28f7f5ee4f46",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 15,
+    "_built_hops": 6,
     "_span_deg": 0.32,
     "_xwalk_suspect": false
    }
@@ -354,12 +48,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      139.3789,
-      35.5832
+      139.37905,
+      35.58298
      ],
      [
-      139.75608,
-      36.24483
+      139.75588,
+      36.2446
      ]
     ]
    },
@@ -377,7 +71,7 @@
     "keitouzu_uuid": "5349eaf1-91df-4442-88f4-7eb73953e619",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 14,
+    "_built_hops": 10,
     "_span_deg": 0.76,
     "_xwalk_suspect": false
    }
@@ -388,31 +82,31 @@
     "type": "LineString",
     "coordinates": [
      [
-      139.46626,
-      35.89115
+      139.76155,
+      35.51509
      ],
      [
-      139.67301,
-      35.79445
+      139.73409,
+      35.63529
      ]
     ]
    },
    "properties": {
-    "line": "志木線",
-    "voltage_kv": "154",
+    "line": "川崎高輪線",
+    "voltage_kv": "275",
     "region": "tokyo",
-    "from_name": "南川越",
-    "to_name": "戸田",
-    "from_alias": "南川越",
-    "to_alias": "戸田",
-    "confidence": "extracted",
+    "from_name": "東川崎",
+    "to_name": "高輪",
+    "from_alias": "東川崎",
+    "to_alias": "高輪",
+    "confidence": "verified",
     "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "ev:同一線名ラベル「志木線」が 南川越 と 戸田 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "402773c1-6174-4dd0-9433-d302a383d5a2",
+    "evidence": "↑1170; ↓1170; 両端は異なるPDF: 154kv+kikan;uncertain;ev:同一線名ラベル「川崎高輪線」が 東川崎 と 高輪 の2ノードにのみ出現（両端一致）",
+    "keitouzu_uuid": "bb19ea2e-4140-4bdf-817a-579edf63418e",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
     "_built_hops": 5,
-    "_span_deg": 0.23,
+    "_span_deg": 0.12,
     "_xwalk_suspect": false
    }
   },
@@ -422,144 +116,8 @@
     "type": "LineString",
     "coordinates": [
      [
-      139.43663,
-      35.96229
-     ],
-     [
-      139.30518,
-      36.32578
-     ]
-    ]
-   },
-   "properties": {
-    "line": "新坂戸線",
-    "voltage_kv": "500",
-    "region": "tokyo",
-    "from_name": "新坂戸",
-    "to_name": "新新田",
-    "from_alias": "新坂戸",
-    "to_alias": "新新田",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "ev:同一線名ラベル「新坂戸線」が 新坂戸 と 新新田 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "76116701-2a48-431c-9cef-6c7e556a3b93",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 5,
-    "_span_deg": 0.39,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.72302,
-      35.67296
-     ],
-     [
-      139.68922,
-      35.69106
-     ]
-    ]
-   },
-   "properties": {
-    "line": "新宿城南線",
-    "voltage_kv": "275",
-    "region": "tokyo",
-    "from_name": "城南",
-    "to_name": "新宿",
-    "from_alias": "城南",
-    "to_alias": "新宿",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "↑364; ↓367; 両端は異なるPDF: 154kv+kikan;ev:同一線名ラベル「新宿城南線」が 城南 と 新宿 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "52a64f9f-718c-45cc-8d26-99a0013ab1b9",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 15,
-    "_span_deg": 0.04,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      140.06954,
-      35.78098
-     ],
-     [
-      139.7904,
-      35.64706
-     ]
-    ]
-   },
-   "properties": {
-    "line": "新豊洲線",
-    "voltage_kv": "500",
-    "region": "tokyo",
-    "from_name": "新京葉",
-    "to_name": "新豊洲",
-    "from_alias": "新京葉",
-    "to_alias": "新豊洲",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "↓240; ↑200; 両端は異なるPDF: 154kv+kikan;ev:同一線名ラベル「新豊洲線」が 新京葉 と 新豊洲 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "2a03edeb-ecb1-49a2-be81-1469e28216f2",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 10,
-    "_span_deg": 0.31,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.75844,
-      35.6702
-     ],
-     [
-      139.72021,
-      35.72879
-     ]
-    ]
-   },
-   "properties": {
-    "line": "東内幸町線",
-    "voltage_kv": "275",
-    "region": "tokyo",
-    "from_name": "東内幸町",
-    "to_name": "豊島",
-    "from_alias": "東内幸町",
-    "to_alias": "豊島",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "↓630; ↑620; 両端は異なるPDF: 154kv+kikan;ev:同一線名ラベル「東内幸町線」が 東内幸町 と 豊島 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "bd1dde78-cbaf-4c4a-91bc-ff124c70d492",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 20,
-    "_span_deg": 0.07,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.3789,
-      35.5832
+      139.37905,
+      35.58298
      ],
      [
       139.91753,
@@ -581,7 +139,7 @@
     "keitouzu_uuid": "052aee7e-680b-4f91-b656-63fb7034cae3",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 11,
+    "_built_hops": 8,
     "_span_deg": 1.2,
     "_xwalk_suspect": false
    }
@@ -592,46 +150,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      139.34261,
-      35.59168
+      139.19902,
+      35.37733
      ],
      [
-      139.6028,
-      35.53565
-     ]
-    ]
-   },
-   "properties": {
-    "line": "橋本線",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "橋本",
-    "to_name": "港北",
-    "from_alias": "橋本",
-    "to_alias": "港北",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "↓260; ↓379; 両端は異なるページ: 2,5;ev:同一線名ラベル「橋本線」が 橋本 と 港北 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "0bcfc256-f874-496b-a0c8-e35f72cf6147",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 8,
-    "_span_deg": 0.27,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.19809,
-      35.37573
-     ],
-     [
-      137.84466,
-      36.43341
+      137.84407,
+      36.43307
      ]
     ]
    },
@@ -649,7 +173,7 @@
     "keitouzu_uuid": "7b3987d0-79c7-4d25-8a56-776220728a85",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 7,
+    "_built_hops": 9,
     "_span_deg": 1.72,
     "_xwalk_suspect": false
    }
@@ -660,12 +184,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      139.3789,
-      35.5832
+      139.37905,
+      35.58298
      ],
      [
       139.94009,
-      36.62399
+      36.62387
      ]
     ]
    },
@@ -683,7 +207,7 @@
     "keitouzu_uuid": "78ff99a4-3f31-45e2-be5f-bdad141a1302",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 12,
+    "_built_hops": 9,
     "_span_deg": 1.18,
     "_xwalk_suspect": false
    }
@@ -694,318 +218,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      140.72229,
-      37.14221
+      139.76155,
+      35.51509
      ],
      [
-      139.90391,
-      36.16775
-     ]
-    ]
-   },
-   "properties": {
-    "line": "福島東幹線(里)",
-    "voltage_kv": "500",
-    "region": "tokyo",
-    "from_name": "新いわき",
-    "to_name": "新筑波",
-    "from_alias": "新いわき",
-    "to_alias": "新筑波",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "両端は異なるPDF: 154kv+kikan;ev:同一線名ラベル「福島東幹線(里)」が 新いわき と 新筑波 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "1ba064ea-abac-47a0-b1ff-72f9c48aea0e",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 6,
-    "_span_deg": 1.27,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.46626,
-      35.89115
-     ],
-     [
-      139.03407,
-      36.35374
-     ]
-    ]
-   },
-   "properties": {
-    "line": "群馬幹線(里)",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "南川越",
-    "to_name": "群馬",
-    "from_alias": "南川越",
-    "to_alias": "群馬",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "ev:同一線名ラベル「群馬幹線(里)」が 南川越 と 群馬 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "b407f29d-a842-42bc-8b68-cd42eeabc0cf",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 7,
-    "_span_deg": 0.63,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.6502,
-      35.63181
-     ],
-     [
-      139.90793,
-      35.66779
-     ]
-    ]
-   },
-   "properties": {
-    "line": "葛南世田谷線",
-    "voltage_kv": "275",
-    "region": "tokyo",
-    "from_name": "世田谷",
-    "to_name": "葛南",
-    "from_alias": "世田谷",
-    "to_alias": "葛南",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "↓970; ↑940;ev:同一線名ラベル「葛南世田谷線」が 世田谷 と 葛南 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "af7109a8-2e63-4ec3-9da8-e93c3c05c228",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 23,
-    "_span_deg": 0.26,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.3706,
-      35.92921
-     ],
-     [
-      138.80178,
-      36.62266
-     ]
-    ]
-   },
-   "properties": {
-    "line": "西上武幹線",
-    "voltage_kv": "500",
-    "region": "tokyo",
-    "from_name": "新所沢",
-    "to_name": "西群馬",
-    "from_alias": "新所沢",
-    "to_alias": "西群馬",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "ev:同一線名ラベル「西上武幹線」が 新所沢 と 西群馬 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "05bb9b36-8d1a-4250-b2e2-6b99733b214a",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 5,
-    "_span_deg": 0.9,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.7855,
-      35.8278
-     ],
-     [
-      139.72021,
-      35.72879
-     ]
-    ]
-   },
-   "properties": {
-    "line": "豊島線",
-    "voltage_kv": "275",
-    "region": "tokyo",
-    "from_name": "京北",
-    "to_name": "豊島",
-    "from_alias": "京北",
-    "to_alias": "豊島",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "↑200; ↓210;ev:同一線名ラベル「豊島線」が 京北 と 豊島 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "a346b64c-72f5-471f-bfb4-25b58cde76cb",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 5,
-    "_span_deg": 0.12,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.7904,
-      35.64706
-     ],
-     [
-      139.78442,
-      35.67561
-     ]
-    ]
-   },
-   "properties": {
-    "line": "豊洲永代橋線",
-    "voltage_kv": "275",
-    "region": "tokyo",
-    "from_name": "新豊洲",
-    "to_name": "永代橋",
-    "from_alias": "新豊洲",
-    "to_alias": "永代橋",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "↓540;ev:同一線名ラベル「豊洲永代橋線」が 新豊洲 と 永代橋 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "7883ea85-1ab3-4657-889a-30111d04adf1",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 12,
-    "_span_deg": 0.03,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.75844,
-      35.6702
-     ],
-     [
-      139.73387,
-      35.63499
-     ]
-    ]
-   },
-   "properties": {
-    "line": "高輪線",
-    "voltage_kv": "275",
-    "region": "tokyo",
-    "from_name": "東内幸町",
-    "to_name": "高輪",
-    "from_alias": "東内幸町",
-    "to_alias": "高輪",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "↑630; ↓630;ev:同一線名ラベル「高輪線」が 東内幸町 と 高輪 の2ノードにのみ出現（両端一致）",
-    "keitouzu_uuid": "112df9ad-46ac-4617-88b9-3f71157f17f4",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 37,
-    "_span_deg": 0.04,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.48117,
-      35.84148
-     ],
-     [
-      139.58872,
-      35.67402
-     ]
-    ]
-   },
-   "properties": {
-    "line": "中富線",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "武蔵赤坂",
-    "to_name": "千歳",
-    "from_alias": "武蔵赤坂",
-    "to_alias": "千歳",
-    "confidence": "verified",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "同一線名が3ノード以上に出現した多端線。定向復核パスで隣接を確定。原confidence=likely。復核メモ: 前沢が『武蔵赤坂—千歳』の途中の直列通過站なのか、分岐点にぶら下がるT分岐なのかは図から区別できない。前沢側にも千歳側にも側記号なし、前沢・武蔵赤坂には潮流数値の表示もない（千歳の↓150のみ）;uncertain;ev:k154_p2_r1c1 下部の武蔵赤坂154kV母線の下側に『中富線』の引出口があり、2条の白線が x≈370/390 でタイル下端へ抜ける。上下に隣接する k154_p2_r2c1 の同じ x≈370/390 に『中富線』ラベル付きの2条が入ってきて、y≈150/161 で右へ折れ、x≈840/848 まで水平に走ってから下降し、そのまま千歳154kV の『中富線 ↓150』ベイに入る（k154_p2_r2c1 内で連続追跡可能、途中に他の変電所ベイなし）",
-    "keitouzu_uuid": "9500b8c1-260e-4d28-9c47-dc2815102406",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 6,
-    "_span_deg": 0.2,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      140.06954,
-      35.78098
-     ],
-     [
-      139.96214,
-      35.69927
-     ]
-    ]
-   },
-   "properties": {
-    "line": "北船橋線",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "新京葉",
-    "to_name": "下総",
-    "from_alias": "新京葉",
-    "to_alias": "下総",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "同一線名が3ノード以上に出現した多端線。定向復核パスで隣接を確定。原confidence=clear。復核メモ: 東千葉の位置が未定。k154_p3_r1c4 の東千葉154kVにも『北船橋線 ↓0』があるが 0MW で潮流照合できず、導体もタイル外へ抜けるため追跡不能。なお新京葉↓489 と下総↓266 は一致しないので、図に描かれていない中間分岐（北船橋変電所等）が存在する可能性がある;ev:k154_p3_r1c3 の新京葉154kV『北船橋線 ↓489』ベイの2条が x≈560/575 から下降し、y≈540/558 で左へ折れて x≈528/543 に移り、そのままタイル下端まで直進。真下の k154_p3_r2c3 の上端に同じ x≈528/543 の2条が入ってきて下総154kV の『北船橋線 ↓266』ベイに接続。重なり領域の折れ角パターンも一致し、途中に他站のベイなし",
-    "keitouzu_uuid": "49aa705d-1325-4c6d-beea-ac3767e1b599",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 5,
-    "_span_deg": 0.13,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.76196,
-      35.51511
-     ],
-     [
-      139.7904,
-      35.64706
+      139.79065,
+      35.64757
      ]
     ]
    },
@@ -1023,42 +241,8 @@
     "keitouzu_uuid": "2ac8adcd-d81c-4c19-a800-3ea39f0b2a9b",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 36,
-    "_span_deg": 0.13,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.22348,
-      35.7151
-     ],
-     [
-      139.45697,
-      35.60543
-     ]
-    ]
-   },
-   "properties": {
-    "line": "東京西線",
-    "voltage_kv": "275",
-    "region": "tokyo",
-    "from_name": "新多摩",
-    "to_name": "西東京",
-    "from_alias": "新多摩",
-    "to_alias": "西東京",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "同一線名が3ノード以上に出現した多端線。定向復核パスで隣接を確定。原confidence=clear。復核メモ: 3端子のT分岐線。3本の脚は1点で合流するため、南多摩–西東京 も同じ分岐点経由で直結している。潮流合計から幹（stem）側が新多摩と判断して上記2組を記載した;ev:同じT字点から幹線側の縦線がそのまま南下し、r3c2の西東京「東京西線 ↓370」ベイへ入る（縦線は水平線との交差ごとにギャップが入るが同一列 x=2472 で連続）。潮流も 1060 = 680+370 で整合",
-    "keitouzu_uuid": "d0f02c95-3d59-4521-98c7-e6676aea2c00",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
     "_built_hops": 6,
-    "_span_deg": 0.26,
+    "_span_deg": 0.14,
     "_xwalk_suspect": false
    }
   },
@@ -1068,148 +252,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      140.06954,
-      35.78098
+      138.23501,
+      36.38811
      ],
      [
-      139.84089,
-      35.66365
-     ]
-    ]
-   },
-   "properties": {
-    "line": "江東線",
-    "voltage_kv": "275",
-    "region": "tokyo",
-    "from_name": "新京葉",
-    "to_name": "江東",
-    "from_alias": "新京葉",
-    "to_alias": "江東",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "同一線名が3ノード以上に出現した多端線。定向復核パスで隣接を確定。原confidence=clear。復核メモ: 3端子T分岐。3脚は1点で合流するため 江東–葛南 も同一分岐点経由で接続。潮流合計から幹側を新京葉と判断した;ev:kikan_p2 r3c6+r4c6 接合で追跡。新京葉側の「江東線 ↓1860」から南下した線が y≈2908 で水平幹線になり、その左端が下降して江東「江東線 ↓1290」ベイへ入る（葛南seedと江東seedが同一連結成分 x[0..1408] y[2908..3634]）",
-    "keitouzu_uuid": "b1317f30-cac6-43ed-9c99-f02995851b0d",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 8,
-    "_span_deg": 0.26,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      140.06954,
-      35.78098
-     ],
-     [
-      139.90793,
-      35.66779
-     ]
-    ]
-   },
-   "properties": {
-    "line": "江東線",
-    "voltage_kv": "275",
-    "region": "tokyo",
-    "from_name": "新京葉",
-    "to_name": "葛南",
-    "from_alias": "新京葉",
-    "to_alias": "葛南",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "同一線名が3ノード以上に出現した多端線。定向復核パスで隣接を確定。原confidence=clear。復核メモ: 3端子T分岐。3脚は1点で合流するため 江東–葛南 も同一分岐点経由で接続。潮流合計から幹側を新京葉と判断した;ev:同じ水平幹線の中間に下向きスタブがあり、葛南「江東線 ↓510」ベイへ降りる（オーバーレイ画像で確認）。潮流 1860 ≒ 1290+510 で整合",
-    "keitouzu_uuid": "1219a302-e5c8-4e18-80f2-e91ea4419d37",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 6,
-    "_span_deg": 0.2,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.6028,
-      35.53565
-     ],
-     [
-      139.45697,
-      35.60543
-     ]
-    ]
-   },
-   "properties": {
-    "line": "港北線",
-    "voltage_kv": "275",
-    "region": "tokyo",
-    "from_name": "港北",
-    "to_name": "西東京",
-    "from_alias": "港北",
-    "to_alias": "西東京",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "同一線名が3ノード以上に出現した多端線。定向復核パスで隣接を確定。原confidence=clear。復核メモ: 3端子T分岐（分岐点はページ座標 約(2663,2265)）。荏田脚は潮流0。西東京–荏田 も同一分岐点経由で接続している;ev:kikan_p2 r2-4/c1-3 接合で追跡。西東京「港北線 ↓1770」の縦線 x=2247 が北へ出て東へ折れ x=2664 で南下、ページ y≈2265 の水平線で西へ折れて x=2167 の縦線となり港北「港北線 ↑1790」母線まで連続。潮流 1770≒1790",
-    "keitouzu_uuid": "702e6730-dd5a-49f7-82f3-ca810c5dfc18",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 6,
-    "_span_deg": 0.16,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.46626,
-      35.89115
-     ],
-     [
-      139.51768,
-      35.6788
-     ]
-    ]
-   },
-   "properties": {
-    "line": "西南川越線",
-    "voltage_kv": "275",
-    "region": "tokyo",
-    "from_name": "南川越",
-    "to_name": "多摩",
-    "from_alias": "南川越",
-    "to_alias": "多摩",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "同一線名が3ノード以上に出現した多端線。定向復核パスで隣接を確定。原confidence=clear。復核メモ: 3端子T分岐。3脚（南狭山・南川越・多摩）は同一分岐点で合流するので 南狭山–多摩 も直結。実潮流が乗っているのは 南川越–多摩 の100MWのみ;ev:kikan_p2 r2-4/c1-3 接合で追跡。南川越「西南川越線 ↓100」から立ち上がった線が水平幹線（ページ y≈1023）となり、その中間 x≈3287 から南下して多摩「西南川越線 ↑100」に達する（オーバーレイでT字確認、潮流も 100 対 100 で一致）",
-    "keitouzu_uuid": "2f2da371-68ee-4fc6-86c0-0e666a726825",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 6,
-    "_span_deg": 0.22,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      138.23535,
-      36.38718
-     ],
-     [
-      136.72499,
-      36.50152
+      136.72502,
+      36.50166
      ]
     ]
    },
@@ -1227,7 +275,7 @@
     "keitouzu_uuid": "1be6d21c-dfa9-411b-9580-7a95535a63e0",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 10,
+    "_built_hops": 8,
     "_span_deg": 1.51,
     "_xwalk_suspect": false
    }
@@ -1238,12 +286,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      138.23535,
-      36.38718
+      138.23501,
+      36.38811
      ],
      [
-      136.62835,
-      36.57953
+      136.6284,
+      36.5795
      ]
     ]
    },
@@ -1261,7 +309,7 @@
     "keitouzu_uuid": "906b2285-5189-4da6-88bc-584199338ba8",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 12,
+    "_built_hops": 10,
     "_span_deg": 1.62,
     "_xwalk_suspect": false
    }
@@ -1272,31 +320,31 @@
     "type": "LineString",
     "coordinates": [
      [
-      136.56819,
-      34.85814
+      136.48328,
+      35.36429
      ],
      [
-      136.64535,
-      35.42689
+      136.45089,
+      35.20355
      ]
     ]
    },
    "properties": {
-    "line": "170",
-    "voltage_kv": "275",
+    "line": "10",
+    "voltage_kv": "500",
     "region": "chubu",
-    "from_name": "鈴鹿開閉所",
-    "to_name": "西濃変電所",
-    "from_alias": "鈴鹿開閉所",
-    "to_alias": "西濃変電所",
+    "from_name": "関ケ原開閉所",
+    "to_name": "三重開閉所",
+    "from_alias": "関ケ原開閉所",
+    "to_alias": "三重開閉所",
     "confidence": "extracted",
     "source_ref": "chubu-keitozu-chubu_kikan154",
-    "evidence": "ev:ベクトル解析：赤字送電線番号170が付いた線分から両方向に追跡し、最初に到達した母線／変電所記号",
-    "keitouzu_uuid": "7c6a3ed7-51d7-4cc1-9bf0-882c8f14b8c9",
+    "evidence": "ev:p1「500kV・275kV系統構成図」の太線(500kV)をベクトル追跡し、高倍率切出図で母線・開閉所記号を目視確認",
+    "keitouzu_uuid": "87e84fa8-3b87-4b2a-9a29-5a7cb6c354ea",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 6,
-    "_span_deg": 0.57,
+    "_built_hops": 5,
+    "_span_deg": 0.16,
     "_xwalk_suspect": false
    }
   },
@@ -1306,12 +354,80 @@
     "type": "LineString",
     "coordinates": [
      [
-      136.96494,
-      36.74932
+      136.48328,
+      35.36429
      ],
      [
-      136.61642,
-      35.0832
+      136.96223,
+      35.63535
+     ]
+    ]
+   },
+   "properties": {
+    "line": "11",
+    "voltage_kv": "500",
+    "region": "chubu",
+    "from_name": "関ケ原開閉所",
+    "to_name": "岐阜開閉所",
+    "from_alias": "関ケ原開閉所",
+    "to_alias": "岐阜開閉所",
+    "confidence": "extracted",
+    "source_ref": "chubu-keitozu-chubu_kikan154",
+    "evidence": "ev:p1「500kV・275kV系統構成図」の太線(500kV)をベクトル追跡し、高倍率切出図で母線・開閉所記号を目視確認",
+    "keitouzu_uuid": "5e2b8868-96d0-4c30-98b6-36fe93ea6e3a",
+    "_status": "unadopted_candidate",
+    "_geometry_note": "straight_line_between_substations_not_actual_route",
+    "_built_hops": 6,
+    "_span_deg": 0.55,
+    "_xwalk_suspect": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      136.94292,
+      35.21476
+     ],
+     [
+      136.83883,
+      35.16113
+     ]
+    ]
+   },
+   "properties": {
+    "line": "10362",
+    "voltage_kv": "154",
+    "region": "chubu",
+    "from_name": "名北変電所",
+    "to_name": "岩塚変電所",
+    "from_alias": "名北変電所",
+    "to_alias": "岩塚変電所",
+    "confidence": "extracted",
+    "source_ref": "chubu-keitozu-chubu_kikan154",
+    "evidence": "local(2025年度基本系統)版のみに記載;uncertain;ev:交差検証源（local p1）のベクトル解析",
+    "keitouzu_uuid": "271657d7-c10c-41af-8f1a-ea29ae12a818",
+    "_status": "unadopted_candidate",
+    "_geometry_note": "straight_line_between_substations_not_actual_route",
+    "_built_hops": 5,
+    "_span_deg": 0.12,
+    "_xwalk_suspect": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      136.96459,
+      36.7493
+     ],
+     [
+      136.61589,
+      35.08364
      ]
     ]
    },
@@ -1329,7 +445,7 @@
     "keitouzu_uuid": "ab36fc6e-44ec-4401-a2bc-532ba317aed7",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 7,
+    "_built_hops": 8,
     "_span_deg": 1.7,
     "_xwalk_suspect": false
    }
@@ -1340,12 +456,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      136.61642,
-      35.0832
+      136.61589,
+      35.08364
      ],
      [
-      136.96494,
-      36.74932
+      136.96459,
+      36.7493
      ]
     ]
    },
@@ -1363,7 +479,7 @@
     "keitouzu_uuid": "bc9145a4-d95f-4231-b32f-333a687c6ac1",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 7,
+    "_built_hops": 8,
     "_span_deg": 1.7,
     "_xwalk_suspect": false
    }
@@ -1374,12 +490,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      137.78341,
-      34.70888
+      137.78063,
+      34.70896
      ],
      [
-      137.99768,
-      35.71023
+      137.99732,
+      35.71028
      ]
     ]
    },
@@ -1397,8 +513,42 @@
     "keitouzu_uuid": "6cd800e2-858a-468c-b7cd-1f5d0aa4fc75",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 5,
+    "_built_hops": 7,
     "_span_deg": 1.02,
+    "_xwalk_suspect": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      138.90431,
+      35.1031
+     ],
+     [
+      137.4701,
+      34.8439
+     ]
+    ]
+   },
+   "properties": {
+    "line": "60070",
+    "voltage_kv": "154",
+    "region": "chubu",
+    "from_name": "玉川変電所",
+    "to_name": "三河変電所",
+    "from_alias": "玉川変電所",
+    "to_alias": "三河変電所",
+    "confidence": "extracted",
+    "source_ref": "chubu-keitozu-chubu_kikan154",
+    "evidence": "交差検証版では 三河変電所=植田変電所（不一致）;uncertain;ev:ベクトル解析：赤字送電線番号60070が付いた線分から両方向に追跡し、最初に到達した母線／変電所記号",
+    "keitouzu_uuid": "e9ccf909-9e42-4fae-a66c-09406eca0da4",
+    "_status": "unadopted_candidate",
+    "_geometry_note": "straight_line_between_substations_not_actual_route",
+    "_built_hops": 7,
+    "_span_deg": 1.46,
     "_xwalk_suspect": false
    }
   },
@@ -1412,8 +562,8 @@
       35.53938
      ],
      [
-      133.1155,
-      35.47007
+      133.11548,
+      35.47008
      ]
     ]
    },
@@ -1442,12 +592,46 @@
     "type": "LineString",
     "coordinates": [
      [
+      132.48686,
+      34.47521
+     ],
+     [
+      132.53848,
+      34.44006
+     ]
+    ]
+   },
+   "properties": {
+    "line": "基L23",
+    "voltage_kv": "220",
+    "region": "chugoku",
+    "from_name": "基S12",
+    "to_name": "基S13",
+    "from_alias": "基S12",
+    "to_alias": "基S13",
+    "confidence": "extracted",
+    "source_ref": "chugoku-keitozu-chugoku_kikan",
+    "evidence": "基S12の灰色矢印は基S12ラベルの引出線であって基L23のものではないことを高倍率切出で確認;uncertain;ev:細線。基S12から北東へ基S13へ。回転ラベル基L23が基S12→基S13方向に沿って置かれている | 相手端は基L22(基S10-基S13)線上のT分岐点(432.84,351.21)であり基S13と直結ではない。i109北端は基S13中心から8.3pt・i73上から0.13pt",
+    "keitouzu_uuid": "d72323b8-4b0e-47c6-8f65-874dd1ef1682",
+    "_status": "unadopted_candidate",
+    "_geometry_note": "straight_line_between_substations_not_actual_route",
+    "_built_hops": null,
+    "_span_deg": 0.06,
+    "_xwalk_suspect": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
       132.99167,
       35.53938
      ],
      [
-      133.1155,
-      35.47007
+      133.11548,
+      35.47008
      ]
     ]
    },
@@ -1476,148 +660,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      127.68533,
-      26.22572
+      127.68049,
+      26.22163
      ],
      [
-      127.70317,
-      26.23067
-     ]
-    ]
-   },
-   "properties": {
-    "line": "(3)",
-    "voltage_kv": "66",
-    "region": "okinawa",
-    "from_name": "22",
-    "to_name": "27",
-    "from_alias": "22",
-    "to_alias": "27",
-    "confidence": "extracted",
-    "source_ref": "okinawa-keitozu-okinawa_all",
-    "evidence": "地中;ev:線番ラベルから最近傍の線分を選び、同電圧の最直進継続で追跡(1区間, ラベル-線距離0.7pt)",
-    "keitouzu_uuid": "068619cc-4741-4c4e-9516-b1b54f9f1b8a",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 6,
-    "_span_deg": 0.02,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      127.70317,
-      26.23067
-     ],
-     [
-      127.68986,
-      26.20175
-     ]
-    ]
-   },
-   "properties": {
-    "line": "(35)",
-    "voltage_kv": "66",
-    "region": "okinawa",
-    "from_name": "27",
-    "to_name": "13",
-    "from_alias": "27",
-    "to_alias": "13",
-    "confidence": "extracted",
-    "source_ref": "okinawa-keitozu-okinawa_all",
-    "evidence": "地中;ev:線番ラベルから最近傍の線分を選び、同電圧の最直進継続で追跡(2区間, ラベル-線距離3.9pt)",
-    "keitouzu_uuid": "5da995cb-d456-4238-b5a1-71f69e1a27ca",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 8,
-    "_span_deg": 0.03,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      127.70317,
-      26.23067
-     ],
-     [
-      127.68986,
-      26.20175
-     ]
-    ]
-   },
-   "properties": {
-    "line": "(36)",
-    "voltage_kv": "66",
-    "region": "okinawa",
-    "from_name": "27",
-    "to_name": "13",
-    "from_alias": "27",
-    "to_alias": "13",
-    "confidence": "extracted",
-    "source_ref": "okinawa-keitozu-okinawa_all",
-    "evidence": "地中;ev:線番ラベルから最近傍の線分を選び、同電圧の最直進継続で追跡(2区間, ラベル-線距離3.3pt)",
-    "keitouzu_uuid": "1f8ecace-e958-4437-97a5-da66f5010232",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 8,
-    "_span_deg": 0.03,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      127.68533,
-      26.22572
-     ],
-     [
-      127.70317,
-      26.23067
-     ]
-    ]
-   },
-   "properties": {
-    "line": "(38)",
-    "voltage_kv": "66",
-    "region": "okinawa",
-    "from_name": "22",
-    "to_name": "27",
-    "from_alias": "22",
-    "to_alias": "27",
-    "confidence": "extracted",
-    "source_ref": "okinawa-keitozu-okinawa_all",
-    "evidence": "地中;ev:線番ラベルから最近傍の線分を選び、同電圧の最直進継続で追跡(1区間, ラベル-線距離3.8pt)",
-    "keitouzu_uuid": "14cdfffc-34ec-4735-9dce-a0f6b1cb9a86",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 6,
-    "_span_deg": 0.02,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      127.68076,
-      26.22157
-     ],
-     [
-      127.90821,
-      26.6574
+      127.90703,
+      26.65721
      ]
     ]
    },
@@ -1635,7 +683,7 @@
     "keitouzu_uuid": "f2baa56d-c8e5-4803-b246-5a50bada8455",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 14,
+    "_built_hops": 8,
     "_span_deg": 0.49,
     "_xwalk_suspect": false
    }
@@ -1646,12 +694,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      127.90821,
-      26.6574
+      127.90703,
+      26.65721
      ],
      [
-      127.66559,
-      26.20543
+      127.66465,
+      26.20588
      ]
     ]
    },
@@ -1669,7 +717,7 @@
     "keitouzu_uuid": "b9ef147d-64c8-44db-8a70-180f3627f62d",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 12,
+    "_built_hops": 10,
     "_span_deg": 0.51,
     "_xwalk_suspect": false
    }
@@ -1680,31 +728,31 @@
     "type": "LineString",
     "coordinates": [
      [
-      135.50303,
-      34.6901
+      130.62518,
+      32.50752
      ],
      [
-      135.59606,
-      34.67497
+      130.45587,
+      33.01475
      ]
     ]
    },
    "properties": {
-    "line": "121",
-    "voltage_kv": "154",
-    "region": "kansai",
-    "from_name": "CU",
-    "to_name": "CV",
-    "from_alias": "CU",
-    "to_alias": "CV",
+    "line": "",
+    "voltage_kv": "220",
+    "region": "kyushu",
+    "from_name": "八代",
+    "to_name": "宮原",
+    "from_alias": "八代",
+    "to_alias": "宮原",
     "confidence": "extracted",
-    "source_ref": "kansai-keitozu-kansai_kikan154",
-    "evidence": "片端は線分終端から最寄記号へ5.0pt補完（図上で線が記号手前で切れている）；【大阪湾周辺】別図内;uncertain;ev:PyMuPDF でPDF矢量内容流を解析：線幅で電圧層を分離（p1: 2.28/2.4pt=500kV・1.2/1.56pt=275kV・0.36/0.72/0.84pt=154kV、p2: 1.8pt=275kV・1.08pt=154kV）、送電線番号（またはその引出矢印の先端）に最も近い線分を種子として両方向に追跡し、最初に到達した変電所／開閉所記号を端点とした",
-    "keitouzu_uuid": "df45cc45-ee5f-419f-8c57-f478e635e11e",
+    "source_ref": "kyushu-keitozu-kyushu_kikan",
+    "evidence": "跨图拼接（依「至○○」引出标注）;uncertain;ev:[23yatsushiro] 八代|変電所 ++ 至宮原|EXT@30; [23yatsushiro] 八代|変電所 ++ 至宮原|EXT@24",
+    "keitouzu_uuid": "99547695-f4d4-4c02-a9ff-f52b8f6ee99b",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 16,
-    "_span_deg": 0.09,
+    "_built_hops": null,
+    "_span_deg": 0.53,
     "_xwalk_suspect": false
    }
   },
@@ -1714,46 +762,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      140.75129,
-      38.35279
+      140.90757,
+      38.31858
      ],
      [
-      140.64467,
-      38.25533
-     ]
-    ]
-   },
-   "properties": {
-    "line": "0005",
-    "voltage_kv": "500",
-    "region": "tohoku",
-    "from_name": "宮城中央",
-    "to_name": "西仙台",
-    "from_alias": "宮城中央",
-    "to_alias": "西仙台",
-    "confidence": "extracted",
-    "source_ref": "tohoku-keitozu-tohoku_kikan",
-    "evidence": "経路上で分岐点を1回通過（直進側を継続として追跡）;ev:送電線番号ラベル 0005（番号枠→引出線→矢印先端で線分に帰属、先端-線分距離 5.3pt）；線幅5.0pt=500kV；図上経路 (620.5,682.2)→(611.9,722.5) 長さ53pt",
-    "keitouzu_uuid": "098595df-b90d-4e50-84a0-b91d8eeb92be",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 5,
-    "_span_deg": 0.14,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      140.90752,
-      38.31853
-     ],
-     [
-      140.45479,
-      37.77496
+      140.45455,
+      37.77488
      ]
     ]
    },
@@ -1771,7 +785,7 @@
     "keitouzu_uuid": "c6853707-5caf-44a4-868f-ae45aa473b16",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 7,
+    "_built_hops": 6,
     "_span_deg": 0.71,
     "_xwalk_suspect": false
    }
@@ -1782,114 +796,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      140.8827,
-      38.25184
+      140.80835,
+      38.32691
      ],
      [
-      140.99367,
-      38.27716
-     ]
-    ]
-   },
-   "properties": {
-    "line": "0583",
-    "voltage_kv": "154",
-    "region": "tohoku",
-    "from_name": "五ツ橋",
-    "to_name": "仙台港",
-    "from_alias": "五ツ橋",
-    "to_alias": "仙台港",
-    "confidence": "extracted",
-    "source_ref": "tohoku-keitozu-tohoku_kikan",
-    "evidence": "ev:送電線番号ラベル 0583（番号枠→引出線→矢印先端で線分に帰属、先端-線分距離 0.8pt）；線幅1.5pt=154kV；図上経路 (204.5,684.5)→(254.2,646.4) 長さ74pt",
-    "keitouzu_uuid": "075a20cb-a7f5-417d-87b8-e9cd77c46744",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 5,
-    "_span_deg": 0.11,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.0948,
-      37.92223
-     ],
-     [
-      139.03077,
-      37.92573
-     ]
-    ]
-   },
-   "properties": {
-    "line": "0674/0675",
-    "voltage_kv": "154",
-    "region": "tohoku",
-    "from_name": "中新潟",
-    "to_name": "寄居浜",
-    "from_alias": "中新潟",
-    "to_alias": "寄居浜",
-    "confidence": "extracted",
-    "source_ref": "tohoku-keitozu-tohoku_kikan",
-    "evidence": "経路上で分岐点を1回通過（直進側を継続として追跡）；同一経路に複数の送電線番号が帰属（分岐タップ点で2線が合流して描かれているため、どこで別線に分かれるかは未確定）;ev:送電線番号ラベル 0674/0675（番号枠→引出線→矢印先端で線分に帰属、先端-線分距離 1.0pt）；線幅1.5pt=154kV；図上経路 (112.2,868.7)→(94.2,872.9) 長さ32pt",
-    "keitouzu_uuid": "10101c92-8aea-4fdf-8d23-1bb42c1dce6a",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": null,
-    "_span_deg": 0.06,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.0948,
-      37.92223
-     ],
-     [
-      139.28431,
-      37.98055
-     ]
-    ]
-   },
-   "properties": {
-    "line": "0676",
-    "voltage_kv": "154",
-    "region": "tohoku",
-    "from_name": "中新潟",
-    "to_name": "北新潟",
-    "from_alias": "中新潟",
-    "to_alias": "北新潟",
-    "confidence": "extracted",
-    "source_ref": "tohoku-keitozu-tohoku_kikan",
-    "evidence": "拡大図と本体図をまたぐ（同名変電所で接合）;ev:送電線番号ラベル 0676（番号枠→引出線→矢印先端で線分に帰属、先端-線分距離 0.0pt）；線幅1.5pt=154kV；図上経路 (112.2,868.7)→(400.7,809.1) 長さ72pt",
-    "keitouzu_uuid": "dbb4ea2d-8ba6-4968-822d-97e92bbe2308",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 6,
-    "_span_deg": 0.2,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      140.80819,
-      38.32688
-     ],
-     [
-      140.45479,
-      37.77496
+      140.45455,
+      37.77488
      ]
     ]
    },
@@ -1907,7 +819,7 @@
     "keitouzu_uuid": "9426ae6b-0cf2-40bf-9cfd-ae80b61b0446",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 7,
+    "_built_hops": 6,
     "_span_deg": 0.66,
     "_xwalk_suspect": false
    }
@@ -1918,12 +830,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      137.05889,
-      36.06839
+      137.05873,
+      36.06884
      ],
      [
-      137.88469,
-      36.13479
+      137.88366,
+      36.13626
      ]
     ]
    },
@@ -1941,7 +853,7 @@
     "keitouzu_uuid": "83d2abf8-9c98-4abf-98a8-16b6d7e4bbc2",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 7,
+    "_built_hops": 9,
     "_span_deg": 0.83,
     "_xwalk_suspect": false
    }
@@ -1952,31 +864,31 @@
     "type": "LineString",
     "coordinates": [
      [
-      139.14063,
-      36.23863
+      136.82491,
+      36.4991
      ],
      [
-      139.46626,
-      35.89115
+      136.82491,
+      36.4991
      ]
     ]
    },
    "properties": {
-    "line": "群馬幹線（里）",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "上里",
-    "to_name": "南川越",
-    "from_alias": "上里",
-    "to_alias": "南川越",
-    "confidence": "inferred",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=likely; ev:p2 y≈425/438 の横コリドー。左側 cid=2102(x[1967,2367]) 上端(1991,384)=南川越の「群馬幹線(里) ↓90」bay。x≈2372 に切断記号。右側 cid=1595(x[2384,3024]) は x≈2987/3002 で上に伸びて群馬の「群馬幹線(里)",
-    "keitouzu_uuid": "ea4fb16e-6395-4a52-8bc1-11c73cb15107",
+    "line": "南福光連系所（BTB）",
+    "voltage_kv": "500",
+    "region": "inter",
+    "from_name": "南福光変電所",
+    "to_name": "南福光",
+    "from_alias": "南福光変電所",
+    "to_alias": "南福光",
+    "confidence": "verified",
+    "source_ref": "interconnect-pass-20260803",
+    "evidence": "link_class=inter_area | R2:中部側=chuden kikan p1 x150-430/y130-330 の描画で、岐阜開閉所から北へ延びる自社500kV縦線上に BTB 記号（ラベル『南福光BTB』)があり、その北で波線＋『至 北陸』(至210.1,132.7／北陸222.1,132.7)。北陸側=rikuden-keitozu-kikan154kVijou p1 全図描画：南福光(二 | 輪1の指摘どおり BTB 設備そのもののノードは両 registry に無い（連系所は中部側構内）。北陸側の方位(東=中部)は図と整合するが、対向先の明示は北陸図には無い",
+    "keitouzu_uuid": "75ee6922-c0e8-4189-8a79-9310c558092c",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 6,
-    "_span_deg": 0.48,
+    "_built_hops": null,
+    "_span_deg": 0.0,
     "_xwalk_suspect": false
    }
   },
@@ -1986,46 +898,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      139.77187,
-      35.82973
-     ],
-     [
-      139.46626,
-      35.89115
-     ]
-    ]
-   },
-   "properties": {
-    "line": "京北線",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "新郷",
-    "to_name": "南川越",
-    "from_alias": "新郷",
-    "to_alias": "南川越",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=verified; ev:p2: 宮戸(2760,760)・新郷(3220,760) とも bay 無し bank のみ。スタブ導体 cid=2910(bbox x[1927,4152] y[384,799], 2回線目 cid=2030)。上端(1927,384)=南川越の「京北線 ↓99」bay、下端(4151,799)",
-    "keitouzu_uuid": "477d5a24-3cf9-4e48-b09d-7af5fc2a7b9a",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 6,
-    "_span_deg": 0.31,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.74238,
+      139.74245,
       36.225
      ],
      [
-      139.3789,
-      35.5832
+      139.37905,
+      35.58298
      ]
     ]
    },
@@ -2043,7 +921,7 @@
     "keitouzu_uuid": "7d644ef7-6cd8-48e9-a8c6-d7e4b7408498",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 14,
+    "_built_hops": 10,
     "_span_deg": 0.74,
     "_xwalk_suspect": false
    }
@@ -2054,12 +932,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      139.74345,
-      36.10363
+      139.74319,
+      36.10298
      ],
      [
-      139.3789,
-      35.5832
+      139.37905,
+      35.58298
      ]
     ]
    },
@@ -2077,8 +955,8 @@
     "keitouzu_uuid": "14e0f992-e53d-49ae-aea5-e3b992a4cbd2",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 12,
-    "_span_deg": 0.64,
+    "_built_hops": 10,
+    "_span_deg": 0.63,
     "_xwalk_suspect": false
    }
   },
@@ -2088,12 +966,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      139.79767,
-      36.25346
+      139.79785,
+      36.25388
      ],
      [
-      139.3789,
-      35.5832
+      139.37905,
+      35.58298
      ]
     ]
    },
@@ -2111,7 +989,7 @@
     "keitouzu_uuid": "c0016daf-3b12-4560-a6d4-9da1af6cb6a2",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 14,
+    "_built_hops": 10,
     "_span_deg": 0.79,
     "_xwalk_suspect": false
    }
@@ -2122,114 +1000,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      139.88327,
-      35.71511
+      139.46894,
+      35.61168
      ],
      [
-      139.7855,
-      35.8278
-     ]
-    ]
-   },
-   "properties": {
-    "line": "小松川線",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "東小岩",
-    "to_name": "京北",
-    "from_alias": "東小岩",
-    "to_alias": "京北",
-    "confidence": "inferred",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=likely; ev:p2 y≈1192/1207 の横コリドー(cid=4041, bbox x[4399,5024] y[1008,2136])。上端(4647,1008)=京北の「小松川線 ↓0」bay、下端(4400,2136)=北葛飾の「小松川線 ↓490」bay。伊原(4470,1285)・寄巻(4645,1",
-    "keitouzu_uuid": "83120d75-d76d-4aa4-9036-bf3d2bbe0334",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 8,
-    "_span_deg": 0.15,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.88327,
-      35.71511
-     ],
-     [
-      139.87106,
-      35.86972
-     ]
-    ]
-   },
-   "properties": {
-    "line": "小松川線",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "東小岩",
-    "to_name": "北葛飾",
-    "from_alias": "東小岩",
-    "to_alias": "北葛飾",
-    "confidence": "inferred",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=likely; ev:p2 y≈1192/1207 の横コリドー(cid=4041, bbox x[4399,5024] y[1008,2136])。上端(4647,1008)=京北の「小松川線 ↓0」bay、下端(4400,2136)=北葛飾の「小松川線 ↓490」bay。伊原(4470,1285)・寄巻(4645,1",
-    "keitouzu_uuid": "0bbecb1c-edbd-4c1a-9155-35e5208286cd",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 5,
-    "_span_deg": 0.16,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      140.02083,
-      35.7449
-     ],
-     [
-      139.96214,
-      35.69927
-     ]
-    ]
-   },
-   "properties": {
-    "line": "北船橋線",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "二和東",
-    "to_name": "下総",
-    "from_alias": "二和東",
-    "to_alias": "下総",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=verified; ev:同上。x=2983/2999 の縦2条は abs y=1295 以降も南下し、下総154kV bay「北船橋線 ↓266」abs(2982/3000,1400) に入る（hc_tsD2.png）。",
-    "keitouzu_uuid": "aab58af7-2787-4c32-86c4-457fd3cbd617",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 5,
-    "_span_deg": 0.07,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.46978,
-      35.61158
-     ],
-     [
-      139.76196,
-      35.51511
+      139.76155,
+      35.51509
      ]
     ]
    },
@@ -2247,7 +1023,7 @@
     "keitouzu_uuid": "f3ef385a-40c6-4f63-8bfa-8752eaf49083",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 14,
+    "_built_hops": 7,
     "_span_deg": 0.31,
     "_xwalk_suspect": false
    }
@@ -2258,12 +1034,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      139.51171,
-      35.60181
+      139.51007,
+      35.60138
      ],
      [
-      139.76196,
-      35.51511
+      139.76155,
+      35.51509
      ]
     ]
    },
@@ -2281,8 +1057,8 @@
     "keitouzu_uuid": "ce677a4a-bb3b-43f0-ab54-963e3169686f",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 12,
-    "_span_deg": 0.26,
+    "_built_hops": 8,
+    "_span_deg": 0.27,
     "_xwalk_suspect": false
    }
   },
@@ -2292,148 +1068,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      139.51518,
-      35.53957
+      139.89184,
+      36.54866
      ],
      [
-      139.34261,
-      35.59168
-     ]
-    ]
-   },
-   "properties": {
-    "line": "橋本線",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "恩田",
-    "to_name": "橋本",
-    "from_alias": "恩田",
-    "to_alias": "橋本",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=verified; ev:p5 導体cid=1827。港北154kV『橋本線3,4L ↑260』『橋本線1,2L ↑379』(約2200,300) と 橋本154kV『橋本線3,4L ↓266』『橋本線1,2L ↓216』(約3040,1970) を結ぶ南北の複線。途中に線名bay無しのtap: 恩田(3210,245) 成",
-    "keitouzu_uuid": "19d6b6ba-94c3-4fdc-bbb3-4796de643a63",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 5,
-    "_span_deg": 0.18,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.45087,
-      35.54957
-     ],
-     [
-      139.34261,
-      35.59168
-     ]
-    ]
-   },
-   "properties": {
-    "line": "橋本線",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "原町田",
-    "to_name": "橋本",
-    "from_alias": "原町田",
-    "to_alias": "橋本",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=verified; ev:p5 導体cid=1827。港北154kV『橋本線3,4L ↑260』『橋本線1,2L ↑379』(約2200,300) と 橋本154kV『橋本線3,4L ↓266』『橋本線1,2L ↓216』(約3040,1970) を結ぶ南北の複線。途中に線名bay無しのtap: 恩田(3210,245) 成",
-    "keitouzu_uuid": "8d7dbd21-e110-46ed-a1c1-d43bfdb3461a",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 5,
-    "_span_deg": 0.12,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.37473,
-      35.57414
-     ],
-     [
-      139.6028,
-      35.53565
-     ]
-    ]
-   },
-   "properties": {
-    "line": "橋本線",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "相模原",
-    "to_name": "港北",
-    "from_alias": "相模原",
-    "to_alias": "港北",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=verified; ev:p5 導体cid=1827。港北154kV『橋本線3,4L ↑260』『橋本線1,2L ↑379』(約2200,300) と 橋本154kV『橋本線3,4L ↓266』『橋本線1,2L ↓216』(約3040,1970) を結ぶ南北の複線。途中に線名bay無しのtap: 恩田(3210,245) 成",
-    "keitouzu_uuid": "af8e6671-4bb5-4b6d-9929-3fcacefe3c6d",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 6,
-    "_span_deg": 0.23,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.14063,
-      36.23863
-     ],
-     [
-      139.46626,
-      35.89115
-     ]
-    ]
-   },
-   "properties": {
-    "line": "群馬幹線(里)",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "上里",
-    "to_name": "南川越",
-    "from_alias": "上里",
-    "to_alias": "南川越",
-    "confidence": "extracted",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=verified; ev:同上。南端 abs(378/394,2390) が南川越 154kV母線の「群馬幹線(里)」↑90 bay (z_c_kotsutsumi.png)",
-    "keitouzu_uuid": "b3125adf-69c1-4fc8-b84a-1b8011fe6585",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 6,
-    "_span_deg": 0.48,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.89326,
-      36.54795
-     ],
-     [
-      139.3789,
-      35.5832
+      139.37905,
+      35.58298
      ]
     ]
    },
@@ -2451,7 +1091,7 @@
     "keitouzu_uuid": "8de9cc8b-cce1-4dd3-992e-16423e5b42d9",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 16,
+    "_built_hops": 9,
     "_span_deg": 1.09,
     "_xwalk_suspect": false
    }
@@ -2462,46 +1102,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      139.89326,
-      36.54795
+      139.88473,
+      36.47017
      ],
      [
-      139.91753,
-      36.65501
-     ]
-    ]
-   },
-   "properties": {
-    "line": "栃山線",
-    "voltage_kv": "154",
-    "region": "tokyo",
-    "from_name": "簗瀬町",
-    "to_name": "新栃木",
-    "from_alias": "簗瀬町",
-    "to_alias": "新栃木",
-    "confidence": "inferred",
-    "source_ref": "tokyo-keitozu-tokyo_kikan154",
-    "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=uncertain; ev:同上。cid3045 上端 abs(1743,992) は 新栃木 154kV bay「栃山線」(abs 1575/1591) から下る回廊に接続",
-    "keitouzu_uuid": "a2ab9b05-b7e9-44fc-bebc-309688f5a0d0",
-    "_status": "unadopted_candidate",
-    "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 5,
-    "_span_deg": 0.11,
-    "_xwalk_suspect": false
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      139.88296,
-      36.47056
-     ],
-     [
-      139.3789,
-      35.5832
+      139.37905,
+      35.58298
      ]
     ]
    },
@@ -2519,7 +1125,7 @@
     "keitouzu_uuid": "ce020142-9b96-4820-bf58-d067a1ecb2f5",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 15,
+    "_built_hops": 9,
     "_span_deg": 1.02,
     "_xwalk_suspect": false
    }

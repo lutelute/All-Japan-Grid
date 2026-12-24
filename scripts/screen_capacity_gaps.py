@@ -7,7 +7,7 @@
 2 種の gap を対象にする:
   - missing  : capacity_mw が null/0 (値が無い)
   - no_source: capacity_mw はあるが出典(generator_capacity_sources.jsonl)が無い
-               = 値の根拠が辿れない(P03/OSM 由来だが引用が記録されていない)
+               = 値の根拠が辿れない(OSM 由来だが引用が記録されていない)
 
 優先度: 系統寄与の大きい utility 大規模(原子力>火力>水力…)を上位に。少数実証は
 ここ上位から WebSearch で出典収集する。既に出典DBにある発電所は worklist から除く。
@@ -67,7 +67,8 @@ def screen(out_date):
                 "src": "plants_utility",
             })
 
-    # generators (P03・容量はあるが出典が無い=no_source 全件)
+    # generators (10 MW 以上の全部の発電所・容量はあるが出典が無い=no_source)。上の utility と同じ発電所は 1 回だけ
+    seen = {it["plant_key"] for it in items}
     g_path = os.path.join(DATA, "generators.geojson")
     with open(g_path, encoding="utf-8") as f:
         for ft in json.load(f)["features"]:
@@ -80,8 +81,8 @@ def screen(out_date):
                 continue
             fuel = p.get("fuel_type") or "unknown"
             cap = p.get("capacity_mw")
-            key = plant_key("p03", name, c[1], c[0])
-            if key in have:
+            key = plant_key("osm", name, c[1], c[0])
+            if key in have or key in seen:
                 continue
             has_cap = isinstance(cap, (int, float)) and cap > 0
             items.append({
@@ -89,7 +90,7 @@ def screen(out_date):
                 "region": p.get("region") or "", "lat": round(c[1], 5), "lon": round(c[0], 5),
                 "current_capacity_mw": cap if has_cap else None,
                 "gap": "no_source" if has_cap else "missing",
-                "src": "generators_p03",
+                "src": "generators",
             })
 
     # 優先度ソート: fuel rank → 既存容量の大きい順(大規模優先) → 名前

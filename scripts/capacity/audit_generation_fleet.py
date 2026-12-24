@@ -1,277 +1,204 @@
 #!/usr/bin/env python3
-"""潮流モデルの発電フリートが、どれだけ実データに基づいているかを監査する。
+"""潮流の網に入る発電所の容量のうち、どれだけが実際の値で、どれだけが既定値かを数える。
 
-較正の結果、過負荷の原因は需要でも容量でもなく**潮流を作る側**に絞られた
-（`docs/reports/demand_validation_*.md`）。そこで発電フリートを調べたところ、
-容量の半分近くが既定値による合成だと分かった。
+発電所は、潮流の網と同じ数え方をする: 動いているものだけ(介入#80)、1 か所 1 回だけ(介入#84)、出典つきの容量が
+あればそれ(src/capacity_sources.sourced_capacity_index、docs/data/plants_all.geojson)、無ければ層の容量、
+どちらも無ければ燃料ごとの既定値(介入#25、src/capacity_sources.DEFAULT_CAPACITY_MW)。
 
-三つの層に分けて数える:
-  1. **実容量** — `capacity_mw` に正の値が入っている
-  2. **合成容量** — 値が無いか非正のため `_DEFAULT_CAP`（燃料別の既定値）で埋めた
-  3. **実績との差** — NAS の電源種別実績（`data/dataspace/fuelmix_by_area.csv`）と比較
+1. **分かっている容量** — 出典つきの値か、層の ``capacity_mw`` に正の値がある(出典つきの 0 も「発電していない」という値)
+2. **既定値の容量** — どちらも無く、燃料ごとの既定値で埋めたもの
+3. **実績との比べ** — エリア別の太陽光の実績の最大(``data/dataspace/fuelmix_by_area.csv``)との比
+4. **足りない燃料** — 層の容量が、そのエリアで実際に出た電力の最大より小さい組。載っていない発電所がある
 
-`capacity_mw = -1` は「容量不明」の番兵値。潮流モデルは `cap <= 0` を既定値に
-置換するので健全に動くが、**単純に合計すると負になる**（九州の太陽光 2,374 件は
-全て -1 なので合計 -2,374MW）。集計を書く側が知っておく必要がある。
+既定値が、出力の分かる同じ燃料の発電所の下4分位から離れていないかも見る(根拠は src/capacity_sources.py)。
 
-usage: python3 scripts/capacity/audit_generation_fleet.py
+使い方: PYTHONPATH=. python scripts/capacity/audit_generation_fleet.py [--date YYYY-MM-DD]
 出力: docs/reports/generation_fleet_audit_<date>.{md,json}
 """
 from __future__ import annotations
 
 import argparse
 import csv
-import glob
+import datetime as dt
 import json
-import subprocess
+import statistics as st
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from scripts.export_generators_geojson import ISLANDS, load_plants  # noqa: E402
+from src.capacity_sources import (  # noqa: E402
+    DEFAULT_CAPACITY_FALLBACK_MW, DEFAULT_CAPACITY_MW, default_capacity_mw, geo_key, sourced_capacity_index)
+from src.powerflow.plant_terminals import once_per_plant  # noqa: E402
+
 REPORTS = ROOT / "docs" / "reports"
-PLANTS_GLOB = str(ROOT / "data" / "*_plants.geojson")
 FUELMIX = ROOT / "data" / "dataspace" / "fuelmix_by_area.csv"
-
-# 潮流モデル（scripts/run_full_powerflow_from_db.py）が容量欠損時に充てる既定値。
-# ここを変えるときは向こうと揃えること。
-DEFAULT_CAP = {"nuclear": 1000.0, "coal": 600.0, "gas": 400.0, "oil": 300.0,
-               "hydro": 50.0, "solar": 0.10, "wind": 10.0, "biomass": 20.0}
-
-
-def _solar_section(rows, solar_vals, solar_med):
-    """太陽光の節を**実測から**書く。
-
-    2026-08-09 版はここが 10MW 前提の直書きだった（「不足ではなく過剰だった」・318%）。
-    2026-08-10 に既定を 0.10MW へ是正したら文面と数字が食い違い、
-    「既定値は 0 MW で 1 倍ある」という壊れた文まで出た。**地の文も計算する**。
-    """
-    mdl = sum(r["model_solar_mw"] for r in rows)
-    real = sum(r["model_solar_real_mw"] for r in rows)
-    act = sum(r["actual_solar_peak_mw"] or 0.0 for r in rows)
-    ratio = mdl / act if act else None
-    over = ratio is not None and ratio > 1.2
-    under = ratio is not None and ratio < 0.8
-    head = ("## 太陽光は「不足」ではなく**過剰**" if over else
-            "## 太陽光は実績を**下回っている**" if under else
-            "## 太陽光は実績とおおむね釣り合っている")
-    L = [head, "", "| | 容量 | 実績ピーク比 |", "|---|---:|---:|",
-         f"| OSM の実容量のみ | {real:,.0f} MW | "
-         f"{real / act:.0%} |" if act else f"| OSM の実容量のみ | {real:,.0f} MW | — |",
-         f"| 既定値込み（潮流モデルが実際に使う値） | **{mdl:,.0f} MW** | "
-         f"**{ratio:.0%}** |" if ratio is not None else
-         f"| 既定値込み | {mdl:,.0f} MW | — |",
-         f"| 実績ピーク（エリア合計） | {act:,.0f} MW | 100% |", ""]
-    if solar_med:
-        L += [f"実容量が付いた太陽光 {len(solar_vals):,} 件の中央値は **{solar_med:.2f} MW**、"
-              f"既定値は **{DEFAULT_CAP['solar']:.2f} MW**"
-              f"（中央値の {DEFAULT_CAP['solar'] / solar_med:.1f} 倍）。", ""]
-    if over:
-        L += ["地点数の多い太陽光に一律の大きな既定容量を与えると、",
-              "**注入が「OSM に太陽光ノードが多い場所」へ過剰に集まる**。",
-              "潮流モデルは最終的にゾーン需要へスケールするので総量は合うが、",
-              "**空間配分は歪んだまま**になる。", ""]
-    elif under:
-        L += ["既定値を実測中央値に合わせた結果、**今度は総量が実績に届いていない**。",
-              "OSM の太陽光ノードは小規模設備が大半で、大規模事業所の容量が",
-              "`capacity_mw` に入っていないため、件数×中央値では実績に届かない。",
-              "**これは既定値では解けない** — 出典付きの容量充填（GEM 充填と同型）か、",
-              "エリア別の実績ピークを制約とした配分が要る。", "",
-              "⚠ ピーク断面（夕方）の潮流では太陽光の出力はほぼゼロなので影響は小さいが、",
-              "**昼間断面・RE 接続可能量の研究ではこの不足がそのまま効く**。", ""]
-    return L
-CAP_FALLBACK = 30.0
-AREA_ALIAS = {"tokyo": "tepco"}      # 実績側の社名との対応
+AREA_ALIAS = {"tokyo": "tepco"}      # 実績の側のエリアの名前
+# 実績の側の燃料 → 層の燃料。太陽光は屋根の分が層に無いので別に扱う。「火力(その他)」は中身が分からないので比べない
+ACTUAL_FUELS = {"nuclear": "nuclear", "coal": "coal", "lng": "gas", "oil": "oil", "hydro": "hydro",
+                "geothermal": "geothermal", "biomass": "biomass", "wind": "wind"}
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--date", default=None)
-    args = ap.parse_args()
-    date = args.date or subprocess.run(["date", "+%Y-%m-%d"], capture_output=True,
-                                       text=True).stdout.strip()
-
-    _solar_real_values: list[float] = []
-    real = defaultdict(float); synth = defaultdict(float)
-    n_real = defaultdict(int); n_synth = defaultdict(int)
-    neg = defaultdict(int)
-    solar_real = defaultdict(float); solar_synth = defaultdict(float)
-    by_fuel_synth = defaultdict(int); by_fuel_total = defaultdict(int)
-
-    # D層の出典付き容量（潮流は 2026-08-10 からこれを優先して読む）。
-    # R層 `data/*_plants.geojson` にはこの欄が無いので、監査もD層を引かないと
-    # 「九州の実容量ゼロ」という**実態と食い違う数字**を出してしまう。
-    sourced_idx = {}
-    dpath = ROOT / "docs" / "data" / "plants_all.geojson"
-    if dpath.exists():
-        for ft in json.load(open(dpath, encoding="utf-8")).get("features", []):
-            p = ft.get("properties") or {}
-            g = ft.get("geometry") or {}
-            if "capacity_mw_sourced" not in p or g.get("type") != "Point":
-                continue
-            sourced_idx[f"{p.get('_region')}:{g['coordinates'][0]:.4f}," \
-                        f"{g['coordinates'][1]:.4f}"] = float(p["capacity_mw_sourced"])
-    n_sourced_used = defaultdict(int)
-    sourced_mw = defaultdict(float)
-
-    for f in sorted(glob.glob(PLANTS_GLOB)):
-        reg = Path(f).name.replace("_plants.geojson", "")
-        for ft in json.load(open(f)).get("features", []):
-            p = ft["properties"]
-            fuel = str(p.get("fuel_type") or p.get("plant:source") or "unknown").lower()
-            by_fuel_total[fuel] += 1
+def fleet(data_dir, sourced):
+    """潮流の網に入る発電所を [(地域, 燃料, 容量, "sourced"|"layer"|"default", 層の容量)] で返す。"""
+    plants = load_plants(str(data_dir))
+    out = []
+    for island in ISLANDS:
+        chosen, _ = once_per_plant([(r, f) for r, _, f in plants], island,
+                                   has_source=lambda region, lon, lat: geo_key(region, lon, lat) in sourced)
+        for region, feat in chosen:
+            p = feat.get("properties") or {}
+            lon, lat = feat["geometry"]["coordinates"][:2]
+            fuel = p.get("fuel_type") or p.get("plant:source") or "unknown"
+            if not isinstance(fuel, str) or fuel.startswith("http"):
+                fuel = "unknown"
             try:
-                cap = float(p.get("capacity_mw"))
+                raw = float(p.get("capacity_mw"))
             except (TypeError, ValueError):
-                cap = None
-            g = ft.get("geometry") or {}
-            is_src = False
-            if g.get("type") == "Point":
-                sk = f"{reg}:{g['coordinates'][0]:.4f},{g['coordinates'][1]:.4f}"
-                if sk in sourced_idx:
-                    cap = sourced_idx[sk]      # 出典値を正とする
-                    is_src = True
-                    n_sourced_used[reg] += 1
-                    sourced_mw[reg] += cap
-            if cap is not None and cap < 0:
-                neg[reg] += 1
-            # 出典値は 0 でも「出典のある値」— 合成に落とさない（大間原発 0MW 等）
-            if is_src:
-                real[reg] += cap
-                n_real[reg] += 1
-                if "solar" in fuel:
-                    solar_real[reg] += cap
-                    if cap > 0:
-                        _solar_real_values.append(cap)
-            elif cap is None or cap <= 0:
-                v = DEFAULT_CAP.get(fuel, CAP_FALLBACK)
-                synth[reg] += v; n_synth[reg] += 1; by_fuel_synth[fuel] += 1
-                if "solar" in fuel:
-                    solar_synth[reg] += v
+                raw = None
+            src = sourced.get(geo_key(region, lon, lat))
+            if src is not None:
+                out.append((region, fuel, float(src["capacity_mw_sourced"]), "sourced", raw))
+            elif raw is not None and raw > 0:
+                out.append((region, fuel, raw, "layer", raw))
             else:
-                real[reg] += cap; n_real[reg] += 1
-                if "solar" in fuel:
-                    solar_real[reg] += cap
-                    _solar_real_values.append(cap)
+                out.append((region, fuel, default_capacity_mw(fuel), "default", raw))
+    return out
 
-    # 実績（NAS 由来の集約）との比較
-    actual_solar = {}
-    if FUELMIX.exists():
-        for r in csv.DictReader(open(FUELMIX)):
-            if r["fuel"] == "solar":
-                actual_solar[r["area"]] = float(r["max_mwh"])
 
-    # 既定値の妥当性: 実容量が付いた太陽光の分布と比べる
-    solar_vals = sorted(v for v in _solar_real_values if v > 0)
-    solar_med = solar_vals[len(solar_vals) // 2] if solar_vals else None
-    regions = sorted(set(real) | set(synth))
-    rows = []
-    for reg in regions:
-        r, s = real[reg], synth[reg]
-        area = AREA_ALIAS.get(reg, reg)
-        act = actual_solar.get(area)
-        mdl_solar = solar_real[reg] + solar_synth[reg]
-        rows.append({
-            "region": reg, "real_mw": round(r, 1), "synth_mw": round(s, 1),
-            "synth_share": round(s / (r + s), 4) if (r + s) else None,
-            "n_real": n_real[reg], "n_synth": n_synth[reg],
-            "n_negative_sentinel": neg[reg],
-            "model_solar_mw": round(mdl_solar, 1),
-            "model_solar_real_mw": round(solar_real[reg], 1),
-            "actual_solar_peak_mw": round(act, 1) if act else None,
-            "model_over_actual_solar": round(mdl_solar / act, 4) if act else None,
-        })
+def actual_peaks():
+    """{(エリア, 実績の側の燃料): 実績の最大 MW}。"""
+    if not FUELMIX.exists():
+        return {}
+    with open(FUELMIX, encoding="utf-8") as f:
+        return {(r["area"], r["fuel"]): float(r["max_mwh"]) for r in csv.DictReader(f)}
 
-    TR = sum(real.values()); TS = sum(synth.values())
-    payload = {
-        "date": date, "default_cap": DEFAULT_CAP, "cap_fallback": CAP_FALLBACK,
-        "total_real_mw": round(TR, 1), "total_synth_mw": round(TS, 1),
-        "synth_share": round(TS / (TR + TS), 4),
-        "n_plants": sum(n_real.values()) + sum(n_synth.values()),
-        "n_negative_sentinel": sum(neg.values()),
-        "regions": rows,
-        "synth_by_fuel": {k: {"n_synth": by_fuel_synth.get(k, 0), "n_total": v,
-                              "share": round(by_fuel_synth.get(k, 0) / v, 4)}
-                          for k, v in sorted(by_fuel_total.items(), key=lambda x: -x[1])},
-    }
-    json.dump(payload, open(REPORTS / f"generation_fleet_audit_{date}.json", "w"),
-              ensure_ascii=False, indent=1)
 
-    L = [
-        f"# 発電フリートはどれだけ実データに基づいているか（{date}）",
-        "",
-        "較正の結果、過負荷の原因は需要でも容量でもなく**潮流を作る側**に絞られた",
-        "（`demand_validation_*.md`）。そこで発電フリートを調べた。",
-        "",
-        "## 結論 — 容量の半分は既定値",
-        "",
-        f"| | 容量 | 割合 |",
-        "|---|---:|---:|",
-        f"| `capacity_mw` に正の値がある（実容量） | {TR:,.0f} MW | {TR/(TR+TS):.1%} |",
-        f"| 欠損・非正のため既定値で埋めた（合成） | **{TS:,.0f} MW** | **{TS/(TR+TS):.1%}** |",
-        f"| 合計 | {TR+TS:,.0f} MW | |",
-        "",
-        f"発電所 {payload['n_plants']:,} 件のうち **{sum(n_synth.values()):,} 件（"
-        f"{sum(n_synth.values())/payload['n_plants']:.1%}）が既定値**。",
-        f"うち `capacity_mw = -1` の番兵値が {payload['n_negative_sentinel']:,} 件ある。",
-        "",
-        "## エリア別",
-        "",
-        "| エリア | 実容量 | 合成容量 | 合成の割合 | 番兵値 | モデル太陽光 | 実績ピーク | 比 |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
-    ]
-    for r in rows:
-        act = f"{r['actual_solar_peak_mw']:,.0f} MW" if r["actual_solar_peak_mw"] else "—"
-        ratio = f"{r['model_over_actual_solar']:.1%}" if r["model_over_actual_solar"] else "—"
-        L.append(f"| {r['region']} | {r['real_mw']:,.0f} MW | {r['synth_mw']:,.0f} MW | "
-                 f"{r['synth_share']:.1%} | {r['n_negative_sentinel']:,} | "
-                 f"{r['model_solar_mw']:,.0f} MW | {act} | {ratio} |")
-    L += [
-        "",
-        "**九州と沖縄は実容量がゼロ** — 全発電所が `capacity_mw = -1` で、容量はすべて",
-        "燃料別の既定値から作られている。九州の太陽光 2,374 件はいずれも既定 10MW なので",
-        "23.7GW という一様な合成値になる。",
-        "",
-        *_solar_section(rows, solar_vals, solar_med),
-        "",
-        "## 注意 — 容量を単純に合計してはいけない",
-        "",
-        "`capacity_mw = -1` は「容量不明」の番兵値。潮流モデル本体は `cap <= 0` を既定値に",
-        "置換するので健全に動くが、**集計側が素直に合計すると負になる**",
-        "（九州の太陽光は合計 −2,374MW）。本監査はその罠を数値で開示するためのもの。",
-        "",
-        "## 直し方の方向（未適用）",
-        "",
-        "- 番兵値 `-1` を `null` にして「値が無い」ことを型で表す。負の容量は物理的に無い",
-        f"- 太陽光の既定容量は **{DEFAULT_CAP['solar']:.2f} MW**（実容量 {len(solar_vals):,} 件の"
-        f"中央値 {solar_med:.2f} MW の {DEFAULT_CAP['solar']/solar_med:.1f} 倍）"
-        + ("。2026-08-10 に 10MW から是正済み（介入#25）— ただし**総量は実績を下回る**ように"
-           "なったので、次は出典付きの容量充填が要る"
-           if DEFAULT_CAP["solar"] / solar_med < 5 else
-           f"。件数の多さと相まって約 "
-           f"{(17622-len(solar_vals))*(DEFAULT_CAP['solar']-solar_med)/1000:,.0f} GW を水増ししている"),
-        "- 太陽光は OSM の地点数に頼らず、**エリア別の実績ピークを制約として配分**する方が実態に近い",
-        "  （屋根置きは地点を特定できないので、需要地に按分するのが現実的）",
-        "- いずれもモデルの挙動を変えるので、人間判断＋`docs/MODEL_INTERVENTIONS.md` 記帳が必要",
-        "",
-        "---",
-        "生成: `scripts/capacity/audit_generation_fleet.py`",
-        "",
-    ]
-    (REPORTS / f"generation_fleet_audit_{date}.md").write_text("\n".join(L), encoding="utf-8")
+def short_fuels(rows, peaks):
+    """層の容量が実績の最大より小さい (エリア, 燃料)。足りない量の大きい順。"""
+    model = defaultdict(float)
+    for region, fuel, mw, _how, _raw in rows:
+        model[region, fuel] += mw
+    out = []
+    for region in sorted({r[0] for r in rows}):
+        for theirs, ours in ACTUAL_FUELS.items():
+            peak = peaks.get((AREA_ALIAS.get(region, region), theirs))
+            if peak and model[region, ours] < peak:
+                out.append({"region": region, "fuel": ours, "model_mw": round(model[region, ours], 1),
+                            "actual_peak_mw": round(peak, 1)})
+    return sorted(out, key=lambda r: r["model_mw"] - r["actual_peak_mw"])
 
-    print(f"総容量 {TR+TS:,.0f} MW / うち合成 {TS:,.0f} MW ({TS/(TR+TS):.1%})")
-    print(f"発電所 {payload['n_plants']:,} 件 / 既定値 {sum(n_synth.values()):,} 件 / "
-          f"番兵値-1 {payload['n_negative_sentinel']:,} 件")
-    for r in rows:
-        if r["actual_solar_peak_mw"]:
-            print(f"  {r['region']:9s} 合成 {r['synth_share']:5.1%}  "
-                  f"太陽光 モデル {r['model_solar_mw']:7,.0f} vs 実績 {r['actual_solar_peak_mw']:7,.0f} MW "
-                  f"({r['model_over_actual_solar']:5.1%})")
-    print(f"→ docs/reports/generation_fleet_audit_{date}.md")
+
+def audit(rows, peaks, date):
+    """数えた結果。JSON にそのまま書く。"""
+    known, filled = defaultdict(float), defaultdict(float)
+    n_known, n_filled, negative = Counter(), Counter(), Counter()
+    solar_known, solar_all = defaultdict(float), defaultdict(float)
+    values, by_fuel, fuel_filled, fuel_filled_mw = defaultdict(list), Counter(), Counter(), defaultdict(float)
+    for region, fuel, mw, how, raw in rows:
+        by_fuel[fuel] += 1
+        negative[region] += raw is not None and raw < 0
+        if how == "default":
+            filled[region] += mw
+            n_filled[region] += 1
+            fuel_filled[fuel] += 1
+            fuel_filled_mw[fuel] += mw
+        else:
+            known[region] += mw
+            n_known[region] += 1
+            if mw > 0:
+                values[fuel].append(mw)
+        if fuel == "solar":
+            solar_all[region] += mw
+            solar_known[region] += mw if how != "default" else 0.0
+    regions = []
+    for region in sorted(set(known) | set(filled)):
+        total, peak = known[region] + filled[region], peaks.get((AREA_ALIAS.get(region, region), "solar"))
+        regions.append({
+            "region": region, "real_mw": round(known[region], 1), "synth_mw": round(filled[region], 1),
+            "synth_share": round(filled[region] / total, 4) if total else None,
+            "n_real": n_known[region], "n_synth": n_filled[region], "n_negative_sentinel": negative[region],
+            "model_solar_mw": round(solar_all[region], 1), "model_solar_real_mw": round(solar_known[region], 1),
+            "actual_solar_peak_mw": round(peak, 1) if peak else None,
+            "model_over_actual_solar": round(solar_all[region] / peak, 4) if peak else None})
+    total, total_filled = sum(known.values()) + sum(filled.values()), sum(filled.values())
+    return {
+        "date": date, "default_cap": DEFAULT_CAPACITY_MW, "cap_fallback": DEFAULT_CAPACITY_FALLBACK_MW,
+        "total_real_mw": round(total - total_filled, 1), "total_synth_mw": round(total_filled, 1),
+        "synth_share": round(total_filled / total, 4), "n_plants": len(rows),
+        "n_sourced": sum(r[3] == "sourced" for r in rows), "n_negative_sentinel": sum(negative.values()),
+        "regions": regions, "short_fuels": short_fuels(rows, peaks),
+        "synth_by_fuel": {k: {"n_synth": fuel_filled[k], "n_total": n, "share": round(fuel_filled[k] / n, 4),
+                              "synth_mw": round(fuel_filled_mw[k], 1)} for k, n in by_fuel.most_common()},
+        "known_by_fuel": {k: {"n": len(v), "lower_quartile_mw": round(quartile(v), 2), "median_mw": round(st.median(v), 2)}
+                          for k, v in sorted(values.items(), key=lambda t: -len(t[1]))}}
+
+
+def quartile(values):
+    return st.quantiles(values, n=4)[0] if len(values) > 1 else values[0]
+
+
+def report(d):
+    n_filled = sum(r["n_synth"] for r in d["regions"])
+    L = [f"# 発電所の容量はどれだけ実際の値に基づいているか（{d['date']}）", "",
+         "潮流の網に入る発電所（動いているもの・1 か所 1 回）を数えた。", "", "## まとめ", "",
+         "| | 容量 | 割合 |", "|---|---:|---:|",
+         f"| 分かっている容量（うち出典つき {d['n_sourced']:,} か所） | {d['total_real_mw']:,.0f} MW | "
+         f"{1 - d['synth_share']:.1%} |",
+         f"| 燃料ごとの既定値で埋めた容量（介入#25） | **{d['total_synth_mw']:,.0f} MW** | **{d['synth_share']:.1%}** |",
+         f"| 合計 | {d['total_real_mw'] + d['total_synth_mw']:,.0f} MW | |", "",
+         f"発電所 {d['n_plants']:,} か所のうち、既定値を使うのは {n_filled:,} か所。ほとんどが小さな太陽光で、"
+         "数は多いが容量は小さい。",
+         f"負の値が入った地物は {d['n_negative_sentinel']:,} 件。", "",
+         "## 燃料別", "", "| 燃料 | 発電所 | 既定値を使う | その容量 | 既定値 | 分かっている発電所の下4分位 / 真ん中 |",
+         "|---|---:|---:|---:|---:|---:|"]
+    for fuel, r in d["synth_by_fuel"].items():
+        k = d["known_by_fuel"].get(fuel)
+        L.append(f"| {fuel} | {r['n_total']:,} | {r['n_synth']:,} | {r['synth_mw']:,.1f} MW | "
+                 f"{d['default_cap'].get(fuel, d['cap_fallback']):g} MW | "
+                 + (f"{k['lower_quartile_mw']:,.2f} / {k['median_mw']:,.2f} MW |" if k else "— |"))
+    L += ["", "既定値は下4分位を丸めた値。太陽光だけは、出力を調べて足したのが大きい所ばかりで、分からない小さな所を"
+          "代表しないので、OSM のタグの真ん中（0.10 MW）のままにしている（`src/capacity_sources.py`）。", "",
+          "## エリア別", "", "| エリア | 分かっている容量 | 既定値の容量 | 割合 | 太陽光（モデル） | 太陽光の実績の最大 | 比 |",
+          "|---|---:|---:|---:|---:|---:|---:|"]
+    for r in d["regions"]:
+        peak, ratio = r["actual_solar_peak_mw"], r["model_over_actual_solar"]
+        L.append(f"| {r['region']} | {r['real_mw']:,.0f} MW | {r['synth_mw']:,.0f} MW | {r['synth_share']:.1%} | "
+                 f"{r['model_solar_mw']:,.0f} MW | " + (f"{peak:,.0f} MW | {ratio:.0%} |" if peak else "— | — |"))
+    both = [r for r in d["regions"] if r["actual_solar_peak_mw"]]
+    if both:
+        ratio = sum(r["model_solar_mw"] for r in both) / sum(r["actual_solar_peak_mw"] for r in both)
+        L += ["", f"太陽光は、モデルの容量が実績の最大の {ratio:.0%}。"
+              + ("家庭や事業所の屋根の太陽光は、発電所の層に無い。夕方の最大需要の断面には効かないが、昼間の断面を解くときは"
+                 "足りない分を別に配る必要がある。" if ratio < 1 else
+                 "容量は設備の大きさで、実績の最大は同じ時刻に出た電力なので、1 を超えてもおかしくない。")]
+    if d["short_fuels"]:
+        L += ["", "## 実績に足りない燃料", "",
+              "層の容量が、そのエリアで実際に出た電力の最大より小さい組。載っていない発電所か、燃料の違う発電所がある。"
+              "層のエリアは発電所の場所、実績のエリアは送り先なので、よそのエリアへ送る発電所(新潟にある柏崎刈羽の"
+              "原子力は東京へ送る)の分は見かけの差になる。", "",
+              "| エリア | 燃料 | 層の容量 | 実績の最大 | 足りない量 |", "|---|---|---:|---:|---:|"]
+        L += [f"| {r['region']} | {r['fuel']} | {r['model_mw']:,.0f} MW | {r['actual_peak_mw']:,.0f} MW | "
+              f"{r['actual_peak_mw'] - r['model_mw']:,.0f} MW |" for r in d["short_fuels"]]
+    return "\n".join(L + ["", "---", "生成: `scripts/capacity/audit_generation_fleet.py`", ""])
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="発電所の容量のうち、既定値で埋めた分を数える")
+    ap.add_argument("--date", default=dt.date.today().isoformat())
+    args = ap.parse_args()
+    d = audit(fleet(ROOT / "data", sourced_capacity_index()), actual_peaks(), args.date)
+    out = REPORTS / f"generation_fleet_audit_{args.date}"
+    out.with_suffix(".json").write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    out.with_suffix(".md").write_text(report(d), encoding="utf-8")
+    print(f"発電所 {d['n_plants']:,} か所 {d['total_real_mw'] + d['total_synth_mw']:,.0f} MW、"
+          f"うち既定値 {d['total_synth_mw']:,.0f} MW({d['synth_share']:.1%})")
+    print(f"→ {out.with_suffix('.md').relative_to(ROOT)}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

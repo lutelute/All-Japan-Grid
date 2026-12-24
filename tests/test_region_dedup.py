@@ -89,7 +89,7 @@ def _twins():
 
 
 def test_twin_ends_are_aligned_then_deduped():
-    col, led = align_copy_ends(_twins(), owner_of=lambda la, lo: "tokyo")
+    col, led = align_copy_ends(_twins(), owner_of=lambda la, lo: "tokyo", island_of=SAME)
     assert led["n_points_aliased"] == 1 and led["rows"][0]["kind"] == "same_substation"
     # 寄せ先は領土の地域(tokyo)の点。chubu の別の線の端も寄せ先へ書き換える
     assert led["rows"][0]["to"] == list(S_T)
@@ -107,7 +107,7 @@ def test_dangling_copy_end_goes_to_the_connected_point():
     col = _twins()
     col["tokyo"]["edges"] = col["tokyo"]["edges"][:1]          # tokyo の変電所の点には写しだけが付く
     col["tokyo"]["nodes"] = col["tokyo"]["nodes"][:2]
-    out, led = align_copy_ends(col, owner_of=lambda la, lo: "tokyo")
+    out, led = align_copy_ends(col, owner_of=lambda la, lo: "tokyo", island_of=SAME)
     r = led["rows"][0]
     assert r["kind"] == "dangling" and r["to"] == list(S_C) and r["from"] == list(S_T)
     assert all(n["id"] != "ST" for n in out["tokyo"]["nodes"])  # 寄せ先に変電所の点があるので消す
@@ -274,3 +274,90 @@ def test_unknown_voltage_junction_is_merged_into_the_substation():
     out, _, _ = _run(col, owner=lambda la, lo: "chubu")
     at_s = [n for v in out.values() for n in v["nodes"] if (n["lat"], n["lon"]) == S]
     assert [n["id"] for n in at_s] == ["S"]
+
+
+def test_junction_left_without_a_line_is_dropped():
+    """写しの枝を落としたあと、同じ座標に別の電圧の線だけが残る所では、線の着かない分岐点を消す(#75)。"""
+    from src.topology.region_dedup import drop_idle_junctions
+    col = {"tokyo": {"nodes": [_n(*A, 66.0, nid="a66"), _n(*A, 154.0, nid="a154"), _n(*B, 66.0, nid="b66"),
+                               _n(35.3, 137.3, 154.0, sub=1, nid="線の無い変電所")],
+                     "edges": [_e(A, B, 66.0)]},
+           "tohoku": {"nodes": [_n(*B, 0.0, nid="b0"), _n(*M, 66.0, nid="m66")], "edges": [_e(M, B, 0.0)]},
+           "kansai": {"nodes": [_n(*A, 154.0, nid="別の島")], "edges": []}}
+    out, led = drop_idle_junctions(col)
+    assert sorted(led["nodes"]) == ["a154", "別の島"]                       # 変電所は線が無くても残す
+    assert [n["id"] for n in out["tokyo"]["nodes"]] == ["a66", "b66", "線の無い変電所"]
+    assert [n["id"] for n in out["tohoku"]["nodes"]] == ["b0", "m66"]       # 電圧不明の線は、不明の点と、いちばん高い電圧の点に着く
+    assert drop_idle_junctions(out)[1]["n_nodes"] == 0
+
+
+def test_far_end_of_a_tie_keeps_its_junction():
+    from src.topology.region_dedup import drop_idle_junctions
+    col = {"tokyo": {"nodes": [_n(*A, 154.0)], "edges": [dict(_e(A, B, 154.0), tie=1)]},
+           "chubu": {"nodes": [_n(*B, 154.0)], "edges": []}}
+    assert drop_idle_junctions(col)[1]["n_nodes"] == 0
+
+
+def _row(id_, lat, lon, kv, uid="", **more):
+    return {"id": id_, "lat": lat, "lon": lon, "kv": kv, "main": 1, "deg": 1, "sub": 1 if uid else 0,
+            "name": id_, **({"uid": uid} if uid else {}), **more}
+
+
+def _fold(**regions):
+    from src.topology.region_dedup import fold_same_place
+    out, led = fold_same_place({r: {"nodes": ns, "edges": []} for r, ns in regions.items()}, owner_of=lambda la, lo: "kansai")
+    return {r: [n["id"] for n in v["nodes"]] for r, v in out.items()}, out, led
+
+
+def test_rows_of_one_point_become_one_row():
+    # 分岐点の行が先でも、変電所の行を残す(分岐点の行が残ると、潮流の網で需要の無い点になる)
+    ids, out, led = _fold(chubu=[_row("chubu_jct_1", 35.0, 136.0, 77.0), _row("chubu_sub_9", 35.1, 136.0, 77.0, "w9")],
+                          kansai=[_row("kansai_sub_1", 35.0, 136.0, 77.0, "w1", src={"name": {"src": "a"}})])
+    assert ids == {"chubu": ["chubu_sub_9"], "kansai": ["kansai_sub_1"]}
+    assert led == {"n_folded": 1, "folded": [["kansai_sub_1", "chubu_jct_1"]]}
+    assert _fold(**{r: v["nodes"] for r, v in out.items()})[2]["n_folded"] == 0
+
+
+def test_the_row_of_the_territory_stays_and_takes_over_the_plants():
+    ids, out, _ = _fold(chubu=[_row("chubu_sub_1", 35.0, 136.0, 77.0, "w1", plants=["w5"], no_transformer=1)],
+                        kansai=[_row("kansai_sub_1", 35.0, 136.0, 77.0, "w1", plants=["w6"], no_transformer=1),
+                                _row("kansai_sub_1@u", 35.0, 136.0, 77.0, "w1")])
+    assert ids == {"chubu": [], "kansai": ["kansai_sub_1"]}
+    row = out["kansai"]["nodes"][0]
+    assert row["plants"] == ["w6", "w5"]
+    assert "no_transformer" not in row           # 変圧器が無いと言えるのは、どの行もそう言うときだけ
+
+
+def test_different_things_at_one_place_stay_apart():
+    # 番号の違う変電所・電圧の違う点・同期系の違う点はまとめない
+    ids, _, led = _fold(tokyo=[_row("tokyo_sub_1", 35.0, 136.0, 66.0, "agj:s:tokyo:a"),
+                               _row("tokyo_sub_2", 35.0, 136.0, 66.0, "agj:s:tokyo:b")],
+                        kansai=[_row("kansai_jct_1", 35.0, 136.0, 66.0), _row("kansai_jct_2", 35.0, 136.0, 77.0)])
+    assert ids == {"tokyo": ["tokyo_sub_1", "tokyo_sub_2"], "kansai": ["kansai_jct_1", "kansai_jct_2"]}
+    assert led["n_folded"] == 0
+
+
+def test_degrees_are_counted_on_the_merged_network():
+    from scripts.build_editor_data import recount_degrees
+    nodes = [dict(_row(i, la, 136.0, kv, uid), region=r, deg=9) for i, la, kv, uid, r in (
+        ("a", 35.0, 77.0, "w1", "kansai"), ("b", 35.1, 77.0, "", "kansai"), ("c", 35.1, 275.0, "", "kansai"),
+        ("d", 35.1, 77.0, "", "tokyo"), ("e", 35.3, 77.0, "w2", "chubu"))]
+    edge = lambda a, b, kv: {"a": [a, 136.0], "b": [b, 136.0], "kv": kv}      # noqa: E731
+    recount_degrees(nodes, {"kansai": [edge(35.0, 35.1, 77.0), edge(35.0, 35.1, 77.0), edge(35.0, 35.0, 77.0)],
+                            "chubu": [edge(35.1, 35.3, 77.0)], "tokyo": []}, [edge(35.0, 35.3, 0)])
+    # a: b と e(連系線)と、自分に戻る枝(2)。c は電圧が、d は同期系が違うので、線は着いていない
+    assert {n["id"]: n["deg"] for n in nodes} == {"a": 4, "b": 2, "c": 0, "d": 0, "e": 2}
+
+
+def test_the_canon_has_one_row_per_point():
+    import json
+    import pathlib
+    from collections import Counter
+
+    from src.topology.region_dedup import ISLANDS
+    canon = json.loads((pathlib.Path(__file__).resolve().parents[1] / "docs/data/built/all.json").read_text(encoding="utf-8"))
+    rows = Counter((ISLANDS[n["region"]], n["lat"], n["lon"], n["kv"], n.get("uid")) for n in canon["nodes"])
+    assert [k for k, c in rows.items() if c > 1] == []
+    subs = {(ISLANDS[n["region"]], n["lat"], n["lon"], n["kv"]) for n in canon["nodes"] if n["sub"]}
+    assert [n["id"] for n in canon["nodes"]
+            if not n["sub"] and (ISLANDS[n["region"]], n["lat"], n["lon"], n["kv"]) in subs] == []

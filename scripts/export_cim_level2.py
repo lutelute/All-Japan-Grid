@@ -34,6 +34,7 @@ from src.powerflow.pipeline import build_and_solve  # noqa: E402
 from src.cim.boundary import BOUNDARY_VOLTAGES, generate_boundary  # noqa: E402
 from src.cim.level2 import net_to_cgmes  # noqa: E402
 from src.powerflow.load_estimator import load_demand_config  # noqa: E402
+from src.powerflow.nr_guard import AC_TOL_MVA  # noqa: E402
 from src.regions import REGION_FREQUENCY_HZ  # noqa: E402
 
 
@@ -83,7 +84,7 @@ def _try_runpp(net):
     )
     for init, algorithm in attempts:
         try:
-            pp.runpp(net, init=init, algorithm=algorithm, max_iteration=100)
+            pp.runpp(net, init=init, algorithm=algorithm, max_iteration=100, tolerance_mva=AC_TOL_MVA)
             return True
         except Exception:  # noqa: BLE001
             continue

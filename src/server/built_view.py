@@ -29,8 +29,8 @@ def built_view_all(join_untagged_tips=False, regions=None, stitch_km=0.15):
         if not v:
             by_region[r] = {"error": True}
             continue
-        for n in v["nodes"]:
-            n["region"] = r
+        for x in v["nodes"] + v["edges"]:
+            x["region"] = r
         nodes.extend(v["nodes"])
         edges.extend(v["edges"])
         by_region[r] = {"n_nodes": v["n_nodes"], "n_edges": v["n_edges"],
@@ -44,13 +44,16 @@ def built_view_all(join_untagged_tips=False, regions=None, stitch_km=0.15):
     # 4周波数同期島ごとに(東50Hz/西60Hzを別に)・越境は同電圧階級stitch(~110m)・OCCTO ACタイを連結。
     # 旧「全国一枚グラフ・任意階級stitch・タイ無し」だと東西を誤連結し島判定が潮流と食い違っていた。
     from src.powerflow.connectivity import compute_connectivity
-    conn = compute_connectivity(nodes, edges)
-    main = conn["main_keys"]
+    from src.powerflow.dc_ties import dc_tie_edges
+    dc = dc_tie_edges(nodes)      # 紀伊水道の直流連系線。交流の同期系ごとに組んだ網には入っていない
+    conn = compute_connectivity(nodes, edges + dc)
+    main, on_main = conn["main_keys"], conn["on_main"]
     for n in nodes:
-        n["main"] = k5(n["lat"], n["lon"]) in main      # 所属周波数島の最大成分=本系統
+        n["main"] = on_main(n["region"], k5(n["lat"], n["lon"]), n["kv"])   # 所属周波数島の最大成分=本系統
     for e in edges:
         if e.get("a") and e.get("b"):
-            e["main"] = tuple(e["a"]) in main and tuple(e["b"]) in main
+            e["main"] = all(on_main(e["region"], e[z], e["kv"]) for z in "ab")
+    edges.extend({**e, "main": all(tuple(e[z]) in main for z in "ab")} for e in dc)
     # ACタイを表示枝に追加(島内 region 対を繋ぐ物理連系=本系統連結の一部)
     for ka, kb, tname in conn["tie_edges"]:
         edges.append({"path": [list(ka), list(kb)], "a": list(ka), "b": list(kb),
@@ -83,6 +86,10 @@ def built_view(region, data_dir=None, join_untagged_tips=False):
     # 出典透過(Phase 1-B): GeoJSONマーカー由来の {field: {src, url}}。
     # ここで落とすと出典は正典(docs/data/built)に永遠に届かない。
     pv = {s.id: getattr(s, "provenance", None) for s in net.substations}
+    uid = {s.id: getattr(s, "uid", "") for s in net.substations}
+    plants = {s.id: getattr(s, "plants", ()) for s in net.substations}
+    bare = {s.id for s in net.substations if getattr(s, "no_transformer", False)}
+    kind = {s.id: s.kind for s in net.substations if getattr(s, "kind", "")}
     g = nx.Graph()
     g.add_nodes_from(s.id for s in net.substations)
     for ln in net.transmission_lines:
@@ -104,6 +111,14 @@ def built_view(region, data_dir=None, join_untagged_tips=False):
             "main": n in main, "deg": g.degree(n),
             "sub": "_jct_" not in n, "name": nm.get(n, ""),
         }
+        if uid.get(n):
+            node["uid"] = uid[n]        # 元の地物の番号。地域の写しを見分ける(介入#75)
+        if plants.get(n):
+            node["plants"] = list(plants[n])    # ここが構内の発電所。発電機の繋ぎ先(介入#83)
+        if n in bare:
+            node["no_transformer"] = 1  # 電圧の違う母線があっても変圧器は無い(介入#87)
+        if n in kind:
+            node["kind"] = kind[n]      # 需要の無い敷地(発電所の構内・開閉所など。介入#82)
         if pv.get(n):
             node["src"] = pv[n]
         nodes.append(node)
@@ -131,10 +146,16 @@ def built_view(region, data_dir=None, join_untagged_tips=False):
         edges.append({"path": path, "main": (a in main and b in main),
                       "a": ea, "b": eb, "par": par,
                       "kv": float(getattr(ln, "voltage_kv", 0) or 0),
-                      "name": getattr(ln, "name", "") or ""})
+                      "name": getattr(ln, "name", "") or "",
+                      "ways": list(getattr(ln, "ways", ()) or ())})   # もとになった線の地物(#188 の枝の番号の材料)
     return {
         "region": region, "n_nodes": len(nodes), "n_edges": len(edges),
         "n_components": len(comps), "main_size": len(main),
         "n_island_nodes": len(nodes) - len(main),
         "nodes": nodes, "edges": edges,
+        "leadins": getattr(net, "leadins", []),     # 推測の引込の帳簿(点検用。正典の点・枝には入れない)
+        "tees": getattr(net, "tees", []),           # 線の端を、そばの線・点へ寄せた推測のつなぎの帳簿(点検用)
+        "idle": getattr(net, "idle_facilities", []),   # 休止・廃止・建設中で外した設備(点検用)
+        "site_twins": getattr(net, "site_twins", []),  # 同じ敷地の 2 つ目の地物(寄せたもの, 残したもの)(点検用)
+        "unknown_lines": getattr(net, "unknown_lines", []),   # 級の分からない線の級をどう決めたか(点検用)
     }

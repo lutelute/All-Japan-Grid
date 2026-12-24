@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **The national network was rebuilt from its inputs, checked against maps, aerial photographs and the operators' disclosures**
+  (interventions #66–#88, `docs/reports/network_completion_2026-12-24.md`). OSM snapshot 2026-12-21; 3,544 lines and 1,956
+  substations that the ten operators disclose but OSM lacks were added, each marked with its source. Nodes 15,605→19,271,
+  edges 17,510→21,302. Of the 9,212 substation pairs the operators list as connected, 9,199 now have a path of one voltage
+  class (was 5,836), and 4,389 of the 4,423 pairs with a disclosed circuit count have at least that many circuits (was 2,208).
+  Lines that changed voltage without a transformer 59→0. AC load flow converges on all four synchronous systems without
+  pruning any branch; lines above 100 % 579→184, transformers above 100 % 134→15.
+- `scripts/build_editor_data.py` alone now builds the canon. The eleven scripts that used to rewrite `all.json` afterwards
+  are retired: they stay in the repository but refuse `--write`.
+- Transformer ratings are the median of the disclosed ratings per voltage pair (`config/transformer_capacity_by_pair.json`).
+- The plant layer no longer contains National Land Numerical Information P03 (its terms are non-commercial).
+- `src/powerflow/ybus_gate.py`: the threshold is now 1e11, derived from double precision instead of from the 2026-06 regional
+  networks. The solution error is below 1e-10 pu on every system.
+
+### Added
+- Stable ids: canon nodes carry `uid` (OSM id, or `agj:s:…` for added substations) and edges carry `id`; `net.bus` and
+  `net.line` carry `canon_id`. **Node `id`s such as `chubu_sub_12` are renumbered by every rebuild** — keep `uid` + `kv`.
+- `docs/data/fragments/reasons.json`: a reason for each of the 570 pieces that are not connected to the main network.
+- `scripts/check_disclosed_connections.py`, `scripts/audit_dead_end_load.py`, `scripts/explain_fragments.py`.
+- `ac_tolerance_mva` and `ac_q_lims_enforced` in `docs/data/powerflow_full/summary.json`. The west solution published before
+  this version had only stopped at a 10 MVA tolerance; it was not a solution.
+
 ## [1.9.0] - 2026-10-20
 
 ### Added

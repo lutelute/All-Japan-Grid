@@ -17,7 +17,7 @@ This document defines every column (property) in the All-Japan-Grid distributed 
 | 地域 / Regions | `hokkaido, tohoku, tokyo`（50 Hz）/ `chubu, hokuriku, kansai, chugoku, shikoku, kyushu, okinawa`（60 Hz） |
 | ファイル命名 / File naming | `data/{region}_substations.geojson` / `_lines.geojson` / `_plants.geojson` |
 | 一次取得源 / Primary source | **OpenStreetMap (OSM)** via Overpass API（ライセンス: ODbL） |
-| エンリッチ源 / Enrichment | Nominatim（逆ジオコーディング）, 国土数値情報 **P03**（発電所）, `jrp_lite`（合成）, 内部アルゴリズム（端点マッチング・電圧推定・電気パラメータ合成） |
+| エンリッチ源 / Enrichment | Nominatim（逆ジオコーディング）, 一般送配電事業者の**公表資料**, 国土地理院の地図, `jrp_lite`（合成）, 内部アルゴリズム（端点マッチング・電圧推定・電気パラメータ合成） |
 
 ### 取得源コード / Source codes
 
@@ -27,7 +27,8 @@ This document defines every column (property) in the All-Japan-Grid distributed 
 |---|---|
 | **OSM** | OpenStreetMap の生タグをそのまま転記 / verbatim OSM tag |
 | **Nominatim** | OSM Nominatim 逆ジオコーディングで補完（地名→施設名）/ reverse-geocoded |
-| **P03** | 国土数値情報「発電施設データ P03」との空間マッチで補完 / matched to MLIT P03 dataset |
+| **公表 / Published** | 会社の公表資料(線と変電所は一般送配電事業者、発電所は事業者)/ the operator's own publication |
+| **P03** | 国土数値情報「発電施設」。**2026-12-24 から使っていない**(利用条件が非商用)/ not used since 2026-12-24 |
 | **算出 / Derived** | 座標・他列から計算（距離・端点マッチ等）/ computed from geometry or other fields |
 | **合成 / Synthetic** | 電圧クラス別の典型値・規則ベースで生成（実測値ではない）/ rule-based typical values, **not measured** |
 | **内部 / Internal** | パイプラインが付与する管理用メタ（`_`接頭辞が多い）/ pipeline bookkeeping metadata |
@@ -36,11 +37,13 @@ This document defines every column (property) in the All-Japan-Grid distributed 
 
 | 種別 / Kind | フィーチャ数 / Features | ジオメトリ / Geometry |
 |---|---:|---|
-| Substations / 変電所 | 6,962 | `Point`, `Polygon`, `MultiPolygon` |
-| Lines / 送電線 | 40,077 | `LineString` |
-| Plants / 発電所 | 19,138 | `Point` |
+| Substations / 変電所 | 7,750 | `Point`, `Polygon` |
+| Lines / 送電線 | 41,660 | `LineString` |
+| Plants / 発電所 | 23,288 | `Point` |
 
-> 地域別内訳は [`README.md` の Dataset 表](README.md#dataset--データセット) を参照。
+> 地域別の内訳と、OSM に無く足した地物の数は [`DATA_CATALOG.md`](DATA_CATALOG.md)（データから自動で数える）を参照。
+>
+> 潮流計算が読む**正典モデル**（点と枝）の欄は [`docs/data/built/README.md`](docs/data/built/README.md) にあります。
 
 ### 値の規約（重要 / IMPORTANT conventions）
 
@@ -138,18 +141,18 @@ This document defines every column (property) in the All-Japan-Grid distributed 
 
 ## 3. 発電所 / Plants (`data/{region}_plants.geojson`)
 
-ジオメトリ: `Point`。OSM `power=plant` 由来に、国土数値情報 P03 と逆ジオコーディングで属性を補完。
+ジオメトリ: `Point`。OSM の `power=plant` / `power=generator` 由来に、会社の公表と逆ジオコーディングで属性を補完(`scripts/refresh_plant_layer.py`)。直した所は `data/reference/plant_layer_fixes.jsonl`。
 
 ### 3.1 主要列 / Core columns
 
 | 列名 / Column | 型 / Type | 単位 / Unit | 必須/任意 | 取得源 / Source | 説明 / Description | 例 / Example |
 |---|---|---|---|---|---|---|
-| `name` | string | — | 必須 | OSM / Nominatim / P03 | 発電所名（日本語）。欠損時は `{地名}発電所` で補完 | `"群馬県日向見発電所"` |
+| `name` | string | — | 必須 | OSM / Nominatim / 公表 | 発電所名（日本語）。欠損時は `{地名}発電所` で補完 | `"群馬県日向見発電所"` |
 | `name:ja` | string | — | 任意 | OSM | 日本語名（空文字あり） | `""` |
 | `name:en` | string\|null | — | 任意 | OSM / 算出 | 英語名 | `"Gunma Prefecture Hinatami Power Plant"` |
-| `operator` | string\|null | — | 任意 | OSM / P03 | 事業者名 | `"群馬県企業局"` |
-| `fuel_type` | string | — | 必須 | OSM / P03 / 算出 | 正規化燃料種別（下表参照）。不明は `"unknown"` | `"hydro"`, `"solar"` |
-| `capacity_mw` | number | **MW** | 任意 | P03 / OSM | 定格出力。**欠損は `-1.0`**（または列欠落・非数値）。正値のみ有効 | `120.0` / `-1.0`（不明） |
+| `operator` | string\|null | — | 任意 | OSM / 公表 | 事業者名 | `"群馬県企業局"` |
+| `fuel_type` | string | — | 必須 | OSM / 公表 / 算出 | 正規化燃料種別（下表参照）。不明は `"unknown"` | `"hydro"`, `"solar"` |
+| `capacity_mw` | number | **MW** | 任意 | OSM / 公表 | 定格出力。**欠損は `-1.0`**（または列欠落・非数値）。正値のみ有効 | `120.0` / `-1.0`（不明） |
 | `voltage` | string | ボルト V | 任意 | OSM | 連系電圧（多くは空文字） | `""` |
 | `plant:source` | string | — | 任意 | OSM | OSM 原データのソースタグ（≒燃料の元値） | `"hydro"`, `"solar"` |
 | `osm_id` | integer | — | 任意 | OSM | OSM 要素 ID | `5744947416` |
@@ -163,9 +166,8 @@ This document defines every column (property) in the All-Japan-Grid distributed 
 | `_display_name` | string | — | 内部 / Internal | 地図表示用の最終名称 | `"群馬県日向見発電所"` |
 | `_category` | string | — | 内部 / Internal | 区分。`ipp`（独立系）/ `utility`（一般電気事業者）/ `unknown` | `"ipp"` |
 | `_fuel_color` | string | — | 内部 / Internal | 地図表示用 HEX カラー | `"#999999"` |
-| `_enriched_by` | string\|null | — | 内部 / Internal | 補完手段。`nominatim` / `p03` / `jrp_lite`（合成）/ `overpass` / `null` | `"p03"` |
+| `_enriched_by` | string\|null | — | 内部 / Internal | 補完手段。`nominatim` / `jrp_lite`（合成）/ `overpass` / `null` | `"nominatim"` |
 | `_name_source` | string\|null | — | 内部 / Internal | 名称の出所。`geocoded` / `fallback` / `null` | `"geocoded"` |
-| `_p03_distance_km` | number\|null | **km** | 内部 / P03 | P03 マッチ点までの距離（小さいほど高信頼） | `0.044` |
 
 ### 3.3 `fuel_type` の取り得る値 / Allowed values
 
@@ -180,13 +182,13 @@ This document defines every column (property) in the All-Japan-Grid distributed 
 
 | 列名 / Column | 型 / Type | 単位 / Unit | 説明 / Description |
 |---|---|---|---|
-| `capacity_mw_sourced` | number | MW | 一次出典で検証した容量。OSM/P03 の `capacity_mw` を訂正する場合あり（例: 柏崎刈羽 8212、蘇我ソーラー 1.99）。廃止/建設中は `0` |
+| `capacity_mw_sourced` | number | MW | 一次出典で検証した容量。OSM の `capacity_mw` を訂正する場合あり（例: 柏崎刈羽 8212、蘇我ソーラー 1.99）。廃止/建設中は `0` |
 | `capacity_source_url` | string | — | 出典 URL（`^https?://`、必須） |
 | `capacity_source_type` | string | — | `official` / `gov` / `ir` / `wikipedia` / `news` / `other` |
 | `capacity_source_conf` | string | — | `high` / `medium` / `low`（一次=high） |
 | `capacity_source_note` | string | — | MW 換算根拠・廃止/建設中等の状態 |
 
-> **重要 / IMPORTANT — 表示専用スコープ / display-only**: `capacity_mw_sourced` は**出典明示・地図表示のための層であり、潮流計算には使われない**。潮流ビルダ（`scripts/run_full_powerflow_from_db.py`）と dispatch は依然 `capacity_mw`（OSM/P03 値）を読む。したがって出典で訂正した値（例: 蘇我ソーラーは実 1.99 MW だが OSM の `capacity_mw` は 1440 MW のまま）や `0`（廃止/建設中）は**現時点では潮流入力・検証 ρ に反映されていない**。出典容量を計算へ伝播させる（`capacity_mw` への昇格、またはビルダで `_sourced` 優先）のは今後の作業。
+> **潮流でも使う / used by the power flow**: 潮流ビルダ(`src/powerflow/full_from_built.py`)と UC は、`capacity_mw_sourced` があれば `capacity_mw` より優先する(`src/capacity_sources.py`)。`0`(廃止・建設中)の発電所は発電機にしない。
 
 ---
 
@@ -271,17 +273,17 @@ This document defines every column (property) in the All-Japan-Grid distributed 
 | フィールド / Field | 型 / Type | 単位 / Unit | 必須/任意 | 取得源 / Source | 説明 / Description | 例 / Example |
 |---|---|---|---|---|---|---|
 | `id` | str | — | 必須 | 算出 / Derived | 一意 ID `{region}_gen_{seq}` | `"kyushu_gen_0917"` |
-| `name` | str | — | 必須 | OSM / P03 / Nominatim | 発電所名 | `"川内川第一水力発電所"` |
-| `capacity_mw` | float | **MW** | 必須 | P03 / OSM | 定格出力。GeoJSON 段階の欠損 `-1.0` はモデル化時に解決/除外 | `120.0` |
-| `fuel_type` | str→enum | — | 必須 | OSM / P03 | 燃料種別（`FuelType` に解決） | `"hydro"` |
+| `name` | str | — | 必須 | OSM / 公表 / Nominatim | 発電所名 | `"川内川第一水力発電所"` |
+| `capacity_mw` | float | **MW** | 必須 | OSM / 公表 | 定格出力。GeoJSON 段階の欠損 `-1.0` はモデル化時に解決/除外 | `120.0` |
+| `fuel_type` | str→enum | — | 必須 | OSM / 公表 | 燃料種別（`FuelType` に解決） | `"hydro"` |
 | `connected_bus_id` | str | — | 任意 | 算出 / Derived | 連系バス ID（最近傍変電所マッチ） | `"kyushu_sub_0044"` |
 | `region` | str | — | 任意 | 内部 / Internal | 地域 ID | `"kyushu"` |
-| `latitude` / `longitude` | float | **度 (WGS-84)** | 任意 (既定 0.0) | OSM / P03 | 緯度・経度 | `31.8 / 130.3` |
-| `operator` | str | — | 任意 | OSM / P03 | 事業者名 | `"電源開発株式会社"` |
+| `latitude` / `longitude` | float | **度 (WGS-84)** | 任意 (既定 0.0) | OSM / 公表 | 緯度・経度 | `31.8 / 130.3` |
+| `operator` | str | — | 任意 | OSM / 公表 | 事業者名 | `"電源開発株式会社"` |
 | `status` | str | — | 任意 (既定 `active`) | 内部 / Internal | 稼働状態 | `"active"` |
 | `vm_pu` | float | **p.u.** | 任意 (既定 1.0) | 合成 / Synthetic | PV バス電圧設定値 | `1.0` |
 | `p_min_mw` | float | **MW** | 任意 (既定 0.0) | 合成 / Synthetic | 最低出力 | `12.0` |
-| `source` | str | — | 任意 | 内部 / Internal | データ出所識別子 | `"p03"` |
+| `source` | str | — | 任意 | 内部 / Internal | データ出所識別子 | `"osm"` |
 
 #### UC / 経済性・運用パラメータ（合成値 / Synthetic）
 
@@ -334,6 +336,6 @@ This document defines every column (property) in the All-Japan-Grid distributed 
 4. **`capacity_mw = -1.0` は「容量不明」のセンチネル**。`0` ではない。集計時は正値のみを対象に。
 5. 一部 `fuel_type` に OSM 由来の異常値（URL 等）が残存。既知値以外は `unknown` 扱い推奨。
 6. GeoJSON のプロパティ列名（OSM スキーマ）と dataclass のフィールド名（解析用スキーマ）は**一致しない**。マッピングは `src/server/geojson_parser.py` を参照。
-7. 件数の出典: 本辞書の件数は `data/*.geojson` を実測した値（subs 6,962 / lines 40,077 / plants 19,138）。README の地域別表と整合。
+7. 件数の出典: 本辞書の件数は `data/*.geojson` を実測した値（2026-12-24。いまの数は `DATA_CATALOG.md`）。
 </content>
 </invoke>

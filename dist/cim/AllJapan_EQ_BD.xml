@@ -14,6 +14,11 @@
     <cim:IdentifiedObject.mRID>c63a1b0c-b963-5af5-ac59-fd5fbea1b82a</cim:IdentifiedObject.mRID>
     <cim:BaseVoltage.nominalVoltage>275.0</cim:BaseVoltage.nominalVoltage>
   </cim:BaseVoltage>
+  <cim:BaseVoltage rdf:ID="_0bb7e29a-befd-50fe-8c02-bb88ff42db7d">
+    <cim:IdentifiedObject.name>257 kV</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.mRID>0bb7e29a-befd-50fe-8c02-bb88ff42db7d</cim:IdentifiedObject.mRID>
+    <cim:BaseVoltage.nominalVoltage>257.0</cim:BaseVoltage.nominalVoltage>
+  </cim:BaseVoltage>
   <cim:BaseVoltage rdf:ID="_562c2963-f6e7-5991-a1e4-32c3f58699fa">
     <cim:IdentifiedObject.name>250 kV</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>562c2963-f6e7-5991-a1e4-32c3f58699fa</cim:IdentifiedObject.mRID>
@@ -39,6 +44,11 @@
     <cim:IdentifiedObject.mRID>05ccb01d-fb2c-5f88-8d4e-15ad6da1b5f2</cim:IdentifiedObject.mRID>
     <cim:BaseVoltage.nominalVoltage>154.0</cim:BaseVoltage.nominalVoltage>
   </cim:BaseVoltage>
+  <cim:BaseVoltage rdf:ID="_80b47dc3-c118-55c6-a4ce-8fb76d1fcefc">
+    <cim:IdentifiedObject.name>151 kV</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.mRID>80b47dc3-c118-55c6-a4ce-8fb76d1fcefc</cim:IdentifiedObject.mRID>
+    <cim:BaseVoltage.nominalVoltage>151.0</cim:BaseVoltage.nominalVoltage>
+  </cim:BaseVoltage>
   <cim:BaseVoltage rdf:ID="_eafa7594-9866-5769-9a3d-614bfcd5ca4f">
     <cim:IdentifiedObject.name>132 kV</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>eafa7594-9866-5769-9a3d-614bfcd5ca4f</cim:IdentifiedObject.mRID>
@@ -63,6 +73,11 @@
     <cim:IdentifiedObject.name>77 kV</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>8bbd3588-6788-59b5-bcf1-9a99385ef233</cim:IdentifiedObject.mRID>
     <cim:BaseVoltage.nominalVoltage>77.0</cim:BaseVoltage.nominalVoltage>
+  </cim:BaseVoltage>
+  <cim:BaseVoltage rdf:ID="_f645fc9f-29a2-57d3-94a7-872f8fd26526">
+    <cim:IdentifiedObject.name>66.6 kV</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.mRID>f645fc9f-29a2-57d3-94a7-872f8fd26526</cim:IdentifiedObject.mRID>
+    <cim:BaseVoltage.nominalVoltage>66.6</cim:BaseVoltage.nominalVoltage>
   </cim:BaseVoltage>
   <cim:BaseVoltage rdf:ID="_de973b5b-b560-5ee4-b6b9-89f66272eb97">
     <cim:IdentifiedObject.name>66 kV</cim:IdentifiedObject.name>
@@ -183,6 +198,11 @@
     <cim:IdentifiedObject.name>0.077 kV</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>4c55700f-3424-54d9-b163-29d4cbe9522e</cim:IdentifiedObject.mRID>
     <cim:BaseVoltage.nominalVoltage>0.077</cim:BaseVoltage.nominalVoltage>
+  </cim:BaseVoltage>
+  <cim:BaseVoltage rdf:ID="_898fee9d-eec6-52d3-9af7-91cd1e3d6916">
+    <cim:IdentifiedObject.name>0.06 kV</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.mRID>898fee9d-eec6-52d3-9af7-91cd1e3d6916</cim:IdentifiedObject.mRID>
+    <cim:BaseVoltage.nominalVoltage>0.06</cim:BaseVoltage.nominalVoltage>
   </cim:BaseVoltage>
   <cim:BaseVoltage rdf:ID="_6984fc57-b2fc-5b04-9f26-c85dec4994c0">
     <cim:IdentifiedObject.name>0.05 kV</cim:IdentifiedObject.name>

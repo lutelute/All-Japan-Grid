@@ -11,6 +11,8 @@
 import json
 import os
 
+from src.powerflow.nr_guard import AC_TOL_MVA
+
 BUS_COLS = ["BUS_I", "TYPE", "PD", "QD", "GS", "BS", "AREA", "VM", "VA",
             "BASE_KV", "ZONE", "VMAX", "VMIN"]
 BR_COLS = ["F_BUS", "T_BUS", "R", "X", "B", "RATE_A", "RATE_B", "RATE_C",
@@ -47,7 +49,7 @@ def _roundtrip_check(mat_path, inner, f_hz, ac_ok):
 
     net2 = from_mpc(mat_path, f_hz=f_hz, casename_mpc_file="mpc")
     if ac_ok:
-        pp.runpp(net2)
+        pp.runpp(net2, tolerance_mva=AC_TOL_MVA)
     else:
         pp.rundcpp(net2)
     # from_mpc creates buses in mpc row order — compare row-by-row on
@@ -108,7 +110,7 @@ def export_net(island_id, net, ac_ok, out_dir, validate=True,
     # net is re-solved so the exported tables and the embedded VM/VA agree.
     net.sn_mva = 100.0
     if ac_ok:
-        pp.runpp(net)
+        pp.runpp(net, tolerance_mva=AC_TOL_MVA)
     else:
         pp.rundcpp(net)
     mpc = canonical_mpc(to_mpc(net, mode="pf",

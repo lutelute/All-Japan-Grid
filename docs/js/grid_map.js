@@ -473,6 +473,9 @@ function lineCard(p, layer) {
     };
 }
 
+var POSITION_JA = { gsi: "国土地理院の地図", photo: "航空写真", published: "公表の所在地",
+                    line_end: "送電線の端", external_map: "外部の地図（おおよそ）" };
+
 function subCard(p, layer) {
     var ll = layer.getLatLng(), name = cleanName(p.name || p._display_name);
     var rows = [["電圧", AGJMap.esc(fmtKv(p._voltage_kv != null ? p._voltage_kv : p.voltage_kv))],
@@ -480,6 +483,9 @@ function subCard(p, layer) {
     if (p.category_ja) rows.push(["種別", AGJMap.esc(p.category_ja)]);
     if (p.operator) rows.push(["運営", AGJMap.esc(p.operator)]);
     if (p.frequency_hz) rows.push(["周波数", AGJMap.esc(p.frequency_hz + " Hz")]);
+    // OpenStreetMap に無く、電力会社の公表から足した変電所(位置の出どころも書く)
+    if (p._supp) rows.push(["出どころ", (p._src_url ? '<a href="' + AGJMap.esc(p._src_url) + '" target="_blank" rel="noopener">電力会社の公表</a>' : "電力会社の公表") +
+        '<span class="val-note">（OpenStreetMap には無い。位置: ' + AGJMap.esc(POSITION_JA[p._pos] || "不明") + "）</span>"]);
     if (p._main != null) rows.push(["つながり", p._main ? "本系統" : "本系統から切れている"]);
     // 同じ敷地の電圧ごとの母線(js/osm_routes.js が正典の変電所一覧から書き足す。1 つだけなら行ごと消す)
     if (window.OSMRoutes && name) rows.push(["母線の電圧", '<span class="osm-slot-site osm-dim">調べています…</span>']);
@@ -580,8 +586,8 @@ function renderLayers() {
                 onEachFeature: function (feature, layer) {
                     try {
                         var p = feature.properties;
-                        // 変電所属性は subs_*.geojson に焼き込み済み(_attr_source 付き = export_map_tiers
-                        // の名前優先+座標結合≈56%)。旧 substations.geojson の別fetch+4桁座標突合(≈8%)を廃止。
+                        // 変電所の属性は subs_*.geojson に焼き込み済み(_attr_source 付き)。export_map_tiers が
+                        // OSM の id で結ぶ(2026-12-24 から。それまでは名前と座標で、当たりは 5 割ほど)
                         AGJMap.bindCard(layer, function () { return subCard(p, layer); });
                         var skv = fmtKv(p._voltage_kv);
                         layer.bindTooltip(
@@ -838,7 +844,9 @@ function buildSubPopup(p) {
     html += '<div class="popup-section"><div class="popup-section-title">Electrical</div><table>';
     var kvStr = p.voltage_kv != null ? p.voltage_kv + " kV" : "Unknown";
     if (p.voltage_source && p.voltage_source !== "osm") {
-        kvStr += ' <span style="color:#e94560;font-size:0.68rem">(' + p.voltage_source.replace(/_/g," ") + ')</span>';
+        // 電力会社の公表は緑、近くの線や種類からの推定は赤
+        var kvCol = p.voltage_source === "utility_disclosure" ? "#2ecc71" : "#e94560";
+        kvStr += ' <span style="color:' + kvCol + ';font-size:0.68rem">(' + p.voltage_source.replace(/_/g," ") + ')</span>';
     }
     html += '<tr><td>Voltage</td><td>' + kvStr + '</td></tr>';
     if (p.voltage_label) html += '<tr><td>Class</td><td>' + p.voltage_label + '</td></tr>';
@@ -1094,7 +1102,7 @@ var GEN_CSV_COLUMNS = [
 ];
 
 var SUB_CSV_COLUMNS = [
-    "name", "name_en", "name_reading", "operator", "operator_en",
+    "osm", "name", "name_en", "name_reading", "operator", "operator_en",
     "region", "region_ja",
     "voltage_kv", "voltage_source", "voltage_label", "frequency_hz", "rating",
     "substation_type", "category", "category_ja", "gas_insulated", "building",

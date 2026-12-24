@@ -138,6 +138,7 @@ def apply_transformer_provenance(region, structures):
         target.sn_mva = float(sn["value"])
         if nu is not None:
             target.n_parallel = int(nu["value"])
+            target.units_known = True
         target.source = "nameplate"
         target.note = f"{sn['source_url']} | {sn['quote'][:80]}"
         n_applied += 1

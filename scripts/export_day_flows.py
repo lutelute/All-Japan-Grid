@@ -278,43 +278,48 @@ def _carry_hourly(prev_store: dict, keep) -> dict:
             if (kept := {h: r for h, r in hh.items() if keep(z, int(h))})}
 
 
+# 日付を付けて過去の日も取れる「でんき予報」の CSV(区域ごと)
+DATED_DEMAND_URLS = {
+    "hokkaido": "https://denkiyoho.hepco.co.jp/area/data/juyo_01_{D}.csv",
+    "tohoku": "https://setsuden.nw.tohoku-epco.co.jp/common/demand/juyo_02_{D}.csv",
+    "hokuriku": "https://www.rikuden.co.jp/nw/denki-yoho/csv/juyo_05_{D}.csv",
+    "chugoku": "https://www.energia.co.jp/nw/jukyuu/sys/juyo_07_{D}.csv",
+    "kyushu": "https://www.kyuden.co.jp/td_power_usages/csv/juyo-hourly-{D}.csv",
+    "okinawa": "https://www.okiden.co.jp/denki2/juyo_10_{D}.csv",
+}
+
+
+def dated_demand(zone: str, date: dt.date) -> dict[int, float]:
+    """日付つきの公表から、1 区域の実績の需要 {時刻: MW} を読む。取れなければ空。"""
+    txt = _get(DATED_DEMAND_URLS[zone].format(D=date.strftime("%Y%m%d")))
+    time.sleep(0.5)
+    hh: dict[int, float] = {}
+    in_sec = False
+    for ln in (txt or "").splitlines():
+        if re.match(r"DATE,TIME,当日実績", ln):
+            in_sec = True
+            continue
+        if in_sec:
+            ps = ln.split(",")
+            if len(ps) < 3 or not re.match(r"20\d\d/", ps[0]):
+                if not ln.strip():
+                    break
+                continue
+            try:
+                h, v = int(ps[1].split(":")[0]), float(ps[2])
+            except ValueError:
+                continue
+            if v > 0:
+                hh[h] = v * 10.0
+    return hh
+
+
 def day_demand(date: dt.date) -> dict[str, dict[int, float]]:
     """{zone: {hour: MW}} — 取れたzoneのみ返す。"""
-    D = date.strftime("%Y%m%d")
     ymd_slash = f"{date.year}/{date.month}/{date.day}"
     out: dict[str, dict[int, float]] = {}
-
-    dated = {
-        "hokkaido": f"https://denkiyoho.hepco.co.jp/area/data/juyo_01_{D}.csv",
-        "tohoku": f"https://setsuden.nw.tohoku-epco.co.jp/common/demand/juyo_02_{D}.csv",
-        "hokuriku": f"https://www.rikuden.co.jp/nw/denki-yoho/csv/juyo_05_{D}.csv",
-        "chugoku": f"https://www.energia.co.jp/nw/jukyuu/sys/juyo_07_{D}.csv",
-        "kyushu": f"https://www.kyuden.co.jp/td_power_usages/csv/juyo-hourly-{D}.csv",
-        "okinawa": f"https://www.okiden.co.jp/denki2/juyo_10_{D}.csv",
-    }
-    for zone, url in dated.items():
-        txt = _get(url)
-        time.sleep(0.5)
-        if not txt:
-            continue
-        hh = {}
-        in_sec = False
-        for ln in txt.splitlines():
-            if re.match(r"DATE,TIME,当日実績", ln):
-                in_sec = True
-                continue
-            if in_sec:
-                ps = ln.split(",")
-                if len(ps) < 3 or not re.match(r"20\d\d/", ps[0]):
-                    if not ln.strip():
-                        break
-                    continue
-                try:
-                    h, v = int(ps[1].split(":")[0]), float(ps[2])
-                except ValueError:
-                    continue
-                if v > 0:
-                    hh[h] = v * 10.0
+    for zone in DATED_DEMAND_URLS:
+        hh = dated_demand(zone, date)
         if hh:
             out[zone] = hh
 
@@ -392,9 +397,38 @@ def day_demand(date: dt.date) -> dict[str, dict[int, float]]:
     return out
 
 
+def day_demand_from_store(date: dt.date, store: Path = ROOT / "data" / "realtime") -> dict[str, dict[int, float]]:
+    """手元にたまっている「でんき予報」の控え(denkiyoho_<日>.json)から、その日の実績の需要を読む(公表を取り直さない)。
+
+    控えは毎時の取り込みの写しで、時刻ごとに、いちばん新しい写しの値を採る。その日の値だけを使う(前の日の
+    ファイルを返す区域がある)。日の終わりの 1〜2 時間は、まだ公表が無いうちに日が変わるので欠けることがある。
+    欠けた時刻は、呼び出し側が燃料別の実績の「エリア需要」と、日付つきの公表のある区域ではその公表で埋める。
+    """
+    p = store / f"denkiyoho_{date:%Y%m%d}.json"
+    if not p.exists():
+        return {}
+    out: dict[str, dict[int, float]] = {}
+    snaps = json.loads(p.read_text(encoding="utf-8"))
+    for ts in sorted(snaps):
+        for zone, rec in snaps[ts].items():
+            if not isinstance(rec, dict) or not rec.get("hourly_mw"):
+                continue
+            m = re.match(r"(\d{4})\D(\d{1,2})\D(\d{1,2})", str(rec.get("date") or ""))
+            if not m or dt.date(*map(int, m.groups())) != date:
+                continue
+            for h, v in rec["hourly_mw"].items():
+                if v and v > 0:
+                    out.setdefault(zone, {})[int(h)] = float(v)
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", required=True, help="YYYYMMDD")
+    ap.add_argument("--from-store", action="store_true",
+                    help="需要を、手元にたまっているでんき予報の控え(data/realtime/denkiyoho_<日>.json)から、連系線の実績を"
+                         "git の履歴から読む。控えに欠けた時刻だけ公表を取りにいく。正典を変えたあと、過去の日を新しい網で"
+                         "計算し直すときに使う")
     ap.add_argument("--fuel-actuals", action=argparse.BooleanOptionalAction,
                     default=True,
                     help="エリア需給実績(燃料別)で発電側も実績注入する(既定ON・"
@@ -420,11 +454,11 @@ def main() -> int:
     args = ap.parse_args()
     date = dt.datetime.strptime(args.date, "%Y%m%d").date()
     out_dir = args.out_dir or OUT
-    dem = day_demand(date)
+    dem = day_demand_from_store(date) if args.from_store else day_demand(date)
     ic = None
     if args.zone_closure:
         from src.powerflow import zone_closure as zc
-        ic = zc.load_ic(ROOT, date)
+        ic = zc.load_ic(ROOT, date, history=args.from_store)
         print(f"区域の収支(#62): 連系線の{ic['kind']}潮流に合わせる" if ic
               else "区域の収支(#62): この日の連系線の潮流が手元に無い → 当てない")
     plants, aliases, ua = None, {}, None
@@ -458,6 +492,15 @@ def main() -> int:
                     print(f"  需要補完: {z} +{added}h (エリア需給実績)")
         else:
             fm = None
+    if args.from_store:
+        # 控えは日の終わりの 1〜2 時間が欠けることがある(公表の前に日が変わる)。日付つきの公表のある区域だけ取りにいく
+        for z in DATED_DEMAND_URLS:
+            if len(dem.get(z, {})) < 24:
+                got_z = dated_demand(z, date)
+                add = {h: v for h, v in got_z.items() if h not in dem.get(z, {})}
+                if add:
+                    dem.setdefault(z, {}).update(add)
+                    print(f"  需要補完: {z} +{len(add)}h (でんき予報の日付つきの公表)")
     print(f"{date}: 需要取得 {len(dem)}zone "
           f"({', '.join(f'{z}:{len(v)}h' for z, v in sorted(dem.items()))})")
     if len(dem) < 5:

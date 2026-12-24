@@ -74,7 +74,7 @@ def export_island(island: str, freq: int, nodes, edges, cfg, pref_gwh,
     「NOW断面」を計算し、flows_now_*.geojsonとして出力する(でんき予報連携)。"""
     from scripts.run_full_powerflow_from_db import (
         CONNECTED_DISPATCH, GEN_ZONE_BY_OPERATOR, add_per_component_slacks, allocate_loads,
-        attach_generators, balance_by_zone, build_island_net, model_attach_kwargs, solve_island)
+        attach_generators, balance_by_zone, build_island_net, line_path, model_attach_kwargs, solve_island)
     import src.powerflow.point_demand as pdm
 
     geom = {}  # (k5(lat,lon)from, k5to) -> [[lon,lat],...] 実線形(build時に充填)
@@ -129,9 +129,7 @@ def export_island(island: str, freq: int, nodes, edges, cfg, pref_gwh,
         except Exception:  # noqa: BLE001
             continue
         # 実線形(OSM path)があれば直線でなくそれを使う(品質改修 2026-08-18)
-        fk = (round(c0[1], 5), round(c0[0], 5))
-        tk = (round(c1[1], 5), round(c1[0], 5))
-        coords = geom.get((fk, tk)) or [c0, c1]
+        coords = line_path(net_u, li, geom, c0, c1)
         nm = str(net_u.line.at[li, "name"] or "")
         # 観測方向: 線名一致+両端局名の対応で判定
         od = None

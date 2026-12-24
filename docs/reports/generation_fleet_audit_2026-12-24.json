@@ -1,0 +1,424 @@
+{
+ "date": "2026-12-24",
+ "default_cap": {
+  "nuclear": 1000.0,
+  "coal": 110.0,
+  "gas": 150.0,
+  "oil": 13.0,
+  "hydro": 3.0,
+  "geothermal": 15.0,
+  "wind": 12.0,
+  "biomass": 20.0,
+  "waste": 8.5,
+  "solar": 0.1
+ },
+ "cap_fallback": 0.1,
+ "total_real_mw": 233547.7,
+ "total_synth_mw": 2926.7,
+ "synth_share": 0.0124,
+ "n_plants": 20675,
+ "n_sourced": 276,
+ "n_negative_sentinel": 0,
+ "regions": [
+  {
+   "region": "chubu",
+   "real_mw": 35140.7,
+   "synth_mw": 327.9,
+   "synth_share": 0.0092,
+   "n_real": 524,
+   "n_synth": 2789,
+   "n_negative_sentinel": 0,
+   "model_solar_mw": 375.0,
+   "model_solar_real_mw": 98.9,
+   "actual_solar_peak_mw": 10320.0,
+   "model_over_actual_solar": 0.0363
+  },
+  {
+   "region": "chugoku",
+   "real_mw": 14875.4,
+   "synth_mw": 266.4,
+   "synth_share": 0.0176,
+   "n_real": 128,
+   "n_synth": 698,
+   "n_negative_sentinel": 0,
+   "model_solar_mw": 416.8,
+   "model_solar_real_mw": 348.6,
+   "actual_solar_peak_mw": 5298.0,
+   "model_over_actual_solar": 0.0787
+  },
+  {
+   "region": "hokkaido",
+   "real_mw": 8801.0,
+   "synth_mw": 177.8,
+   "synth_share": 0.0198,
+   "n_real": 119,
+   "n_synth": 502,
+   "n_negative_sentinel": 0,
+   "model_solar_mw": 366.1,
+   "model_solar_real_mw": 316.7,
+   "actual_solar_peak_mw": 2235.0,
+   "model_over_actual_solar": 0.1638
+  },
+  {
+   "region": "hokuriku",
+   "real_mw": 9804.4,
+   "synth_mw": 61.6,
+   "synth_share": 0.0062,
+   "n_real": 97,
+   "n_synth": 297,
+   "n_negative_sentinel": 0,
+   "model_solar_mw": 31.2,
+   "model_solar_real_mw": 3.0,
+   "actual_solar_peak_mw": 1260.0,
+   "model_over_actual_solar": 0.0248
+  },
+  {
+   "region": "kansai",
+   "real_mw": 29860.3,
+   "synth_mw": 319.1,
+   "synth_share": 0.0106,
+   "n_real": 107,
+   "n_synth": 1402,
+   "n_negative_sentinel": 0,
+   "model_solar_mw": 387.0,
+   "model_solar_real_mw": 248.4,
+   "actual_solar_peak_mw": 5864.0,
+   "model_over_actual_solar": 0.066
+  },
+  {
+   "region": "kyushu",
+   "real_mw": 24574.0,
+   "synth_mw": 489.6,
+   "synth_share": 0.0195,
+   "n_real": 316,
+   "n_synth": 3750,
+   "n_negative_sentinel": 0,
+   "model_solar_mw": 1429.7,
+   "model_solar_real_mw": 1056.9,
+   "actual_solar_peak_mw": 9134.0,
+   "model_over_actual_solar": 0.1565
+  },
+  {
+   "region": "okinawa",
+   "real_mw": 2292.2,
+   "synth_mw": 26.1,
+   "synth_share": 0.0113,
+   "n_real": 12,
+   "n_synth": 23,
+   "n_negative_sentinel": 0,
+   "model_solar_mw": 24.6,
+   "model_solar_real_mw": 22.5,
+   "actual_solar_peak_mw": 340.0,
+   "model_over_actual_solar": 0.0724
+  },
+  {
+   "region": "shikoku",
+   "real_mw": 8851.6,
+   "synth_mw": 77.1,
+   "synth_share": 0.0086,
+   "n_real": 88,
+   "n_synth": 571,
+   "n_negative_sentinel": 0,
+   "model_solar_mw": 83.9,
+   "model_solar_real_mw": 27.3,
+   "actual_solar_peak_mw": 2686.0,
+   "model_over_actual_solar": 0.0312
+  },
+  {
+   "region": "tohoku",
+   "real_mw": 41976.5,
+   "synth_mw": 326.3,
+   "synth_share": 0.0077,
+   "n_real": 317,
+   "n_synth": 1092,
+   "n_negative_sentinel": 0,
+   "model_solar_mw": 1081.3,
+   "model_solar_real_mw": 974.9,
+   "actual_solar_peak_mw": 7833.0,
+   "model_over_actual_solar": 0.138
+  },
+  {
+   "region": "tokyo",
+   "real_mw": 57371.5,
+   "synth_mw": 854.8,
+   "synth_share": 0.0147,
+   "n_real": 309,
+   "n_synth": 7534,
+   "n_negative_sentinel": 0,
+   "model_solar_mw": 1869.9,
+   "model_solar_real_mw": 1119.5,
+   "actual_solar_peak_mw": 11714.0,
+   "model_over_actual_solar": 0.1596
+  }
+ ],
+ "short_fuels": [
+  {
+   "region": "tohoku",
+   "fuel": "wind",
+   "model_mw": 511.6,
+   "actual_peak_mw": 2044.0
+  },
+  {
+   "region": "hokkaido",
+   "fuel": "wind",
+   "model_mw": 31.5,
+   "actual_peak_mw": 1007.0
+  },
+  {
+   "region": "tohoku",
+   "fuel": "biomass",
+   "model_mw": 741.1,
+   "actual_peak_mw": 1087.0
+  },
+  {
+   "region": "chubu",
+   "fuel": "wind",
+   "model_mw": 0.0,
+   "actual_peak_mw": 322.0
+  },
+  {
+   "region": "kyushu",
+   "fuel": "wind",
+   "model_mw": 59.0,
+   "actual_peak_mw": 373.0
+  },
+  {
+   "region": "shikoku",
+   "fuel": "wind",
+   "model_mw": 0.0,
+   "actual_peak_mw": 258.0
+  },
+  {
+   "region": "chubu",
+   "fuel": "biomass",
+   "model_mw": 385.6,
+   "actual_peak_mw": 630.0
+  },
+  {
+   "region": "tokyo",
+   "fuel": "wind",
+   "model_mw": 2.0,
+   "actual_peak_mw": 241.0
+  },
+  {
+   "region": "chugoku",
+   "fuel": "wind",
+   "model_mw": 12.0,
+   "actual_peak_mw": 241.0
+  },
+  {
+   "region": "shikoku",
+   "fuel": "biomass",
+   "model_mw": 81.0,
+   "actual_peak_mw": 306.0
+  },
+  {
+   "region": "hokkaido",
+   "fuel": "biomass",
+   "model_mw": 125.0,
+   "actual_peak_mw": 343.0
+  },
+  {
+   "region": "tokyo",
+   "fuel": "nuclear",
+   "model_mw": 1100.0,
+   "actual_peak_mw": 1296.0
+  },
+  {
+   "region": "kansai",
+   "fuel": "wind",
+   "model_mw": 12.0,
+   "actual_peak_mw": 159.0
+  },
+  {
+   "region": "tokyo",
+   "fuel": "biomass",
+   "model_mw": 405.1,
+   "actual_peak_mw": 537.0
+  },
+  {
+   "region": "hokuriku",
+   "fuel": "biomass",
+   "model_mw": 0.0,
+   "actual_peak_mw": 114.0
+  },
+  {
+   "region": "hokuriku",
+   "fuel": "wind",
+   "model_mw": 0.0,
+   "actual_peak_mw": 98.0
+  },
+  {
+   "region": "chugoku",
+   "fuel": "biomass",
+   "model_mw": 206.2,
+   "actual_peak_mw": 302.0
+  },
+  {
+   "region": "kansai",
+   "fuel": "biomass",
+   "model_mw": 78.5,
+   "actual_peak_mw": 150.0
+  },
+  {
+   "region": "okinawa",
+   "fuel": "biomass",
+   "model_mw": 0.0,
+   "actual_peak_mw": 53.0
+  },
+  {
+   "region": "kyushu",
+   "fuel": "nuclear",
+   "model_mw": 4140.0,
+   "actual_peak_mw": 4160.0
+  },
+  {
+   "region": "chubu",
+   "fuel": "geothermal",
+   "model_mw": 0.0,
+   "actual_peak_mw": 4.0
+  },
+  {
+   "region": "okinawa",
+   "fuel": "hydro",
+   "model_mw": 0.0,
+   "actual_peak_mw": 1.0
+  }
+ ],
+ "synth_by_fuel": {
+  "solar": {
+   "n_synth": 18488,
+   "n_total": 19145,
+   "share": 0.9657,
+   "synth_mw": 1848.8
+  },
+  "hydro": {
+   "n_synth": 83,
+   "n_total": 1136,
+   "share": 0.0731,
+   "synth_mw": 249.0
+  },
+  "gas": {
+   "n_synth": 2,
+   "n_total": 76,
+   "share": 0.0263,
+   "synth_mw": 300.0
+  },
+  "coal": {
+   "n_synth": 2,
+   "n_total": 74,
+   "share": 0.027,
+   "synth_mw": 220.0
+  },
+  "unknown": {
+   "n_synth": 54,
+   "n_total": 55,
+   "share": 0.9818,
+   "synth_mw": 5.4
+  },
+  "oil": {
+   "n_synth": 1,
+   "n_total": 49,
+   "share": 0.0204,
+   "synth_mw": 13.0
+  },
+  "biomass": {
+   "n_synth": 1,
+   "n_total": 47,
+   "share": 0.0213,
+   "synth_mw": 20.0
+  },
+  "wind": {
+   "n_synth": 8,
+   "n_total": 30,
+   "share": 0.2667,
+   "synth_mw": 96.0
+  },
+  "waste": {
+   "n_synth": 17,
+   "n_total": 28,
+   "share": 0.6071,
+   "synth_mw": 144.5
+  },
+  "geothermal": {
+   "n_synth": 2,
+   "n_total": 18,
+   "share": 0.1111,
+   "synth_mw": 30.0
+  },
+  "nuclear": {
+   "n_synth": 0,
+   "n_total": 15,
+   "share": 0.0,
+   "synth_mw": 0.0
+  },
+  "battery": {
+   "n_synth": 0,
+   "n_total": 2,
+   "share": 0.0,
+   "synth_mw": 0.0
+  }
+ },
+ "known_by_fuel": {
+  "hydro": {
+   "n": 1053,
+   "lower_quartile_mw": 2.8,
+   "median_mw": 8.5
+  },
+  "solar": {
+   "n": 657,
+   "lower_quartile_mw": 0.05,
+   "median_mw": 1.0
+  },
+  "gas": {
+   "n": 74,
+   "lower_quartile_mw": 149.75,
+   "median_mw": 602.5
+  },
+  "coal": {
+   "n": 72,
+   "lower_quartile_mw": 112.75,
+   "median_mw": 312.0
+  },
+  "oil": {
+   "n": 48,
+   "lower_quartile_mw": 8.94,
+   "median_mw": 26.41
+  },
+  "biomass": {
+   "n": 46,
+   "lower_quartile_mw": 19.88,
+   "median_mw": 61.25
+  },
+  "wind": {
+   "n": 22,
+   "lower_quartile_mw": 11.62,
+   "median_mw": 18.62
+  },
+  "geothermal": {
+   "n": 16,
+   "lower_quartile_mw": 10.75,
+   "median_mw": 26.25
+  },
+  "nuclear": {
+   "n": 15,
+   "lower_quartile_mw": 1100.0,
+   "median_mw": 1780.0
+  },
+  "waste": {
+   "n": 11,
+   "lower_quartile_mw": 8.5,
+   "median_mw": 15.0
+  },
+  "battery": {
+   "n": 2,
+   "lower_quartile_mw": 37.4,
+   "median_mw": 45.2
+  },
+  "unknown": {
+   "n": 1,
+   "lower_quartile_mw": 35.4,
+   "median_mw": 35.4
+  }
+ }
+}

@@ -31,6 +31,15 @@ def test_name_wins_over_a_closer_other_facility(monkeypatch):
     assert rb.resolve("tokyo_sub_20@275", VERSION) == "tokyo_sub_535@275"
 
 
+def test_one_letter_names_are_matched_by_name_too(monkeypatch):
+    # 沖縄の「曙変電所」。位置が線の頂点から敷地の中心へ 377 m 直ったとき、座標(300 m)だけでは引けなかった
+    anchor = {"okinawa_sub_50": {"lat": 26.24286, "lon": 127.6919, "kv": 66.0, "region": "okinawa", "name": "曙変電所"}}
+    monkeypatch.setattr("src.topology.keitouzu_ids.load_anchor", lambda v: anchor)
+    nodes = [_node("okinawa_sub_49", 26.24083, 127.68872, 66.0, "okinawa", "曙変電所"),
+             _node("okinawa_sub_77", 26.24500, 127.69600, 66.0, "okinawa", "勢理客変電所")]
+    assert IdRebaser(nodes).resolve("okinawa_sub_50", VERSION) == "okinawa_sub_49"
+
+
 def test_same_region_twin_preferred(monkeypatch):
     anchor = {"kyushu_sub_1": {"lat": 33.0, "lon": 130.0, "kv": 66.0, "region": "kyushu", "name": "X変電所"}}
     monkeypatch.setattr("src.topology.keitouzu_ids.load_anchor", lambda v: anchor)
@@ -56,5 +65,6 @@ def test_anchor_rebases_every_id_onto_the_same_named_node():
         cur = rb.resolve(old, VERSION)
         assert cur is not None, old
         same += norm_name(a["name"]) == norm_name(by_id[cur].get("name"))
-    # 名前が合わないのは表記の違い(多摩/多磨・英語名・括弧の読み)だけ。10-24 時点で 650/657
+    # 名前が合わないのは表記の違い(多摩/多磨・英語名・括弧の読み)だけ。10-24 時点で 650/657、
+    # 2026-12-24(網の完成のあと)で 644/657
     assert same >= 0.97 * len(anchor)

@@ -67,6 +67,7 @@ class TransmissionLine:
     num_parallel: int = 1  # parallel circuits merged by vertex-snap (>=1)
     is_cable: bool = False  # OSM power=cable / underground (XLPE params)
     n_bundle: int = 0  # OSM wires tag (conductors per phase; 0 = no evidence)
+    ways: Tuple[str, ...] = ()  # もとになった線の地物の番号(w<OSM の way 番号>、補足は agj_id)
 
     def __post_init__(self) -> None:
         """Validate fields after initialization."""

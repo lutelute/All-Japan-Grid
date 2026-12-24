@@ -21,6 +21,7 @@ import csv
 import datetime as dt
 import json
 import os
+import subprocess
 from pathlib import Path
 
 # 日別断面(scripts/export_day_flows.py)の既定。2026-11-09・11-13 の 2 日で、OCCTO の地内基幹 317 線路との同時刻の
@@ -110,9 +111,11 @@ def load_ic_from_occto_today(path: Path, day: dt.date) -> dict | None:
 
     返り値 {"kind": "実績", "source": ..., "hourly": {鍵: [24 個]}}。その日が入っていなければ None。
     """
-    if not path.exists():
-        return None
-    d = json.loads(path.read_text(encoding="utf-8"))
+    return _ic_from_occto(json.loads(path.read_text(encoding="utf-8")), day) if path.exists() else None
+
+
+def _ic_from_occto(d: dict, day: dt.date) -> dict | None:
+    """occto_today.json の中身から、その日の連系線の実績の 1 時間値を取り出す。"""
     if day.isoformat() not in (d.get("days") or []):
         return None
     times = [dt.datetime.strptime(t, "%Y-%m-%d %H:%M") for t in d["times"]]
@@ -124,6 +127,28 @@ def load_ic_from_occto_today(path: Path, day: dt.date) -> dict | None:
         stamps = {t: float(v[0]) for t, v in zip(times, vals) if v and v[0] is not None}
         hourly[key] = hourly_instant(stamps, day)
     return {"kind": "実績", "source": "OCCTO 系統情報サービス 連系線潮流実績(5 分値 → 30 分ごとの値)", "hourly": hourly}
+
+
+def load_ic_from_history(root: Path, day: dt.date, rel: str = "docs/data/flow_map/occto_today.json") -> dict | None:
+    """過ぎた日の連系線の実績を、git の履歴に残る版から読む(いまの occto_today.json には当日と前日しか無い)。
+
+    毎時の処理がコミットした版のうち、その日が入っているいちばん新しい版を使う(翌日の版なら 24 時までそろう)。
+    git が無い・浅い clone で履歴が無いときは None。
+    """
+    git = ["git", "-C", str(root), "-c", "core.fsmonitor=false"]
+    until = day + dt.timedelta(days=4)
+    try:
+        hashes = subprocess.run([*git, "log", "--format=%H", f"--since={day}T00:00:00+09:00",
+                                 f"--until={until}T00:00:00+09:00", "--", rel],
+                                capture_output=True, text=True, check=True).stdout.split()
+        for h in hashes:                                                     # 新しい順
+            blob = subprocess.run([*git, "show", f"{h}:{rel}"], capture_output=True, check=True).stdout
+            got = _ic_from_occto(json.loads(blob), day)
+            if got:
+                return got
+    except (OSError, subprocess.CalledProcessError, ValueError):
+        return None
+    return None
 
 
 def load_ic_from_kohyo04(path: Path, day: dt.date) -> dict | None:
@@ -158,10 +183,17 @@ def occto_dir(root: Path) -> Path:
     return Path(os.environ.get("AJG_OCCTO_DIR") or (root / "data" / "external" / "occto"))
 
 
-def load_ic(root: Path, day: dt.date) -> dict | None:
-    """その日の連系線の潮流を読む。実績(当日分)があればそれ、無ければ計画潮流(公表 04)。"""
-    for got in (load_ic_from_occto_today(root / "docs/data/flow_map/occto_today.json", day),
-                load_ic_from_kohyo04(occto_dir(root) / f"kohyo_04_{day:%Y%m}.csv", day)):
+def load_ic(root: Path, day: dt.date, history: bool = False) -> dict | None:
+    """その日の連系線の潮流を読む。実績(当日・前日)があればそれ、無ければ計画潮流(公表 04)。
+
+    history=True なら、計画に落ちる前に git の履歴に残る実績を探す(過ぎた日を計算し直すとき)。
+    """
+    readers = [lambda: load_ic_from_occto_today(root / "docs/data/flow_map/occto_today.json", day)]
+    if history:
+        readers.append(lambda: load_ic_from_history(root, day))
+    readers.append(lambda: load_ic_from_kohyo04(occto_dir(root) / f"kohyo_04_{day:%Y%m}.csv", day))
+    for read in readers:
+        got = read()
         if got and _complete(got["hourly"]):
             return got
     return None

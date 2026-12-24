@@ -48,20 +48,24 @@ def test_build_info_shape(okinawa_solved):
     # 竹富配電塔/知念久手堅/美浜三丁目)はいずれも離島または線路未マッピングで、
     # 主成分シェアは 0.941(floor 0.80)を維持している。
     # (99->101 buses, 98->100 lines)。n_gens / n_trafos は不変。
-    assert info["n_buses"] == 101
-    assert info["n_lines"] == 100
-    assert info["n_gens"] == 22
-    assert info["n_trafos"] == 18
+    # 2026-12-24 網の完成(docs/reports/network_completion_2026-12-24.md): 公表の一覧の変電所・線を補い
+    # (101->152 buses, 100->156 lines, 22->27 gens)、公表に無い 132 kV の級を外したので変圧器は
+    # 18 -> 9 台(#73・#78。実在しない 132/66 kV の変圧器が消えた)。
+    assert info["n_buses"] == 152
+    assert info["n_lines"] == 156
+    assert info["n_gens"] == 27
+    assert info["n_trafos"] == 9
 
 
 def test_dc_and_ac_converge(okinawa_solved):
     _dc, dc_res, net_ac, ac_res, _info, _geom = okinawa_solved
     assert dc_res["converged"] is True
     assert ac_res["converged"] is True
-    assert len(net_ac.bus) == 101
+    assert len(net_ac.bus) == 152
     vmin = float(net_ac.res_bus.vm_pu.min())
     # 0.770 measured (2026-08-16 の基底刷新前は 0.647): voltage propagation
     # typed the northern 66 kV spur
     # that previously hid at an inferred higher class — honest sag on an
     # uncompensated radial (the backbone product model sits at 1.006)
-    assert 0.60 < vmin <= 1.05
+    # 2026-12-24: 0.934。公表の回線数と欠けていた線を入れて、北部の 66 kV の落ち込みが無くなった
+    assert 0.90 < vmin <= 1.05

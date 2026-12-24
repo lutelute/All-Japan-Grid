@@ -29,67 +29,67 @@
       "files": {
         "EQ": [
           "okinawa_L2_EQ.xml",
-          1032
+          1354
         ],
         "TP": [
           "okinawa_L2_TP.xml",
-          200
+          304
         ],
         "SSH": [
           "okinawa_L2_SSH.xml",
-          647
+          838
         ],
         "SV": [
           "okinawa_L2_SV.xml",
-          101
+          153
         ],
         "GL": [
           "okinawa_L2_GL.xml",
-          201
+          305
         ]
       },
-      "buses": 100,
-      "lines": 96,
-      "trafos": 19,
-      "loads": 78,
-      "gens": 28,
+      "buses": 152,
+      "lines": 151,
+      "trafos": 9,
+      "loads": 101,
+      "gens": 30,
       "base_voltages": [
         132.0,
         66.0
       ],
       "solve_mode": "canonical-dc",
       "lineage": "canonical (docs/data/built/all.json)",
-      "verify": "OK gen=28 ext=7 vmin=0.972"
+      "verify": "OK gen=30 ext=8 vmin=0.989"
     },
     {
       "region": "hokkaido",
       "files": {
         "EQ": [
           "hokkaido_L2_EQ.xml",
-          8827
+          10133
         ],
         "TP": [
           "hokkaido_L2_TP.xml",
-          1720
+          2036
         ],
         "SSH": [
           "hokkaido_L2_SSH.xml",
-          5523
+          6237
         ],
         "SV": [
           "hokkaido_L2_SV.xml",
-          861
+          1019
         ],
         "GL": [
           "hokkaido_L2_GL.xml",
-          1721
+          2037
         ]
       },
-      "buses": 860,
-      "lines": 854,
-      "trafos": 103,
-      "loads": 573,
-      "gens": 417,
+      "buses": 1018,
+      "lines": 1021,
+      "trafos": 76,
+      "loads": 536,
+      "gens": 607,
       "base_voltages": [
         275.0,
         187.0,
@@ -100,80 +100,78 @@
       ],
       "solve_mode": "canonical-dc",
       "lineage": "canonical (docs/data/built/all.json)",
-      "verify": "OK gen=417 ext=22 vmin=0.723"
+      "verify": "OK gen=607 ext=26 vmin=0.693"
     },
     {
       "region": "east",
       "files": {
         "EQ": [
           "east_L2_EQ.xml",
-          84071
+          93823
         ],
         "TP": [
           "east_L2_TP.xml",
-          12782
+          15336
         ],
         "SSH": [
           "east_L2_SSH.xml",
-          54224
+          59979
         ],
         "SV": [
           "east_L2_SV.xml",
-          6392
+          7669
         ],
         "GL": [
           "east_L2_GL.xml",
-          12783
+          15337
         ]
       },
-      "buses": 6391,
-      "lines": 6546,
-      "trafos": 754,
-      "loads": 3534,
-      "gens": 8253,
+      "buses": 7668,
+      "lines": 8014,
+      "trafos": 390,
+      "loads": 3637,
+      "gens": 9320,
       "base_voltages": [
         500.0,
         275.0,
-        220.0,
         154.0,
-        77.0,
         66.0,
         33.0,
         22.0
       ],
       "solve_mode": "canonical-dc",
       "lineage": "canonical (docs/data/built/all.json)",
-      "verify": "OK gen=8253 ext=243 vmin=0.854"
+      "verify": "OK gen=9320 ext=221 vmin=0.921"
     },
     {
       "region": "west",
       "files": {
         "EQ": [
           "west_L2_EQ.xml",
-          93716
+          119129
         ],
         "TP": [
           "west_L2_TP.xml",
-          15764
+          20788
         ],
         "SSH": [
           "west_L2_SSH.xml",
-          58918
+          74895
         ],
         "SV": [
           "west_L2_SV.xml",
-          7883
+          10395
         ],
         "GL": [
           "west_L2_GL.xml",
-          15763
+          20787
         ]
       },
-      "buses": 7882,
-      "lines": 7987,
-      "trafos": 971,
-      "loads": 3931,
-      "gens": 8130,
+      "buses": 10394,
+      "lines": 10933,
+      "trafos": 611,
+      "loads": 4704,
+      "gens": 10676,
       "base_voltages": [
         500.0,
         275.0,
@@ -186,9 +184,9 @@
         33.0,
         22.0
       ],
-      "solve_mode": "canonical-dc+fold6",
+      "solve_mode": "canonical-dc",
       "lineage": "canonical (docs/data/built/all.json)",
-      "verify": "OK gen=8130 ext=296 vmin=0.731"
+      "verify": "OK gen=10676 ext=321 vmin=0.884"
     }
   ]
 }

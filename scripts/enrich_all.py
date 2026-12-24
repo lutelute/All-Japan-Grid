@@ -4,7 +4,7 @@
 Runs all enrichment steps in correct dependency order:
   1. Baseline audit (audit_data_quality.py)
   2. Substation name promotion (enrich_substations_geocode.py --promote-names)
-  3. P03 plant enrichment (enrich_plants_p03.py, skip if GML missing)
+  3. (なし。国土数値情報 P03 は非商用の条件なので、配布する層には入れない。scripts/enrich_plants_p03.py)
   4. Overpass batch enrichment (enrich_overpass_tags.py)
   5. Plant geocoding (enrich_plants_geocode.py)
   6. Line endpoint naming (enrich_lines_endpoints.py)
@@ -76,13 +76,6 @@ def build_steps(region=None, skip_geocode=False):
             "args": ["--promote-names"] + region_args,
             "description": "Promote _display_name to name for geocoded substations",
             "skippable": False,
-        },
-        {
-            "name": "3. P03 Plant Enrichment",
-            "script": "enrich_plants_p03.py",
-            "args": [],
-            "description": "Match OSM plants to P03 national dataset (skip if GML missing)",
-            "skippable": True,  # gracefully skips when P03 GML not present
         },
         {
             "name": "4. Overpass Batch Tag Enrichment",

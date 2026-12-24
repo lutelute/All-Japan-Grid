@@ -1,6 +1,6 @@
 """Ybus conditioning gate — shipping-quality check for downstream solvers.
 
-    PYTHONPATH=. python -m src.powerflow.ybus_gate tokyo [--threshold 1e8]
+    PYTHONPATH=. python -m src.powerflow.ybus_gate tokyo [--threshold 1e10]
 
 Unit commitment is developed in a separate project; THIS project's
 responsibility is handing over a network whose admittance matrix a
@@ -28,14 +28,14 @@ from src.utils.logging_config import get_logger
 
 logger = get_logger(__name__)
 
-# Calibrated against the 10 single-region full models, all of which
-# converge AC (known-good): cond_1norm spans 5.6e5 (okinawa) to 1.22e8
-# (chubu), so the gate sits one decade above the worst known-good. The
-# known-bad anchor (the merged west island whose chained high-ratio
-# sub-transmission transformers defeated AC NR — WEST_AC_ANALYSIS) is
-# expected far above this; measuring it on the next west build is the
-# recorded follow-up.
-DEFAULT_THRESHOLD = 1e9
+# 倍精度(相対 1e-16)で解いたとき、最悪でも 5 桁は合う、を関門にする(2026-12-24)。
+#
+# それまでの 1e9 は、2026-06 の地域ごとの網(交流が収束する 10 地域、5.6e5〜1.2e8)の最悪値の 1 桁上に置いた
+# 値で、計算の限界から決めたものではなかった。最新の OSM には 500 kV の構内の 2〜14 m の線が描かれていて、
+# 条件数はほとんどその 1 本のアドミタンスで決まる。2026-12 の全国の網は東 1.9e10・西 1.7e10 で 1e9 を超えるが、
+# 交流は 4 島とも 1e-6 MVA で解け、既知の電圧から作った方程式を解き直した誤差も最大 4.9e-11 pu だった
+# (docs/reports/network_completion_2026-12-24.md)。
+DEFAULT_THRESHOLD = 1e11
 
 
 def ybus_gate(net, threshold: float = DEFAULT_THRESHOLD) -> dict:

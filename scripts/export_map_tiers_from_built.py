@@ -32,6 +32,8 @@ docs/data/map/subs_154kv.geojson   docs/data/map/lines_154kv.geojson
 docs/data/map/subs_all.geojson     docs/data/map/lines_all.geojson
 docs/data/map/regions.json     (substations/lines 件数 + bbox を built から再計算、
                                 frequency_hz/name_* は docs/data/regions.json の値を保持)
+docs/data/flow_map/subs_light.geojson  潮流マップ(docs/flow_map.html)の変電所の層。名前・電圧・つながりだけ
+                                (2026-12-24 から。それまで 2026-08-18 に一度作ったきりで、正典が変わっても古いままだった)
 
 フィールド契約 (grid_map.js を精読して確定)
 -------------------------------------------
@@ -48,9 +50,11 @@ docs/data/map/regions.json     (substations/lines 件数 + bbox を built から
 - subs の追加属性(属性結合・grid_map.js buildSubPopup が読む): name/operator/operator_en/
   region_ja/voltage_kv/voltage_source/voltage_label/frequency_hz/rating/category_ja/
   substation_type/gas_insulated/ref/addr_city/website。値があるキーのみ焼く。
-  `_attr_source`∈{coord,name}=属性の突合方法(出所明示)。属性が引けないノードは _attr_source 無し
-  (旧 substations.geojson に存在しない=供給元不在。捏造で埋めない)。これにより grid_map.js の
-  別fetch(substations.geojson)+4桁座標突合(当たり≈8%)を、export時の名前優先+座標(≈56%)へ一元化。
+  `_attr_source`∈{uid,coord,name}=属性の突合方法(出所明示)。2026-12-24 から、正典の点の `uid`
+  (OSM の id)で結ぶのを先にした(それまでの名前と座標では「○○変電所 275kV」のような電圧の付いた
+  名前が当たらず、5 割ほどだった)。OSM に無く公表資料から足した変電所は、補足のファイル
+  (data/*_substations_supplement.geojson)の事業者と出どころを焼く(`_supp`・`_pos`・`_src_url`、
+  `_attr_source`="supplement")。どれにも無いノードは _attr_source 無し(捏造で埋めない)。
 - 異常/欠損電圧: grid_map.js は kv<=0 や kv>1100 を「不明」とし高電圧ビューから除外する。
   建造モデルの不明電圧は kv==0.0。本スクリプトは捏造防止のため _voltage_kv=null とし、
   偽の 500kV を作らない。null/不明は 'all' タイルにのみ載る(帯閾値を満たさないため)。
@@ -58,10 +62,12 @@ docs/data/map/regions.json     (substations/lines 件数 + bbox を built から
 base extract(data/ 直下のOSM生抽出)・okinawa補完(data/okinawa_*)・
 generators.geojson は触らない。
 """
+import glob
 import json
 import math
 import os
 import sys
+from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.topology import line_geometry as LG  # noqa: E402
@@ -74,6 +80,7 @@ REGIONS_JSON = os.path.join(DATA_DIR, "regions.json")      # 読む(frequency_hz
 # deploy でも regenerate_all でもこのスクリプトの後に走るので、正典の地図が一度も表示されて
 # いなかった(2026-10-21 に確認: 地図の線 40,087 本 = 基底 OSM、正典は枝 19,944)。別の場所に書く
 OUT_DIR = os.path.join(DATA_DIR, "map")
+SUBS_LIGHT = os.path.join(DATA_DIR, "flow_map", "subs_light.geojson")   # 潮流マップの変電所の層
 
 # 座標精度: 既存タイル / slim_geojson.py に合わせ 4 桁 (≈11m、可視化に十分)。
 COORD_PRECISION = 4
@@ -89,6 +96,9 @@ POPUP_FIELDS = [
     "voltage_label", "frequency_hz", "rating", "category_ja", "substation_type",
     "gas_insulated", "ref", "addr_city", "website",
 ]
+# OSM に無く、公表資料から足した変電所(補足)。事業者と出どころを焼く(2026-12-24)
+SUBS_SUPPLEMENT = os.path.join(ROOT, "data", "*_substations_supplement.geojson")
+SUPPLEMENT_FIELDS = ["_supp", "_pos", "_src_url"]
 # 名前一致で属性を結合する際、座標がこの距離(km)を超えたら別物として捨てる(誤接続防止)。
 ATTR_NAME_MAX_KM = 2.0
 
@@ -149,19 +159,20 @@ def _haversine_km(lat1, lon1, lat2, lon2):
 
 
 def load_attr_sources():
-    """旧 substations.geojson から属性を読み、座標index(4桁)と名前indexを作る。
+    """substations.geojson から属性を読み、座標index(4桁)・名前index・id の index を作る。
 
-    返り値 (by_coord, by_name):
+    返り値 (by_coord, by_name, by_uid):
       by_coord: {(lat4,lon4): props}             厳密座標一致用
       by_name : {name: [(props, lat, lon), ...]} 名前一致用(同名は座標で最寄りを選ぶ)
-    ファイルが無ければ (None, None)=属性結合なし(従来どおり幾何のみで安全に縮退)。
+      by_uid  : {uid: props}                     正典の点の uid(OSM の id か、補足の agj_id)
+    ファイルが無ければ (None, None, None)=属性結合なし(従来どおり幾何のみで安全に縮退)。
     """
     if not os.path.exists(SUBS_ENRICH):
         print(f"  (no attr source {SUBS_ENRICH}; emitting geometry-only subs)")
-        return None, None
+        return None, None, None
     with open(SUBS_ENRICH, encoding="utf-8") as f:
         feats = json.load(f).get("features", [])
-    by_coord, by_name = {}, {}
+    by_coord, by_name, by_uid = {}, {}, {}
     for ft in feats:
         g = ft.get("geometry") or {}
         c = g.get("coordinates")
@@ -173,18 +184,40 @@ def load_attr_sources():
         nm = (props.get("name") or "").strip()
         if nm:
             by_name.setdefault(nm, []).append((props, lat, lon))
-    print(f"  attr source: {len(feats)} features "
-          f"({len(by_coord)} coord keys, {len(by_name)} unique names)")
-    return by_coord, by_name
+        if props.get("osm"):
+            by_uid.setdefault(props["osm"], props)
+    n_osm = len(by_uid)
+    by_uid.update(load_supplement_attrs())
+    print(f"  attr source: {len(feats)} features ({n_osm} ids, {len(by_coord)} coord keys, "
+          f"{len(by_name)} unique names) + supplement {len(by_uid) - n_osm}")
+    return by_coord, by_name, by_uid
 
 
-def match_attr(node, by_coord, by_name):
-    """built ノードに旧属性を突合する。戻り値 (props|None, source|None)。
+def load_supplement_attrs(pattern=SUBS_SUPPLEMENT):
+    """OSM に無く、公表資料から足した変電所の {agj_id: 属性}。事業者と、どこから採ったかだけを持つ。"""
+    out = {}
+    for path in sorted(glob.glob(pattern)):
+        with open(path, encoding="utf-8") as f:
+            for ft in json.load(f).get("features", []):
+                p = ft.get("properties") or {}
+                if p.get("agj_id"):
+                    out[p["agj_id"]] = {
+                        "operator": p.get("operator"), "_supp": 1,
+                        "_pos": p.get("position_source"), "_src_url": p.get("source_url")}
+    return out
 
-    優先順: (1) 4桁座標厳密一致='coord'(最も確実)、(2) 名前完全一致='name'
+
+def match_attr(node, by_coord, by_name, by_uid=None):
+    """built ノードに属性を突合する。戻り値 (props|None, source|None)。
+
+    優先順: (0) 正典の点の uid='uid'(OSM の id)か 'supplement'(公表資料から足した変電所)、
+    (1) 4桁座標厳密一致='coord'、(2) 名前完全一致='name'
     (ただし座標が ATTR_NAME_MAX_KM を超える同名は別物として捨てる=誤接続防止)。
-    どちらも当たらなければ (None, None)=供給元に存在しない(捏造で埋めない)。
+    どれも当たらなければ (None, None)=供給元に存在しない(捏造で埋めない)。
     """
+    hit = (by_uid or {}).get(node.get("uid"))
+    if hit is not None:
+        return hit, "supplement" if hit.get("_supp") else "uid"
     lat, lon = float(node["lat"]), float(node["lon"])
     hit = by_coord.get((round(lat, COORD_PRECISION), round(lon, COORD_PRECISION)))
     if hit is not None:
@@ -201,18 +234,18 @@ def match_attr(node, by_coord, by_name):
     return None, None
 
 
-def build_sub_features(nodes, by_coord=None, by_name=None):
+def build_sub_features(nodes, by_coord=None, by_name=None, by_uid=None):
     """sub==1 のノードを Point feature 化(座標 [lon,lat]、4桁丸め)。
 
     建造モデルでは同一物理変電所が電圧別に複数ノードへ分かれる(例 "X 154kV"/"X 66kV"、
     同一 lat/lon)。これは旧 geojson が電圧別 Point を持っていたのと同じ粒度なので
     そのまま 1 ノード=1 feature とする(=捏造でない・潰さない)。
 
-    by_coord/by_name が与えられれば、旧 substations.geojson の属性を結合して焼き込む
+    by_coord/by_name/by_uid が与えられれば、substations.geojson の属性を結合して焼き込む
     (POPUP_FIELDS のうち値があるキーのみ + _attr_source)。供給元に無いノードは幾何のみ。
     """
     feats = []
-    n_coord = n_name = n_none = 0
+    joined = Counter()
     for n in nodes:
         if n.get("sub") != 1:
             continue
@@ -228,19 +261,14 @@ def build_sub_features(nodes, by_coord=None, by_name=None):
             "_main": bool(n.get("main")),
         }
         if by_coord is not None:
-            attrs, src = match_attr(n, by_coord, by_name)
+            attrs, src = match_attr(n, by_coord, by_name, by_uid)
+            joined[src or "none"] += 1
             if attrs:
-                for k in POPUP_FIELDS:
+                for k in POPUP_FIELDS + SUPPLEMENT_FIELDS:
                     v = attrs.get(k)
                     if v is not None and v != "":
                         props[k] = v
                 props["_attr_source"] = src
-                if src == "coord":
-                    n_coord += 1
-                else:
-                    n_name += 1
-            else:
-                n_none += 1
         feats.append({
             "type": "Feature",
             "properties": props,
@@ -250,11 +278,20 @@ def build_sub_features(nodes, by_coord=None, by_name=None):
             },
         })
     if by_coord is not None:
-        tot = n_coord + n_name + n_none
-        cov = 100 * (n_coord + n_name) // max(tot, 1)
-        print(f"  attr join: coord={n_coord} name={n_name} none={n_none} "
-              f"-> covered {cov}% of {tot} subs")
+        tot = sum(joined.values())
+        print("  attr join: " + " ".join(f"{k}={joined[k]}" for k in ("uid", "supplement", "coord", "name", "none"))
+              + f" -> covered {100 * (tot - joined['none']) // max(tot, 1)}% of {tot} subs")
     return feats
+
+
+def build_subs_light(nodes):
+    """潮流マップの変電所の層。1 点 = 1 feature で、名前 n・電圧 kv(不明は 0)・本系統につながるか m だけを持つ。"""
+    return [{"type": "Feature",
+             "geometry": {"type": "Point", "coordinates": [round(float(n["lon"]), 5), round(float(n["lat"]), 5)]},
+             "properties": {"n": n.get("name") or "", "kv": int(round(clean_kv(n.get("kv")) or 0)),
+                            "m": 1 if n.get("main") else 0}}
+            for n in nodes
+            if n.get("sub") == 1 and n.get("lat") is not None and n.get("lon") is not None]
 
 
 def _edge_region(edge, nodes_by_coord):
@@ -511,8 +548,8 @@ def main():
                         round(float(lon), COORD_PRECISION))] = n.get("region") or ""
 
     print("\n=== attribute join from substations.geojson (C層属性を D層へ焼き込み) ===")
-    by_coord, by_name = load_attr_sources()
-    all_subs = build_sub_features(nodes, by_coord, by_name)
+    by_coord, by_name, by_uid = load_attr_sources()
+    all_subs = build_sub_features(nodes, by_coord, by_name, by_uid)
     osm_feats, osm_idx = load_osm_line_tags()
     net = LG.load_net(LINE_SOURCES, list(REGION_JA))
     print(f"OSM の線の網: 点 {len(net.pos):,}・端どうしの橋 {getattr(net, 'n_bridges', 0):,}")
@@ -557,6 +594,12 @@ def main():
             summary.append((name, old, new))
 
     # regions.json (件数 + bbox 更新、frequency_hz 保持)
+    light = build_subs_light(nodes)
+    old_light = count_old(SUBS_LIGHT)
+    os.makedirs(os.path.dirname(SUBS_LIGHT), exist_ok=True)
+    write_geojson(SUBS_LIGHT, light)
+    print(f"flow_map/subs_light.geojson: {'-' if old_light is None else old_light} -> {len(light)}")
+
     print("\n=== regions.json (built件数 + bbox 更新、frequency_hz は保持) ===")
     regions = recompute_regions(all_subs, all_lines)
     print(f"{'region':<10}{'subs':>7}{'lines':>8}{'freqHz':>8}")

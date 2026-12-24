@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """実証接続(直線コード)をOSM実線形へ吸着する — 断片=公表線そのもの の場合のみ。
 
+**退役(2026-12-24)**: 正典を後から書き換える段は無くした。公表の接続は、はじめから道筋つきで data/*_supplement.geojson(介入#69)にある。
+このスクリプトは経緯を読むため・候補を探すために残す。いまの正典への ``--write`` は止める(介入#29 の「退役」)。
+
 オーナー指摘(2026-08-16)「ちゃんと線があるものにおいては地形的に線を辿ってほしい。
 これは全部に言えること」への恒久対応。[[feedback_osm_trust]]の
 「吸着描画はOSM幾何を一次根拠に」を実証接続にも適用する。
@@ -120,6 +123,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--write", action="store_true", help="正典 all.json に適用（可逆）")
     args = ap.parse_args()
+    if args.write:
+        ap.error("退役した段(介入#29)なので、いまの正典には書かない。理由は冒頭の説明と docs/MODEL_INTERVENTIONS.md")
 
     built = json.loads(BUILT.read_text(encoding="utf-8"))
     nodes, edges = built["nodes"], built["edges"]

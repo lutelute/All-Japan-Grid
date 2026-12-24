@@ -179,6 +179,7 @@ def build_network_from_geojson(region, data_dir=None):
                 pass  # duplicate ID, skip
 
     # Load generators from plants GeoJSON
+    from src.powerflow.service_state import idle_plant
     plants_path = os.path.join(data_dir, f"{region}_plants.geojson")
     if os.path.exists(plants_path):
         with open(plants_path, encoding="utf-8") as f:
@@ -190,6 +191,8 @@ def build_network_from_geojson(region, data_dir=None):
             if lat is None:
                 continue
             props = feat["properties"]
+            if idle_plant(props, copies=True):   # 廃止・休止、OSM から消えた写し、同じ敷地の 2 つ目の地物
+                continue
 
             # Extract capacity
             capacity_mw = None

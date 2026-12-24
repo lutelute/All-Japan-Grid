@@ -95,7 +95,7 @@ class IdRebaser:
         def rank(d, n):
             return (n.get("kv") != a["kv"], n.get("region") != a["region"], d, n["id"])
         want = norm_name(a["name"])
-        if len(want) >= 2:
+        if want:                      # 1 文字の名前(曙・泊・境)も名前で探す。同じ名前が 1 km 以内に 2 か所あることはまず無い
             named = [(d, n) for d, n in self._within(a, NAME_RADIUS_M) if norm_name(n.get("name")) == want]
             if named:
                 d, n = min(named, key=lambda t: rank(*t))

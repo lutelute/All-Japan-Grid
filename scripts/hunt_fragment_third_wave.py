@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """断片解消キャンペーン第三波 — 継ぎ目緩和の OSM way 連鎖回収 + 同一敷地同定の提案(ドライラン専用).
 
+**退役(2026-12-24)**: 正典を後から書き換える段は無くした。断片は 1 件ずつ見て、つなぐものは補足(介入#69・#76)に、つながないものは理由の台帳 data/reference/fragment_reasons.jsonl に入れた。
+このスクリプトは経緯を読むため・候補を探すために残す。いまの正典への ``--write`` は止める(介入#34 の「退役」)。
+
 第一波(hunt_fragment_osm_bridges: 1way・接触≤80m)・第二波(hunt_fragment_osm_chains:
 複数way・継ぎ目≤60m)で 904→691 成分まで減った本系統外断片(介入#34)の残りに対し、
 
@@ -604,6 +607,8 @@ def main(argv=None) -> int:
                     help="適用(と仮計上)を島で絞る。2026-09-02: east の 17 本を適用すると east "
                          "ピーク AC が dc_fallback に退行したため hokkaido/west のみ適用した")
     args = ap.parse_args(argv)
+    if args.write and Path(args.built).resolve() == BUILT.resolve():
+        ap.error("退役した段(介入#34)なので、いまの正典には書かない。理由は冒頭の説明と docs/MODEL_INTERVENTIONS.md")
 
     built = json.loads(Path(args.built).read_text(encoding="utf-8"))
     lines = json.loads(Path(args.lines).read_text(encoding="utf-8"))["features"]

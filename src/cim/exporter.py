@@ -608,6 +608,7 @@ def export_region(region: str, data_dir: str, out_dir: str) -> dict:
     # （`capacity_provenance_reach_2026-08-09.md`）。R層は書き換えず、ここでD層を引く。
     from src.capacity_sources import geo_key as sourced_geo_key
     from src.capacity_sources import sourced_capacity_index
+    from src.powerflow.service_state import idle_plant
     sourced = sourced_capacity_index()
 
     for kind, adder in adders.items():
@@ -619,6 +620,8 @@ def export_region(region: str, data_dir: str, out_dir: str) -> dict:
             for i, feature in enumerate(collection.get("features", [])):
                 props = feature.get("properties") or {}
                 geom = feature.get("geometry")
+                if kind == "plants" and idle_plant(props, copies=True):
+                    continue            # 廃止・休止、OSM から消えた写し、同じ敷地の 2 つ目の地物(介入#80・#84)
                 if (kind == "plants" and sourced
                         and isinstance(geom, dict) and geom.get("type") == "Point"):
                     hit = sourced.get(sourced_geo_key(

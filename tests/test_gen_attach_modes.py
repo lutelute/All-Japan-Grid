@@ -201,7 +201,9 @@ def test_model_building_pipelines_use_the_shared_default():
                 "scripts/sensitivity/hosting_capacity.py",
                 "scripts/diagnose_pf_frontier.py"):
         src = (ROOT / rel).read_text(encoding="utf-8")
-        assert "attach_mode=attach_default_for(island)" in src, \
+        # model_attach_kwargs は、島別の既定に台帳(#55)・出口(#83)・所属(#84)を足したもの
+        assert ("attach_mode=attach_default_for(island)" in src
+                or "**model_attach_kwargs(island)" in src), \
             f"{rel} が島別既定(#41)を使っていない"
         assert "attach_mode=GEN_ATTACH_DEFAULT" not in src, \
             f"{rel} に定数直渡しが残っている(#41 以前の経路)"
@@ -277,11 +279,16 @@ def test_hokkaido_dc_pins_the_island_default_and_the_cap_defect():
     #   2026-11-15: nearest 155.5% / cap 310.6% / capkv 79.3% ← 介入#64(22・33 kV を級として持つ。前は 66 kV に丸めた)。
     #     nearest は電圧を見ずにいちばん近い母線に付けるので、22 kV の津別線に発電機が載って 155.5%(過負荷 2→3 本)。
     #     capkv の最大は望来線(22 kV になった)から 66 kV の二の坂町西二丁目~江部乙町の線へ、過負荷 0 本のまま
-    assert got["nearest"] == pytest.approx(155.5, abs=0.15), \
+    #   2026-12-24: nearest 207.1% / cap 161.9% / capkv 92.2% ← 網の完成(介入#66〜#88 と #50 追補)。
+    #     cap は、出口の線の印がある発電所を自分の電源線の先に付ける(#83)ので、京極のような大型機が札幌の 66 kV に
+    #     載らなくなって半分になった(最大は豊平峡線;藤野線、過負荷 6 本)。nearest は寒別支線のまま(過負荷 1 本)。
+    #     capkv の最大は空知線、過負荷 0 本のまま。変圧器の容量を全部の変電所で組ごとの公表容量の中央値にすると(#50 追補)、
+    #     容量から決まるインピーダンスも変わるので、並ぶ道の潮流の分かれ方が動く(前の決め方なら 新札幌地中線の 84.4%)
+    assert got["nearest"] == pytest.approx(207.1, abs=0.15), \
         f"旧接続規則での最大負荷率が動いた: {got['nearest']}%"
-    assert got["cap"] == pytest.approx(310.6, abs=0.15), \
+    assert got["cap"] == pytest.approx(161.9, abs=0.15), \
         f"cap(電圧階級を見ない・既知の欠陥)の最大負荷率が動いた: {got['cap']}%"
-    assert got["capkv"] == pytest.approx(79.3, abs=0.15), \
+    assert got["capkv"] == pytest.approx(92.2, abs=0.15), \
         f"島別既定(capkv)での最大負荷率が動いた: {got['capkv']}%"
     assert got["capkv"] < got["nearest"] and got["capkv"] < got["cap"], \
         "島別既定が改善になっていない"
@@ -380,6 +387,8 @@ def test_operator_override_moves_kansai_nuclear_out_of_hokuriku():
 
     大飯4,494MW・高浜3,392MW は立地=福井県だが関西電力の電源。座標 zone のままだと
     hokuriku の容量として数えられ scale=0.20 で出力が 1/3 になる。
+    2026-12-24: 座標の側も、供給区域の例外の表(#72。嶺南は関西電力送配電の区域)で kansai になった。
+    operator 由来と座標の両方が kansai でそろうことを見る。
     """
     pytest.importorskip("pandapower")
     pf = _pf()
@@ -404,5 +413,5 @@ def test_operator_override_moves_kansai_nuclear_out_of_hokuriku():
     assert got, "嶺南原発群が west に載っていない"
     for nm, (bus_zone, src) in got.items():
         assert src == "kansai", f"{nm} の operator 由来エリアが kansai でない: {src}"
-        assert bus_zone == "hokuriku", \
-            f"{nm} の座標 zone が hokuriku でなくなった（レポートの前提が変わった）: {bus_zone}"
+        assert bus_zone == "kansai", \
+            f"{nm} の座標 zone が kansai でない（供給区域の例外 #72 が効いていない）: {bus_zone}"

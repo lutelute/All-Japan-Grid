@@ -36,32 +36,40 @@ Usage::
 from __future__ import annotations
 
 import argparse
+import heapq
 import json
 import math
 import os
 import sys
+import unicodedata
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
+from src.capacity_sources import default_capacity_mw
 from src.model.generator import Generator
 from src.model.grid_network import GridNetwork
 from src.model.substation import Substation
+from src.powerflow.freq_membership import SYNC_ISLAND as _SYNC_ISLAND
+from src.powerflow.freq_membership import SubstationMembership as _SubstationMembership
+from src.powerflow.freq_membership import enabled as _membership_enabled
+from src.powerflow.freq_membership import line_membership as _line_membership
+from src.powerflow.freq_membership import operator_freq as _operator_freq
+from src.powerflow.junction_cuts import no_transformer as _no_transformer
+from src.powerflow.plant_terminals import line_marks as _plant_line_marks
+from src.powerflow.plant_terminals import site_list as _plant_site_list
+from src.powerflow.region_attribution import area_of_coord as _area_of_coord
+from src.powerflow.service_state import enabled as _service_state_enabled
+from src.powerflow.service_state import out_of_service as _out_of_service
+from src.powerflow.site_kind import no_load_kind as _no_load_kind
+from src.powerflow.way_sections import split_sections as _split_sections
 from src.model.transmission_line import TransmissionLine
 from src.regions import REGION_FREQUENCY_HZ as REGION_FREQ
 
 # Repo data/ resolved relative to src/powerflow/ (this module was promoted
 # here from examples/ — Phase C pipeline promotion).
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "data")
-
-# 介入#25 の写し（潮流本体 `run_full_powerflow_from_db._DEFAULT_CAP` と揃えること）。
-# solar は 2026-08-10 に 10.0 → 0.10（OSM 実容量中央値）へ是正。
-_DEFAULT_CAPACITY_MW = {
-    "nuclear": 1000.0, "coal": 600.0, "gas": 400.0, "oil": 300.0,
-    "hydro": 50.0, "solar": 0.10, "wind": 10.0, "biomass": 20.0,
-}
-_DEFAULT_CAPACITY_FALLBACK = 30.0
 
 
 # ── geometry helpers ────────────────────────────────────────────────────────
@@ -123,6 +131,14 @@ def _get_centroid(feature):
     return sum(c[1] for c in cs) / len(cs), sum(c[0] for c in cs) / len(cs)
 
 
+def _outline(feature):
+    """敷地の外周の頂点 [(lat, lon)]。点の変電所は空。"""
+    geom = feature.get("geometry") or {}
+    ring = (geom["coordinates"][0] if geom.get("type") == "Polygon"
+            else geom["coordinates"][0][0] if geom.get("type") == "MultiPolygon" else [])
+    return [(c[1], c[0]) for c in ring]
+
+
 def _get_line_coords(feature):
     geom = feature.get("geometry")
     if not geom:
@@ -135,6 +151,37 @@ def _get_line_coords(feature):
     return []
 
 
+def _is_other_route(p1, p2, len1, len2, min_len_km=0.5, apart_km=0.15):
+    """2 本の折れ線が、同じ 2 点を結ぶ別の道筋か。短い構内の線や、並んで走る線は同じとみなす。"""
+    if max(len1, len2) < min_len_km or len(p1) < 2 or len(p2) < 2:
+        return False
+    if abs(len1 - len2) > max(min_len_km, 0.5 * min(len1, len2)):
+        return True                          # 片方が大回り(両端が同じ所に寄った輪など)
+
+    def far(p, q):
+        k = math.cos(math.radians(p[0][0]))
+        qx = [(b * 111.32 * k, a * 110.95) for a, b in q]
+        step = max(1, len(p) // 12)
+        pts = p[1:-1:step]
+        if len(p) < 6:                       # 点が少ない線は辺の途中も見る
+            pts = [(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
+                   for a, b in zip(p, p[1:]) for f in (0.25, 0.5, 0.75)] + list(p[1:-1])
+        for a, b in pts:
+            x, y = b * 111.32 * k, a * 110.95
+            best = float("inf")
+            for (x0, y0), (x1, y1) in zip(qx, qx[1:]):
+                dx, dy = x1 - x0, y1 - y0
+                n2 = dx * dx + dy * dy
+                t = 0.0 if n2 == 0 else max(0.0, min(1.0, ((x - x0) * dx + (y - y0) * dy) / n2))
+                best = min(best, math.hypot(x - x0 - t * dx, y - y0 - t * dy))
+                if best <= apart_km:
+                    break
+            if best > apart_km:
+                return True
+        return False
+    return far(p1, p2) or far(p2, p1)
+
+
 def _parse_voltage_kv(voltage_raw):
     # Canonical max-voltage parser in src.utils.voltage; 0.0 if none.
     from src.utils.voltage import parse_voltage_kv
@@ -143,31 +190,28 @@ def _parse_voltage_kv(voltage_raw):
 
 # 電圧の級は src/utils/voltage.KV_CLASSES の 1 か所で決める(介入#64 で 22・33 kV を足した)
 from src.utils.voltage import KV_CLASSES as _KV_CLASSES  # noqa: E402
+from src.utils.voltage import voltage_values_kv as _voltage_values_kv  # noqa: E402
 VALID_VOLTAGES = list(_KV_CLASSES)
-
-# TSO operator name fragments -> home grid frequency. The regional OSM
-# slices overlap, so e.g. the chubu (60 Hz) slice contains 1,000+ TEPCO
-# (50 Hz) features down the Izu peninsula. Equipment of an opposite-
-# frequency TSO cannot be part of this synchronous network, so such
-# features are excluded at build time. Same-frequency foreign TSOs are
-# KEPT (boundary corridors near ties are often neighbour-operated);
-# non-TSO operators (railways, J-POWER, IPPs) are kept everywhere.
-_TSO_FREQ = {
-    "北海道電力": 50, "東北電力": 50, "東京電力": 50,
-    "中部電力": 60, "北陸電力": 60, "関西電力": 60,
-    "中国電力": 60, "四国電力": 60, "九州電力": 60, "沖縄電力": 60,
-}
-
-
-def _operator_freq(operator) -> int | None:
-    """Home frequency of the operating TSO, or None if not a known TSO."""
-    if not operator:
-        return None
-    for frag, hz in _TSO_FREQ.items():
-        if frag in str(operator):
-            return hz
-    return None
-
+#: 根拠つきで足した線の出典。端の座標が接続そのもの(公表資料・地理院の送電線)なので、近くの変電所へは寄せない(介入#69・#76)
+_EXACT_SOURCES = ("utility_disclosure", "gsi_trace", "osm_geometry", "assumed")
+#: 推測の引込の届く距離と級(介入#77)。全国 1,540 本を公表の線・地理院の送電線と突き合わせて決めた:
+#: 線の端 → 変電所は 0.75 km まで 95% に裏付けがあり、それより遠いと 79%。線の無い変電所 → 通る線は
+#: 0.3 km まで 48%、それより遠いと 12%。機械で付けた線名で変電所に結ぶものは 45%。
+#: 裏付けのあった遠い引込は、根拠つきのつなぎとして補足(*_lines_supplement.geojson)に入れてある。
+LEADIN_TIP_KM = 0.75
+LEADIN_TAP_KM = 0.3
+LEADIN_TAP_MAX_KV = 110.0     # 級の分からない変電所を、これより上の級の線には着けない
+#: 公表の一覧に無い変電所の級を、そこで終わる線から決めるときの距離(介入#78)
+SITE_END_TAGGED_KM = 0.05     # 電圧タグのある変電所: 敷地の中で終わる線の級だけを、タグに足す
+SITE_END_KM = 0.15            # 電圧タグの無い変電所: 敷地のそばで終わる線の級(無ければ 0.6 km まで)
+#: 地中線で、これより長い線分は、道筋を略した直線とみる(都心の 275 kV は両端の変電所を結ぶ直線で描かれている)。
+#: 実際にはそこを通っていないので、そばにあるものを着けない(介入#77)
+SCHEMATIC_CABLE_KM = 0.5
+# 線の端を推測で寄せるとき、相手までの道が線にもうあるなら寄せない(自分の線へ戻る輪ができるだけ)。
+# 1 km 以内を、分かれ目を通らずに着くか、まっすぐの距離の 3 倍より短い道のりで着く相手を「もうある」とみる(介入#77)
+OWN_LINE_KM, OWN_LINE_RATIO = 1.0, 3.0
+_DISTRIBUTION_KV = 20.0   # これより低い電圧(6.6・11 kV など)は配電
+_SHINKANSEN_KV = 25.0     # 新幹線の電車線の電圧(単相)。三相の送電線には無い(介入#71)
 
 def _freq_excluded(props, region_hz) -> bool:
     """True if the feature does not belong to this region's AC network.
@@ -230,22 +274,63 @@ def _parse_voltage_classes(voltage_raw):
     (62kV島の主因, ledger 103)。``expand_mixed_voltage`` がこの集合で
     各クラスを個別に系統へ展開するために使う。22・33 kV は介入#64(2026-11-15)から
     級なので、``66;22`` は {66, 22} になり 2 つの回線に展開される(前は 22 kV が
-    66 kV に丸められて単一クラス {66} になり、展開されなかった)。
+    66 kV に丸められて単一クラス {66} になり、展開されなかった)。併架の 6.6・11 kV は配電線なので、
+    級に入れない(22 kV に寄せると、無い 22 kV の回線が 1 本できる)。
     """
-    out = set()
-    for part in str(voltage_raw or "").replace(",", ";").split(";"):
-        part = part.strip()
-        if not part:
-            continue
-        try:
-            v = float(part)
-        except (ValueError, TypeError):
-            continue
-        kv = v / 1000.0 if v > 1000 else v
-        c = _clean_voltage(kv)
-        if c > 0:
-            out.add(c)
-    return out
+    return {_clean_voltage(kv) for kv in _voltage_values_kv(voltage_raw) if kv >= _DISTRIBUTION_KV}
+
+
+def _site_voltage(props):
+    """変電所の電圧タグ。鉄道の変電所は、電車線の電圧(交流 20・25 kV)を除く。
+
+    20・25 kV は架線へ送り出す側で、受ける送電線の級ではない(除かないと 22 kV の級に丸められ、
+    66〜275 kV の線から受けている新幹線の変電所が 22 kV の施設になる)。
+    """
+    raw = props.get("voltage")
+    if props.get("substation") != "traction" or not raw:
+        return raw
+    keep = [f"{kv * 1000:g}" for kv in _voltage_values_kv(raw) if kv not in (20.0, 25.0)]
+    return ";".join(keep) or None
+
+
+def _segment_distance_km(lat, lon, p1, p2):
+    """点から線分 p1-p2((緯度, 経度))までの km と、いちばん近い所の割合(0=p1、1=p2)。
+
+    経度の縮みは点の緯度のものを使う。2026-12-23 までは端の緯度ごとに縮みを変えた座標(経度 × cos 緯度)で
+    測っていた。東経 140 度では南北 0.1 km の差が東西 0.14 km の差に化けるので、線の向きによって実際の
+    0.5〜2 倍の距離になり、遠い線につないだり近い線を逃したりしていた。
+    """
+    k = 111.32 * math.cos(math.radians(lat))
+    ax, ay = (p1[1] - lon) * k, (p1[0] - lat) * 110.95
+    dx, dy = (p2[1] - p1[1]) * k, (p2[0] - p1[0]) * 110.95
+    l2 = dx * dx + dy * dy
+    t = 0.0 if l2 == 0 else max(0.0, min(1.0, -(ax * dx + ay * dy) / l2))
+    return math.hypot(ax + t * dx, ay + t * dy), t
+
+
+class _SegmentGrid:
+    """線分 ((緯度, 経度), (緯度, 経度)) を升目に入れ、点から ``cell_km`` 以内にあり得る線分の番号を返す。"""
+
+    def __init__(self, segments, cell_km):
+        # 升目の東西の幅は、国内でいちばん北(北緯 46 度)で cell_km になる角度。南ではそれより広い
+        self.dlat, self.dlon = cell_km / 110.95, cell_km / (111.32 * math.cos(math.radians(46.0)))
+        self.cells = defaultdict(list)
+        for i, (p, q) in enumerate(segments):
+            # register the segment in EVERY cell its bbox touches — long
+            # spans between OSM vertices otherwise vanish from the search
+            for gy in range(int(min(p[0], q[0]) // self.dlat), int(max(p[0], q[0]) // self.dlat) + 1):
+                for gx in range(int(min(p[1], q[1]) // self.dlon), int(max(p[1], q[1]) // self.dlon) + 1):
+                    self.cells[(gy, gx)].append(i)
+
+    def near(self, lat, lon):
+        cy, cx = int(lat // self.dlat), int(lon // self.dlon)
+        seen = set()
+        for gy in (cy - 1, cy, cy + 1):
+            for gx in (cx - 1, cx, cx + 1):
+                for i in self.cells.get((gy, gx), ()):
+                    if i not in seen:
+                        seen.add(i)
+                        yield i
 
 
 # ── spatial index for substation snapping ───────────────────────────────────
@@ -260,7 +345,8 @@ class _SubIndex:
         for slat, slon, sid in subs:
             self.buckets[(round(slat / self.CELL), round(slon / self.CELL))].append((slat, slon, sid))
 
-    def nearest(self, lat, lon, max_km):
+    def nearest(self, lat, lon, max_km, skip=None):
+        """max_km 以内でいちばん近い変電所。skip(sid) が真のものは飛ばす。"""
         ci, cj = round(lat / self.CELL), round(lon / self.CELL)
         # ring size follows the requested radius (one 0.02-deg cell is
         # ~2.2 km of latitude) so radii beyond the historical 3x3
@@ -271,7 +357,7 @@ class _SubIndex:
             for dj in range(-r, r + 1):
                 for slat, slon, sid in self.buckets.get((ci + di, cj + dj), ()):  # noqa: E501
                     d = _haversine_km(lat, lon, slat, slon)
-                    if d < bd:
+                    if d < bd and not (skip and d <= max_km and skip(sid)):
                         bd, best = d, sid
         return (best, bd) if best is not None and bd <= max_km else (None, bd)
 
@@ -306,18 +392,8 @@ def _voltage_class_list(voltage_raw):
     電圧と線路名を同じ順で並べる慣習があり、その対応を使って
     「どの線路が何 kV か」を読むために順序つきの列が要る。
     """
-    out = []
-    for part in str(voltage_raw or "").replace(",", ";").split(";"):
-        part = part.strip()
-        if not part:
-            continue
-        try:
-            v = float(part)
-        except (ValueError, TypeError):
-            continue
-        kv = v / 1000.0 if v > 1000 else v
-        out.append(_clean_voltage(kv))
-    return out
+    return [_clean_voltage(kv) if kv >= _DISTRIBUTION_KV else 0.0
+            for kv in _voltage_values_kv(voltage_raw)]
 
 
 def _line_name_list(name_raw):
@@ -329,6 +405,33 @@ def _line_name_list(name_raw):
     if sep is None:
         return [raw.strip()]
     return [p.strip() for p in raw.split(sep) if p.strip()]
+
+
+class _MadeName(str):
+    """OSM の実名ではない線名(``_name_source`` のあるもの)。枝の名前には使うが、接続の証拠にはしない。
+
+    同じ名前を実名として持つ線と区別できるように、名前の集合ではなく型で持つ。
+    """
+
+
+class _PublicName(_MadeName):
+    """公表の線の表と線形を照合して付けた線名(``_name_source=utility_disclosure``)。実在の線の名前。"""
+
+
+def _marked_name(props):
+    """地物の線名。実名でなければ ``_MadeName``。無ければ None。"""
+    name = props.get("name") or None
+    if name is None or "_name_source" not in props:
+        return name
+    public = props["_name_source"] == "utility_disclosure"
+    return (_PublicName if public else _MadeName)(name)
+
+
+def _better_name(cur, new):
+    """2 本の線が 1 本の枝になるときに残す線名。実在の線名が機械の名前に勝ち、同じなら先のもの。"""
+    def rank(n):
+        return 0 if not n else 1 if isinstance(n, _MadeName) and not isinstance(n, _PublicName) else 2
+    return new if rank(new) > rank(cur) else cur
 
 
 def _is_synthetic_line_name(name):
@@ -412,6 +515,67 @@ def _parse_circuits(props):
     return 1, None
 
 
+def _circuits_by_class(props):
+    """級 → その級の回線数。電圧と回線数が同じ数だけ並ぶときだけ読み、それ以外は {}。
+
+    ``voltage=154000;66000`` ``circuits=2;4`` は、154 kV が 2 回線・66 kV が 4 回線(OSM の書き方)。公表の表で
+    級ごとの回線数が分かった併架の線も、同じ形で書いてある(介入#85)。同じ級が 2 つ並ぶときは足す。
+    ``154000;66000;66000`` のように同じ級を繰り返す並びは、線(か回線)を 1 つずつ数え上げた書き方なので、
+    合計だけのタグ(``circuits=6``)でも並びの数で割り切れれば等分する(154 kV 2・66 kV 4)。
+    ``154000;66000`` と ``circuits=6`` の組は、どの級が何回線かを言っていないので読まない(分け方は _split_total)。
+    """
+    classes = _voltage_class_list(props.get("voltage"))
+    if len(classes) < 2:
+        return {}
+    for key, per_circuit in (("circuits", 1), ("cables", 3)):
+        parts = [p.strip() for p in str(props.get(key) or "").split(";") if p.strip()]
+        if not parts or not all(p.isdigit() for p in parts):
+            continue
+        counts = [int(p) // per_circuit for p in parts]
+        if len(counts) == 1 and len(set(classes)) < len(classes) and counts[0] % len(classes) == 0:
+            counts = [counts[0] // len(classes)] * len(classes)
+        if len(counts) != len(classes):
+            continue
+        if min(counts) < 1:
+            continue
+        out = {}
+        for kv, n in zip(classes, counts):
+            out[kv] = out.get(kv, 0) + n
+        return {kv: min(n, 8) for kv, n in out.items() if kv > 0}
+    return {}
+
+
+def _split_total(classes, total):
+    """回線数が合計でしか書いていない併架の線を、上の級から 2 回線ずつ、残りは下の級へ分ける(介入#85)。
+
+    級ごとの回線数が分かっている併架の線 556 本(1,619 km)で確かめると、長さの 96% がこの分け方と同じになる。
+    以前の「線路名ごとの単一電圧の区間の回線数」(_circuit_evidence)は 86% で、両者が食い違う所はほとんど
+    こちらが正しい。合計が級の数より小さいときは分けられないので {}。
+    """
+    order = sorted({c for c in classes if c > 0}, reverse=True)
+    if len(order) < 2 or total < len(order):
+        return {}
+    out = {}
+    for below, kv in zip(range(len(order) - 1, -1, -1), order):
+        out[kv] = min(2, total - below) if below else total
+        total -= out[kv]
+    return out
+
+
+def _run_circuits(runs):
+    """つなぎ合わせた線の回線数。いちばん長い区間の値にする(介入#85)。
+
+    ``runs`` は {(回線数の根拠があるか, 回線数): km}。最大値を採ると、変電所の手前の短い併架の区間や、1 本だけの
+    書き間違いの値が線ぜんぶの回線数になる(新栃木線 75 km が 4 回線、富津火力線 31 km が 8 回線になっていた)。
+    根拠のある区間が 1 つでもあれば、その中だけで決める。どこにも根拠が無ければ最大値(1 本に描いた 2 回線の線が、
+    端で 2 本に分かれて見えることがあるため)。
+    """
+    known = {n: km for (has_evidence, n), km in runs.items() if has_evidence}
+    if known:
+        return max(known, key=lambda n: (known[n], n))
+    return max(n for _, n in runs)
+
+
 def _resolve_db(db):
     """Accept a GridDatabase instance or a path string; None passes through."""
     if db is None or not isinstance(db, str):
@@ -462,6 +626,133 @@ def _load_cut_file(data_dir, region):
         return []
 
 
+_SITE_SUFFIX = ("変電所", "変換所", "開閉所", "発電所", "き電区分所")
+
+
+def _site_base_name(name) -> str:
+    """変電所の名前から、種別の語・空白・字体の違いを取ったもの。"""
+    s = unicodedata.normalize("NFKC", str(name or "")).replace("ヶ", "ケ")
+    for suffix in _SITE_SUFFIX:
+        s = s.replace(suffix, "")
+    return "".join(s.split())
+
+
+def _point_twins(features, near_km=0.15) -> set[int]:
+    """OSM が同じ変電所を敷地(多角形)と点の両方で描いているときの、点のほうの番号(介入#75)。
+
+    名前が同じで ``near_km`` 以内にある組だけ。線は敷地のほうに着くので、点を残すと
+    線の無い変電所が 1 つ余分にできる(例: 275 kV の東内幸町変電所)。
+    """
+    sites: dict[str, list] = {}
+    points = []
+    for i, feat in enumerate(features):
+        props = feat.get("properties") or {}
+        base = _site_base_name(props.get("name"))
+        if not base or props.get("_osm_removed"):
+            continue
+        lat, lon = _get_centroid(feat)
+        if lat is None:
+            continue
+        if (feat.get("geometry") or {}).get("type") in ("Polygon", "MultiPolygon"):
+            sites.setdefault(base, []).append((lat, lon))
+        else:
+            points.append((i, base, lat, lon))
+    return {i for i, base, lat, lon in points
+            if any(_haversine_km(lat, lon, *p) <= near_km for p in sites.get(base, ()))}
+
+
+def _site_parts(features) -> dict:
+    """1 つの変電所が 2 つの敷地に分けて描かれているとき、2 つ目の番号 → 残すほうの番号(介入#75)。
+
+    2 つ目の属性 ``part_of`` に、残すほうの番号("w222336827" など)が書いてある。別の変電所のままにすると、
+    2 つの敷地をまたぐ短い線 1 本に、変電所の全部の電力が流れる(池上変電所: 275 kV は北の敷地、66 kV の線は
+    10 m 南の敷地に着くので、間の 0.1 km の千鳥線が定格の 10 倍になっていた)。
+    """
+    want = {i: str(p["part_of"]) for i, f in enumerate(features)
+            if (p := f.get("properties") or {}).get("part_of")}
+    if not want:
+        return {}
+    by_uid = {}
+    for i, f in enumerate(features):
+        lat, lon = _get_centroid(f)
+        if lat is not None and i not in want:
+            by_uid.setdefault(_feature_uid(f.get("properties") or {}, lat, lon), i)
+    return {i: by_uid[uid] for i, uid in want.items() if uid in by_uid}
+
+
+def _bare_site_twins(sites, used, near_km=0.012) -> dict:
+    """線が 1 本も着かない変電所のうち、線の着いた変電所の敷地をもう一度描いたもの → 残す変電所(介入#75)。
+
+    ``sites`` は {sid: feature}、``used`` は線の着いた sid の集合。敷地が重なるか ``near_km`` 以内で隣り合い
+    (建物と敷地、柵の内と外など)、会社名が食い違わず、鉄道の変電所と電力会社の変電所の組でもないときだけ
+    寄せる。名前が違っても、片方に OSM の実名が無ければ同じものとみる。残すと、線の無い変電所が 1 つ
+    余分にできて断片に数えられる(例: 154 kV の天王洲変電所の建物、上ノ国変電所の敷地の中の建物)。
+    """
+    bare = [s for s in sites if s not in used]
+    if not bare:
+        return {}
+    try:
+        from shapely.affinity import scale
+        from shapely.geometry import shape
+        from shapely.strtree import STRtree
+    except ImportError:
+        return {}
+
+    def own_name(p):
+        return "" if p.get("_name_source") == "geocoded" else _site_base_name(p.get("name"))
+
+    def km(geom, lat):
+        """度の図形を、その緯度での km に直す。"""
+        return scale(geom, math.cos(math.radians(lat)) * 111.32, 110.95, origin=(0, 0))
+
+    keepers = [s for s in sites if s in used]
+    shapes = [shape(sites[s]["geometry"]) for s in keepers]
+    tree = STRtree(shapes)
+    out = {}
+    for s in bare:
+        p, g = sites[s]["properties"], shape(sites[s]["geometry"])
+        lat = _get_centroid(sites[s])[0]
+        best = None
+        for j in tree.query(g.buffer(near_km / 80.0)):
+            q = sites[keepers[int(j)]]["properties"]
+            if (p.get("substation") == "traction") != (q.get("substation") == "traction"):
+                continue
+            if p.get("operator") and q.get("operator") and p["operator"] != q["operator"]:
+                continue
+            a, b = own_name(p), own_name(q)
+            if a and b and a != b:
+                continue
+            d = km(g, lat).distance(km(shapes[int(j)], lat))
+            if d <= near_km and (best is None or (d, keepers[int(j)]) < best):
+                best = (d, keepers[int(j)])
+        if best:
+            out[s] = best[1]
+    return out
+
+
+def _agreed_classes(touch) -> tuple[set, str]:
+    """級の分からない線が触れている相手の級から、その線でありうる級を決める(介入#86)。
+
+    touch: [(相手の級の集合, 端で触れているか)]。相手は、同じ頂点を通る級の分かる線か、着いている変電所。
+    線は両端とも同じ級の設備につながるので、全部の相手に共通する級を採る。共通する級が無ければ、途中どうしで
+    触れている所(OSM では、交差や並走でも頂点を共有する)を除き、端で触れている相手だけで見る。
+    戻り値は (級の集合, 決め方)。集合が空なら、どの級とみても相手のどれかと食い違う。
+    """
+    both = set.intersection(*(set(c) for c, _ in touch)) if touch else set()
+    if both:
+        return both, "all"
+    ends = [set(c) for c, end in touch if end]
+    both = set.intersection(*ends) if ends else set()
+    return (both, "ends") if both else (set(), "none")
+
+
+def _feature_uid(props: dict, lat: float, lon: float) -> str:
+    """元の地物の番号。地域の抜き出しが違っても同じ(src.db.geojson_sync.feature_key_for と同じ形)。"""
+    if props.get("osm_id"):
+        return f"{(props.get('osm_type') or 'way')[0]}{props['osm_id']}"
+    return props.get("agj_id") or f"p:{lat:.5f},{lon:.5f}"
+
+
 def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                           polygon_bind=True, poly_edge_km=0.15,
                           fallback_snap_km=0.4, fallback_endpoint_km=0.6,
@@ -473,7 +764,9 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                           expand_mixed_voltage=True, drop_busbar_bay=False,
                           mixed_voltage_circuits_by_name=True,
                           group_substations=False, group_km=1.0,
-                          join_untagged_tips=False, cuts=None):
+                          join_untagged_tips=False, cuts=None,
+                          shared_end_strict=None, keep_alt_routes=None,
+                          leadin_rules=None):
     """Build a GridNetwork via vertex-graph + tolerance snapping.
 
     Args:
@@ -559,6 +852,20 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
     """
     data_dir = data_dir or DATA_DIR
     db = _resolve_db(db)
+    if shared_end_strict is None:
+        shared_end_strict = os.environ.get("AGJ_SHARED_END_RULE") != "legacy"
+    if keep_alt_routes is None:
+        keep_alt_routes = os.environ.get("AGJ_ALT_ROUTES") != "merge"
+    if leadin_rules is None:
+        leadin_rules = os.environ.get("AGJ_LEADIN") or "evidence"
+    strict_leadin = leadin_rules != "legacy"      # 推測の引込を、裏付けの多い範囲に絞る(介入#77)
+    listed_voltage_only = os.environ.get("AGJ_LISTED_VOLTAGE") != "off"
+    site_class_rule = os.environ.get("AGJ_SITE_CLASS") != "off"
+    pass_by_rule = os.environ.get("AGJ_PASS_BY") != "off"
+    unknown_rule = os.environ.get("AGJ_UNKNOWN_BRIDGE") != "legacy"     # 級の分からない線(介入#86)
+    drop_idle_buses = os.environ.get("AGJ_NO_TRANSFORMER") != "off"     # 線の無い母線を作らない(介入#87)
+    circuit_rule = os.environ.get("AGJ_CIRCUIT_RULE") != "legacy"       # 併架の分け方と、つないだ線の回線数(介入#85)
+    disclosed_circuits = os.environ.get("AGJ_DISCLOSED_CIRCUITS") != "off"   # 公表の表から入れた回線数(介入#85)
     # 切断キー(端点ペア round5)を早期に計算。**セグメント単位**(線の隣接点間)で適用するので、
     # 「点と点の間の1区間だけ」を消す(長距離の始点-終点をまるごと消さない)=オーナー要件。
     # 同じキーは post-build でも照合し、端点が変電所/junctionの場合は枝ごと除去(両対応)。
@@ -574,6 +881,15 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
             n_seg_cut[0] += 1
             return True
         return False
+
+    idle: list = []     # 介入#80: 電気が流れていないので外した設備 (layer, 元の番号, 名前, 理由)
+
+    def _idle(layer, feat):
+        props = feat.get("properties") or {}
+        why = _out_of_service(props)
+        if why:
+            idle.append((layer, props.get("osm_id"), props.get("name"), why))
+        return why
 
     def _layer(layer):
         if db is not None:
@@ -605,6 +921,15 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                           "features": list(fc.get("features", [])) + feats}
             except Exception:   # noqa: BLE001 — supplement is best-effort
                 pass
+        if layer == "lines" and fc is not None:
+            feats = fc["features"]
+            if _service_state_enabled():
+                # 休止・廃止・建設中の線は網に入れない(介入#80)
+                feats = [f for f in feats if not _idle("lines", f)]
+            # 途中で別の線に変わる way は、区間ごとの電圧で分ける(介入#74)
+            feats = _split_sections(feats)
+            if feats is not fc["features"]:
+                fc = {"type": "FeatureCollection", "features": feats}
         return fc
 
     freq = REGION_FREQ.get(region, 50)
@@ -614,8 +939,18 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
     if not subs_data:
         return None
 
+    # どの線・変電所がこの同期系のものか(介入#66・#67)。変電所は着いている線も見るので先に線を決める
+    lines_data = _layer("lines")
+    membership = _membership_enabled(region)
+    line_keep, sub_member = None, None
+    if membership:
+        line_feats = lines_data["features"] if lines_data else []
+        line_keep = _line_membership(line_feats, _get_line_coords, freq, region)
+        sub_member = _SubstationMembership(line_feats, _get_line_coords, line_keep, freq, region)
+
     sub_coords = []   # (lat, lon, sub_id)
     sub_info = {}     # sub_id -> dict(name, lat, lon, own_cls)
+    sub_feat = {}     # sub_id -> 元の地物(敷地の双子を見つけるため。介入#75)
     sub_polys = []    # (geometry dict, sub_id) for polygon-first binding
     sub_poly_rank = []  # 介入#53: 敷地が重なるときの優先(sub_polys と同じ並び)
 
@@ -635,15 +970,27 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                 s = s.replace(suf, "")
             return "".join(s.split())
 
-    for i, feat in enumerate(subs_data["features"]):
+    twins, part_sid = set(), {}
+    if os.environ.get("AJG_SUBSTATION_COPIES") != "0":
+        twins = _point_twins(subs_data["features"])
+        part_sid = {i: f"{region}_sub_{j}" for i, j in _site_parts(subs_data["features"]).items()}
+    # 2 つ目の敷地(part_of)は、残すほうを読んだあとに読む
+    for i, feat in sorted(enumerate(subs_data["features"]), key=lambda t: t[0] in part_sid):
         lat, lon = _get_centroid(feat)
-        if lat is None:
+        if lat is None or i in twins:
             continue
         props = feat["properties"]
-        if _freq_excluded(props, freq):
+        if props.get("_osm_removed"):
+            continue   # OSM で消えた変電所(番号の並びを守るために席だけ残してある)
+        if _service_state_enabled() and _idle("substations", feat):
+            continue   # 廃止・建設中の変電所(介入#80)
+        if (not sub_member.keep(props, (lat, lon), _outline(feat)) if membership
+                else _freq_excluded(props, freq)):
             continue   # not part of this synchronous network
         sid = f"{region}_sub_{i}"
-        if group_substations:
+        if part_sid.get(i) in sub_info:
+            sid = part_sid[i]
+        elif group_substations:
             gn = _gname(props.get("name"))
             if gn:
                 prev = _gcanon.get(gn)
@@ -652,7 +999,8 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                     sid = prev[0]            # 既存の同名近接ヤードへ統合
                 else:
                     _gcanon[gn] = (sid, lat, lon)
-        vkv = _parse_voltage_kv(props.get("voltage"))
+        site_kv = _site_voltage(props)
+        vkv = _parse_voltage_kv(site_kv)
         # A spurious sub-transmission tag (e.g. 2 kV) on a substation that
         # actually sits on a 66+ kV line creates a huge per-unit mismatch.
         # Treat known-low voltages as unknown (0) so fix_zero_voltages infers
@@ -660,6 +1008,7 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
         if 0 < vkv < min_voltage_kv:
             vkv = 0.0
         if sid not in sub_info:   # 統合時は最初のヤードの coord/own_cls を温存
+            sub_feat[sid] = feat
             # 出典透過(Phase 1-B): GeoJSON の _src:/_srcurl: マーカーを
             # {field: {src, url}} に畳んで持ち回る。built_view がノードに
             # 載せ、docs/data/built(all.json) まで出典が届く。
@@ -673,18 +1022,79 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                     prov.setdefault(pk[8:], {})["url"] = pv
             sub_info[sid] = {"name": props.get("name") or sid, "lat": lat,
                              "lon": lon, "own_cls": _clean_voltage(vkv),
-                             "prov": prov or None}
+                             "prov": prov or None, "uid": _feature_uid(props, lat, lon),
+                             "plants": set(_plant_site_list(props)),      # 発電所の構内の変電所(介入#83)
+                             "no_xfmr": _no_transformer(props),           # 変圧器の無い敷地(介入#87)
+                             "kind": _no_load_kind(props) or "",          # 需要の無い敷地(介入#82)
+                             "small": props.get("substation") == "minor_distribution",
+                             "tag_cls": _parse_voltage_classes(site_kv)}
+            if listed_voltage_only:
+                # 公表資料に載っている変電所は、着く線の級が分かっている(介入#73)。
+                # 補足で足した変電所は voltage が公表の一覧そのもの。listed_voltage は、一覧の電圧と
+                # 公表の接続の表に出てくる級の和
+                if props.get("listed_voltage") or props.get("supplement_source") == "utility_disclosure":
+                    sub_info[sid]["listed"] = (_parse_voltage_classes(props.get("listed_voltage"))
+                                               | _parse_voltage_classes(props.get("voltage")))
             sub_coords.append((lat, lon, sid))
+        else:
+            sub_info[sid]["no_xfmr"] &= _no_transformer(props)
+            sub_info[sid]["plants"] |= set(_plant_site_list(props))
+            if not _no_load_kind(props):
+                sub_info[sid]["kind"] = ""
         if polygon_bind and feat.get("geometry", {}).get("type") in (
                 "Polygon", "MultiPolygon"):
             sub_polys.append((feat["geometry"], sid))   # 各ポリゴン→同一sidで束縛
             sub_poly_rank.append(_nested_site_rank(props))
 
     index = _SubIndex(sub_coords)
+    uid_sid = {si["uid"]: sid for sid, si in sub_info.items()}
+    way_passes: dict = {}   # 線の番号 → 通り過ぎるだけの変電所(介入#81)
+
+    def _pass_by(props):
+        """その線が通り過ぎるだけの変電所。公表の表で、その線の行き先に入っていない変電所の番号が
+        ``passes_by``(「;」区切り)に書いてある。敷地の中や脇を通っていても、線は着けない(介入#81)。
+        2 つの級の線が載っている地物で、片方だけが通り過ぎるときは「番号@154」のように級を付ける。"""
+        raw = props.get("passes_by") if pass_by_rule else None
+        out = set()
+        for item in str(raw).split(";") if raw else ():
+            uid, _, cls = item.partition("@")
+            if uid in uid_sid:
+                out.add((uid_sid[uid], float(cls) if cls else None))
+        return frozenset(out)
+
+    def _is_passed(passes, sid, kv):
+        """passes(_pass_by の戻り値)の線が、級 kv でその変電所を通り過ぎるだけか。"""
+        return bool(passes) and ((sid, None) in passes or (sid, float(kv)) in passes)
+
+    def _tip_passes(nid):
+        """行き止まりの点に来ている線が、通り過ぎるだけの変電所。"""
+        if not way_passes:
+            return frozenset()
+        return frozenset().union(*(way_passes.get(w, frozenset())
+                                   for e in adj[nid].values() for w in e.get("ways", ())))
+
+    def _tip_circuits(nid):
+        """行き止まりの点に来ている線の回線数。端から先の推測のつなぎは同じ線の続きなので、回線数も同じにする(介入#85)。"""
+        if not circuit_rule:
+            return 1
+        return max((int(e.get("parallel", 1)) for e in adj[nid].values()), default=1)
+
+    site_cls: dict = {}     # 公表の一覧に無い変電所 → そこに着く級(介入#78。線を読んでから決める)
+    passed_only: set = set()    # そのうち、級の手がかりが「そばを通る線」しか無いもの(介入#77)
+
+    def _known_classes(sid):
+        """その変電所に着く線の級。公表の電圧(介入#73)、無ければ終わる線と OSM のタグから決めた級(介入#78)。"""
+        return sub_info[sid].get("listed") or site_cls.get(sid)
+
+    def _other_class(sid, kv):
+        """級 kv の線が、その変電所には着かず、そばを通るだけだと分かっているか。"""
+        known = _known_classes(sid)
+        return bool(known) and kv > 0 and all(abs(kv - c) > 1 for c in known)
 
     # OSM-faithful polygon binding (see docstring). shapely is an optional
     # path: without it the legacy centroid radii apply unchanged.
     poly_tree = poly_geoms = poly_sids = None
+    poly_sid_set: set = set()
     if polygon_bind and sub_polys:
         try:
             from shapely.geometry import box as _box
@@ -694,6 +1104,7 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
             poly_geoms = [_shape(g) for g, _ in sub_polys]
             poly_rank = sub_poly_rank
             poly_sids = [sid for _, sid in sub_polys]
+            poly_sid_set = set(poly_sids)
             poly_tree = _STR(poly_geoms)
         except Exception:   # noqa: BLE001 — fail soft to the legacy radii
             poly_tree = None
@@ -701,8 +1112,10 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
     _DEG_KM = 102.0   # rough deg->km at Japanese latitudes (edge distances)
     _bind_cache = {}
 
-    def _poly_pick(lat, lon, reach):
+    def _poly_pick(lat, lon, reach, reject=None):
         """reach(km)以内の変電所の多角形を 1 つ選ぶ。(sid, 距離 km) か (None, reach)。
+
+        reject(sid) が真の変電所は選ばない(公表の電圧に無い級の線など。介入#73)。
 
         STRtree.query は候補を木の中の順で返し、その順は OS や shapely/GEOS の版で変わる
         (2026-10-24: 東京の同じ形の多角形 2 つ(基底と補足の重複)のどちらを選ぶかが macOS と
@@ -721,11 +1134,31 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                 _box(lon - eps, lat - eps, lon + eps, lat + eps))):
             g = poly_geoms[pi]
             d = 0.0 if g.covers(pt) else g.distance(pt) * _DEG_KM
-            if d < reach:
+            if d < reach and not (reject and reject(poly_sids[pi])):
                 key = (d, *poly_rank[pi], -g.area, pi)
                 if best is None or key < best:
                     best = key
         return (poly_sids[best[-1]], best[0]) if best else (None, reach)
+
+    polys_of: dict = defaultdict(list)       # sid -> 敷地の形
+    for g, sid in zip(poly_geoms or (), poly_sids or ()):
+        polys_of[sid].append(g)
+
+    def _site_km(lat, lon, sid):
+        """変電所までの距離(km)。敷地の形があれば敷地から、無ければ点から。"""
+        if sid in polys_of:
+            pt = _Pt(lon, lat)
+            return min(0.0 if g.covers(pt) else g.distance(pt) * _DEG_KM for g in polys_of[sid])
+        return _haversine_km(lat, lon, sub_info[sid]["lat"], sub_info[sid]["lon"])
+
+    def _passed_is_nearer(lat, lon, passes, kv, sid):
+        """線が通り過ぎるだけの変電所のほうが、選んだ変電所 sid より近いか。
+
+        近ければ、その点は sid へ引き込む根拠にならない。豊島変電所の脇で終わる線を豊島に着けないと決めると、
+        0.6 km 先の地下鉄の変電所に着いてしまっていた(介入#81)。
+        """
+        near = [p for p, _ in passes if _is_passed(passes, p, kv)]
+        return bool(near) and min(_site_km(lat, lon, p) for p in near) < _site_km(lat, lon, sid)
 
     # Name-evidence binding (ledger 91): OSM line names of the form
     # 「X変電所~Y変電所線」 ASSERT the connection. In sparse-mapped terrain
@@ -776,13 +1209,18 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
         def _name_claims(osm_name):   # noqa: ARG001
             return ()
 
-    def _bind_vertex(lat, lon, terminal):
+    def _bind_vertex(lat, lon, terminal, kv=0, passes=frozenset()):
         """Vertex -> substation binding: polygon first, small radius after."""
+        def other_class(sid):
+            # その変電所に無い級の線は、そばを通るだけ(66 kV の変電所の脇の 154 kV など。介入#73・#78)。
+            # 公表の表で通り過ぎると分かっている線も着けない(介入#81)
+            return _is_passed(passes, sid, kv) or _other_class(sid, kv)
+
         if poly_tree is None:
             radius = endpoint_snap_km if terminal else snap_km
-            sid, _ = index.nearest(lat, lon, max(radius, snap_km))
+            sid, _ = index.nearest(lat, lon, max(radius, snap_km), other_class)
             return sid
-        key = (round(lat, 6), round(lon, 6), bool(terminal))
+        key = (round(lat, 6), round(lon, 6), bool(terminal), kv, passes)
         if key in _bind_cache:
             return _bind_cache[key]
         # interior vertices: strict edge band (passing corridors must not
@@ -793,12 +1231,175 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
         # away can be >0.8 km from the centroid — the gap that re-broke
         # the 438 substations in the first polygon-only A/B).
         reach = fallback_endpoint_km if terminal else poly_edge_km
-        best_sid, best_d = _poly_pick(lat, lon, reach)
+        best_sid, best_d = _poly_pick(lat, lon, reach, other_class)
         if best_sid is None:
             radius = fallback_endpoint_km if terminal else fallback_snap_km
-            best_sid, _ = index.nearest(lat, lon, radius)
+            # 中心からの距離で着けるのは、敷地の形が無い(点だけの)変電所のための決まり。敷地が分かっていれば、
+            # 敷地から poly_edge_km より遠い途中の頂点は通り過ぎているだけとみる(介入#77)
+            # 点だけの変電所でも、級の手がかりがそばを通る線しか無ければ、110 kV を超える線と、
+            # 推測の引込の上限(LEADIN_TAP_KM)より遠い線には着けない
+            passing = strict_leadin and not terminal
+            best_sid, _ = index.nearest(
+                lat, lon, radius,
+                lambda sid: other_class(sid) or (passing and (
+                    sid in poly_sid_set or (sid in passed_only and (
+                        kv > LEADIN_TAP_MAX_KV or _site_km(lat, lon, sid) > LEADIN_TAP_KM)))))
+        if best_sid is not None and _passed_is_nearer(lat, lon, passes, kv, best_sid):
+            best_sid = None
         _bind_cache[key] = best_sid
         return best_sid
+
+    def _site_classes(feats, use):
+        """公表の一覧に無い変電所 → 着く級の集合。
+
+        - 電圧タグがある: タグの級と、敷地の中で終わる線の級
+        - 電圧タグが無い: 敷地のそばで終わる線の級。終わる線が無ければ、そばを通る線のうち最も低い級
+          (大きい需要家・鉄道の変電所は、幹線ではなく低いほうの線から受ける)
+        """
+        def pick(lat, lon, poly_reach, point_reach):
+            sid, d = _poly_pick(lat, lon, poly_reach)
+            return (sid, d) if sid is not None else index.nearest(lat, lon, point_reach)
+
+        ends: dict = defaultdict(dict)       # sid -> {級: 終わる端から敷地までの距離}
+        verts: dict = defaultdict(set)       # 0.01 度のます -> {(lat, lon, 級)}
+        for feat in feats:
+            coords, kv, vclasses = feat[0], feat[1], feat[8]
+            if kv <= 0:
+                continue
+            last = len(coords) - 1
+            for vi, (lat, lon) in enumerate(coords):
+                rc = (round(lat, vertex_prec), round(lon, vertex_prec))
+                for c in (vclasses if len(vclasses) > 1 else (kv,)):
+                    verts[(round(lat, 2), round(lon, 2))].add((lat, lon, c))
+                if vi not in (0, last) or len(vclasses) > 1:
+                    continue
+                if feat[-1]:
+                    # 根拠つきで足した線は、敷地の中で終わっているときだけ数える(何本集まっていてもよい)
+                    sid, d = pick(lat, lon, SITE_END_TAGGED_KM, SITE_END_TAGGED_KM)
+                elif use[rc] > 1:
+                    continue
+                else:
+                    sid, d = pick(lat, lon, fallback_endpoint_km, fallback_endpoint_km)
+                if sid is not None and not _is_passed(feat[-4], sid, kv) and not sub_info[sid].get("listed"):
+                    ends[sid][kv] = min(d, ends[sid].get(kv, 9.0))
+        out = {}
+        for sid, si in sub_info.items():
+            if si.get("listed"):
+                continue
+            tag, end = si["tag_cls"], ends.get(sid, {})
+            if tag:
+                out[sid] = set(tag) | {c for c, d in end.items() if d <= SITE_END_TAGGED_KM}
+            elif end:
+                out[sid] = {c for c, d in end.items() if d <= SITE_END_KM} or set(end)
+            else:
+                ci, cj = round(si["lat"], 2), round(si["lon"], 2)
+                near = {c for di in (-.01, 0, .01) for dj in (-.01, 0, .01)
+                        for lat, lon, c in verts.get((round(ci + di, 2), round(cj + dj, 2)), ())
+                        if pick(lat, lon, poly_edge_km, fallback_snap_km)[0] == sid}
+                if near:
+                    out[sid] = {min(near)}
+                    passed_only.add(sid)
+        return out
+
+    def _bind_exact(lat, lon, kv, passes=frozenset()):
+        """根拠つきで足した線(supplement_source が _EXACT_SOURCES)の頂点 → 変電所。
+
+        足すときに端を変電所の点か敷地の中に置いてあるので、近くの別の変電所へは寄せない。
+        その変電所に無い級の線は、敷地の中を通っていても着けない(介入#73・#78)。
+        """
+        def other_class(sid):
+            return _is_passed(passes, sid, kv) or _other_class(sid, kv)
+
+        sid, _ = index.nearest(lat, lon, 0.005, other_class)
+        if sid is None and poly_tree is not None:
+            sid, _ = _poly_pick(lat, lon, 0.005, other_class)
+        return sid
+
+    def _vertex_site(coords, vi, kv, exact, passes):
+        """線の vi 番目の頂点が着く変電所(無ければ None)。
+
+        polygon-first binding; terminals keep a wider fallback. 端が別の線の頂点に着いているとき
+        (T 分岐、way の継ぎ目)は行き止まりではないので、600 m 先の変電所へは寄せない(介入#70)。
+        """
+        lat, lon = coords[vi]
+        rc = (round(lat, vertex_prec), round(lon, vertex_prec))
+        # OSM の線の頂点に着けてある所は、その線と同じ決め方にする(別々に決めると、
+        # 同じ点なのに片方だけ変電所に着いて切れる)
+        if exact and rc not in coord_osm:
+            return _bind_exact(lat, lon, kv, passes)
+        terminal = vi in (0, len(coords) - 1) and not (shared_end_strict and coord_use[rc] > 1)
+        return _bind_vertex(lat, lon, terminal, kv, passes)
+
+    unknown_lines: list = []     # 介入#86: 級の分からない線の塊と、その級をどう決めたか(点検用)
+
+    def _settle_unknown(feats, known_at):
+        """級の分からない線(電圧のタグも、公表の線から付けた級も無い線)の級を、塊ごとに決める(介入#86)。
+
+        変電所の外の頂点でつながる線を 1 つの塊とし、触れている線と着いている変電所の級をくらべる。
+        - 共通する級が 1 つ: その級の線とみる(feats を書き換える)
+        - 2 つ以上: 級は分からないまま、そのうちいちばん高い級の線に着ける
+        - 無い: 級の違う系統をつないでしまうので、触れている線には着けない
+        戻り値: {feats の番号: (線に着ける級。0 は着けない, 変電所にも着けないか)}
+        """
+        rc_of = lambda q: (round(q[0], vertex_prec), round(q[1], vertex_prec))      # noqa: E731
+        todo = [fi for fi, f in enumerate(feats) if f[1] <= 0 and len(f[8]) < 2]
+        root = {fi: fi for fi in todo}
+
+        def find(x):
+            while root[x] != x:
+                root[x] = root[root[x]]
+                x = root[x]
+            return x
+
+        tips = {rc_of(f[0][k]) for f in feats if f[1] > 0 for k in (0, -1)}
+        first: dict = {}                       # 変電所の外の頂点 -> そこを通る最初の線
+        touch: dict = defaultdict(dict)        # 線 -> {頂点: 端で触れているか}
+        sites: dict = defaultdict(dict)        # 線 -> {変電所: 端で着いているか}
+        for fi in todo:
+            coords, passes, exact = feats[fi][0], feats[fi][-4], feats[fi][-1]
+            for vi, q in enumerate(coords):
+                end, rc = vi in (0, len(coords) - 1), rc_of(q)
+                sid = _vertex_site(coords, vi, 0, exact, passes)
+                if sid is not None:
+                    sites[fi][sid] = sites[fi].get(sid, False) or end
+                    continue
+                root[find(fi)] = find(first.setdefault(rc, fi))
+                if known_at.get(rc):
+                    touch[fi][rc] = touch[fi].get(rc, False) or end or rc in tips
+        groups = defaultdict(list)
+        for fi in todo:
+            groups[find(fi)].append(fi)
+        out = {}
+        for members in groups.values():
+            lines, yards = {}, {}
+            for fi in members:
+                for rc, end in touch[fi].items():
+                    lines[rc] = lines.get(rc, False) or end
+                for sid, end in sites[fi].items():
+                    if _known_classes(sid):
+                        yards[sid] = yards.get(sid, False) or end
+            if not lines and len(yards) < 2:
+                continue               # くらべる相手が無い
+            at_line = [(known_at[rc], end) for rc, end in lines.items()]
+            at_yard = [(_known_classes(sid), end) for sid, end in yards.items()]
+            cls, how = _agreed_classes(at_line + at_yard)
+            if len(cls) == 1:
+                for fi in members:
+                    feats[fi][1], feats[fi][5] = next(iter(cls)), "prop3"
+            elif cls:
+                out.update({fi: (max(cls), False) for fi in members})
+            else:
+                split = len(at_yard) > 1 and not _agreed_classes(at_yard)[0]
+                out.update({fi: (0, split) for fi in members})
+            unknown_lines.append({
+                "ways": sorted(w for fi in members for w in feats[fi][12]), "cls": sorted(cls), "how": how,
+                "km": round(sum(_haversine_km(*a, *b) for fi in members
+                                for a, b in zip(feats[fi][0], feats[fi][0][1:])), 2),
+                "lines": [(*rc, sorted(known_at[rc]), end) for rc, end in sorted(lines.items())],
+                "sites": [(sub_info[sid]["name"], sorted(_known_classes(sid)), end)
+                          for sid, end in sorted(yards.items())]})
+        return out
+
     node_coord = {}   # final bus id -> (lat, lon)
 
     # Build the vertex graph. Each edge carries length, voltage, and the real
@@ -808,10 +1409,10 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
     jct_coord = {}                     # junction key -> (lat, lon)
 
     _EV_RANK = {None: 0, "cables": 1, "tag": 2}
-    _KV_RANK = {"unk": 0, "prop2": 1, "prop": 1, "tag": 2}
+    _KV_RANK = {"unk": 0, "prop3": 1, "prop2": 1, "prop": 1, "tag": 2}
 
     def add_edge(a, b, seg, kv, path, parallel=1, evidence=None, name=None,
-                 kv_src="unk", cable_km=0.0, tap=False, bundle=0):
+                 kv_src="unk", cable_km=0.0, tap=False, bundle=0, ways=frozenset(), runs=None):
         """Insert/merge an undirected edge, accumulating parallel circuits.
 
         Real grids run 2-4 parallel circuits between the same two nodes. The
@@ -830,17 +1431,37 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
 
         ``evidence`` records the strongest circuit-count source seen
         ("tag" > "cables" > None=geometric) for provenance reporting.
+        ``ways`` は、この枝のもとになった線の地物の番号(縮約・足し合わせで和集合になる)。
+        ``runs`` は、縮約した線の区間ごとの回線数と長さ(_run_circuits)。
         """
         cur = adj[a].get(b)
         if cur is None:
             p = max(int(parallel), 1)  # an edge is at least one circuit
+            runs = runs or {(evidence is not None, p): seg}
             adj[a][b] = {"len": seg, "kv": kv, "path": list(path), "parallel": p,
                          "ev": evidence, "name": name, "kv_src": kv_src,
-                         "cab": cable_km, "tap": tap, "bnd": bundle}
+                         "cab": cable_km, "tap": tap, "bnd": bundle, "ways": ways, "runs": runs}
             adj[b][a] = {"len": seg, "kv": kv, "path": list(reversed(path)),
                          "parallel": p, "ev": evidence, "name": name,
                          "kv_src": kv_src, "cab": cable_km, "tap": tap,
-                         "bnd": bundle}
+                         "bnd": bundle, "ways": ways, "runs": runs}
+            return
+        if keep_alt_routes and _is_other_route(cur["path"], path, cur["len"], seg):
+            # 同じ 2 点を別の道筋で結ぶ線(福島幹線と福島東幹線、新旧の幹線など)。
+            # 1 本に足し合わせると片方の線形が消え、長さも短いほうになるので別の枝で残す(介入#68)
+            alts = cur.setdefault("alts", [])
+            adj[b][a]["alts"] = alts
+            for alt in alts:
+                if not _is_other_route(alt["path"], path, alt["len"], seg):
+                    alt["parallel"] += max(int(parallel), 0)
+                    alt["kv"] = max(alt["kv"], kv)
+                    alt["name"] = _better_name(alt["name"], name)
+                    alt["ways"] = alt["ways"] | ways
+                    return
+            alts.append({"len": seg, "kv": kv, "path": list(path), "from": a,
+                         "parallel": max(int(parallel), 1), "ev": evidence,
+                         "name": name, "kv_src": kv_src, "cab": cable_km,
+                         "tap": tap, "bnd": bundle, "ways": ways})
             return
         kv2 = max(cur["kv"], kv)
         par = cur["parallel"] + max(int(parallel), 0)
@@ -848,18 +1469,21 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
             else cur.get("ev")
         ks = kv_src if _KV_RANK.get(kv_src, 0) >= _KV_RANK.get(cur.get("kv_src"), 0) \
             else cur.get("kv_src", "unk")
-        nm = cur.get("name") or name  # first real OSM name wins
+        nm = _better_name(cur.get("name"), name)  # first real line name wins
         cab = max(cur.get("cab", 0.0), cable_km)  # any cable parallel marks it
         tp = bool(cur.get("tap")) or tap
         bnd = max(int(cur.get("bnd", 0)), int(bundle))
+        wy = cur.get("ways", frozenset()) | ways
+        rn = {(ev is not None, par): max(seg, cur["len"])}
         if seg < cur["len"] or cur["len"] <= 0:
             # keep the shorter parallel connection's geometry, highest voltage
+            extra = {"alts": cur["alts"]} if cur.get("alts") else {}
             adj[a][b] = {"len": seg, "kv": kv2, "path": list(path), "parallel": par,
                          "ev": ev, "name": nm, "kv_src": ks, "cab": cab,
-                         "tap": tp, "bnd": bnd}
+                         "tap": tp, "bnd": bnd, "ways": wy, "runs": rn, **extra}
             adj[b][a] = {"len": seg, "kv": kv2, "path": list(reversed(path)),
                          "parallel": par, "ev": ev, "name": nm, "kv_src": ks,
-                         "cab": cab, "tap": tp, "bnd": bnd}
+                         "cab": cab, "tap": tp, "bnd": bnd, "ways": wy, "runs": rn, **extra}
         else:
             for side in (cur, adj[b][a]):
                 side["kv"] = kv2
@@ -869,26 +1493,35 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                 side["kv_src"] = ks
                 side["cab"] = cab
                 side["tap"] = tp
+                side["ways"] = wy
                 side["bnd"] = bnd
+                side["runs"] = rn
 
-    lines_data = _layer("lines")
     sub_classes = defaultdict(set)   # sub_id -> incident line voltage classes
     bind_pts: dict = {}              # sid -> bound vertex coords (D10)
     ev_props = []   # 回線数の証拠表(単一電圧 way)を作るための素材
     feat_cache = []                  # (coords, cls) parsed once
+    coord_use = defaultdict(int)     # rounded coord -> 通る地物の数(端が別の線に着いているか)
+    coord_osm = set()                # rounded coord のうち、OSM の線が通る所
+    coord_pass = defaultdict(frozenset)   # rounded coord -> そこを通る OSM の線が通り過ぎるだけの変電所(介入#81)
     coord_cls = defaultdict(set)     # rounded coord -> known classes present
+    exact_tips = set()      # 公表資料から足した線の端。接続は補足のデータが持つので、推測では引き込まない
+    jct_plants: dict = defaultdict(set)   # 分岐点 -> そこが構内の発電所(介入#83)。次数 2 でも縮約しない
+    unsettled_jct = set()   # 触れている線に着けないと決めた線の点。あとの段で近くの線や変電所に寄せない(介入#86)
     if lines_data:
 
         # Pass A: parse + collect the known classes at each vertex, so an
         # unknown-voltage segment can join the class it most likely
         # continues (deterministic, order-independent).
-        for feat in lines_data["features"]:
+        for fi, feat in enumerate(lines_data["features"]):
             coords = _get_line_coords(feat)
             if len(coords) < 2:
                 continue
             props = feat["properties"]
-            if _freq_excluded(props, freq):
+            if not line_keep[fi] if membership else _freq_excluded(props, freq):
                 continue   # not part of this synchronous network (50/60/DC)
+            if not disclosed_circuits and props.get("_src:circuits") == "utility_disclosure":
+                props = {k: v for k, v in props.items() if k != "circuits"}
             # 母線/ベイは変電所の内部結線(送電回廊ではない)。opt-inで送電線集合から
             # 除外すると、multi_voltageの「電圧別bus+変圧器スタブ」が残り、嶺南のような
             # 大規模変電所が154本の内部線で毛玉化する問題が解ける(オーナー指摘)。
@@ -898,21 +1531,35 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
             kv = max(_parse_voltage_kv(props.get("voltage")), 0)
             # Skip non-transmission mistags (known voltage below threshold);
             # keep unknown (0) so unlabelled transmission survives.
-            if 0 < kv < min_voltage_kv:
+            if 0 < kv < min_voltage_kv or kv == _SHINKANSEN_KV:
                 continue
             kv = _clean_voltage(kv)  # snap known line voltage to a standard class
             # 混在電圧(154;66 併架)の各クラス。expand時のみ計算(off時は空集合)。
             vclasses = (_parse_voltage_classes(props.get("voltage"))
                         if expand_mixed_voltage else set())
             circ, circ_src = _parse_circuits(props)
-            osm_name = props.get("name") or None
+            osm_name = _marked_name(props)
             is_cab = (props.get("power") == "cable"
                       or props.get("location") == "underground")
             feat_cache.append([coords, kv, circ, circ_src, osm_name,
                                "tag" if kv > 0 else "unk", is_cab,
                                _parse_wires(props), vclasses,
                                _voltage_class_list(props.get("voltage")),
-                               _line_name_list(osm_name)])
+                               _line_name_list(osm_name),
+                               _circuits_by_class(props),
+                               frozenset((_feature_uid(props, *coords[0]),)),
+                               _pass_by(props), _plant_line_marks(props, coords, vertex_prec),
+                               props.get("geometry_source") == "straight" or props.get("ends_only") == "yes",
+                               props.get("supplement_source") in _EXACT_SOURCES])
+            if feat_cache[-1][-4]:
+                for w in feat_cache[-1][-5]:
+                    way_passes[w] = way_passes.get(w, frozenset()) | feat_cache[-1][-4]
+            for rc in {(round(la, vertex_prec), round(lo, vertex_prec)) for la, lo in coords}:
+                coord_use[rc] += 1
+                if not feat_cache[-1][-1]:
+                    coord_osm.add(rc)
+                    if feat_cache[-1][-4]:
+                        coord_pass[rc] |= feat_cache[-1][-4]
             ev_props.append({"voltage": props.get("voltage"),
                              "name": osm_name, "circuits": props.get("circuits")})
             if multi_voltage:
@@ -924,9 +1571,9 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                         coord_cls[(round(lat, vertex_prec),
                                    round(lon, vertex_prec))].add(c)
 
-        # 併架線の回線数を線路名ごとに読み直すための証拠表(単一電圧 way のみ)
+        # 併架線の回線数を線路名ごとに読み直すための証拠表(単一電圧 way のみ)。AGJ_CIRCUIT_RULE=legacy のときだけ使う
         circ_ev = (_circuit_evidence(ev_props)
-                   if (expand_mixed_voltage and mixed_voltage_circuits_by_name)
+                   if (expand_mixed_voltage and mixed_voltage_circuits_by_name and not circuit_rule)
                    else {})
         mixed_circ_fixes = []
 
@@ -977,20 +1624,31 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                 if not changed:
                     break
 
+        # 公表の一覧に無い変電所に着く級(介入#78)。線は敷地で終わるか、そばを通り過ぎるかのどちらかで、
+        # 通り過ぎる線まで着けると、実在しない母線と変圧器(配電用変電所の脇の 500 kV など)ができる
+        if site_class_rule and multi_voltage and poly_tree is not None:
+            site_cls.update(_site_classes(feat_cache, coord_use))
+
+        # 級の分からない線が、級の違う 2 つの系統をつながないようにする(介入#86)
+        unsettled = _settle_unknown(feat_cache, coord_cls) if unknown_rule and multi_voltage else {}
+
         # Pass B: map vertices to class-aware nodes and build edges.
         tap_segs = []   # (node_a, node_b, latlon_a, latlon_b, kv) for tap snapping
-        for (coords, kv, circ, circ_src, osm_name, kv_src, is_cab, wires,
-             vclasses, vlist, nlist) in feat_cache:
+        seg_passes = {}  # tap_segs の番号 → その線が通り過ぎるだけの変電所(介入#81)
+        for fi, (coords, kv, circ, circ_src, osm_name, kv_src, is_cab, wires,
+                 vclasses, vlist, nlist, circ_tagged, ways, passes, plants, straight,
+                 exact) in enumerate(feat_cache):
             # 併架線(expand時)は各電圧クラスを独立回線として展開する。それ以外は
-            # 従来どおり単一クラス [kv]。展開時の回線数は各クラス1(証拠なき配分は
-            # しない=D2のインピーダンス二重計上回避と同じ慎重さ)。
+            # 従来どおり単一クラス [kv]。
             build_classes = sorted(vclasses) if len(vclasses) > 1 else [kv]
-            # 併架線の回線数を電圧クラスへ配る。タグの合計(circ)は保存し、
-            # 証拠(同じ線路の単一電圧区間の circuits)のあるクラスはその値、
-            # 残りを証拠の無いクラスで等分する(最低 1)。証拠が合計を超える
-            # ときは配分せず従来どおりに落とす=推測はしない。
-            circ_by_class = {}
-            if (circ_ev and len(build_classes) > 1
+            # 併架線の回線数を電圧クラスへ配る。級ごとに書いてあればその値、合計だけなら上の級から
+            # 2 回線ずつ(_split_total)。回線数の書かれていない併架は、各クラス 1 回線。
+            circ_by_class = {c: circ_tagged[c] for c in build_classes if c in circ_tagged}
+            if circuit_rule and not circ_by_class and circ_src and len(build_classes) > 1:
+                circ_by_class = _split_total(build_classes, circ)
+            # 以前の配り方(AGJ_CIRCUIT_RULE=legacy): 証拠(同じ線路の単一電圧区間の circuits)のあるクラスは
+            # その値、残りを証拠の無いクラスで等分する(最低 1)。証拠が合計を超えるときは配分しない。
+            if (not circ_by_class and circ_ev and len(build_classes) > 1
                     and len(vlist) == len(nlist) and len(vlist) > 1):
                 ev_for = {}
                 for vi_, v_ in enumerate(vlist):
@@ -1011,15 +1669,13 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                 circ_eff = circ if (len(build_classes) == 1 or bkv == kv) else 1
                 # 併架線: タグの合計回線数を上位電圧に全部付けると容量が過大に
                 # なる(voltage=275000;66000 circuits=6 は 275kV 2 + 66kV 4 で、
-                # 275kV を 6 回線にすると約 3 倍)。同じ線路の単一電圧区間に
-                # circuits タグがあれば、それを直接証拠として使う。証拠が無ければ
-                # 従来どおり(主クラスが合計を持つ)に落とす=推測はしない。
+                # 275kV を 6 回線にすると約 3 倍)。上で級へ分けた値を使う。
                 new_n = circ_by_class.get(bkv)
-                if new_n and new_n != circ_eff:
-                    try:
-                        line_nm = nlist[vlist.index(bkv)]
-                    except ValueError:
-                        line_nm = osm_name
+                if new_n and circ_tagged:
+                    circ_eff = new_n          # 級ごとの数がタグに書いてある。推し量った分ではないので帳簿に残さない
+                elif new_n and new_n != circ_eff:
+                    line_nm = (nlist[vlist.index(bkv)] if len(nlist) == len(vlist) and bkv in vlist
+                               else osm_name)
                     mixed_circ_fixes.append(
                         {"name": osm_name, "line": line_nm, "kv": bkv,
                          "circuits_tag": circ, "circuits_before": circ_eff,
@@ -1027,11 +1683,20 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                     circ_eff = new_n
                 node_ids = []
                 last = len(coords) - 1
+
+                # 足した線の両端が同じ変電所に着くのは、脇を通り過ぎる幹線の鉄塔から下ろした引込線。両方を変電所に
+                # 着けると線が消えて変電所が孤立するので、幹線の頂点に置いた端は幹線に着ける(姫島など。介入#81)
+                ends = [_vertex_site(coords, vi, bkv, exact, passes) for vi in (0, last)] if exact else [None]
+                dropped = ends[0] is not None and ends[0] == ends[-1]
                 for vi, (lat, lon) in enumerate(coords):
-                    # polygon-first binding; terminals keep a wider fallback
-                    sid = _bind_vertex(lat, lon, vi in (0, last))
+                    rc = (round(lat, vertex_prec), round(lon, vertex_prec))
+                    sid = _vertex_site(coords, vi, bkv, exact,
+                                       passes | coord_pass.get(rc, frozenset()) if dropped else passes)
+                    if fi in unsettled and unsettled[fi][1]:
+                        sid = None          # 着く変電所どうしの級も食い違う
                     if sid is not None:
                         bind_pts.setdefault(sid, []).append((lat, lon))
+                        sub_info[sid]["plants"] |= plants.get(rc, frozenset())
                     rlat, rlon = round(lat, vertex_prec), round(lon, vertex_prec)
                     if sid is not None:
                         if multi_voltage:
@@ -1042,11 +1707,19 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                     else:
                         if multi_voltage:
                             jcls = bkv if bkv > 0 else max(coord_cls.get((rlat, rlon), (0,)))
+                            if fi in unsettled and jcls:
+                                jcls = unsettled[fi][0]
                             jk = f"J:{rlat}:{rlon}:{jcls:g}"
                         else:
                             jk = f"J:{rlat}:{rlon}"
                         jct_coord[jk] = (lat, lon)
                         node_ids.append(jk)
+                        if fi in unsettled and not unsettled[fi][0]:
+                            unsettled_jct.add(jk)
+                        if rc in plants:
+                            jct_plants[jk] |= plants[rc]
+                        if exact and vi in (0, last):
+                            exact_tips.add(jk)
 
                 # Add edges between consecutive distinct nodes, with segment
                 # length and the real coordinate pair as the (sub-)path. A
@@ -1072,11 +1745,73 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                     add_edge(a, b, seg, bkv, [coords[j - 1], coords[j]],
                              parallel=contrib, evidence=circ_src, name=osm_name,
                              kv_src=kv_src, cable_km=seg if is_cab else 0.0,
-                             bundle=wires)
-                    tap_segs.append((a, b, coords[j - 1], coords[j], bkv))
+                             bundle=wires, ways=ways)
+                    # 道筋が分からず直線で引いた線は、実際にはそこを通っていない。そばにあるものを着けない
+                    schematic = straight or (is_cab and seg > SCHEMATIC_CABLE_KM)
+                    if not (schematic and strict_leadin):
+                        if passes:
+                            seg_passes[len(tap_segs)] = passes
+                        tap_segs.append((a, b, coords[j - 1], coords[j], bkv))
 
     def is_jct(n):
         return isinstance(n, str) and n.startswith("J:")
+
+    def _next_door(lat, lon):
+        """同じ同期系の、ほかの地域の領土か。地域のファイルは四角い範囲の抜き出しなので、隣の地域に入った所で線が
+        途切れて見える。続きの設備は領土の地域のファイルに全部あるので、推測の寄せ・引込はその地域の網に任せる。"""
+        if not strict_leadin or region not in _SYNC_ISLAND:
+            return False
+        area = _area_of_coord(lat, lon)
+        return area != region and _SYNC_ISLAND.get(area) == _SYNC_ISLAND[region]
+
+    def _own_line(start):
+        """線をたどって OWN_LINE_KM 以内で着く点 → (道のり, 分かれ目を通らずに着くか)。"""
+        if not strict_leadin:
+            return {}
+        seen, heap = {start: (0.0, True)}, [(0.0, start)]
+        while heap:
+            far, n = heapq.heappop(heap)
+            if far > seen[n][0]:
+                continue
+            alone = seen[n][1] and (n == start or len(adj[n]) == 2)
+            for m, e in adj.get(n, {}).items():
+                d = far + e["len"]
+                if d <= OWN_LINE_KM and d < seen.get(m, (math.inf,))[0]:
+                    seen[m] = (d, alone)
+                    heapq.heappush(heap, (d, m))
+        return seen
+
+    def _turns_back(own_line, km, *ends):
+        """線の端から km の所にある相手まで、線の道がもうあるか。ends は (相手の点, 点から寄せる所までの km)。
+        そこへ寄せると端は「行き先が決まった」ことになり、本当の行き先(変電所・ほかの線)が試されない。"""
+        return any(own_line[n][1] or own_line[n][0] + off < OWN_LINE_RATIO * km
+                   for n, off in ends if n in own_line)
+
+    def _own_subs(start, km):
+        """線をたどって着く変電所(その先へは進まない) → (道のり, 分かれ目を通らずに着くか)。
+        分かれ目までは長さを問わず、その先は km まで調べる。"""
+        if not strict_leadin:
+            return {}
+        seen, heap, found = {start: (0.0, True)}, [(0.0, start)], {}
+        while heap:
+            far, n = heapq.heappop(heap)
+            if far > seen[n][0]:
+                continue
+            if not is_jct(n):
+                found.setdefault(n.split("|")[1] if multi_voltage else n, (far, seen[n][1]))
+                continue
+            alone = seen[n][1] and (n == start or len(adj[n]) == 2)
+            for m, e in adj.get(n, {}).items():
+                d = far + e["len"]
+                if (alone or d <= km) and d < seen.get(m, (math.inf,))[0]:
+                    seen[m] = (d, alone)
+                    heapq.heappush(heap, (d, m))
+        return found
+
+    def _came_from(own_subs, sid, km):
+        """線の端から km の所にある変電所へ、自分の線がもう着いているか。着いているなら、端の行き先はそこではない。"""
+        far, alone = own_subs.get(sid, (math.inf, False))
+        return alone or far < OWN_LINE_RATIO * km
 
     # Mid-span tap snap (user observation 2026-06-11: OSM ways are bare
     # polylines — a tee whose terminal lands mid-span of the through
@@ -1086,67 +1821,49 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
     # same-class (or unknown-class) segment is joined to that segment's
     # nearer endpoint; the edge is marked tap=True (prov "tap=snap") so
     # the fabrication stays visible.
+    tees = []           # 線の端を、そばを通る線(tap)・そばの点(joint)へ寄せた推測のつなぎの帳簿
     if tap_snap_km and tap_segs:
-        import math as _math
-
-        _KM = 111.32
-        cell = max(tap_snap_km * 2, 0.2)
-
-        def _xy(lat, lon):
-            return (lon * _KM * _math.cos(_math.radians(lat)), lat * _KM)
-
-        seg_grid = defaultdict(list)
-        for si, (a, b, p1, p2, kv) in enumerate(tap_segs):
-            # register the segment in EVERY cell its bbox touches — long
-            # spans between OSM vertices otherwise vanish from the search
-            x1, y1 = _xy(*p1)
-            x2, y2 = _xy(*p2)
-            for gx in range(int(min(x1, x2) // cell), int(max(x1, x2) // cell) + 1):
-                for gy in range(int(min(y1, y2) // cell),
-                                int(max(y1, y2) // cell) + 1):
-                    seg_grid[(gx, gy)].append(si)
-
-        n_taps = 0
+        seg_grid = _SegmentGrid(((p1, p2) for _a, _b, p1, p2, _kv in tap_segs), max(tap_snap_km * 2, 0.2))
         for nid in [n for n in list(adj) if is_jct(n) and len(adj[n]) == 1]:
-            if nid not in jct_coord:
+            if nid not in jct_coord or nid in unsettled_jct:
                 continue
             nb = next(iter(adj[nid]))
             own_kv = adj[nid][nb].get("kv", 0)
             la, lo = jct_coord[nid]
-            px, py = _xy(la, lo)
-            cx, cy = int(px // cell), int(py // cell)
+            if _next_door(la, lo):
+                continue
             best = (None, tap_snap_km)
-            for gx in (cx - 1, cx, cx + 1):
-                for gy in (cy - 1, cy, cy + 1):
-                    for si in seg_grid.get((gx, gy), ()):
-                        a, b, p1, p2, kv = tap_segs[si]
-                        if nid in (a, b) or a in adj.get(nid, {})                                 or b in adj.get(nid, {}):
+            passed = _tip_passes(nid)
+            own_line = _own_line(nid)
+            for si in seg_grid.near(la, lo):
+                a, b, p1, p2, kv = tap_segs[si]
+                if nid in (a, b) or a in adj.get(nid, {}) or b in adj.get(nid, {}):
+                    continue
+                # 通常は両クラス既知・同一のみ(経路中のuntagged segmentでの
+                # tapは154/66を誤融合させた回帰の原因)。join_untagged_tips時は
+                # degree-1のleaf tip(own_kv==0)が既知segに吸着しクラスを継ぐ。
+                # leafは片側のみ接続=クラス間ブリッジは起きない(鉄塔の数m近接の救済)。
+                if not ((own_kv > 0 and abs(own_kv - kv) <= 1)
+                        or (join_untagged_tips and own_kv == 0 and kv > 0)):
+                    continue
+                d, t = _segment_distance_km(la, lo, p1, p2)
+                if d < best[1]:
+                    tgt = a if t < 0.5 else b
+                    if tgt.startswith("S|") and _is_passed(passed, *tgt.split("|")[1:3]):
+                        continue
+                    if own_line:
+                        span = _haversine_km(*p1, *p2)
+                        if _turns_back(own_line, d, (a, t * span), (b, (1 - t) * span)):
                             continue
-                        # 通常は両クラス既知・同一のみ(経路中のuntagged segmentでの
-                        # tapは154/66を誤融合させた回帰の原因)。join_untagged_tips時は
-                        # degree-1のleaf tip(own_kv==0)が既知segに吸着しクラスを継ぐ。
-                        # leafは片側のみ接続=クラス間ブリッジは起きない(鉄塔の数m近接の救済)。
-                        if not ((own_kv > 0 and abs(own_kv - kv) <= 1)
-                                 or (join_untagged_tips and own_kv == 0 and kv > 0)):
-                            continue
-                        ax, ay = _xy(*p1)
-                        bx, by = _xy(*p2)
-                        dx, dy = bx - ax, by - ay
-                        l2 = dx * dx + dy * dy
-                        t = 0.0 if l2 == 0 else max(
-                            0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / l2))
-                        qx, qy = ax + t * dx, ay + t * dy
-                        d = _math.hypot(px - qx, py - qy)
-                        if d < best[1]:
-                            tgt = a if t < 0.5 else b
-                            best = ((tgt, p1 if t < 0.5 else p2, kv), d)
+                    best = ((tgt, p1 if t < 0.5 else p2, kv), d)
             if best[0] is None:
                 continue
             tgt, tgt_ll, tgt_kv = best[0]
             add_edge(nid, tgt, max(best[1], 0.01), own_kv or tgt_kv or 0,
-                     [(la, lo), tuple(tgt_ll)], parallel=1, evidence=None,
+                     [(la, lo), tuple(tgt_ll)], parallel=_tip_circuits(nid), evidence=None,
                      name=None, kv_src="unk", cable_km=0.0, tap=True)
-            n_taps += 1
+            tees.append({"kind": "tap", "at": (la, lo), "to": tuple(tgt_ll), "kv": own_kv or tgt_kv or 0,
+                         "km": round(best[1], 3)})
 
     # Tip joint — node-to-node complement of the tap snap (owner directive
     # 2026-06-12 「物理的に明らかにそこには線が存在するのを繋げばいいだけ」).
@@ -1155,7 +1872,6 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
     # 4-6 m); only dead-end tips qualify, so parallel corridors running on
     # shared towers are never fused, and the class guard blocks
     # cross-voltage joins exactly like the tap snap.
-    n_joints = 0
     if tip_joint_km:
         ncoords = {}
         for n in adj:
@@ -1178,19 +1894,25 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                 return 0.0
 
         for nid in [n for n in list(adj) if is_jct(n) and len(adj[n]) == 1]:
-            if nid not in ncoords:
+            if nid not in ncoords or nid in unsettled_jct:
                 continue
             own = _cls_of(nid) or max(
                 (adj[nid][m]["kv"] for m in adj[nid]), default=0.0)
             if own <= 0 and not join_untagged_tips:
                 continue   # 既定: クラス証拠なしは除外(融合回避)。opt-in時はuntagged leafも救済
             la, lo = ncoords[nid]
+            if _next_door(la, lo):
+                continue
             ci, cj = round(la / cellj), round(lo / cellj)
             best_n, bd, best_cls = None, tip_joint_km, 0.0
+            passed = _tip_passes(nid)
+            own_line = _own_line(nid)
             for di in (-1, 0, 1):
                 for dj in (-1, 0, 1):
                     for m in ngrid.get((ci + di, cj + dj), ()):
                         if m == nid or m in adj.get(nid, {}) or m not in adj:
+                            continue
+                        if m.startswith("S|") and _is_passed(passed, *m.split("|")[1:3]):
                             continue
                         mcls = _cls_of(m)
                         # 既知同一、または untagged leaf(own==0)が既知へ吸着しクラス継承
@@ -1198,14 +1920,15 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                                  or (join_untagged_tips and own == 0 and mcls > 0)):
                             continue
                         d = _haversine_km(la, lo, *ncoords[m])
-                        if d < bd:
+                        if d < bd and not _turns_back(own_line, d, (m, 0.0)):
                             best_n, bd, best_cls = m, d, mcls
             if best_n is None:
                 continue
             add_edge(nid, best_n, max(bd, 0.005), own or best_cls,
-                     [(la, lo), ncoords[best_n]], parallel=1, evidence=None,
+                     [(la, lo), ncoords[best_n]], parallel=_tip_circuits(nid), evidence=None,
                      name=None, kv_src="unk", cable_km=0.0, tap=True)
-            n_joints += 1
+            tees.append({"kind": "joint", "at": (la, lo), "to": tuple(ncoords[best_n]), "kv": own or best_cls,
+                         "km": round(bd, 3)})
 
     # Name-evidence lead-in (ledger 91, STRONGEST tip evidence): a degree-1
     # tip whose incident edge is NAMED 「X変電所~Y変電所線」 binds to the
@@ -1217,25 +1940,36 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
     # sparse-mapped mountain chains (west Izu sagged 0.89 -> 0.67 without
     # these connections; the mapper's name is the connection claim).
     n_namebinds = 0
+    leadins = []        # 推測の引込(線の端 → 変電所、変電所 → 通る線)の帳簿。点検と、公表資料との突き合わせに使う
     if name_bind_km and name_index:
         for nid in [n for n in list(adj) if is_jct(n) and len(adj[n]) == 1]:
-            if nid not in jct_coord:
+            if nid not in jct_coord or nid in unsettled_jct:
                 continue
             nb = next(iter(adj[nid]))
             edge = adj[nid][nb]
+            if strict_leadin and (nid in exact_tips or isinstance(edge.get("name"), _MadeName)):
+                continue
             claimed = _name_claims(edge.get("name"))
             if not claimed:
                 continue
             la, lo = jct_coord[nid]
+            if _next_door(la, lo):
+                continue
             best_c, bd_c = None, name_bind_km
+            passed = _tip_passes(nid)
+            own_subs = _own_subs(nid, OWN_LINE_RATIO * name_bind_km)
             for csid in claimed:
+                if _is_passed(passed, csid, edge.get("kv") or 0):
+                    continue
                 si_ = sub_info[csid]
                 d = _haversine_km(la, lo, si_["lat"], si_["lon"])
-                if d < bd_c:
+                if d < bd_c and not _came_from(own_subs, csid, d):
                     best_c, bd_c = csid, d
             if best_c is None:
                 continue
             own = edge.get("kv", 0) or 0
+            if strict_leadin and sub_info[best_c].get("listed") and _other_class(best_c, own):
+                continue   # 名前は合うが、公表の電圧に無い級
             if own <= 0:
                 # class unknown — adopt the CLAIMED substation's class as
                 # name-derived grade evidence (緑区~川尻線 46-node fragment:
@@ -1255,9 +1989,10 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
             if tgt == nid or tgt in adj.get(nid, {}):
                 continue
             add_edge(nid, tgt, max(bd_c, 0.02), own,
-                     [(la, lo), (si_["lat"], si_["lon"])], parallel=1,
+                     [(la, lo), (si_["lat"], si_["lon"])], parallel=_tip_circuits(nid),
                      evidence=None, name="namebind", kv_src="unk",
                      cable_km=0.0, tap=False)
+            leadins.append({"kind": "name", "at": (la, lo), "sub": best_c, "kv": own, "km": round(bd_c, 3)})
             n_namebinds += 1
 
     # Explicit lead-in (the honest replacement for the old blind radius):
@@ -1277,13 +2012,25 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
             own = max((adj[nid][m]["kv"] for m in adj[nid]), default=0.0)
             if own <= 0:
                 continue   # class unknown — no evidence for a feed claim
+            if strict_leadin and nid in exact_tips:
+                continue
             la, lo = jct_coord[nid]
-            best_sid, bd = _poly_pick(la, lo, leadin_km)
+            if _next_door(la, lo):
+                continue
+            reach = min(leadin_km, LEADIN_TIP_KM) if strict_leadin else leadin_km
+            passed = _tip_passes(nid)
+            best_sid, bd = _poly_pick(la, lo, reach, lambda sid: _is_passed(passed, sid, own))
             if best_sid is None:
-                best_sid, bd = index.nearest(la, lo, leadin_km)
+                best_sid, bd = index.nearest(la, lo, reach, lambda sid: _is_passed(passed, sid, own))
             if best_sid is None:
                 continue
+            if _passed_is_nearer(la, lo, passed, own, best_sid):
+                continue   # もっと近い変電所に着けないと決めた線の端(介入#81)
+            if _came_from(_own_subs(nid, OWN_LINE_RATIO * reach), best_sid, bd):
+                continue   # 自分の線が出てきた変電所。端の行き先は別にある(介入#77)
             si = sub_info[best_sid]
+            if strict_leadin and _other_class(best_sid, own):
+                continue   # その級を持たない変電所(66 kV の変電所に 220 kV の線の端、など)
             if multi_voltage:
                 sub_classes[best_sid].add(own)
                 tgt = f"S|{best_sid}|{own:g}"
@@ -1292,9 +2039,10 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
             if tgt in adj.get(nid, {}):
                 continue
             add_edge(nid, tgt, max(bd, 0.02), own,
-                     [(la, lo), (si["lat"], si["lon"])], parallel=1,
+                     [(la, lo), (si["lat"], si["lon"])], parallel=_tip_circuits(nid),
                      evidence=None, name="leadin", kv_src="unk",
                      cable_km=0.0, tap=False)
+            leadins.append({"kind": "tip", "at": (la, lo), "sub": best_sid, "kv": own, "km": round(bd, 3)})
             n_leadins += 1
 
     # T-tap lead-in: a substation that bound NO vertex at all (the old
@@ -1305,53 +2053,48 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
     # as a labelled "leadin" edge: the corridor keeps its through-path
     # (flow no longer detours into the yard) and the feed claim is
     # visible in the line name.
+    # その前に、同じ敷地をもう一度描いた地物を、線の着いたほうの一部とみて除く(介入#75)。残すと、そばを通る
+    # 線から推測で引き込まれ、同じ変電所が 2 つになる
+    site_twins = (_bare_site_twins(sub_feat, {s for s, c in sub_classes.items() if c})
+                  if multi_voltage and os.environ.get("AJG_SUBSTATION_COPIES") != "0" else {})
+    for twin, kept in site_twins.items():
+        sub_info[kept]["plants"] |= sub_info[twin]["plants"]
+        if not sub_info[twin]["kind"]:
+            sub_info[kept]["kind"] = ""
     if leadin_km and tap_segs and multi_voltage and poly_tree is not None:
-        import math as _math2
-        _KM2 = 111.32
-
-        def _xy2(lat, lon):
-            return (lon * _KM2 * _math2.cos(_math2.radians(lat)), lat * _KM2)
-
-        cell2 = max(leadin_km, 0.5)
-        seg_grid2 = defaultdict(list)
-        for si2, (a, b, p1, p2, kv) in enumerate(tap_segs):
-            x1, y1 = _xy2(*p1)
-            x2, y2 = _xy2(*p2)
-            for gx in range(int(min(x1, x2) // cell2),
-                            int(max(x1, x2) // cell2) + 1):
-                for gy in range(int(min(y1, y2) // cell2),
-                                int(max(y1, y2) // cell2) + 1):
-                    seg_grid2[(gx, gy)].append(si2)
+        reach2 = min(leadin_km, LEADIN_TAP_KM) if strict_leadin else leadin_km
+        seg_grid2 = _SegmentGrid(((p1, p2) for _a, _b, p1, p2, _kv in tap_segs), max(reach2, 0.5))
 
         for sid, si in sub_info.items():
-            if sub_classes.get(sid):
+            if sub_classes.get(sid) or sid in site_twins or _next_door(si["lat"], si["lon"]):
                 continue   # already fed by bound vertices
             own_cls = si.get("own_cls") or 0.0
-            px, py = _xy2(si["lat"], si["lon"])
-            cx, cy = int(px // cell2), int(py // cell2)
-            best = (None, leadin_km)
-            for gx in (cx - 1, cx, cx + 1):
-                for gy in (cy - 1, cy, cy + 1):
-                    for si2 in seg_grid2.get((gx, gy), ()):
-                        a, b, p1, p2, kv = tap_segs[si2]
-                        if kv <= 0:
-                            continue   # class-unknown corridor: no claim
-                        # the substation's own tagged class, when known,
-                        # must match the corridor (a 66 kV sub does not
-                        # tap a 275 kV trunk)
-                        if own_cls > 0 and abs(own_cls - kv) > 1:
-                            continue
-                        ax, ay = _xy2(*p1)
-                        bx, by = _xy2(*p2)
-                        dx, dy = bx - ax, by - ay
-                        l2 = dx * dx + dy * dy
-                        t = 0.0 if l2 == 0 else max(
-                            0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / l2))
-                        qx, qy = ax + t * dx, ay + t * dy
-                        d = _math2.hypot(px - qx, py - qy)
-                        if d < best[1]:
-                            tgt = a if t < 0.5 else b
-                            best = ((tgt, p1 if t < 0.5 else p2, kv), d)
+            known = _known_classes(sid) if strict_leadin else None
+            if known and sid in passed_only and min(known) > LEADIN_TAP_MAX_KV:
+                known = None   # 手がかりは、そばを通る高い級の線だけ。級は分からないものとして扱う
+            if strict_leadin and ("区分所" in (si["name"] or "") or si["small"]):
+                continue   # き電区分所と、配電用の小さな箱(minor_distribution)は、送電線から受電しない
+            best = (None, reach2)
+            for si2 in seg_grid2.near(si["lat"], si["lon"]):
+                a, b, p1, p2, kv = tap_segs[si2]
+                if kv <= 0:
+                    continue   # class-unknown corridor: no claim
+                if _is_passed(seg_passes.get(si2), sid, kv):
+                    continue
+                # the substation's own tagged class, when known,
+                # must match the corridor (a 66 kV sub does not
+                # tap a 275 kV trunk)
+                if known:
+                    if _other_class(sid, kv):
+                        continue
+                elif own_cls > 0 and abs(own_cls - kv) > 1:
+                    continue
+                elif strict_leadin and own_cls <= 0 and kv > LEADIN_TAP_MAX_KV:
+                    continue
+                d, t = _segment_distance_km(si["lat"], si["lon"], p1, p2)
+                if d < best[1]:
+                    tgt = a if t < 0.5 else b
+                    best = ((tgt, p1 if t < 0.5 else p2, kv), d)
             if best[0] is None:
                 continue
             tgt, tgt_ll, kv = best[0]
@@ -1366,6 +2109,7 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                      [(si["lat"], si["lon"]), tuple(tgt_ll)], parallel=1,
                      evidence=None, name="leadin", kv_src="unk",
                      cable_km=0.0, tap=False)
+            leadins.append({"kind": "tap", "at": tuple(tgt_ll), "sub": sid, "kv": kv, "km": round(best[1], 3)})
             n_leadins += 1
 
     # Collapse degree-2 junction chains into single branches.
@@ -1373,8 +2117,8 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
     while changed:
         changed = False
         for n in list(adj.keys()):
-            if not is_jct(n) or n not in adj:
-                continue
+            if not is_jct(n) or n not in adj or n in jct_plants:
+                continue   # 発電所の構内の点は、2 本の線が会うだけでも発電機を繋ぐ先として残す(介入#83)
             nbrs = list(adj[n].keys())
             if len(nbrs) == 2:
                 a, b = nbrs
@@ -1382,22 +2126,30 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                     del adj[n]
                     continue
                 ea, eb = adj[n][a], adj[n][b]  # paths n->a, n->b
+                if ea.get("alts") or eb.get("alts"):
+                    continue   # 別ルートの分かれ目。次数 2 に見えても本当の分岐点
+                if unknown_rule and (ea["kv"] > 0) != (eb["kv"] > 0):
+                    continue   # 級の分からない区間を、級の分かる線に見せない(介入#86)
                 la, lb = ea["len"], eb["len"]
                 kv = max(ea["kv"], eb["kv"])
                 # The circuits running a->n->b are the same circuits, so the
-                # contracted edge carries the chain's multiplicity (max of the
-                # two segments — equal for a clean corridor) rather than
-                # resetting to 1. add_edge then sums this with any pre-existing
-                # a-b route (a genuinely distinct parallel path).
-                par = max(ea.get("parallel", 1), eb.get("parallel", 1))
+                # contracted edge carries the chain's multiplicity (the count of
+                # its longest run) rather than resetting to 1. add_edge then sums
+                # this with any pre-existing a-b route (a genuinely distinct
+                # parallel path).
+                runs = dict(ea["runs"])
+                for key, km in eb["runs"].items():
+                    runs[key] = runs.get(key, 0.0) + km
+                par = (_run_circuits(runs) if circuit_rule
+                       else max(ea.get("parallel", 1), eb.get("parallel", 1)))
                 ev = ea.get("ev") if _EV_RANK.get(ea.get("ev"), 0) >= \
                     _EV_RANK.get(eb.get("ev"), 0) else eb.get("ev")
                 ks = ea.get("kv_src", "unk")
                 if _KV_RANK.get(eb.get("kv_src", "unk"), 0) > _KV_RANK.get(ks, 0):
                     ks = eb.get("kv_src", "unk")
-                # name: prefer the longer segment's OSM name (the corridor)
-                nm = (ea.get("name") if (ea.get("name") and la >= lb)
-                      else eb.get("name") or ea.get("name"))
+                # name: prefer the longer segment's name (the corridor)
+                nm = (_better_name(ea.get("name"), eb.get("name")) if la >= lb
+                      else _better_name(eb.get("name"), ea.get("name")))
                 # merged a->b path = (a->n) + (n->b), dropping the duplicate n
                 path_ab = list(reversed(ea["path"]))[:-1] + eb["path"]
                 # remove junction n, connect a-b with summed length
@@ -1408,7 +2160,8 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                          name=nm, kv_src=ks,
                          cable_km=ea.get("cab", 0.0) + eb.get("cab", 0.0),
                          tap=bool(ea.get("tap")) or bool(eb.get("tap")),
-                         bundle=max(int(ea.get("bnd", 0)), int(eb.get("bnd", 0))))
+                         bundle=max(int(ea.get("bnd", 0)), int(eb.get("bnd", 0))),
+                         ways=ea.get("ways", frozenset()) | eb.get("ways", frozenset()), runs=runs)
                 changed = True
 
     # Optionally drop degree-1 junction stubs (dead-ends).
@@ -1417,7 +2170,7 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
         while changed:
             changed = False
             for n in list(adj.keys()):
-                if is_jct(n) and n in adj and len(adj[n]) <= 1:
+                if is_jct(n) and n in adj and len(adj[n]) <= 1 and n not in jct_plants:
                     for m in list(adj[n].keys()):
                         adj[m].pop(n, None)
                     del adj[n]
@@ -1427,7 +2180,8 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
     for n in adj:
         if is_jct(n):
             lat, lon = jct_coord[n]
-            inc_kv = max((adj[n][m]["kv"] for m in adj[n]), default=0.0)
+            inc_kv = max((x["kv"] for m in adj[n]
+                          for x in (adj[n][m], *adj[n][m].get("alts", ()))), default=0.0)
             node_coord[n] = (lat, lon)
             net.add_substation(Substation(
                 id=n.replace("J:", f"{region}_jct_"),
@@ -1436,6 +2190,7 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                 latitude=lat,
                 longitude=lon,
                 voltage_kv=inc_kv,
+                plants=tuple(sorted(jct_plants.get(n, ()))),
             ))
 
     # Substation buses. multi_voltage: one bus per incident voltage class,
@@ -1450,7 +2205,8 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
         net.add_substation(Substation(
             id=bus_id, name=name, region=region,
             latitude=info["lat"], longitude=info["lon"], voltage_kv=vn_kv,
-            provenance=info.get("prov")))
+            provenance=info.get("prov"), uid=info["uid"], plants=tuple(sorted(info["plants"])),
+            no_transformer=info["no_xfmr"], kind=info["kind"]))
 
     # Line-primacy coordinates (D10, owner directive 2026-06-12 「線を基準に
     # している方がかなりいい」): a substation that BOUND line vertices is
@@ -1464,8 +2220,19 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                 sub_info[sid_]["lat"] = sum(p[0] for p in pts_) / len(pts_)
                 sub_info[sid_]["lon"] = sum(p[1] for p in pts_) / len(pts_)
 
+    # 線の着いている母線。両端が同じ敷地に着いた線(構内の母線・電車へ送る 25 kV のき電線)は枝にならないので、
+    # 級だけが残る。その級が公表の一覧にも電圧タグにも無ければ、母線を作らない(介入#87。作ると、線の無い母線と
+    # 実在しない変圧器ができる)
+    fed = {tuple(n.split("|")[1:]) for n in adj if n.startswith("S|") and adj[n]} if drop_idle_buses else ()
+
     for sid, info in sub_info.items():
+        if sid in site_twins:
+            continue
         classes = sub_classes.get(sid, set()) if multi_voltage else set()
+        if drop_idle_buses and len(classes) > 1:
+            stated = info.get("listed") or info["tag_cls"]
+            classes = ({c for c in classes if (sid, f"{c:g}") in fed or c in stated} or {max(classes)})
+            sub_classes[sid] = classes
         known = sorted((c for c in classes if c > 0), reverse=True)
         has_unknown = 0 in classes
         if not multi_voltage or len(classes) <= 1:
@@ -1496,8 +2263,10 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
                 # negligible-impedance coupler (same class)
                 xfmr_stubs.append((sid, ladder[0][1], bid, ladder[0][0]))
         # the real intra-substation transformer ladder: adjacent class pairs
+        # (none where the yard is known to have no transformer — 介入#87)
         for (hv_c, hv_id), (_lv_c, lv_id) in zip(ladder, ladder[1:]):
-            xfmr_stubs.append((sid, hv_id, lv_id, hv_c))
+            if not info["no_xfmr"]:
+                xfmr_stubs.append((sid, hv_id, lv_id, hv_c))
 
     def node_to_id(n):
         if is_jct(n):
@@ -1529,42 +2298,47 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
             if key in seen:
                 continue
             seen.add(key)
-            edge = adj[a][b]
-            length, kv = edge["len"], edge["kv"]
-            if length <= 0:
-                length = 0.1
-            path_latlon = edge.get("path") or []
-            # connection provenance: endpoint kinds (S=substation, J=junction)
-            # and the circuit-count evidence source — honest disclosure of
-            # how each branch came to exist
-            kind_a = "J" if is_jct(a) else "S"
-            kind_b = "J" if is_jct(b) else "S"
-            med_cable = edge.get("cab", 0.0) > 0.5 * length
-            prov = (f"conn={kind_a}-{kind_b};circuits={edge.get('ev') or 'geom'};"
-                    f"kv={edge.get('kv_src', 'unk')}"
-                    + (";med=cable" if med_cable else "")
-                    + (";tap=snap" if edge.get("tap") else ""))
-            try:
-                net.add_transmission_line(TransmissionLine(
-                    id=f"{region}_line_{k}",
-                    # real OSM line name where known — enables matching the
-                    # model against per-line ground truth (TEPCO/OCCTO flow
-                    # disclosures, TSO availability CSVs)
-                    name=edge.get("name") or f"{region}_line_{k}",
-                    from_substation_id=node_to_id(a),
-                    to_substation_id=node_to_id(b),
-                    voltage_kv=max(kv, 0),
-                    length_km=length,
-                    region=region,
-                    coordinates=list(path_latlon),
-                    num_parallel=edge.get("parallel", 1),
-                    description=prov,
-                    is_cable=med_cable,
-                    n_bundle=int(edge.get("bnd", 0)),
-                ))
-                k += 1
-            except ValueError:
-                pass
+            routes = [(adj[a][b], adj[a][b].get("path") or [])]
+            for alt in adj[a][b].get("alts", ()):
+                routes.append((alt, alt["path"] if alt["from"] == a
+                               else list(reversed(alt["path"]))))
+            for edge, path_latlon in routes:
+                length, kv = edge["len"], edge["kv"]
+                if length <= 0:
+                    length = 0.1
+                # connection provenance: endpoint kinds (S=substation, J=junction)
+                # and the circuit-count evidence source — honest disclosure of
+                # how each branch came to exist
+                kind_a = "J" if is_jct(a) else "S"
+                kind_b = "J" if is_jct(b) else "S"
+                med_cable = edge.get("cab", 0.0) > 0.5 * length
+                prov = (f"conn={kind_a}-{kind_b};circuits={edge.get('ev') or 'geom'};"
+                        f"kv={edge.get('kv_src', 'unk')}"
+                        + (";med=cable" if med_cable else "")
+                        + (";tap=snap" if edge.get("tap") else ""))
+                try:
+                    net.add_transmission_line(TransmissionLine(
+                        id=f"{region}_line_{k}",
+                        # real OSM line name where known — enables matching the
+                        # model against per-line ground truth (TEPCO/OCCTO flow
+                        # disclosures, TSO availability CSVs)
+                        name=edge.get("name") or f"{region}_line_{k}",
+                        from_substation_id=node_to_id(a),
+                        to_substation_id=node_to_id(b),
+                        voltage_kv=max(kv, 0),
+                        length_km=length,
+                        region=region,
+                        coordinates=list(path_latlon),
+                        num_parallel=edge.get("parallel", 1),
+                        description=prov,
+                        is_cable=med_cable,
+                        n_bundle=int(edge.get("bnd", 0)),
+                        ways=tuple(sorted(edge.get("ways", ()))),
+                    ))
+                    k += 1
+                except ValueError:
+                    pass
+            path_latlon = routes[0][1]
             # register geometry keyed by the two endpoint bus coordinates
             if return_geom and path_latlon and a in node_coord and b in node_coord:
                 ll = [[lon, lat] for (lat, lon) in path_latlon]  # GeoJSON order
@@ -1611,12 +2385,13 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
             if isinstance(fuel, str) and fuel.startswith("http"):
                 fuel = "unknown"
             if cap is None or cap <= 0:
-                cap = _DEFAULT_CAPACITY_MW.get(fuel, _DEFAULT_CAPACITY_FALLBACK)
+                cap = default_capacity_mw(fuel)              # 介入#25
             sid, _ = index.nearest(lat, lon, 5.0)
             if sid is None and cap >= 100:
                 sid, _ = index.nearest(lat, lon, 20.0)
             if sid is None:
                 continue
+            sid = site_twins.get(sid, sid)
             # Pick the connection bus among the substation's voltage classes:
             # big plants feed the grid at transmission level, small ones at
             # the lowest class present (matches JP interconnection practice).
@@ -1664,12 +2439,22 @@ def build_network_snapped(region, snap_km=1.5, vertex_prec=4, keep_stubs=True,
         net.metadata["cut_lines"] = str(n_cut)
         net.metadata["cut_segments"] = str(n_seg_cut[0])
 
-    # 併架線の回線数を線路名ごとに読み直した件数(帳簿は net.mixed_voltage_circuit_fixes)
+    # 併架線の合計の回線数を級へ分けた件数(帳簿は net.mixed_voltage_circuit_fixes)
     try:
         fixes = mixed_circ_fixes
     except NameError:
         fixes = []
     net.mixed_voltage_circuit_fixes = fixes
+    net.tees = tees
+    net.leadins = [dict(x, sub_name=sub_info[x["sub"]]["name"], sub_uid=sub_info[x["sub"]].get("uid", ""),
+                        sub_at=(sub_info[x["sub"]]["lat"], sub_info[x["sub"]]["lon"]))
+                   for x in leadins]
+    net.idle_facilities = idle          # 電気が流れていないので外した設備(介入#80)
+    net.unknown_lines = unknown_lines   # 級の分からない線の級をどう決めたか(介入#86)
+    # 同じ敷地の 2 つ目の地物(寄せたもの, 残したもの)(介入#75)
+    net.site_twins = [(sub_info[a]["uid"], sub_info[b]["uid"]) for a, b in sorted(site_twins.items())]
+    if idle:
+        net.metadata["idle_facilities"] = str(len(idle))
     if fixes:
         net.metadata["mixed_voltage_circuit_fixes"] = str(len(fixes))
     if return_geom:

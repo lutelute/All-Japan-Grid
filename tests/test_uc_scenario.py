@@ -145,7 +145,7 @@ class TestLoadNationalThermalGenerators:
         _write_geojson(tmp_path / "okinawa_plants.geojson", [
             _feat("吉の浦火力発電所", "gas", -1, 1),
             _feat("金武火力発電所", "coal", -1, 2),
-            _feat("Gushikawa Power Plant", "coal", -1, 3),
+            _feat("具志川火力発電所", "coal", -1, 3),   # 2026-12-24 の発電所の層の更新まで英語の名前だった
             _feat("Ishikawa J-Power Coal Power Plant", "coal", -1, 4),
             _feat("牧港火力発電所", "oil", -1, 5),
             _feat("石川火力発電所", "oil", -1, 6),
@@ -411,8 +411,8 @@ class TestNationalScenario:
             if g.fuel_type not in ("battery", "pumped_hydro")
         )
         # 計測 (2026-06-11): dedup後510機 → 揚水再分類後の純熱電源492機
-        # データ更新で微変動しうるため幅で固定
-        assert 420 <= n_thermal <= 900
+        # データ更新で微変動しうるため幅で固定。2026-12-24: 発電所の層の更新で、出力の分かる水力などが増えて 942 機
+        assert 420 <= n_thermal <= 1000
         assert scn.load_stats.n_duplicates > 0  # 重複の検出数（dedupで除去済み）
         # 揚水が参照リスト規模 (~27.6GW) でstorage表現されている
         ps_mw = sum(g.capacity_mw for g in scn.generators

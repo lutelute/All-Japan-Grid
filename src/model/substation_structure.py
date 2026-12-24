@@ -186,6 +186,7 @@ class TransformerSpec:
     hv_vl_id: str                     # end 1 (higher voltage class)
     lv_vl_id: str                     # end 2
     n_parallel: int = 1               # bank count
+    units_known: bool = False         # n_parallel が、出典にある変電所全体の台数か(False=台数は分からない)
     sn_mva: Optional[float] = None
     # Ratio tap changer (schema mirrors db substation_attributes tap_*):
     tap_neutral: Optional[float] = None

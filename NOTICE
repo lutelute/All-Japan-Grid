@@ -9,14 +9,16 @@ or validated against, several third-party sources. Attributions and licenses:
    - Open Database License (ODbL) v1.0 — https://opendatacommons.org/licenses/odbl/
    - The derived network data in data/ and docs/data/ is a Derivative Database
      and is therefore distributed under ODbL (share-alike).
-   - Snapshot: the distributed extract is point-in-time; the precise Overpass
-     osm3s timestamp is not yet embedded in distributed files (known gap — see
-     docs/reports/formal_review_2026-06-26.md). Build dates are in git history.
+   - Snapshot: 2026-12-21T21:22:51Z (Geofabrik Japan extract). The timestamp is
+     embedded in each data/{region}_{lines,substations,plants}.geojson as
+     "fetched_at" and "refreshes".
 
-2. National Land Numerical Information / 国土数値情報 (MLIT, Japan)
-   - Power-plant point locations (P03 発電施設データ)
-   - 出典: 国土交通省 国土数値情報（発電施設データ）— used under the
-     国土数値情報利用約款. https://nlftp.mlit.go.jp/ksj/
+2. Geospatial Information Authority of Japan / 国土地理院 (GSI)
+   - Shapes of transmission lines and positions of substations read from the
+     GSI Tiles (vector and standard maps, aerial photographs), then edited.
+   - 出典: 国土地理院(地理院タイル) https://maps.gsi.go.jp/development/ichiran.html
+     「地理院タイルを加工して作成」。利用条件は国土地理院コンテンツ利用規約(PDL1.0)
+   - Marked per feature: supplement_source "gsi_trace", position_source "gsi" / "photo".
 
 3. WRI Global Power Plant Database — data/wri_global_power_plants.csv
    - (c) World Resources Institute (WRI)
@@ -28,8 +30,8 @@ or validated against, several third-party sources. Attributions and licenses:
 
 4. Plant capacity provenance — data/generator_capacity_sources.jsonl
    - Each capacity value is individually sourced with a URL and a verbatim quote.
-   - Sources (by type): operator-official 62, Wikipedia 87, government 5,
-     news 4, investor-relations 1, other 1.
+   - Sources (by type): operator-official 64, Wikipedia 86, government 5,
+     news 4, investor-relations 1, other 195 (193 of them gem.wiki, see 5).
    - Wikipedia content is (c) Wikipedia contributors, CC-BY-SA 4.0.
    - Every record cites its own source_url; see the file for per-value provenance.
 
@@ -46,7 +48,45 @@ or validated against, several third-party sources. Attributions and licenses:
    - Suggested citation: "Global Integrated Power Tracker, Global Energy
      Monitor" (release current at the retrieved_at date of each record).
 
-6. Validation-only sources — NOT redistributed in this repository
+6. Transmission operators' public disclosures (一般送配電事業者 10 社の系統情報の公表)
+   - Facts only: which substations a line connects, the line name, the voltage
+     classes, the number of circuits and the frequency. A feature added from them
+     (data/{region}_{lines,substations}_supplement.geojson) carries source_url and
+     retrieved_at; a corrected value on an OSM feature carries its source and URL
+     (_src:*, _srcurl:*), and its retrieval date is in data/db/enrichments.jsonl.
+   - The published tables, diagrams, capacities and flows themselves are NOT
+     redistributed. Capacities enter only as medians per voltage pair
+     (config/transformer_capacity_by_pair.json).
+
+7. Population census mesh / 国勢調査 1 km メッシュ (e-Stat)
+   - 出典: 令和 2 年国勢調査 地域メッシュ統計(総務省統計局)、政府統計の総合窓口(e-Stat)
+     https://www.e-stat.go.jp/ を加工して作成
+   - Only the population totals of eight islands and their prefectures are kept
+     (config/island_demand.yaml).
+
+8. An external transmission-line map — positions only
+   - For substations that neither OSM, the GSI maps nor the aerial photographs
+     could place, the position was checked on an external transmission-line map.
+     Those features are marked position_source "external_map". No line shape of
+     that map is used.
+
+9. National Land Numerical Information P03 / 国土数値情報 発電施設 — NOT USED since 2026-12-24
+   - The terms of P03 are non-commercial, which does not fit ODbL. Its attributes
+     were removed from the plant layer and replaced by OSM and the operators'
+     own publications (data/reference/plant_layer_fixes.jsonl). Versions
+     published before that date still contain attributes derived from it.
+
+10. open-keitouzu — cross-check of connections
+   - (c) open-keitouzu contributors, licensed under CC BY 4.0
+     https://github.com/ibarapascal/open-keitouzu
+   - Used only to check the network against the operators' system diagrams
+     (docs/reports/keitouzu_crosscheck_*.md); nothing in the network itself comes
+     from it. Redistributed from it: circuit counts of 165 routes in
+     data/reference/circuit_counts.jsonl (for validation), and
+     docs/data/keitouzu_divergent.geojson, its connections that the network does not
+     reproduce, drawn as straight lines between the two substations.
+
+11. Validation-only sources — NOT redistributed in this repository
    - TEPCO published per-line power flows, and Kansai Transmission & Distribution
      (関西電力送配電) line / voltage disclosures, are used PRIVATELY as ground
      truth for validation. These are publicly disclosed but All-Rights-Reserved;
@@ -66,5 +106,5 @@ carry a fingerprint that identifies them as All-Japan-Grid output
 (scripts/publish_stamp.py).
 Derived network data in data/ and docs/data/: ODbL v1.0 (see LICENSE).
 
-When citing or reusing this dataset, please retain the OpenStreetMap and WRI
+When citing or reusing this dataset, please retain the OpenStreetMap, GSI and WRI
 attributions above and comply with ODbL share-alike for the network data.

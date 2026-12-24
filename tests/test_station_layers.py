@@ -129,3 +129,47 @@ def test_voltage_correction_follows_the_wrong_voltage_and_reverts():
     assert built["nodes"][1]["id"] == "x_sub_1@220" and built["edges"][1]["kv"] == 500.0
     revert(built, write_log=lambda *_: None)
     assert built == before
+
+
+def test_pair_capacity_of_exact_nearest_and_missing():
+    from src.powerflow.full_from_built import pair_capacity_of
+    t = {(154, 66): 381, (110, 66): 114, (275, 77): 570}
+    assert pair_capacity_of(t, 154.0, 66.0) == (381.0, "@pairmed")
+    # 沖縄の 132/66 kV は公表に容量が無い。下位が同じ 66 kV で、上位の電圧の比がいちばん近い 154/66 で代える
+    assert pair_capacity_of(t, 132.0, 66.0) == (381.0, "@pairnear")
+    assert pair_capacity_of(t, 66.0, 22.0) == (None, "")
+
+
+def test_trafo_rating_treats_a_plate_without_unit_count_as_one_unit():
+    """整備計画の表の台数は取り替える台数。変電所全体の台数の記録が無い銘板は、1 台ぶんの値とみる(#50 の 2026-12-24 追補)。"""
+    from src.powerflow.full_from_built import trafo_rating
+    t = {(275, 154): 900}
+    one = {"hv_kv": 275.0, "lv_kv": 154.0, "sn_mva": 200.0, "n_parallel": 1, "units_known": False}
+    assert trafo_rating(275.0, 154.0, [one], t, 100.0) == (900.0, 1, "@pairmed")
+    assert trafo_rating(275.0, 154.0, [{**one, "sn_mva": 1500.0}], t, 100.0) == (1500.0, 1, "@nameplate")
+    assert trafo_rating(275.0, 154.0, [{**one, "units_known": True}], t, 100.0) == (200.0, 1, "@nameplate")
+    assert trafo_rating(275.0, 154.0, [{**one, "n_parallel": 3, "units_known": True}], t, 100.0) == (200.0, 3, "@nameplate")
+    # 組が違う銘板は使わない。中央値も銘板も無ければ、これまでの推定
+    assert trafo_rating(275.0, 66.0, [one], t, 137.0) == (137.0, 1, "")
+    # 前の扱い(AGJ_PAIR_CAPACITY=direct): 銘板をそのまま使い、中央値は使わない
+    assert trafo_rating(275.0, 154.0, [one], t, 100.0, whole=False) == (200.0, 1, "@nameplate")
+
+
+def test_ladder_transformers_take_the_published_median(monkeypatch):
+    """梯子で張った変圧器にも、組ごとの公表容量の中央値を使う(前は 66 kV ならどこも 100 MVA)。"""
+    from src.powerflow.full_from_built import build_island_net
+    nodes = [{"id": i, "lat": la, "lon": lo, "kv": kv, "sub": 1, "deg": 1, "name": nm, "region": "tokyo", "main": True}
+             for i, (la, lo, kv, nm) in enumerate([(36.0, 139.5, 154.0, "甲変電所 154kV"), (36.0, 139.5, 66.0, "甲変電所 66kV"),
+                                                    (36.1, 139.5, 154.0, "乙変電所"), (36.0, 139.6, 66.0, "丙変電所")])]
+    edges = [{"a": [36.0, 139.5], "b": [36.1, 139.5], "kv": 154.0, "km": 11.1, "name": "甲乙線", "region": "tokyo"},
+             {"a": [36.0, 139.5], "b": [36.0, 139.6], "kv": 66.0, "km": 9.0, "name": "甲丙線", "region": "tokyo"}]
+    def mva():
+        net, _, _ = build_island_net("east", nodes, edges, 50, {}, nameplates=None)
+        return [(round(r.sn_mva), r["name"].split("@")[-1]) for _, r in net.trafo.iterrows()]
+    try:
+        got = mva()
+    except (KeyError, TypeError) as e:      # 枝の書式が変わったら、この試験の標本を直す
+        raise AssertionError(f"標本の書式が合わない: {e!r}")
+    assert got == [(381, "pairmed")]
+    monkeypatch.setenv("AGJ_PAIR_CAPACITY", "direct")
+    assert mva()[0][0] == 100

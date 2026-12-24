@@ -1,4 +1,4 @@
-"""介入#42 混在県個別化(2026-09-02)のゲート。
+"""介入#42 混在県個別化(2026-09-02。2026-12-23 に退役し、#66・#67 を切ったときだけ使う)のゲート。
 
 #6/#38 の周波数ガードは混在県(長野・新潟・静岡)の跨ぎ候補を県単位で全部保持していた。
 #42 は境界資産(保護域ポリゴン・富士川実河道)+ホワイトリスト(FC・越境幹線)+切断ガード
@@ -25,6 +25,7 @@ from src.powerflow.region_attribution import (
     fujikawa_lon_at,
     in_protected_zone,
     plan_mixed_pref_flips,
+    pref_flips_default,
     prefecture_of,
     reattribute_node_regions,
     shizuoka_side,
@@ -152,11 +153,14 @@ def test_shizuoka_is_split_by_the_real_fujikawa_channel():
     assert res["fixed"] == {"chubu->tokyo": 1, "tokyo->chubu": 1}
 
 
-def test_river_side_and_territory_disagreement_is_kept_guarded():
-    """上流で河道が定数(138.62)より西へ振れる地点: 実河道=東(tokyo)・領土定数=西(chubu)。
-    判定が食い違う点は**動かさない**(保守的)。"""
+def test_river_side_and_territory_disagreement_is_kept_guarded(monkeypatch):
+    """上流で河道が定数(138.62)より西へ振れる地点。介入#72 で領土も実河道で決めるので、いまは食い違わない。
+    県の主エリアに寄せる元の近似(AGJ_SUPPLY_AREA=pref)では領土定数=西(chubu)になり、食い違う点は**動かさない**。"""
+    from src.powerflow import region_attribution as ra
     assert fujikawa_lon_at(FUJINOMIYA_UP[0]) < 138.62
-    assert shizuoka_side(*FUJINOMIYA_UP) == "tokyo" and area_of_coord(*FUJINOMIYA_UP) == "chubu"
+    assert shizuoka_side(*FUJINOMIYA_UP) == "tokyo" and area_of_coord(*FUJINOMIYA_UP) == "tokyo"
+    monkeypatch.setattr(ra, "SUPPLY_AREA_DEFAULT", "pref")
+    assert area_of_coord(*FUJINOMIYA_UP) == "chubu"
     n = _node(FUJINOMIYA_UP, "tokyo", "富士宮上流")
     mp = plan_mixed_pref_flips([n], [])
     assert mp["plan"] == {} and mp["kept"] == {0: "river_side_mismatch"}
@@ -211,20 +215,19 @@ def test_hygiene_script_exposes_the_flag_and_delegates():
     assert "MIXED_PREF_DEFAULT" in src
 
 
+def test_retired_from_the_pipeline_unless_membership_is_switched_off(monkeypatch):
+    """#42・#38 は 2026-12-23 に退役。手順から呼ばず、#66・#67 を切ったときだけ既定で使う。"""
+    for f in ("scripts/regenerate_all.py", "Snakefile"):
+        assert "--mixed-pref" not in (ROOT / f).read_text(encoding="utf-8"), f
+    monkeypatch.delenv("AGJ_FREQ_MEMBERSHIP", raising=False)
+    assert pref_flips_default() is False
+    monkeypatch.setenv("AGJ_FREQ_MEMBERSHIP", "legacy")
+    assert pref_flips_default() is True
+
+
 # ── 実データ検収 ───────────────────────────────────────────────────────────
 @pytest.mark.skipif(not BUILT.exists(), reason="built DB が無い")
-def test_canon_plan_has_no_new_cross_edge_and_is_idempotent():
-    """正典に対する計画は新規跨ぎ 0。適用済み正典なら計画は空(冪等)。"""
-    d = json.loads(BUILT.read_text(encoding="utf-8"))
-    nodes, edges = d["nodes"], d["edges"]
-    mp = plan_mixed_pref_flips(nodes, edges)
-    assert mp["new_cross_edges"] == 0
-    n_marked = sum(1 for n in nodes if n.get("mixed_pref") == MIXED_PREF_MARK)
-    ledger = ROOT / "docs" / "data" / "fragments" / "mixed_pref_ledger.json"
-    if n_marked:                                   # 適用済み正典: 再計画は空・帳簿と一致
-        assert mp["plan"] == {}, "適用済みなのに再フリップが計画された(冪等性の破れ)"
-        assert ledger.exists(), "適用済みなのに帳簿が無い(無効化手段の欠落)"
-        led = json.loads(ledger.read_text(encoding="utf-8"))
-        assert len(led["flips"]) == n_marked, "帳簿のフリップ数とマーカー数が食い違う"
-        for f in led["flips"]:                     # 逆再生に必要な情報が全件揃っている
-            assert f["from"] and f["to"] and f["id"]
+def test_canon_has_no_prefecture_flips():
+    """正典の点の地域は、地物ごとの根拠(#66・#67)で決まっていて、県での付け替えの印は残っていない。"""
+    nodes = json.loads(BUILT.read_text(encoding="utf-8"))["nodes"]
+    assert not [n["id"] for n in nodes if n.get("mixed_pref") or n.get("freq_fix")]

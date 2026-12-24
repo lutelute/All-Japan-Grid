@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -24,23 +25,14 @@ RECORD = ROOT / "scripts" / "record_osm_snapshot.py"
 VERIFY = ROOT / "scripts" / "ci" / "verify_matrix.py"
 WORKFLOW = ROOT / ".github" / "workflows" / "verify.yml"
 
-# regenerate_all の STEPS を写した介入チェーン(順序が正典)。ここが崩れると
-# 「in-place 変異段の順序」が壊れ、regen で介入が消える事故(2026-08-15)が再発する。
-# 介入チェーンの順序（正典 all.json を in-place で変異させる段を一列に固定する）。
-# 2026-09-03 追加: fragment_recovery_third_wave（#34追補3）と apply_circuit_sources（#44）。
-# どちらも build_editor_data が基底から作り直すと消えるので、再適用が要る。
-# 2026-10-08 追加: voltage_corrections（#51、OSM の電圧タグの誤りを直す。同じく再適用が要る）。
-# 2026-10-21 追加: mixed_voltage_circuits（#47。正典に当てたのに手順に無かった。#44 より前）と
-# node_hygiene_final（後の段でできた二重登録の断片と #42 の付け替え待ちを片付ける・冪等）。
-# 2026-10-24 追加: build_structures(構造 DB を基底の OSM から作る。それまで手順の外で 08-28 のままだった)。
-CHAIN = ["build_structures", "build_editor_data", "apply_disclosure_v1", "apply_disclosure_v2",
-         "route_disclosure", "fragment_recovery", "fragment_recovery_chains",
-         "fragment_recovery_third_wave", "node_hygiene", "mixed_voltage_circuits", "apply_circuit_sources",
-         "satellite_connections", "voltage_corrections", "node_hygiene_final",
-         "substation_properties", "built_ready"]
+# regenerate_all の STEPS のうち、正典を組んで輸出の前まで進む段(順序も固定する)。
+# 2026-12-24 まで、組んだあとの all.json に接続・回線数・電圧を書き足す段が 12 並んでいた。作り直すたびに
+# 消えるので順番どおりに当て直す必要があり、当て忘れの事故(2026-08-15・2026-10-21)が起きた。直しを基底の
+# データへ移して無くした。ここに段を足すときは、基底のデータで表せないかを先に考える。
+CHAIN = ["build_structures", "build_editor_data", "explain_fragments", "substation_properties", "built_ready"]
 EXPORTS = ["subsld_pages", "map_tiers", "gen_sld", "full_powerflow",
            "national_overview", "matpower", "cim", "static_site",
-           "capacity_sources", "pages_editor", "version_stamp", "all", "light"]
+           "capacity_sources", "generators", "pages_editor", "version_stamp", "all", "light"]
 
 
 def _rules(text: str) -> dict[str, str]:
@@ -121,10 +113,10 @@ def test_verify_matrix_gate_passes_on_committed_reports_and_fails_on_regression(
     spec = importlib.util.spec_from_file_location("verify_matrix", VERIFY)
     vm = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(vm)
-    # 2026-11-15 から北海道は「上限を守る解」の記録で決めた下限(09-02 の記録は上限を外した解)
-    hok = json.loads((ROOT / "docs/reports/uc_pf_built_hokkaido_sel_2026-11-15.json")
+    # 2026-12-24 から両島とも「上限を守る解」の記録で決めた下限(北海道は 2026-11-15 から)
+    hok = json.loads((ROOT / "docs/reports/uc_pf_built_hokkaido_sel_2026-12-24.json")
                      .read_text(encoding="utf-8"))
-    oki = json.loads((ROOT / "docs/reports/uc_pf_built_okinawa_sel_2026-11-15.json")
+    oki = json.loads((ROOT / "docs/reports/uc_pf_built_okinawa_sel_2026-12-24.json")
                      .read_text(encoding="utf-8"))
     merged = {"meta": hok["meta"], "islands": {**hok["islands"], **oki["islands"]}}
     good = tmp_path / "good.json"
@@ -144,17 +136,18 @@ def test_verify_matrix_gate_passes_on_committed_reports_and_fails_on_regression(
     bad2p.write_text(json.dumps(bad2), encoding="utf-8")
     assert vm.main(["--report", str(bad2p)]) == 1, "電圧崩壊を見逃した"
 
-    # 北海道が上限を外した解に戻ったら、電圧が高く出ても落とす(09-02 の 0.8555 はこの種の解だった)
-    bad3 = json.loads(json.dumps(merged))
-    h3 = next(iter(bad3["islands"]["hokkaido"]["hours"].values()))
-    h3["q_lims_enforced"], h3["vm_min"], h3["vm_min_66kv_up"] = False, 0.86, 0.86
-    bad3p = tmp_path / "bad3.json"
-    bad3p.write_text(json.dumps(bad3), encoding="utf-8")
-    assert vm.main(["--report", str(bad3p)]) == 1, "上限を外した解への逆戻りを見逃した"
+    # 上限を外した解に戻ったら、電圧が高く出ても落とす(09-02 の 0.8555 はこの種の解だった)
+    for isl in ("hokkaido", "okinawa"):
+        bad3 = json.loads(json.dumps(merged))
+        h3 = next(iter(bad3["islands"][isl]["hours"].values()))
+        h3["q_lims_enforced"], h3["vm_min"], h3["vm_min_66kv_up"] = False, 0.96, 0.96
+        bad3p = tmp_path / f"bad3_{isl}.json"
+        bad3p.write_text(json.dumps(bad3), encoding="utf-8")
+        assert vm.main(["--report", str(bad3p)]) == 1, f"上限を外した解への逆戻りを見逃した({isl})"
 
     # 22・33 kV の鎖の下で、66 kV 以上の網が下がったら落とす
     bad4 = json.loads(json.dumps(merged))
-    next(iter(bad4["islands"]["hokkaido"]["hours"].values()))["vm_min_66kv_up"] = 0.66
+    next(iter(bad4["islands"]["hokkaido"]["hours"].values()))["vm_min_66kv_up"] = 0.82
     bad4p = tmp_path / "bad4.json"
     bad4p.write_text(json.dumps(bad4), encoding="utf-8")
     assert vm.main(["--report", str(bad4p)]) == 1, "66 kV 以上の網の電圧低下を見逃した"
@@ -183,6 +176,14 @@ NOT_IN_STEPS = {
     # 旧系譜の data/{region}_lines_supplement.geojson に書く(正典 all.json ではない)。人の承認つきで手で回す
     "apply_connections.py",
 }
+# 正典を後から書き換えていた段(2026-12-24 に退役)。直しは基底のデータへ移した。昔の値で上書きしないよう、
+# いまの正典への --write は止める(test_retired_steps_refuse_to_write_the_canon)
+RETIRED = {
+    "apply_tepco_connections.py", "apply_disclosure_v2.py", "route_disclosure_edges.py",
+    "hunt_fragment_osm_bridges.py", "hunt_fragment_osm_chains.py", "hunt_fragment_third_wave.py",
+    "apply_node_hygiene.py", "apply_mixed_voltage_circuits.py", "apply_circuit_sources.py",
+    "apply_satellite_connections.py", "apply_voltage_corrections.py",
+}
 
 
 def _step_names_and_scripts():
@@ -196,9 +197,31 @@ def _step_names_and_scripts():
 def test_every_apply_script_is_in_steps():
     _, scripts = _step_names_and_scripts()
     for p in sorted((ROOT / "scripts").glob("apply_*.py")):
-        if p.name in NOT_IN_STEPS:
+        if p.name in NOT_IN_STEPS | RETIRED:
             continue
         assert p.name in scripts, f"{p.name} が regenerate_all の STEPS に無い(regen で介入が消える)"
+
+
+def test_sourced_capacity_is_applied_before_the_power_flow():
+    """潮流・N-1・配布ケースは、出典つきの発電容量を docs/data/plants_all.geojson から引く。後ろの段で作ると、
+    1 回前の作り直しの容量で解くことになる(2026-12-24 に順番を入れ替えた)。"""
+    names, _ = _step_names_and_scripts()
+    assert names.index("build_static_site") < names.index("apply_capacity_sources") < names.index("export_generators")
+    rules = _rules(SNAKEFILE.read_text(encoding="utf-8"))
+    for step, rule in (("export_generators", "generators"), ("run_full_powerflow", "full_powerflow"),
+                       ("n1_screening", "n1_screening"), ("export_matpower_canonical", "matpower"),
+                       ("export_cim_canonical", "cim_canonical")):
+        assert names.index("apply_capacity_sources") < names.index(step), step
+        assert "capacity_sources.done" in rules[rule], rule
+
+
+def test_retired_steps_refuse_to_write_the_canon():
+    _, scripts = _step_names_and_scripts()
+    assert not RETIRED & scripts
+    for name in sorted(RETIRED):
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / name), "--write"], cwd=ROOT,
+                           env={**os.environ, "PYTHONPATH": str(ROOT)}, capture_output=True, text=True)
+        assert r.returncode == 2 and "退役した段" in r.stderr, (name, r.stderr[-300:])
 
 
 def test_steps_follow_the_chain_order():

@@ -1,99 +1,99 @@
 {
   "hokkaido": {
     "name_ja": "北海道",
-    "n_buses": 836,
-    "n_sub": 551,
-    "nnz": 835,
-    "density_pct": 0.1195,
-    "degree_max": 7,
-    "degree_avg": 2.26
+    "n_buses": 1021,
+    "n_sub": 599,
+    "nnz": 1113,
+    "density_pct": 0.1068,
+    "degree_max": 6,
+    "degree_avg": 2.17
   },
   "tohoku": {
     "name_ja": "東北",
-    "n_buses": 1990,
-    "n_sub": 1132,
-    "nnz": 1997,
-    "density_pct": 0.0504,
+    "n_buses": 2957,
+    "n_sub": 1421,
+    "nnz": 3225,
+    "density_pct": 0.0369,
     "degree_max": 8,
-    "degree_avg": 2.28
+    "degree_avg": 2.19
   },
   "tokyo": {
     "name_ja": "東京",
-    "n_buses": 4215,
-    "n_sub": 2232,
-    "nnz": 4216,
-    "density_pct": 0.0237,
-    "degree_max": 8,
-    "degree_avg": 2.27
+    "n_buses": 5174,
+    "n_sub": 2548,
+    "nnz": 5618,
+    "density_pct": 0.021,
+    "degree_max": 13,
+    "degree_avg": 2.2
   },
   "chubu": {
     "name_ja": "中部",
-    "n_buses": 3069,
-    "n_sub": 1406,
-    "nnz": 2903,
-    "density_pct": 0.0308,
-    "degree_max": 8,
-    "degree_avg": 2.23
+    "n_buses": 4305,
+    "n_sub": 1699,
+    "nnz": 4742,
+    "density_pct": 0.0256,
+    "degree_max": 10,
+    "degree_avg": 2.19
   },
   "hokuriku": {
     "name_ja": "北陸",
-    "n_buses": 784,
-    "n_sub": 353,
-    "nnz": 746,
-    "density_pct": 0.1214,
-    "degree_max": 8,
+    "n_buses": 1012,
+    "n_sub": 400,
+    "nnz": 1097,
+    "density_pct": 0.1071,
+    "degree_max": 7,
     "degree_avg": 2.16
   },
   "kansai": {
     "name_ja": "関西",
-    "n_buses": 2292,
-    "n_sub": 1240,
-    "nnz": 2181,
-    "density_pct": 0.0415,
-    "degree_max": 7,
-    "degree_avg": 2.3
+    "n_buses": 3286,
+    "n_sub": 1672,
+    "nnz": 3718,
+    "density_pct": 0.0344,
+    "degree_max": 12,
+    "degree_avg": 2.27
   },
   "chugoku": {
     "name_ja": "中国",
-    "n_buses": 1582,
-    "n_sub": 750,
-    "nnz": 1518,
-    "density_pct": 0.0607,
-    "degree_max": 8,
-    "degree_avg": 2.22
+    "n_buses": 2018,
+    "n_sub": 962,
+    "nnz": 2228,
+    "density_pct": 0.0547,
+    "degree_max": 9,
+    "degree_avg": 2.15
   },
   "shikoku": {
     "name_ja": "四国",
-    "n_buses": 717,
-    "n_sub": 342,
-    "nnz": 645,
-    "density_pct": 0.1255,
-    "degree_max": 7,
-    "degree_avg": 2.06
+    "n_buses": 979,
+    "n_sub": 456,
+    "nnz": 1047,
+    "density_pct": 0.1092,
+    "degree_max": 8,
+    "degree_avg": 2.07
   },
   "kyushu": {
     "name_ja": "九州",
-    "n_buses": 1749,
-    "n_sub": 910,
-    "nnz": 1711,
-    "density_pct": 0.0559,
+    "n_buses": 2126,
+    "n_sub": 1087,
+    "nnz": 2355,
+    "density_pct": 0.0521,
     "degree_max": 8,
-    "degree_avg": 2.25
+    "degree_avg": 2.18
   },
   "okinawa": {
     "name_ja": "沖縄",
-    "n_buses": 99,
-    "n_sub": 78,
-    "nnz": 95,
-    "density_pct": 0.9693,
-    "degree_max": 6,
-    "degree_avg": 2.43
+    "n_buses": 152,
+    "n_sub": 104,
+    "nnz": 160,
+    "density_pct": 0.6925,
+    "degree_max": 5,
+    "degree_avg": 2.19
   },
   "_national": {
-    "n_nodes": 17333,
-    "n_sub": 8994,
-    "n_intra": 16025,
-    "n_inter": 829,
-    "n_edges_model": 19031
+    "n_nodes": 19271,
+    "n_sub": 9432,
+    "n_intra": 21192,
+    "n_inter": 137,
+    "n_edges_model": 21302
   }
 }

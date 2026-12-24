@@ -81,11 +81,11 @@ const D = /*__DATA__*/null;
 
 const PAL = {
   dark: { bg: '#0b1320', land: '#13202f', coast: '#25394f', kv: { 500: '#ffb547', 275: '#4cc6ff', 220: '#5fe0d0', 154: '#7be0a0', 66: '#b7a3ff', 0: '#8b98a8' },
-          disc: '#ff5fd2', rec: '#a6ff6a', add: '#ff8f2a', loose: '#ffd23f', ok: 'rgba(200,215,235,.55)', win: '#ffffff', star: '#ffffff',
+          disc: '#ff5fd2', tra: '#a6ff6a', ass: '#ffb86a', add: '#ff8f2a', loose: '#ffd23f', ok: 'rgba(200,215,235,.55)', win: '#ffffff', star: '#ffffff',
           lab: 'rgba(232,238,246,.92)', halo: 'rgba(11,19,32,.88)', glow: true, gap: 'rgba(255,143,42,.13)', box: 'rgba(232,238,246,.75)',
           cat: { '構造': '#6ea8ff', '値': '#ffb547', '配分': '#7be0a0', '属性': '#d59cff', '需要': '#ff8f8f', '接続': '#5fe0d0', '入力': '#ff8f2a' } },
   light: { bg: '#eef2f6', land: '#ffffff', coast: '#c3cfdc', kv: { 500: '#d06a12', 275: '#1d78c1', 220: '#0f9d8f', 154: '#2f9e5e', 66: '#7a5bd6', 0: '#7d8794' },
-           disc: '#c2189b', rec: '#3c9a14', add: '#e2620a', loose: '#c99400', ok: 'rgba(40,60,90,.45)', win: '#15202e', star: '#15202e',
+           disc: '#c2189b', tra: '#3c9a14', ass: '#b86a00', add: '#e2620a', loose: '#c99400', ok: 'rgba(40,60,90,.45)', win: '#15202e', star: '#15202e',
            lab: 'rgba(21,32,46,.92)', halo: 'rgba(255,255,255,.92)', glow: false, gap: 'rgba(226,98,10,.12)', box: 'rgba(21,32,46,.7)',
            cat: { '構造': '#8fb4ff', '値': '#ffc56b', '配分': '#8fdfaa', '属性': '#dcb0ff', '需要': '#ffaaaa', '接続': '#7fe3d6', '入力': '#ffae66' } },
 };
@@ -100,7 +100,8 @@ const NAT500 = D.nat500.map(a => { const P = decode(a, 1000); return { P, C: cum
 const WAYS = D.ways.map((w, j) => { const P = decode(w.q, 1e4); return { ...w, P, C: cumlen(P), j, g: kvc(w.kv) }; });
 const prep = es => es.map(e => { const P = decode(e.q, 1e4); return { ...e, P, C: cumlen(P), g: kvc(e.kv) }; });
 const NOW = { edges: prep(D.now.edges), nodes: D.now.nodes.map(n => ({ ...n, x: n.lon, y: MERC(n.lat), g: kvc(n.kv) })) };
-const OLD = { edges: prep(D.before.edges), nodes: D.before.nodes.map(n => ({ ...n, x: n.lon, y: MERC(n.lat), g: kvc(n.kv) })) };
+const OLD = { edges: prep(D.before.edges), nodes: D.before.nodes.map(n => ({ ...n, x: n.lon, y: MERC(n.lat), g: kvc(n.kv) })) };   // #61 の直前
+const AFT = { edges: prep(D.after.edges), nodes: D.after.nodes.map(n => ({ ...n, x: n.lon, y: MERC(n.lat), g: kvc(n.kv) })) };     // #61 の直後
 const OSUB = D.subs.map(s => ({ ...s, x: s.lon, y: MERC(s.lat) }));
 const KKP = KK ? { x: KK.lon, y: MERC(KK.lat) } : null;
 
@@ -116,14 +117,14 @@ const cls = S.cls || {};
 const TEXT = [
   { t: '全国から中越へ', b: 'AJG の正典(潮流の計算に使うモデル)は、OSM の線から網を作り、公表の資料で確かめ、加えた仮定を台帳に書いて作ります。新潟県の中越(長岡・柏崎)で、その手順を順に見ます。' },
   { t: 'OSM の線は切れ端', b: `OSM では、送電線は描いた人ごとの way(線の切れ端)です。way の番号の順(おおよそ描かれた順)に出します。窓の中に ${fmt(S.ways)} 本あり、端のうち ${fmt(S.loose)} か所はほかの way に触れていません(黄色)。四角は OSM の変電所です。` },
-  { t: '点と線にする', b: `線の頂点で網を作り、近い端を寄せ、変電所の敷地の中の端を 1 つの点にまとめます。点は電圧ごとに分けます。窓の中は ${fmt(S.nodes)} 点(うち変電所 ${fmt(S.subs)})・${fmt(S.edges)} 枝です。` },
-  { t: '公表の資料で確かめる', b: 'OSM だけではつながらない所は、電力会社の公表の系統図を読んで枝を張り(紫)、途中で切れた OSM の線を拾い直します(緑)。公表の資料から足した変電所は輪で示します。名前は OSM の変電所の名前です。' },
-  { t: '介入 #61: 四角のすき間', b: `OSM は地域ごとの四角(外接矩形)で取り出しています。東北は東経 139.0 度より東、東京・中部は北緯 37.0 度より南、北陸は東経 137.9 度より西だけだったので、新潟県の西と佐渡はどの地域にも入っていませんでした(網かけ)。東北の四角を東経 137.8 度まで広げ、この帯の OSM を足しました(橙)。` },
+  { t: '点と線にする', b: `線の頂点で網を作り、変電所の敷地に着く端を 1 つの点にまとめます。敷地の少し外で終わる端は、750 m までの近い変電所にだけ着けます。点は電圧ごとに分けます。窓の中は ${fmt(S.nodes)} 点(うち変電所 ${fmt(S.subs)})・${fmt(S.edges)} 枝です。` },
+  { t: '公表の資料で確かめる', b: 'OSM に無い線と変電所は、電力会社が公表している線の名前・電圧・両端で確かめて足します(紫の線、輪の変電所)。道すじは国土地理院の地図の送電線などから取ります。OSM では途中で切れていて、地理院の地図では続いている線は、その続きを足します(緑)。' + (cls.assumed ? '受ける線が公表されていない変電所は、推定の印を付けて引き込みます(橙)。' : '') },
+  { t: '介入 #61: 四角のすき間', b: `OSM は地域ごとの四角(外接矩形)で取り出しています。東北は東経 139.0 度より東、東京・中部は北緯 37.0 度より南、北陸は東経 137.9 度より西だけだったので、新潟県の西と佐渡はどの地域にも入っていませんでした(網かけ)。東北の四角を東経 137.8 度まで広げ、この帯の OSM を足しました(橙)。2026 年 11 月 9 日の、直す前と後の正典の比べです。` },
   { t: '介入台帳', b: `接続・値・配分などの仮定は、どれも ①根拠 ②帳簿 ③無効化(外し方) をそろえて、介入台帳(docs/MODEL_INTERVENTIONS.md)に書きます。台帳の表には ${D.ledger.length} 件あります。` },
 ];
 document.getElementById('caveat').textContent =
-  `窓は北緯 ${W.lat_min}〜${W.lat_max} 度・東経 ${W.lon_min}〜${W.lon_max} 度で、数はこの窓の中だけです。正典は版 ${M.model_version}、#61 の前はその直前の main(7f0993b2)の正典。` +
-  '「触れていない端」は、ほかの way の頂点から 25 m より離れた端で、変電所の敷地で正しく終わる端も含みます。#61 で足した OSM は、Geofabrik の日本の抽出(OSM の時点 2026-11-05)から。' +
+  `窓は北緯 ${W.lat_min}〜${W.lat_max} 度・東経 ${W.lon_min}〜${W.lon_max} 度で、数はこの窓の中だけです。正典は版 ${M.model_version}、OSM は 2026-12-21 の時点。#61 の場面だけは、その直前(7f0993b2)と直後(86c54816)の正典です。` +
+  '「触れていない端」は、ほかの way の頂点から 25 m より離れた端で、変電所の敷地で正しく終わる端も含みます。公表の資料で足した線の道すじには、地図に無い地中線などを両端を結ぶ直線で置いたものがあります。' +
   '線と変電所 © OpenStreetMap の協力者(ODbL)。県の形は国土地理院のデータを簡略化したもの。';
 
 let dirty = true, st = null, lastScene = -1;
@@ -155,7 +156,7 @@ function setScene(i) {
   if (i === 0) lg.innerHTML = `<span><i class="sw" style="background:${k[500]}"></i>全国の 500 kV</span><span>☆ 柏崎刈羽</span>`;
   else if (i === 1) lg.innerHTML = lv + `<span><i class="dot" style="background:${C.loose}"></i>触れていない端</span><span><i class="sq" style="color:${C.ok}"></i>OSM の変電所</span>`;
   else if (i === 2) lg.innerHTML = lv + `<span><i class="dot" style="background:${C.ok}"></i>分岐の点</span><span><i class="ringi" style="color:${C.lab}"></i>変電所の点</span>`;
-  else if (i === 3) lg.innerHTML = `<span><i class="sw" style="background:${C.disc}"></i>系統図の判読で張った枝</span><span><i class="sw" style="background:${C.rec}"></i>OSM の線の回収</span><span><i class="ringi" style="color:${C.disc}"></i>公表から足した変電所</span>`;
+  else if (i === 3) lg.innerHTML = `<span><i class="sw" style="background:${C.disc}"></i>公表の資料で足した線</span><span><i class="sw" style="background:${C.tra}"></i>地理院の地図で続けた線</span>` + (cls.assumed ? `<span><i class="sw" style="background:${C.ass}"></i>推定の引込</span>` : '') + `<span><i class="ringi" style="color:${C.disc}"></i>足した変電所</span>`;
   else if (i === 4) lg.innerHTML = `<span><i class="sw" style="background:${C.add}"></i>#61 で足した枝・点</span><span><i class="sw" style="background:${C.gap};height:8px"></i>どの四角にも入らなかった所</span><span>☆ 柏崎刈羽</span>`;
   else lg.innerHTML = '';
   document.getElementById('ledger').classList.toggle('show', i === 5);
@@ -168,9 +169,9 @@ function setStats(s) {
     const shown = WAYS.filter(w => wayFrac(w, s.u) > 0).length, done = WAYS.filter(w => wayFrac(w, s.u) >= 1);
     h = stat(fmt(shown), 'OSM の way(本)') + stat(fmt(done.reduce((a, w) => a + w.e[0] + w.e[1], 0)), '触れていない端') + stat(fmt(S.subs_osm), 'OSM の変電所', true);
   } else if (s.i === 2) h = stat(fmt(S.nodes), `点(うち変電所 ${fmt(S.subs)})`) + stat(fmt(S.edges), '枝') + stat(`${fmt(S.ways)} 本 → ${fmt(S.nodes)} 点・${fmt(S.edges)} 枝`, 'OSM の way から正典へ', true);
-  else if (s.i === 3) h = stat(fmt(cls.disclosure || 0), '系統図の判読で張った枝') + stat(fmt(cls.recovery || 0), 'OSM の線の回収') + stat(fmt(S.sup), '公表から足した変電所', true);
-  else if (s.i === 4) h = stat(`${fmt(S.nodes_before)} <small>→</small> ${fmt(S.nodes)}`, '点') + stat(`${fmt(S.edges_before)} <small>→</small> ${fmt(S.edges)}`, '枝') +
-    stat(`${fmt(S.subs_before)} <small>→</small> ${fmt(S.subs)}`, '変電所の点') + (KK ? stat(`${KK.before_km.toFixed(1)} <small>→</small> ${KK.after_km.toFixed(1)}`, '柏崎刈羽からいちばん近い点(km)') : '');
+  else if (s.i === 3) h = stat(fmt(cls.disclosure || 0), '公表の資料で足した線を含む枝') + stat(fmt(S.sup), '足した変電所の点') + stat(fmt(cls.trace || 0), '地理院の地図で続けた線を含む枝', !cls.assumed) + (cls.assumed ? stat(fmt(cls.assumed), '推定の引込') : '');
+  else if (s.i === 4) h = stat(`${fmt(S.nodes_before)} <small>→</small> ${fmt(S.nodes_after)}`, '点') + stat(`${fmt(S.edges_before)} <small>→</small> ${fmt(S.edges_after)}`, '枝') +
+    stat(`${fmt(S.subs_before)} <small>→</small> ${fmt(S.subs_after)}`, '変電所の点') + (KK ? stat(`${KK.before_km.toFixed(1)} <small>→</small> ${KK.after_km.toFixed(1)}`, '柏崎刈羽からいちばん近い点(km)') : '');
   else h = stat(String(D.ledger.length), '台帳の表の行(番号ごと)') + stat(fmt(M.nodes), `正典の全国の点(枝 ${fmt(M.edges)})`);
   el.innerHTML = h;
 }
@@ -282,7 +283,8 @@ function draw(now) {
     drawEdges(g, NOW.edges, (1 - .45 * hl) * dim, wsc);
     if (hl > 0) {
       strokeSet(g, NOW.edges.filter(e => e.c === 'disclosure').map(e => [e, 1]), C.disc, 3.2 * wsc, hl, true);
-      strokeSet(g, NOW.edges.filter(e => e.c === 'recovery').map(e => [e, 1]), C.rec, 3.2 * wsc, hl, true);
+      strokeSet(g, NOW.edges.filter(e => e.c === 'trace').map(e => [e, 1]), C.tra, 3.2 * wsc, hl, true);
+      strokeSet(g, NOW.edges.filter(e => e.c === 'assumed').map(e => [e, 1]), C.ass, 3.2 * wsc, hl, true);
     }
     g.globalCompositeOperation = 'source-over';
     drawNodes(g, NOW.nodes, dim);
@@ -303,11 +305,11 @@ function draw(now) {
   g.restore(); g.globalAlpha = 1;
   if (C.glow) g.globalCompositeOperation = 'lighter';
   drawEdges(g, OLD.edges, .95, wsc);
-  const added = NOW.edges.filter(e => e.new);
+  const added = AFT.edges.filter(e => e.new);
   if (b > 0) strokeSet(g, added.map(e => [e, b]), C.add, 2.4 * wsc, 1, true);
   g.globalCompositeOperation = 'source-over';
   drawNodes(g, OLD.nodes, 1);
-  if (b > 0) drawNodes(g, NOW.nodes.filter(n => n.new), b, 1, () => C.add);
+  if (b > 0) drawNodes(g, AFT.nodes.filter(n => n.new), b, 1, () => C.add);
   // #61 の前の四角の境(東北の西の端・東京と中部の北の端)
   g.globalAlpha = a; g.setLineDash([8, 6]); g.lineWidth = 1.6; g.strokeStyle = C.box;
   // すき間に面した辺だけ: 東北は西の辺、東京・中部は北の辺、北陸は東の辺
@@ -358,16 +360,16 @@ document.getElementById('map').addEventListener('pointermove', e => {
   if (e.buttons || !st) { tip.hidden = true; return; }
   const px = e.clientX, py = e.clientY; let best = null, bd = 8;
   if (st.i >= 2) {
-    const nodes = st.i === 4 ? OLD.nodes.concat(NOW.nodes.filter(n => n.new)) : NOW.nodes;
+    const nodes = st.i === 4 ? OLD.nodes.concat(AFT.nodes.filter(n => n.new)) : NOW.nodes;
     for (const n of nodes) {
       if (!n.s) continue; const d = Math.hypot(view.sx(n.x) - px, view.sy(n.y) - py);
-      if (d < bd) { bd = d; best = `${n.n || '名前なし'} — ${n.kv} kV の変電所の点` + (n.sup ? '(公表から足した)' : '') + (st.i === 4 && n.new ? '(#61 で足した)' : ''); }
+      if (d < bd) { bd = d; best = `${n.n || '名前なし'} — ${n.kv} kV の変電所の点` + (n.sup ? '(OSM に無く、足した)' : '') + (st.i === 4 && n.new ? '(#61 で足した)' : ''); }
     }
     if (!best) {
-      const edges = st.i === 4 ? OLD.edges.concat(NOW.edges.filter(x => x.new)) : NOW.edges;
+      const edges = st.i === 4 ? OLD.edges.concat(AFT.edges.filter(x => x.new)) : NOW.edges;
       for (const ed of edges) {
         const d = view.dist(ed.P, px, py);
-        if (d < bd) { bd = d; best = `${ed.kv || '電圧不明'}${ed.kv ? ' kV' : ''} の枝` + (ed.c === 'disclosure' ? '(系統図の判読で張った)' : ed.c === 'recovery' ? '(OSM の線の回収)' : '') + (st.i === 4 && ed.new ? '(#61 で足した)' : ''); }
+        if (d < bd) { bd = d; best = `${ed.kv || '電圧不明'}${ed.kv ? ' kV' : ''} の枝` + ({ disclosure: '(公表の資料で足した線を含む)', trace: '(地理院の地図で続けた線を含む)', assumed: '(推定の引込)' }[ed.c] || '') + (st.i === 4 && ed.new ? '(#61 で足した)' : ''); }
       }
     }
   } else if (st.i === 1) {

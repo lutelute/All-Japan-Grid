@@ -1,0 +1,823 @@
+{
+ "date": "2026-12-24",
+ "source_report": "keitouzu_crosscheck_2026-12-24.json",
+ "verdict_enum": [
+  "adopt_candidate",
+  "built_missing_confirmed",
+  "keitouzu_error",
+  "undecided"
+ ],
+ "queue": [
+  {
+   "group": "A_断絶",
+   "keitouzu_uuid": "7c2ef90e-d866-4b66-86e1-8e18c3ddcc38",
+   "line": "基L46",
+   "voltage_kv": "500",
+   "region": "chugoku",
+   "from": "無名発電所P1（基L46・基L47、基S24西）",
+   "to": "基S24",
+   "ajg_from": [
+    "chugoku_jct_35.5394:132.9917:500"
+   ],
+   "ajg_to": [
+    "chugoku_sub_116@500"
+   ],
+   "built_hops": null,
+   "confidence": "extracted",
+   "evidence": "対向端は名称記載のない発電所;ev:太線。□発電所記号から基S24の円へ。ラベルは太字＝50万V",
+   "source_ref": "chugoku-keitozu-chugoku_kikan",
+   "source_urls": [
+    "https://web.archive.org/web/20260806093657/https://www.energia.co.jp/nw/service/retailer/keitou/access/pdf/keitoukousei2025.pdf"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "A_断絶",
+   "keitouzu_uuid": "75ee6922-c0e8-4189-8a79-9310c558092c",
+   "line": "南福光連系所（BTB）",
+   "voltage_kv": "500",
+   "region": "inter",
+   "from": "南福光変電所",
+   "to": "南福光",
+   "ajg_from": [
+    "hokuriku_sub_7"
+   ],
+   "ajg_to": [
+    "hokuriku_sub_7"
+   ],
+   "built_hops": null,
+   "confidence": "verified",
+   "evidence": "link_class=inter_area | R2:中部側=chuden kikan p1 x150-430/y130-330 の描画で、岐阜開閉所から北へ延びる自社500kV縦線上に BTB 記号（ラベル『南福光BTB』)があり、その北で波線＋『至 北陸』(至210.1,132.7／北陸222.1,132.7)。北陸側=rikuden-keitozu-kikan154kVijou p1 全図描画：南福光(二 | 輪1の指摘どおり BTB 設備そのもののノードは両 registry に無い（連系所は中部側構内）。北陸側の方位(東=中部)は図と整合するが、対向先の明示は北陸図には無い",
+   "source_ref": "interconnect-pass-20260803",
+   "source_urls": [],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "A_断絶",
+   "keitouzu_uuid": "d72323b8-4b0e-47c6-8f65-874dd1ef1682",
+   "line": "基L23",
+   "voltage_kv": "220",
+   "region": "chugoku",
+   "from": "基S12",
+   "to": "基S13",
+   "ajg_from": [
+    "chugoku_sub_48"
+   ],
+   "ajg_to": [
+    "chugoku_sub_34@220"
+   ],
+   "built_hops": null,
+   "confidence": "extracted",
+   "evidence": "基S12の灰色矢印は基S12ラベルの引出線であって基L23のものではないことを高倍率切出で確認;uncertain;ev:細線。基S12から北東へ基S13へ。回転ラベル基L23が基S12→基S13方向に沿って置かれている | 相手端は基L22(基S10-基S13)線上のT分岐点(432.84,351.21)であり基S13と直結ではない。i109北端は基S13中心から8.3pt・i73上から0.13pt",
+   "source_ref": "chugoku-keitozu-chugoku_kikan",
+   "source_urls": [
+    "https://web.archive.org/web/20260806093657/https://www.energia.co.jp/nw/service/retailer/keitou/access/pdf/keitoukousei2025.pdf"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "A_断絶",
+   "keitouzu_uuid": "64bc831b-2274-49f8-b643-14a964f8c624",
+   "line": "基L47",
+   "voltage_kv": "220",
+   "region": "chugoku",
+   "from": "無名発電所P1（基L46・基L47、基S24西）",
+   "to": "基S24",
+   "ajg_from": [
+    "chugoku_jct_35.5394:132.9917:500"
+   ],
+   "ajg_to": [
+    "chugoku_sub_116@500"
+   ],
+   "built_hops": null,
+   "confidence": "extracted",
+   "evidence": "ラベル位置が発電所の北東側にあり、別方向の線を指す可能性も否定できない;uncertain;ev:□発電所と基S24の間には太線（基L46）とやや細い線の2条があり、細い方に基L47ラベル（細字＝22万V）が対応すると判断",
+   "source_ref": "chugoku-keitozu-chugoku_kikan",
+   "source_urls": [
+    "https://web.archive.org/web/20260806093657/https://www.energia.co.jp/nw/service/retailer/keitou/access/pdf/keitoukousei2025.pdf"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "A_断絶",
+   "keitouzu_uuid": "99547695-f4d4-4c02-a9ff-f52b8f6ee99b",
+   "line": "",
+   "voltage_kv": "220",
+   "region": "kyushu",
+   "from": "八代",
+   "to": "宮原",
+   "ajg_from": [
+    "kyushu_sub_83@220"
+   ],
+   "ajg_to": [
+    "kyushu_sub_302"
+   ],
+   "built_hops": null,
+   "confidence": "extracted",
+   "evidence": "跨图拼接（依「至○○」引出标注）;uncertain;ev:[23yatsushiro] 八代|変電所 ++ 至宮原|EXT@30; [23yatsushiro] 八代|変電所 ++ 至宮原|EXT@24",
+   "source_ref": "kyushu-keitozu-kyushu_kikan",
+   "source_urls": [
+    "https://www.kyuden.co.jp/td/service/wheeling/disclosure.html"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "83d2abf8-9c98-4abf-98a8-16b6d7e4bbc2",
+   "line": "飛騨信濃直流幹線",
+   "voltage_kv": "DC",
+   "region": "inter",
+   "from": "飛騨変換所",
+   "to": "新信濃",
+   "ajg_from": [
+    "chubu_sub_828"
+   ],
+   "ajg_to": [
+    "tokyo_sub_1788@500"
+   ],
+   "built_hops": 9,
+   "confidence": "verified",
+   "evidence": "link_class=inter_area | R2:中部側=chuden kikan p1 を x150-430/y130-330 で描画：ラベル『飛騨変換所／交直変換装置』の付いた交直変換所記号が、南福光BTB直下の自社500kV縦線(線番70/71)からタップされ、そこから東へ破線＋波線で『至 東京』(至264.4,234.2／東京276.4,234.2)。同じ縦線の北端には別に『至 北陸』波線とBTB記 | 輪1の未確定点『起点は飛騨変換所本体か岐阜開閉所経由か』：図では交直変換装置は岐阜開閉所の北の500kV縦線(70/71)上のタップで、岐阜開閉所そのものではない。東京側 変換所（中部電力）(adf40388) を飛騨変換所の他社スタブとし",
+   "source_ref": "interconnect-pass-20260803",
+   "source_urls": [],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "5349eaf1-91df-4442-88f4-7eb73953e619",
+   "line": "小北線",
+   "voltage_kv": "154",
+   "region": "tokyo",
+   "from": "小山",
+   "to": "野木",
+   "ajg_from": [
+    "tokyo_sub_488"
+   ],
+   "ajg_to": [
+    "tokyo_sub_1448@154"
+   ],
+   "built_hops": 10,
+   "confidence": "extracted",
+   "evidence": "ev:同一線名ラベル「小北線」が 小山 と 野木 の2ノードにのみ出現（両端一致）",
+   "source_ref": "tokyo-keitozu-tokyo_kikan154",
+   "source_urls": [
+    "http://web.archive.org/web/20260413144431/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_kikan.pdf?251028",
+    "http://web.archive.org/web/20260413140018/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_154kV.pdf?251028"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "052aee7e-680b-4f91-b656-63fb7034cae3",
+   "line": "栃山線",
+   "voltage_kv": "154",
+   "region": "tokyo",
+   "from": "小山",
+   "to": "新栃木",
+   "ajg_from": [
+    "tokyo_sub_488"
+   ],
+   "ajg_to": [
+    "tokyo_sub_1420@500"
+   ],
+   "built_hops": 8,
+   "confidence": "extracted",
+   "evidence": "ev:同一線名ラベル「栃山線」が 小山 と 新栃木 の2ノードにのみ出現（両端一致）",
+   "source_ref": "tokyo-keitozu-tokyo_kikan154",
+   "source_urls": [
+    "http://web.archive.org/web/20260413144431/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_kikan.pdf?251028",
+    "http://web.archive.org/web/20260413140018/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_154kV.pdf?251028"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "7b3987d0-79c7-4d25-8a56-776220728a85",
+   "line": "犀川線",
+   "voltage_kv": "154",
+   "region": "tokyo",
+   "from": "新町",
+   "to": "松川",
+   "ajg_from": [
+    "tokyo_sub_351"
+   ],
+   "ajg_to": [
+    "tokyo_sub_1968"
+   ],
+   "built_hops": 9,
+   "confidence": "extracted",
+   "evidence": "両端は異なるページ: 2,6;ev:同一線名ラベル「犀川線」が 新町 と 松川 の2ノードにのみ出現（両端一致）",
+   "source_ref": "tokyo-keitozu-tokyo_kikan154",
+   "source_urls": [
+    "http://web.archive.org/web/20260413144431/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_kikan.pdf?251028",
+    "http://web.archive.org/web/20260413140018/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_154kV.pdf?251028"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "78ff99a4-3f31-45e2-be5f-bdad141a1302",
+   "line": "猪苗代新幹線（里）",
+   "voltage_kv": "154",
+   "region": "tokyo",
+   "from": "小山",
+   "to": "河内",
+   "ajg_from": [
+    "tokyo_sub_488"
+   ],
+   "ajg_to": [
+    "tokyo_sub_1443@154"
+   ],
+   "built_hops": 9,
+   "confidence": "extracted",
+   "evidence": "両端は異なるページ: 2,7;ev:同一線名ラベル「猪苗代新幹線（里）」が 小山 と 河内 の2ノードにのみ出現（両端一致）",
+   "source_ref": "tokyo-keitozu-tokyo_kikan154",
+   "source_urls": [
+    "http://web.archive.org/web/20260413144431/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_kikan.pdf?251028",
+    "http://web.archive.org/web/20260413140018/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_154kV.pdf?251028"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "1be6d21c-dfa9-411b-9580-7a95535a63e0",
+   "line": "H044",
+   "voltage_kv": "154",
+   "region": "hokuriku",
+   "from": "御所",
+   "to": "加賀",
+   "ajg_from": [
+    "chubu_sub_1042"
+   ],
+   "ajg_to": [
+    "hokuriku_sub_8"
+   ],
+   "built_hops": 8,
+   "confidence": "extracted",
+   "evidence": "加賀は154kV図では275kV変電所記号(HSS005);ev:御所右端から東へ進み直角に折れて加賀(二重丸)上端に入るL字線、ラベル垂線距離9.4",
+   "source_ref": "hokuriku-keitozu-hokuriku_kikan154",
+   "source_urls": [
+    "https://web.archive.org/web/20260806093448/https://www.rikuden.co.jp/nw_notification/attach/keitou_kikan01_jisseki_05.pdf",
+    "https://web.archive.org/web/20260806093512/https://www.rikuden.co.jp/nw_notification/attach/keitou_local01_jisseki_05.pdf"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "906b2285-5189-4da6-88bc-584199338ba8",
+   "line": "H063",
+   "voltage_kv": "154",
+   "region": "hokuriku",
+   "from": "御所",
+   "to": "北金沢",
+   "ajg_from": [
+    "chubu_sub_1042"
+   ],
+   "ajg_to": [
+    "hokuriku_sub_41@154"
+   ],
+   "built_hops": 10,
+   "confidence": "extracted",
+   "evidence": "相手端は分岐点であり北金沢と直結ではない。御所寄りに×平常時開放点あり;uncertain;ev:御所から伸びる線がH043(新富山–北金沢)線上にT分岐。分岐点は北金沢寄り。クロップ画像で目視確認",
+   "source_ref": "hokuriku-keitozu-hokuriku_kikan154",
+   "source_urls": [
+    "https://web.archive.org/web/20260806093448/https://www.rikuden.co.jp/nw_notification/attach/keitou_kikan01_jisseki_05.pdf",
+    "https://web.archive.org/web/20260806093512/https://www.rikuden.co.jp/nw_notification/attach/keitou_local01_jisseki_05.pdf"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "ab36fc6e-44ec-4401-a2bc-532ba317aed7",
+   "line": "30081",
+   "voltage_kv": "154",
+   "region": "chubu",
+   "from": "四日市火力変電所",
+   "to": "西名古屋変電所",
+   "ajg_from": [
+    "hokuriku_sub_166"
+   ],
+   "ajg_to": [
+    "chubu_sub_66@275"
+   ],
+   "built_hops": 8,
+   "confidence": "extracted",
+   "evidence": "uncertain;ev:ベクトル解析：赤字送電線番号30081が付いた線分から両方向に追跡し、最初に到達した母線／変電所記号",
+   "source_ref": "chubu-keitozu-chubu_kikan154",
+   "source_urls": [
+    "https://web.archive.org/web/20260806093227/https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/rule/rule_63.pdf",
+    "https://web.archive.org/web/20260806093248/https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/rule/rule_87.pdf"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "bc9145a4-d95f-4231-b32f-333a687c6ac1",
+   "line": "30100",
+   "voltage_kv": "154",
+   "region": "chubu",
+   "from": "西名古屋変電所",
+   "to": "四日市火力変電所",
+   "ajg_from": [
+    "chubu_sub_66@275"
+   ],
+   "ajg_to": [
+    "hokuriku_sub_166"
+   ],
+   "built_hops": 8,
+   "confidence": "extracted",
+   "evidence": "ev:ベクトル解析：赤字送電線番号30100が付いた線分から両方向に追跡し、最初に到達した母線／変電所記号",
+   "source_ref": "chubu-keitozu-chubu_kikan154",
+   "source_urls": [
+    "https://web.archive.org/web/20260806093227/https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/rule/rule_63.pdf",
+    "https://web.archive.org/web/20260806093248/https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/rule/rule_87.pdf"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "6cd800e2-858a-468c-b7cd-1f5d0aa4fc75",
+   "line": "50052",
+   "voltage_kv": "154",
+   "region": "chubu",
+   "from": "飯田変電所",
+   "to": "南信変電所",
+   "ajg_from": [
+    "chubu_sub_574"
+   ],
+   "ajg_to": [
+    "chubu_sub_504@500"
+   ],
+   "built_hops": 7,
+   "confidence": "extracted",
+   "evidence": "kikan/local版と一致;ev:ベクトル解析：赤字送電線番号50052が付いた線分から両方向に追跡し、最初に到達した母線／変電所記号",
+   "source_ref": "chubu-keitozu-chubu_kikan154",
+   "source_urls": [
+    "https://web.archive.org/web/20260806093227/https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/rule/rule_63.pdf",
+    "https://web.archive.org/web/20260806093248/https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/rule/rule_87.pdf"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "e9ccf909-9e42-4fae-a66c-09406eca0da4",
+   "line": "60070",
+   "voltage_kv": "154",
+   "region": "chubu",
+   "from": "玉川変電所",
+   "to": "三河変電所",
+   "ajg_from": [
+    "tokyo_sub_290"
+   ],
+   "ajg_to": [
+    "chubu_sub_53@275"
+   ],
+   "built_hops": 7,
+   "confidence": "extracted",
+   "evidence": "交差検証版では 三河変電所=植田変電所（不一致）;uncertain;ev:ベクトル解析：赤字送電線番号60070が付いた線分から両方向に追跡し、最初に到達した母線／変電所記号",
+   "source_ref": "chubu-keitozu-chubu_kikan154",
+   "source_urls": [
+    "https://web.archive.org/web/20260806093227/https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/rule/rule_63.pdf",
+    "https://web.archive.org/web/20260806093248/https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/rule/rule_87.pdf"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "7d644ef7-6cd8-48e9-a8c6-d7e4b7408498",
+   "line": "小北線",
+   "voltage_kv": "154",
+   "region": "tokyo",
+   "from": "南赤塚",
+   "to": "小山",
+   "ajg_from": [
+    "tokyo_sub_1439"
+   ],
+   "ajg_to": [
+    "tokyo_sub_488"
+   ],
+   "built_hops": 10,
+   "confidence": "inferred",
+   "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=uncertain; ev:p2 y≈455/470 の横コリドー(図上ラベル「小北線」x≈4013)。左端は北東京の「久喜線 ↓123」bay(縦導体 x≈3383/3400 が y≈454/471 で右へ折れる, z_kohoku_left.png)。菖蒲(4020,102)・久喜(4020,243) は上下逆向き描画で、",
+   "source_ref": "tokyo-keitozu-tokyo_kikan154",
+   "source_urls": [
+    "http://web.archive.org/web/20260413144431/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_kikan.pdf?251028",
+    "http://web.archive.org/web/20260413140018/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_154kV.pdf?251028"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "14e0f992-e53d-49ae-aea5-e3b992a4cbd2",
+   "line": "猪苗代新幹線",
+   "voltage_kv": "154",
+   "region": "tokyo",
+   "from": "五霞",
+   "to": "小山",
+   "ajg_from": [
+    "tokyo_sub_1759"
+   ],
+   "ajg_to": [
+    "tokyo_sub_488"
+   ],
+   "built_hops": 10,
+   "confidence": "inferred",
+   "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=likely; ev:p2 y≈501/519 の横コリドー(図上ラベル「猪苗代新幹線」x≈4020)。上吉羽(3900,583)・五霞(4090,583) のスタブは cid=2916(x[3319,4207] y[384,1567])。x≈4213 に切断記号。切断の右は cid=2475(x[4224,4696] ",
+   "source_ref": "tokyo-keitozu-tokyo_kikan154",
+   "source_urls": [
+    "http://web.archive.org/web/20260413144431/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_kikan.pdf?251028",
+    "http://web.archive.org/web/20260413140018/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_154kV.pdf?251028"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "c0016daf-3b12-4560-a6d4-9da1af6cb6a2",
+   "line": "猪苗代新幹線",
+   "voltage_kv": "154",
+   "region": "tokyo",
+   "from": "東野田",
+   "to": "小山",
+   "ajg_from": [
+    "tokyo_sub_1447"
+   ],
+   "ajg_to": [
+    "tokyo_sub_488"
+   ],
+   "built_hops": 10,
+   "confidence": "inferred",
+   "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=likely; ev:p2 y≈501/519 の横コリドー(図上ラベル「猪苗代新幹線」x≈4020)。上吉羽(3900,583)・五霞(4090,583) のスタブは cid=2916(x[3319,4207] y[384,1567])。x≈4213 に切断記号。切断の右は cid=2475(x[4224,4696] ",
+   "source_ref": "tokyo-keitozu-tokyo_kikan154",
+   "source_urls": [
+    "http://web.archive.org/web/20260413144431/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_kikan.pdf?251028",
+    "http://web.archive.org/web/20260413140018/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_154kV.pdf?251028"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "f3ef385a-40c6-4f63-8bfa-8752eaf49083",
+   "line": "基幹_送電線No.10",
+   "voltage_kv": "154",
+   "region": "tokyo",
+   "from": "黒川",
+   "to": "東川崎",
+   "ajg_from": [
+    "tokyo_sub_44"
+   ],
+   "ajg_to": [
+    "tokyo_sub_771"
+   ],
+   "built_hops": 7,
+   "confidence": "extracted",
+   "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=verified; ev:p5 導体cid=4533。両端bay: 西東京154kV『基幹_送電線No.10 ↓104』(page 3511,1560) と 東川崎154kV『基幹_送電線No.10 ↑127』(page 4311,2095)。同一導体上に線名bayを持たない5站がスタブでぶら下がる: 黒川(3580,202",
+   "source_ref": "tokyo-keitozu-tokyo_kikan154",
+   "source_urls": [
+    "http://web.archive.org/web/20260413144431/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_kikan.pdf?251028",
+    "http://web.archive.org/web/20260413140018/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_154kV.pdf?251028"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "ce677a4a-bb3b-43f0-ab54-963e3169686f",
+   "line": "基幹_送電線No.10",
+   "voltage_kv": "154",
+   "region": "tokyo",
+   "from": "百合ヶ丘",
+   "to": "東川崎",
+   "ajg_from": [
+    "tokyo_sub_24"
+   ],
+   "ajg_to": [
+    "tokyo_sub_771"
+   ],
+   "built_hops": 8,
+   "confidence": "extracted",
+   "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=verified; ev:p5 導体cid=4533。両端bay: 西東京154kV『基幹_送電線No.10 ↓104』(page 3511,1560) と 東川崎154kV『基幹_送電線No.10 ↑127』(page 4311,2095)。同一導体上に線名bayを持たない5站がスタブでぶら下がる: 黒川(3580,202",
+   "source_ref": "tokyo-keitozu-tokyo_kikan154",
+   "source_urls": [
+    "http://web.archive.org/web/20260413144431/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_kikan.pdf?251028",
+    "http://web.archive.org/web/20260413140018/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_154kV.pdf?251028"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "8de9cc8b-cce1-4dd3-992e-16423e5b42d9",
+   "line": "栃山線",
+   "voltage_kv": "154",
+   "region": "tokyo",
+   "from": "簗瀬町",
+   "to": "小山",
+   "ajg_from": [
+    "tokyo_sub_1732"
+   ],
+   "ajg_to": [
+    "tokyo_sub_488"
+   ],
+   "built_hops": 9,
+   "confidence": "inferred",
+   "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=likely; ev:p7 abs(1540,1100) bank 12+11=23MWh。導体 cid3045 (x1495-1744,y992-1359) に接続、その下端 abs(1727,1359) が 小山 bay「栃山線」",
+   "source_ref": "tokyo-keitozu-tokyo_kikan154",
+   "source_urls": [
+    "http://web.archive.org/web/20260413144431/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_kikan.pdf?251028",
+    "http://web.archive.org/web/20260413140018/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_154kV.pdf?251028"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "ce020142-9b96-4820-bf58-d067a1ecb2f5",
+   "line": "栃山線",
+   "voltage_kv": "154",
+   "region": "tokyo",
+   "from": "栃山",
+   "to": "小山",
+   "ajg_from": [
+    "tokyo_sub_1648"
+   ],
+   "ajg_to": [
+    "tokyo_sub_488"
+   ],
+   "built_hops": 9,
+   "confidence": "inferred",
+   "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=likely; ev:p7 abs(1724,1120) 緑⊠ のみ(母線・bank表記なし)＝線路上の開閉所。導体 cid3045 上に位置し、下端 abs(1727,1359) が 小山 bay「栃山線」",
+   "source_ref": "tokyo-keitozu-tokyo_kikan154",
+   "source_urls": [
+    "http://web.archive.org/web/20260413144431/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_kikan.pdf?251028",
+    "http://web.archive.org/web/20260413140018/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_154kV.pdf?251028"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "f2baa56d-c8e5-4803-b246-5a50bada8455",
+   "line": "(43)",
+   "voltage_kv": "66",
+   "region": "okinawa",
+   "from": "21",
+   "to": "10",
+   "ajg_from": [
+    "okinawa_sub_13@66"
+   ],
+   "ajg_to": [
+    "okinawa_sub_33"
+   ],
+   "built_hops": 8,
+   "confidence": "extracted",
+   "evidence": "地中;ev:線番ラベルから最近傍の線分を選び、同電圧の最直進継続で追跡(1区間, ラベル-線距離3.0pt)",
+   "source_ref": "okinawa-keitozu-okinawa_all",
+   "source_urls": [
+    "https://web.archive.org/web/20260806095015/https://www.okiden.co.jp/shared/pdf/business-support/service/juyo-and-sohaiden/keitouzu1.pdf"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
+   "keitouzu_uuid": "b9ef147d-64c8-44db-8a70-180f3627f62d",
+   "line": "(44)",
+   "voltage_kv": "66",
+   "region": "okinawa",
+   "from": "10",
+   "to": "9",
+   "ajg_from": [
+    "okinawa_sub_33"
+   ],
+   "ajg_to": [
+    "okinawa_sub_22"
+   ],
+   "built_hops": 10,
+   "confidence": "extracted",
+   "evidence": "地中;ev:線番ラベルから最近傍の線分を選び、同電圧の最直進継続で追跡(2区間, ラベル-線距離1.6pt)",
+   "source_ref": "okinawa-keitozu-okinawa_all",
+   "source_urls": [
+    "https://web.archive.org/web/20260806095015/https://www.okiden.co.jp/shared/pdf/business-support/service/juyo-and-sohaiden/keitouzu1.pdf"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "C_hop5-6",
+   "keitouzu_uuid": "87e84fa8-3b87-4b2a-9a29-5a7cb6c354ea",
+   "line": "10",
+   "voltage_kv": "500",
+   "region": "chubu",
+   "from": "関ケ原開閉所",
+   "to": "三重開閉所",
+   "ajg_from": [
+    "chubu_sub_100"
+   ],
+   "ajg_to": [
+    "chubu_sub_64"
+   ],
+   "built_hops": 5,
+   "confidence": "extracted",
+   "evidence": "ev:p1「500kV・275kV系統構成図」の太線(500kV)をベクトル追跡し、高倍率切出図で母線・開閉所記号を目視確認",
+   "source_ref": "chubu-keitozu-chubu_kikan154",
+   "source_urls": [
+    "https://web.archive.org/web/20260806093227/https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/rule/rule_63.pdf",
+    "https://web.archive.org/web/20260806093248/https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/rule/rule_87.pdf"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "C_hop5-6",
+   "keitouzu_uuid": "5e2b8868-96d0-4c30-98b6-36fe93ea6e3a",
+   "line": "11",
+   "voltage_kv": "500",
+   "region": "chubu",
+   "from": "関ケ原開閉所",
+   "to": "岐阜開閉所",
+   "ajg_from": [
+    "chubu_sub_100"
+   ],
+   "ajg_to": [
+    "chubu_sub_60"
+   ],
+   "built_hops": 6,
+   "confidence": "extracted",
+   "evidence": "ev:p1「500kV・275kV系統構成図」の太線(500kV)をベクトル追跡し、高倍率切出図で母線・開閉所記号を目視確認",
+   "source_ref": "chubu-keitozu-chubu_kikan154",
+   "source_urls": [
+    "https://web.archive.org/web/20260806093227/https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/rule/rule_63.pdf",
+    "https://web.archive.org/web/20260806093248/https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/rule/rule_87.pdf"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "C_hop5-6",
+   "keitouzu_uuid": "bb19ea2e-4140-4bdf-817a-579edf63418e",
+   "line": "川崎高輪線",
+   "voltage_kv": "275",
+   "region": "tokyo",
+   "from": "東川崎",
+   "to": "高輪",
+   "ajg_from": [
+    "tokyo_sub_771"
+   ],
+   "ajg_to": [
+    "tokyo_sub_853@275"
+   ],
+   "built_hops": 5,
+   "confidence": "verified",
+   "evidence": "↑1170; ↓1170; 両端は異なるPDF: 154kv+kikan;uncertain;ev:同一線名ラベル「川崎高輪線」が 東川崎 と 高輪 の2ノードにのみ出現（両端一致）",
+   "source_ref": "tokyo-keitozu-tokyo_kikan154",
+   "source_urls": [
+    "http://web.archive.org/web/20260413144431/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_kikan.pdf?251028",
+    "http://web.archive.org/web/20260413140018/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_154kV.pdf?251028"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "C_hop5-6",
+   "keitouzu_uuid": "2ac8adcd-d81c-4c19-a800-3ea39f0b2a9b",
+   "line": "川崎豊洲線",
+   "voltage_kv": "275",
+   "region": "tokyo",
+   "from": "東川崎",
+   "to": "新豊洲",
+   "ajg_from": [
+    "tokyo_sub_771"
+   ],
+   "ajg_to": [
+    "tokyo_sub_1039@500"
+   ],
+   "built_hops": 6,
+   "confidence": "verified",
+   "evidence": "同一線名が3ノード以上に出現した多端線。定向復核パスで隣接を確定。原confidence=likely。復核メモ: T分岐の分岐点が図上に描かれていないため、大井ふ頭が東川崎—新豊洲の途中に串刺しになっている可能性は完全には排除できない（ただし大井ふ頭には川崎豊洲線のベイが1つしかなく、通過站なら2つ必要なので直列の線は薄い）;uncertain;ev:kikan_p2_r3c6 の新豊洲275kV母線下側『川崎豊洲線 ↑1170』（母線へ向かう＝流入）。東川崎の流出1640から大井ふ頭の470を引いた残り1170と厳密一致。3站とも『川崎豊洲線』の記載は1回ずつ＝全て終端側であり、東川崎を共通端とするT分岐と判断",
+   "source_ref": "tokyo-keitozu-tokyo_kikan154",
+   "source_urls": [
+    "http://web.archive.org/web/20260413144431/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_kikan.pdf?251028",
+    "http://web.archive.org/web/20260413140018/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_154kV.pdf?251028"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "C_hop5-6",
+   "keitouzu_uuid": "f29d9e76-d380-4ed0-b083-28f7f5ee4f46",
+   "line": "基幹_送電線No.10",
+   "voltage_kv": "154",
+   "region": "tokyo",
+   "from": "東川崎",
+   "to": "西東京",
+   "ajg_from": [
+    "tokyo_sub_771"
+   ],
+   "ajg_to": [
+    "tokyo_sub_45@275"
+   ],
+   "built_hops": 6,
+   "confidence": "extracted",
+   "evidence": "柿生線の下に併記される経路名。柿生線の別名の可能性あり; 東川崎への帰属は下段クラスタとの同一站判断に依存; ↓104; ↑127;uncertain;ev:同一線名ラベル「基幹_送電線No.10」が 東川崎 と 西東京 の2ノードにのみ出現（両端一致）",
+   "source_ref": "tokyo-keitozu-tokyo_kikan154",
+   "source_urls": [
+    "http://web.archive.org/web/20260413144431/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_kikan.pdf?251028",
+    "http://web.archive.org/web/20260413140018/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_154kV.pdf?251028"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "C_hop5-6",
+   "keitouzu_uuid": "271657d7-c10c-41af-8f1a-ea29ae12a818",
+   "line": "10362",
+   "voltage_kv": "154",
+   "region": "chubu",
+   "from": "名北変電所",
+   "to": "岩塚変電所",
+   "ajg_from": [
+    "chubu_sub_134@154"
+   ],
+   "ajg_to": [
+    "chubu_sub_156@154"
+   ],
+   "built_hops": 5,
+   "confidence": "extracted",
+   "evidence": "local(2025年度基本系統)版のみに記載;uncertain;ev:交差検証源（local p1）のベクトル解析",
+   "source_ref": "chubu-keitozu-chubu_kikan154",
+   "source_urls": [
+    "https://web.archive.org/web/20260806093227/https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/rule/rule_63.pdf",
+    "https://web.archive.org/web/20260806093248/https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/rule/rule_87.pdf"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "C_hop5-6",
+   "keitouzu_uuid": "c6853707-5caf-44a4-868f-ae45aa473b16",
+   "line": "0574",
+   "voltage_kv": "154",
+   "region": "tohoku",
+   "from": "仙台",
+   "to": "泉",
+   "ajg_from": [
+    "tohoku_sub_300@275"
+   ],
+   "ajg_to": [
+    "tohoku_sub_115"
+   ],
+   "built_hops": 6,
+   "confidence": "extracted",
+   "evidence": "拡大図と本体図をまたぐ（同名変電所で接合）;ev:送電線番号ラベル 0574（番号枠→引出線→矢印先端で線分に帰属、先端-線分距離 0.6pt）；線幅1.5pt=154kV；図上経路 (647.2,699.5)→(186.5,604.0) 長さ31pt",
+   "source_ref": "tohoku-keitozu-tohoku_kikan",
+   "source_urls": [
+    "https://web.archive.org/web/20251017083234/https://nw.tohoku-epco.co.jp/consignment/system/demand/pdf/jisseki_kikan01_map_2024_02.pdf"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "C_hop5-6",
+   "keitouzu_uuid": "9426ae6b-0cf2-40bf-9cfd-ae80b61b0446",
+   "line": "0742",
+   "voltage_kv": "154",
+   "region": "tohoku",
+   "from": "根白石",
+   "to": "泉",
+   "ajg_from": [
+    "tohoku_sub_457"
+   ],
+   "ajg_to": [
+    "tohoku_sub_115"
+   ],
+   "built_hops": 6,
+   "confidence": "extracted",
+   "evidence": "ev:送電線番号ラベル 0742（番号枠→引出線→矢印先端で線分に帰属、先端-線分距離 4.8pt）；線幅1.5pt=154kV；図上経路 (143.9,599.8)→(186.5,604.0) 長さ47pt",
+   "source_ref": "tohoku-keitozu-tohoku_kikan",
+   "source_urls": [
+    "https://web.archive.org/web/20251017083234/https://nw.tohoku-epco.co.jp/consignment/system/demand/pdf/jisseki_kikan01_map_2024_02.pdf"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  }
+ ]
+}

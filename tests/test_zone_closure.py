@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
+import os
+import subprocess
 
 import pytest
 
@@ -148,3 +151,29 @@ def test_occto_dir_follows_env(tmp_path, monkeypatch):
     assert zc.occto_dir(tmp_path) == tmp_path / "data" / "external" / "occto"
     monkeypatch.setenv("AJG_OCCTO_DIR", str(tmp_path / "store"))
     assert zc.occto_dir(tmp_path) == tmp_path / "store"
+
+
+def test_past_actuals_come_from_the_git_history(tmp_path):
+    """過ぎた日の連系線の実績は、いまの occto_today.json(当日と前日だけ)ではなく、履歴に残る版から読む。"""
+    rel = "docs/data/flow_map/occto_today.json"
+
+    def commit(days, value, when):
+        times = [f"{d} {h:02d}:{m:02d}" for d in days for h in range(24) for m in (0, 30)]
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text(json.dumps({"days": days, "times": times,
+                                               "ic": {name: [[value]] * len(times) for name in zc.TIE_KEYS}}),
+                                    encoding="utf-8")
+        env = {**os.environ, "GIT_AUTHOR_DATE": when, "GIT_COMMITTER_DATE": when}
+        for cmd in (["add", "."], ["-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", when]):
+            subprocess.run(["git", "-C", str(tmp_path), *cmd], check=True, env=env)
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    commit(["2026-12-01"], 100.0, "2026-12-01T20:00:00+09:00")                  # その日のうちの版
+    commit(["2026-12-01", "2026-12-02"], 200.0, "2026-12-02T09:00:00+09:00")    # 翌日の版(こちらを使う)
+    commit(["2026-12-02", "2026-12-03"], 300.0, "2026-12-03T09:00:00+09:00")
+
+    got = zc.load_ic(tmp_path, dt.date(2026, 12, 1), history=True)
+    assert got["kind"] == "実績"
+    assert {v for hourly in got["hourly"].values() for v in hourly} == {200.0}
+    assert zc.load_ic(tmp_path, dt.date(2026, 12, 1)) is None                   # 履歴を見ないと実績も計画も無い
+    assert zc.load_ic_from_history(tmp_path, dt.date(2026, 11, 1)) is None
+    assert zc.load_ic_from_history(tmp_path / "no-such-repository", dt.date(2026, 12, 1)) is None

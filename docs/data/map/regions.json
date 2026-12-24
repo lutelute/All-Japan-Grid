@@ -4,14 +4,14 @@
     "name_en": "Hokkaido",
     "name_ja": "北海道",
     "frequency_hz": 50,
-    "substations": 584,
-    "lines": 962,
-    "plants": 436,
+    "substations": 597,
+    "lines": 1100,
+    "plants": 631,
     "bounding_box": {
-      "lat_min": 41.419,
+      "lat_min": 41.426,
       "lat_max": 45.398,
       "lon_min": 139.879,
-      "lon_max": 145.787
+      "lon_max": 145.596
     }
   },
   {
@@ -19,13 +19,13 @@
     "name_en": "Tohoku",
     "name_ja": "東北",
     "frequency_hz": 50,
-    "substations": 1277,
-    "lines": 2483,
-    "plants": 1342,
+    "substations": 1378,
+    "lines": 3085,
+    "plants": 1681,
     "bounding_box": {
       "lat_min": 36.521,
-      "lat_max": 41.818,
-      "lon_min": 138.019,
+      "lat_max": 41.512,
+      "lon_min": 137.747,
       "lon_max": 141.956
     }
   },
@@ -34,14 +34,14 @@
     "name_en": "Tokyo",
     "name_ja": "東京",
     "frequency_hz": 50,
-    "substations": 2308,
-    "lines": 4844,
-    "plants": 7207,
+    "substations": 2450,
+    "lines": 5331,
+    "plants": 7918,
     "bounding_box": {
       "lat_min": 34.627,
-      "lat_max": 37.419,
-      "lon_min": 137.555,
-      "lon_max": 141.01
+      "lat_max": 37.381,
+      "lon_min": 137.646,
+      "lon_max": 140.856
     }
   },
   {
@@ -49,14 +49,14 @@
     "name_en": "Chubu",
     "name_ja": "中部",
     "frequency_hz": 60,
-    "substations": 991,
-    "lines": 2458,
-    "plants": 3792,
+    "substations": 1306,
+    "lines": 3680,
+    "plants": 4456,
     "bounding_box": {
-      "lat_min": 34.545,
+      "lat_min": 33.975,
       "lat_max": 37.204,
-      "lon_min": 135.963,
-      "lon_max": 139.088
+      "lon_min": 135.92,
+      "lon_max": 139.36
     }
   },
   {
@@ -65,13 +65,13 @@
     "name_ja": "北陸",
     "frequency_hz": 60,
     "substations": 325,
-    "lines": 735,
-    "plants": 432,
+    "lines": 890,
+    "plants": 535,
     "bounding_box": {
-      "lat_min": 35.505,
+      "lat_min": 35.5,
       "lat_max": 37.433,
-      "lon_min": 135.968,
-      "lon_max": 137.943
+      "lon_min": 135.972,
+      "lon_max": 137.815
     }
   },
   {
@@ -79,14 +79,14 @@
     "name_en": "Kansai",
     "name_ja": "関西",
     "frequency_hz": 60,
-    "substations": 1102,
-    "lines": 2167,
-    "plants": 1518,
+    "substations": 1336,
+    "lines": 2792,
+    "plants": 1804,
     "bounding_box": {
-      "lat_min": 33.479,
-      "lat_max": 36.138,
-      "lon_min": 133.892,
-      "lon_max": 137.263
+      "lat_min": 33.48,
+      "lat_max": 35.707,
+      "lon_min": 133.951,
+      "lon_max": 137.594
     }
   },
   {
@@ -94,14 +94,14 @@
     "name_en": "Chugoku",
     "name_ja": "中国",
     "frequency_hz": 60,
-    "substations": 545,
-    "lines": 1284,
-    "plants": 1173,
+    "substations": 669,
+    "lines": 1531,
+    "plants": 1300,
     "bounding_box": {
-      "lat_min": 33.61,
-      "lat_max": 35.559,
+      "lat_min": 33.669,
+      "lat_max": 36.23,
       "lon_min": 130.804,
-      "lon_max": 134.666
+      "lon_max": 134.424
     }
   },
   {
@@ -109,13 +109,13 @@
     "name_en": "Shikoku",
     "name_ja": "四国",
     "frequency_hz": 60,
-    "substations": 264,
-    "lines": 560,
-    "plants": 688,
+    "substations": 306,
+    "lines": 695,
+    "plants": 739,
     "bounding_box": {
-      "lat_min": 32.782,
-      "lat_max": 34.49,
-      "lon_min": 132.049,
+      "lat_min": 32.784,
+      "lat_max": 34.457,
+      "lon_min": 132.092,
       "lon_max": 135.089
     }
   },
@@ -124,14 +124,14 @@
     "name_en": "Kyushu",
     "name_ja": "九州",
     "frequency_hz": 60,
-    "substations": 931,
-    "lines": 1902,
-    "plants": 2549,
+    "substations": 961,
+    "lines": 2038,
+    "plants": 4188,
     "bounding_box": {
-      "lat_min": 31.171,
-      "lat_max": 34.412,
-      "lon_min": 129.063,
-      "lon_max": 132.301
+      "lat_min": 28.277,
+      "lat_max": 34.642,
+      "lon_min": 128.716,
+      "lon_max": 132.123
     }
   },
   {
@@ -139,9 +139,9 @@
     "name_en": "Okinawa",
     "name_ja": "沖縄",
     "frequency_hz": 60,
-    "substations": 79,
-    "lines": 115,
-    "plants": 32,
+    "substations": 104,
+    "lines": 160,
+    "plants": 36,
     "bounding_box": {
       "lat_min": 24.331,
       "lat_max": 26.731,

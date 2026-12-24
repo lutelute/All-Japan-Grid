@@ -46,19 +46,24 @@ OSM から抽出した全国送電網（電圧クラス別色分け）。衛星�
 
 ## Dataset / データセット
 
-| Region / 地域 | Substations / 変電所 | Lines / 送電線 | Plants / 発電所 | Frequency / 周波数 |
-|--------|------------|-------|--------|-----------|
-| Hokkaido / 北海道 | 471 | 4,136 | 436 | 50 Hz |
-| Tohoku / 東北 | 901 | 6,628 | 1,311 | 50 Hz |
-| Tokyo / 東京 | 1,726 | 8,295 | 7,207 | 50 Hz |
-| Chubu / 中部 | 1,163 | 6,589 | 3,792 | 60 Hz |
-| Hokuriku / 北陸 | 267 | 2,296 | 432 | 60 Hz |
-| Kansai / 関西 | 902 | 3,994 | 1,518 | 60 Hz |
-| Chugoku / 中国 | 531 | 3,176 | 1,173 | 60 Hz |
-| Shikoku / 四国 | 258 | 1,532 | 688 | 60 Hz |
-| Kyushu / 九州 | 684 | 3,314 | 2,549 | 60 Hz |
-| Okinawa / 沖縄 | 59 | 117 | 32 | 60 Hz |
-| **Total / 合計** | **6,962** | **40,077** | **19,138** | — |
+<!-- [[[cog import cog, scripts.readme_numbers as n; cog.out(n.catalog_regions()) ]]] -->
+| 地域 / Region | 周波数 | 変電所 substations | 送電線 lines | 発電所 plants | 足した変電所 | 足した線 |
+|---|---:|---:|---:|---:|---:|---:|
+| 北海道 / hokkaido | 50 Hz | 488 | 4,614 | 631 | 56 | 136 |
+| 東北 / tohoku | 50 Hz | 1,080 | 7,263 | 1,681 | 148 | 399 |
+| 東京 / tokyo | 50 Hz | 1,970 | 8,743 | 7,918 | 458 | 783 |
+| 中部 / chubu | 60 Hz | 1,225 | 6,414 | 4,456 | 582 | 1,241 |
+| 北陸 / hokuriku | 60 Hz | 284 | 2,235 | 535 | 79 | 491 |
+| 関西 / kansai | 60 Hz | 959 | 4,134 | 1,804 | 488 | 1,384 |
+| 中国 / chugoku | 60 Hz | 571 | 3,136 | 1,300 | 231 | 327 |
+| 四国 / shikoku | 60 Hz | 265 | 1,457 | 739 | 122 | 219 |
+| 九州 / kyushu | 60 Hz | 848 | 3,547 | 4,188 | 99 | 167 |
+| 沖縄 / okinawa | 60 Hz | 60 | 117 | 36 | 36 | 41 |
+| **合計 / Total** | — | **7,750** | **41,660** | **23,288** | **2,299** | **5,188** |
+<!-- [[[end]]] -->
+
+基底は OSM から取り出した地物、「足した」は OSM に無く公表資料や地図から足した地物です（出どころの印つき）。
+/ The last two columns are features OSM lacks, added from published material and maps, each tagged with its source.
 
 ### File Format / ファイル形式
 
@@ -98,7 +103,7 @@ python scripts/export_cim.py          # -> dist/cim/<region>_{EQ,GL}.xml
 
 - **Profiles:** EQ (Equipment) + GL (Geographical Location)
 - **Mapping:** substation → `cim:Substation`+`VoltageLevel`+`BaseVoltage`, line → `cim:ACLineSegment`+`Terminal`+`ConnectivityNode`, plant → fuel-specific `cim:{Thermal,Hydro,Wind,Solar,Nuclear}GeneratingUnit` (+`SynchronousMachine`), coordinates → `cim:Location`+`PositionPoint`
-- **6,962** Substations · **40,077** ACLineSegments · **19,138** GeneratingUnits (all 10 regions, 0 dangling references)
+- One `Substation` / `ACLineSegment` / `GeneratingUnit` per feature of the table above (all 10 regions, 0 dangling references)
 - **Validated** against pandapower `cim2pp` (an independent CGMES parser)
 - Full specification: **[docs/CIM_MAPPING.md](CIM_MAPPING.md)**
 
@@ -144,8 +149,10 @@ runnable demo [`examples/import_quickstart.py`](../examples/import_quickstart.py
 
 ### Data Source / データソース
 
-All data is extracted from [OpenStreetMap](https://www.openstreetmap.org/) using the Overpass API.
-全データは Overpass API を用いて [OpenStreetMap](https://www.openstreetmap.org/) から抽出しています。
+The base layers come from [OpenStreetMap](https://www.openstreetmap.org/) (Geofabrik's Japan extract,
+2026-12-21T21:22:51Z). What OSM lacks is kept in separate files, `data/{region}_{lines,substations}_supplement.geojson`.
+基底は [OpenStreetMap](https://www.openstreetmap.org/) の日本全体の抜き出し(2026-12-21T21:22:51Z)です。
+OSM に無い線と変電所は、別のファイル(`data/{地域}_{lines,substations}_supplement.geojson`)に分けて置いています。
 
 - `power=substation` — Substations, switching stations / 変電所、開閉所
 - `power=line` / `power=cable` — Transmission lines / 送電線
@@ -153,15 +160,16 @@ All data is extracted from [OpenStreetMap](https://www.openstreetmap.org/) using
 
 License / ライセンス: [ODbL](https://opendatacommons.org/licenses/odbl/) (OpenStreetMap)
 
-**Authoritative overlay / 権威データの重ね合わせ:** power-plant identity, capacity and
-operator are corroborated against **国土数値情報 発電所データ（P03）**（出典: 国土交通省
-[国土数値情報](https://nlftp.mlit.go.jp/ksj/)）where an OSM plant matches a P03 record
-within 2 km. Matched attributes are tagged `source=p03_db` with a `_p03_distance_km`
-provenance and kept distinct from synthetic values. As of v1.3.x this corroborates
-**16.2 % of plants** — see **[docs/COVERAGE.md](COVERAGE.md)** for the full
-validated-vs-synthetic snapshot, or run `ajgrid coverage` for the live figure. The raw P03 GML is
-**not redistributed** here — fetch it from the source above; only the derived,
-attributed overlay lives in the DB.
+**Authoritative backing / 公表資料による裏付け:** connections, line names, voltages, circuits and
+frequencies are checked against the tables that the ten transmission operators publish
+(一般送配電事業者の系統情報の公表). Values taken from them are tagged `utility_disclosure`, with the
+source URL on each feature (retrieval dates: `data/db/enrichments.jsonl`). See **[docs/COVERAGE.md](COVERAGE.md)** for the
+current share, or run `ajgrid coverage`. Lines and substations that OSM lacks were added from the
+same tables; their shapes come from the GSI maps where drawn, and are straight lines marked `assumed`
+where not ([report](reports/network_completion_2026-12-24.md)).
+
+**国土数値情報 P03(発電施設)は 2026-12-24 から使っていない.** 利用条件が「非商用」で、ODbL で配る
+データに入れられないため。発電所の場所・名前・容量は、OSM と会社の公表に置き換えた。
 
 **Independent topology cross-check / 独立トポロジ突合:** connectivity is cross-checked
 against **[open-keitouzu](https://github.com/ibarapascal/open-keitouzu)** — a logical
@@ -204,9 +212,9 @@ OSM の生データには属性（名称、事業者、燃料種別）が欠落�
 │       │   Nominatim reverse geocoding → {area}変電所                 │
 │       │   Dedup suffixes (_2, _3) for same-name conflicts           │
 │       │                                                             │
-│  [3] enrich_plants_p03.py                                           │
-│       │   P03 national dataset spatial matching                     │
-│       │   + operator name normalization                             │
+│  [3] enrich_plants_p03.py        (not used since 2026-12-24)        │
+│       │   P03 is non-commercial; the plant layer now comes from     │
+│       │   scripts/refresh_plant_layer.py (OSM + operators)          │
 │       │                                                             │
 │  [4] enrich_overpass_tags.py                                        │
 │       │   Batch Overpass API queries (100 IDs/batch)                │
@@ -225,7 +233,7 @@ OSM の生データには属性（名称、事業者、燃料種別）が欠落�
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-**Results / 結果:**
+**Results / 結果**（2026-12 に基底を最新の OSM へ更新する前の数 / before the December 2026 refresh of the base layer）**:**
 
 | Layer | Total | Before | After | Resolution |
 |-------|-------|--------|-------|------------|
@@ -268,7 +276,7 @@ OSM が提供するのは送電網の **地理的** 骨格です。実用的な�
 |---------|---------------|-----------------|
 | **Line impedance (R, X, B)** / 線路インピーダンス | Required for any power flow calculation / 潮流計算に必須 | Typical values by voltage class, OCCTO published parameters |
 | **From/to bus connectivity** / 母線接続関係 | OSM lines are geographic traces, not bus-bus connections / OSM の線は地理的経路であり母線間接続ではない | Manual verification, OCCTO topology data |
-| **Generator details** / 発電機詳細 | Lacks cost curves, min/max output, ramp rates / コストカーブ・出力範囲・ランプレート等が欠如 | OCCTO supply plan, 国土数値情報 P03, JEPX data |
+| **Generator details** / 発電機詳細 | Lacks cost curves, min/max output, ramp rates / コストカーブ・出力範囲・ランプレート等が欠如 | OCCTO supply plan, operators' publications, JEPX data |
 | **Load / demand** / 負荷・需要 | No demand allocation at buses / 母線への需要配分なし | OCCTO area demand, prefecture-level statistics |
 | **Transformer data** / 変圧器データ | No tap ratios, impedance, winding configuration / タップ比・インピーダンス・巻線構成なし | Synthetic estimation or utility disclosure |
 | **Switching topology** / 開閉器トポロジ | Bus-section / breaker-level detail unavailable / 母線区分・遮断器レベルの詳細なし | Not publicly available in Japan |
@@ -363,7 +371,8 @@ Sub-transmission flows where demand WAS measured reach ρ≈0.19 (vs 0.11 withou
 
 ## Analysis Tools / 解析ツール
 
-`src/` の潮流・UC・動態のコードは、生の OSM トポロジではなく**正典 built モデル**（`docs/data/built/`）の上で動きます。
+`src/` の潮流・UC・動態のコードは、生の OSM トポロジではなく**正典 built モデル**（`docs/data/built/all.json`。欄の説明は
+[docs/data/built/README.md](data/built/README.md)）の上で動きます。
 線路定数・需要・発電機諸元の多くは合成値で、置いた仮定はすべて [介入台帳](MODEL_INTERVENTIONS.md) に
 根拠・帳簿・無効化の方法つきで登録しています。結果は整合性の確認とスクリーニングのためのもので、
 接続可否・運用可否・安定度の判定には使えません。
@@ -427,7 +436,7 @@ To build a usable electrical model, this geographic topology needs to be combine
 | Data source / データソース | What it provides / 提供内容 | Access / アクセス |
 |-------------|-----------------|--------|
 | **OCCTO** (電力広域的運営推進機関) | Interconnection capacity, area demand, supply-demand plans / 連系線容量、地域需要、需給計画 | [occto.or.jp](https://www.occto.or.jp/) |
-| **国土数値情報 P03** | Power plant locations, capacity, fuel type / 発電所位置、容量、燃料種別 | [nlftp.mlit.go.jp](https://nlftp.mlit.go.jp/ksj/) |
+| **国土数値情報 P03** | Power plant locations, capacity, fuel type (non-commercial terms; not used here) / 発電所位置、容量、燃料種別(非商用。ここでは使っていない) | [nlftp.mlit.go.jp](https://nlftp.mlit.go.jp/ksj/) |
 | **JEPX** (日本卸電力取引所) | Spot market prices, area price signals / スポット市場価格、エリアプライス | [jepx.jp](http://www.jepx.jp/) |
 | **PyPSA-Earth / atlite** | Renewable resource data, synthetic grid enrichment / 再エネ資源データ、合成系統補完 | [pypsa-earth.readthedocs.io](https://pypsa-earth.readthedocs.io/) |
 | **MATPOWER test cases** | Validated IEEE/PGLIB models for benchmarking / 検証済みベンチマークモデル | [matpower.org](https://matpower.org/) |

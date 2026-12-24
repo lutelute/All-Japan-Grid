@@ -21,8 +21,8 @@ plt.rcParams["font.family"] = ["Hiragino Sans", "sans-serif"]
 plt.rcParams["axes.unicode_minus"] = False
 
 from scripts.run_full_powerflow_from_db import (
-    BUILT, ISLAND_OF, _bus_lonlat, _k5, add_per_component_slacks,
-    allocate_loads, attach_generators, GEN_ATTACH_DEFAULT, build_island_net)
+    BUILT, ISLAND_OF, _bus_lonlat, add_per_component_slacks,
+    allocate_loads, attach_generators, GEN_ATTACH_DEFAULT, build_island_net, line_path)
 from scripts.uc_to_pf_built import ISLAND_FREQ, solve_hour
 from src.powerflow.load_estimator import load_demand_config
 from src.powerflow.pipeline import add_reactive_compensation, add_provisional_infeed
@@ -47,7 +47,7 @@ for s in uc.schedules:
 
 built = json.load(open(BUILT))
 cfg = load_demand_config()
-pref_gwh, _pw = pref_zone_gwh(built["nodes"], freq_fix=True)
+pref_gwh, _pw = pref_zone_gwh(built["nodes"])
 
 results = {}
 for island in ("east", "west"):
@@ -57,7 +57,7 @@ for island in ("east", "west"):
     geom = {}
     base, bus_of, _b = build_island_net(
         island, built["nodes"], built["edges"], ISLAND_FREQ[island], geom,
-        dedup_nodes=True, freq_fix=True)
+        dedup_nodes=True)
     attach_generators(base, bus_of, built["nodes"], island,
                       attach_mode=GEN_ATTACH_DEFAULT)
     allocate_loads(base, cfg, pref_gwh=pref_gwh)
@@ -93,6 +93,7 @@ for island in ("east", "west"):
     order = np.argsort(ld)          # 高負荷を後で(上に)描く
     for li in order:
         row = net.line.iloc[li]
+        idx = net.line.index[li]
         if not bool(row.get("in_service", True)):
             continue
         try:
@@ -103,8 +104,7 @@ for island in ("east", "west"):
         if any(v is None or not np.isfinite(v)
                for v in (flon, flat, tlon, tlat)):
             continue          # 合成スラック/(仮)infeed等の無座標バスはスキップ
-        path = geom.get((_k5(flat, flon), _k5(tlat, tlon))) \
-            or [[flon, flat], [tlon, tlat]]
+        path = line_path(net, idx, geom, (flon, flat), (tlon, tlat))
         v = float(ld[li])
         if v < 40:
             c, w = "#2E4A7A", 0.5

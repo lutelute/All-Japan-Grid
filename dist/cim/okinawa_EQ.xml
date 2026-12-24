@@ -118,7 +118,7 @@
     <cim:IdentifiedObject.name>伊佐一丁目変電所 VL</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>ee6bab73-eeb4-5a4f-9841-d01465236c92</cim:IdentifiedObject.mRID>
     <cim:VoltageLevel.Substation rdf:resource="#_7d70a869-d8f9-5b94-92cd-6b2b4daccdc6"/>
-    <cim:VoltageLevel.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
+    <cim:VoltageLevel.BaseVoltage rdf:resource="#_de973b5b-b560-5ee4-b6b9-89f66272eb97"/>
   </cim:VoltageLevel>
   <cim:Substation rdf:ID="_07b8921a-6b65-5286-9de4-d7f2000a1d7d">
     <cim:IdentifiedObject.name>泊変電所</cim:IdentifiedObject.name>
@@ -624,12 +624,12 @@
     <cim:VoltageLevel.Substation rdf:resource="#_b574d87d-e6b6-5813-81d2-2cad6eb68d90"/>
   </cim:VoltageLevel>
   <cim:Substation rdf:ID="_276dbb59-20b6-542c-8d43-84a36c98ab23">
-    <cim:IdentifiedObject.name>泊変電所</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>okinawa_sub_57</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>276dbb59-20b6-542c-8d43-84a36c98ab23</cim:IdentifiedObject.mRID>
     <cim:Substation.Region rdf:resource="#_d291361d-7890-5f27-9a02-a94df43f4e1b"/>
   </cim:Substation>
   <cim:VoltageLevel rdf:ID="_5cc98a46-aeff-5123-8a55-68b0b664021e">
-    <cim:IdentifiedObject.name>泊変電所 VL</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>okinawa_sub_57 VL</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>5cc98a46-aeff-5123-8a55-68b0b664021e</cim:IdentifiedObject.mRID>
     <cim:VoltageLevel.Substation rdf:resource="#_276dbb59-20b6-542c-8d43-84a36c98ab23"/>
   </cim:VoltageLevel>
@@ -704,7 +704,7 @@
   <cim:ACLineSegment rdf:ID="_936e6716-dc57-5ec8-a802-754035c854c0">
     <cim:IdentifiedObject.name>那覇高安線; 小禄線</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>936e6716-dc57-5ec8-a802-754035c854c0</cim:IdentifiedObject.mRID>
-    <cim:Conductor.length>3748.2</cim:Conductor.length>
+    <cim:Conductor.length>3771.5</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_de973b5b-b560-5ee4-b6b9-89f66272eb97"/>
   </cim:ACLineSegment>
   <cim:ConnectivityNode rdf:ID="_dd5ac2f9-61c5-50c0-b910-2f2bec897448">
@@ -777,6 +777,7 @@
     <cim:IdentifiedObject.name>豊見城幹線</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>49e1bcc2-eb09-5fe3-8ece-20b37d4d9c0e</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>66.9</cim:Conductor.length>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_de973b5b-b560-5ee4-b6b9-89f66272eb97"/>
   </cim:ACLineSegment>
   <cim:ConnectivityNode rdf:ID="_5ab42863-6594-5134-9d37-8026deabe6c0">
     <cim:IdentifiedObject.mRID>5ab42863-6594-5134-9d37-8026deabe6c0</cim:IdentifiedObject.mRID>
@@ -917,7 +918,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_85022445-4a32-5a15-b778-f10719558d92"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_24655639-29a3-594f-9a1f-421a517e9db7">
-    <cim:IdentifiedObject.name>友寄変電所~南風原変電所線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>友寄幹線1号/2号;友寄南風原線</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>24655639-29a3-594f-9a1f-421a517e9db7</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>2472.4</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -941,7 +942,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_d4c7776c-4d50-5b48-bc1c-1555291aa6f9"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_255a79b7-61a4-5d8b-895f-a2960b129309">
-    <cim:IdentifiedObject.name>南風原変電所~与那原変電所線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>友寄幹線1号/2号;南風原線</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>255a79b7-61a4-5d8b-895f-a2960b129309</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>3027.9</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1131,7 +1132,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_e25495be-953a-54ce-9cfa-91b2b7db70d6"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_b9db61a8-da27-5091-a147-db4820fad948">
-    <cim:IdentifiedObject.name>伊芸変電所~石川東山二丁目変電所線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>金武幹線1号/2号/3号/4号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>b9db61a8-da27-5091-a147-db4820fad948</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>8242.3</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1179,7 +1180,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_06850d17-3be2-5b87-86fb-f468db5cb1c9"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_c0a07623-65fd-5be5-9f52-27c847607b14">
-    <cim:IdentifiedObject.name>うるま市変電所~石川東恩納変電所線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>具志川火力線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>c0a07623-65fd-5be5-9f52-27c847607b14</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>2586.1</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1203,7 +1204,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_f90ac98c-3191-54ba-ac77-6e1e7237217b"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_bf6a7d45-d9df-5787-bc65-6f18a8beeeb9">
-    <cim:IdentifiedObject.name>美里六丁目変電所~うるま市変電所線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>沖縄幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>bf6a7d45-d9df-5787-bc65-6f18a8beeeb9</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>4564.1</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1227,7 +1228,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_8b3343b2-8002-50e9-acde-4339e7bcfd47"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_a538f472-7783-5bbb-b810-e2919674bd5c">
-    <cim:IdentifiedObject.name>渡口変電所~美里六丁目変電所線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>中頭幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>a538f472-7783-5bbb-b810-e2919674bd5c</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>5764.3</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1251,7 +1252,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_a9b32d3c-4e62-52e2-8249-fb5ea1273162"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_0800b5ac-0e42-53a6-bdf2-7d35b4b0e82f">
-    <cim:IdentifiedObject.name>うるま市変電所~仲泊変電所線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>具志川幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>0800b5ac-0e42-53a6-bdf2-7d35b4b0e82f</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>5355.6</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1275,7 +1276,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_7f08c801-f64a-53dd-84e4-717a0da20cc7"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_2b734be7-a10c-5fb0-9398-ca4811480bdb">
-    <cim:IdentifiedObject.name>沖縄電力 132.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>石川幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>2b734be7-a10c-5fb0-9398-ca4811480bdb</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>204.2</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1395,7 +1396,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_1cdda404-7c49-531e-bb34-4670e5610fc2"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_8a9e7420-e2b7-53d0-a0fa-d9511444a9ee">
-    <cim:IdentifiedObject.name>沖縄電力 132.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>石川幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>8a9e7420-e2b7-53d0-a0fa-d9511444a9ee</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>1112.3</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1419,7 +1420,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_1001cfbc-45da-5ab8-9fc7-7335c4df2e48"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_109cdc9e-93cd-506d-8ffc-13cc9633c0f3">
-    <cim:IdentifiedObject.name>沖縄電力 132.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>金武幹線1号/2号/3号/4号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>109cdc9e-93cd-506d-8ffc-13cc9633c0f3</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>1041.3</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1443,7 +1444,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_9faf241d-a620-5798-be7e-a2ee53776e1c"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_67ee162d-b80c-59c1-b373-a5aaa627fb8c">
-    <cim:IdentifiedObject.name>西原変電所~渡口変電所線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>吉の浦火力線1号/2号;安谷屋線;南上原線;宜野湾線</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>67ee162d-b80c-59c1-b373-a5aaa627fb8c</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>10426.9</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1467,7 +1468,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_731f5887-3230-59e6-8e69-21c5da1790fd"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_b319bc2f-93a7-53af-a6d2-f15a716377c4">
-    <cim:IdentifiedObject.name>与那原変電所~西原変電所線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>友寄幹線1号/2号;与那原線</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>b319bc2f-93a7-53af-a6d2-f15a716377c4</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>3957.7</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1491,7 +1492,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_5a5c675a-9335-5f0d-96ab-1245c3e1e518"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_8b9acd5b-429a-5e11-8c40-27e8bd3f6de4">
-    <cim:IdentifiedObject.name>沖縄電力 66.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>南風原線;友寄南風原線</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>8b9acd5b-429a-5e11-8c40-27e8bd3f6de4</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>85.4</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_de973b5b-b560-5ee4-b6b9-89f66272eb97"/>
@@ -1539,7 +1540,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_de14b3bc-e39a-5c4f-847e-1a29e48490ad"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_eccbdf36-7b77-5b80-a2ae-a43832ec0a3f">
-    <cim:IdentifiedObject.name>牧港五丁目変電所~港川変電所線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>城間幹線1号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>eccbdf36-7b77-5b80-a2ae-a43832ec0a3f</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>1395.7</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_de973b5b-b560-5ee4-b6b9-89f66272eb97"/>
@@ -1563,7 +1564,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_ea9af06e-be64-5fd5-966c-37e6838315bd"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_bd090553-0687-569a-b808-fb1a15b1917c">
-    <cim:IdentifiedObject.name>瑞慶覧変電所~伊佐一丁目変電所_2線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>沖縄幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>bd090553-0687-569a-b808-fb1a15b1917c</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>4328.1</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1587,9 +1588,9 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_e2c6f912-3489-56e7-900c-e96bffff3b17"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_7fde9337-3f22-543c-96a2-d96f8962bdce">
-    <cim:IdentifiedObject.name>伊佐一丁目変電所_2~牧港五丁目変電所線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>沖縄幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>7fde9337-3f22-543c-96a2-d96f8962bdce</cim:IdentifiedObject.mRID>
-    <cim:Conductor.length>4515.0</cim:Conductor.length>
+    <cim:Conductor.length>4519.0</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
   </cim:ACLineSegment>
   <cim:ConnectivityNode rdf:ID="_ac6f173a-aae9-56c0-a290-effc9289d856">
@@ -1659,7 +1660,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_ce9a6b66-f419-582c-b6e9-cbf9a33548be"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_6e479b03-98e4-5a43-8960-f720f39fe329">
-    <cim:IdentifiedObject.name>沖縄電力 132.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>沖縄幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>6e479b03-98e4-5a43-8960-f720f39fe329</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>206.6</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1683,7 +1684,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_e6732074-6f17-5f72-901a-07d956f97f5c"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_6004b68c-0035-55de-bc64-fcd9e32fd5c1">
-    <cim:IdentifiedObject.name>美里六丁目変電所~瑞慶覧変電所線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>沖縄幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>6004b68c-0035-55de-bc64-fcd9e32fd5c1</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>6770.4</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1707,7 +1708,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_b9be7eae-ffaf-5fe9-9d08-78c61eeb50aa"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_ce309c3f-c644-58da-b22d-9ecbe73aab06">
-    <cim:IdentifiedObject.name>うるま市変電所~石川曙三丁目変電所線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>新栄野比幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>ce309c3f-c644-58da-b22d-9ecbe73aab06</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>1892.7</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1731,7 +1732,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_20ebbd61-97fb-5999-81a4-47e4f0f003d4"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_2d71935a-edb4-5c61-a831-c86d3629629d">
-    <cim:IdentifiedObject.name>沖縄電力 132.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>具志川幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>2d71935a-edb4-5c61-a831-c86d3629629d</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>185.3</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1755,7 +1756,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_0ffdcde2-438b-5b13-8e66-4e031783e905"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_cad912b2-07b8-50ca-853d-433c9069f69f">
-    <cim:IdentifiedObject.name>石川東山一丁目変電所~石川東山二丁目変電所線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>具志川幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>cad912b2-07b8-50ca-853d-433c9069f69f</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>269.9</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1875,7 +1876,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_d1c35d19-abc4-5c2c-8dcf-8c7abfd20815"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_c958174a-6e11-51d5-8dea-1375198e3b90">
-    <cim:IdentifiedObject.name>沖縄電力 132.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>友寄幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>c958174a-6e11-51d5-8dea-1375198e3b90</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>66.7</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -1923,7 +1924,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_b816798b-0f88-5792-a8f4-7dcd56e52f1c"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_3c641406-b8e4-5b23-9791-c7afe7aab765">
-    <cim:IdentifiedObject.name>沖縄電力 132.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>友寄幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>3c641406-b8e4-5b23-9791-c7afe7aab765</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>67.8</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -2069,7 +2070,7 @@
   <cim:ACLineSegment rdf:ID="_92676a55-1ef7-54c8-b073-7f4e60e09535">
     <cim:IdentifiedObject.name>曙変電所~久茂地変電所線</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>92676a55-1ef7-54c8-b073-7f4e60e09535</cim:IdentifiedObject.mRID>
-    <cim:Conductor.length>2984.8</cim:Conductor.length>
+    <cim:Conductor.length>2983.9</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_de973b5b-b560-5ee4-b6b9-89f66272eb97"/>
   </cim:ACLineSegment>
   <cim:ConnectivityNode rdf:ID="_834a6734-3da5-5af8-a9ff-41bbc2a1955b">
@@ -2211,7 +2212,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_d7cdc5b9-3acf-59d3-8c96-a467307b3241"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_af3cf941-0660-5b8e-a04f-45cc5ff3b25d">
-    <cim:IdentifiedObject.name>仲泊変電所~石川東山一丁目変電所線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>具志川幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>af3cf941-0660-5b8e-a04f-45cc5ff3b25d</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>2411.2</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -2283,7 +2284,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_0b43fd07-49cf-5379-80ea-5d384e511951"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_9088b773-5671-5365-a11e-971cda082aa0">
-    <cim:IdentifiedObject.name>沖縄電力 132.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>沖縄幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>9088b773-5671-5365-a11e-971cda082aa0</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>211.0</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -2379,7 +2380,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_1754a904-f957-53a7-b231-3e1155e83e30"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_01415391-d8cb-5b03-9851-7e921e444776">
-    <cim:IdentifiedObject.name>川田変電所~宇堅変電所線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>中頭幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>01415391-d8cb-5b03-9851-7e921e444776</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>288.3</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -2427,7 +2428,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_9b6a2c0d-7083-5dac-960d-7759125ebf95"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_2c9dae3e-36f0-503b-930d-62b1a1051398">
-    <cim:IdentifiedObject.name>宇堅変電所~石川東恩納変電所線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>具志川火力線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>2c9dae3e-36f0-503b-930d-62b1a1051398</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>3154.7</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -2499,7 +2500,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_c66a8fff-d4b1-5f24-acf0-df5ee39663c1"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_6ce59be3-ccdb-5d06-b73a-85627fecb60f">
-    <cim:IdentifiedObject.name>沖縄電力 132.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>中頭幹線1号/2号;具志川幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>6ce59be3-ccdb-5d06-b73a-85627fecb60f</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>4550.4</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -2859,7 +2860,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_07fffecc-69f4-596a-bc4e-5353903f2904"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_e8833c21-249f-5c2d-8b4f-290b7db89913">
-    <cim:IdentifiedObject.name>沖縄電力 132.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>沖縄幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>e8833c21-249f-5c2d-8b4f-290b7db89913</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>218.2</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -2931,7 +2932,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_0f40a2dc-175b-5751-bf0a-f7c012b9f020"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_056fbcf7-b38b-5c5c-89af-9be6da26c9a9">
-    <cim:IdentifiedObject.name>沖縄電力 66.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>宜野湾線</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>056fbcf7-b38b-5c5c-89af-9be6da26c9a9</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>29.2</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_de973b5b-b560-5ee4-b6b9-89f66272eb97"/>
@@ -2979,7 +2980,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_312b79b4-2cb9-58bd-a050-ae9c7c82e0fd"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_96c2dd48-e13b-5b78-8224-a8b0a45b5e04">
-    <cim:IdentifiedObject.name>沖縄電力 132.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>友寄幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>96c2dd48-e13b-5b78-8224-a8b0a45b5e04</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>36.1</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -3003,7 +3004,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_7375d67e-8990-59e9-821b-2a53f16a2920"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_5a5bfc70-4969-5e93-9abb-a797c9fa542b">
-    <cim:IdentifiedObject.name>沖縄電力 132.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>友寄幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>5a5bfc70-4969-5e93-9abb-a797c9fa542b</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>37.5</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -3027,7 +3028,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_66cd7c66-ddd0-5a42-bec1-54e28ab782fc"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_7f44de13-5ff4-5cc4-9a5f-ed1786a5d248">
-    <cim:IdentifiedObject.name>沖縄電力 132.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>吉の浦火力線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>7f44de13-5ff4-5cc4-9a5f-ed1786a5d248</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>57.4</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -3075,7 +3076,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_f0456a2c-b017-5696-8774-548eaded3ac3"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_cb8a9e04-541b-5117-ba94-6a837cb12479">
-    <cim:IdentifiedObject.name>沖縄電力 132.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>吉の浦火力線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>cb8a9e04-541b-5117-ba94-6a837cb12479</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>59.1</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -3171,7 +3172,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_a0b2a3cb-1703-5e03-82fb-df2125db973d"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_7fd6e527-983f-56f4-b95c-fe402f851343">
-    <cim:IdentifiedObject.name>沖縄電力 132.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>友寄幹線1号/2号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>7fd6e527-983f-56f4-b95c-fe402f851343</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>59.8</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_eafa7594-9866-5769-9a3d-614bfcd5ca4f"/>
@@ -3195,7 +3196,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_fe10ee7b-5f01-5845-88ee-bac32bf64f12"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_f93ed9ac-5354-528a-89b8-c42a3bd0dfe9">
-    <cim:IdentifiedObject.name>沖縄電力 66.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>友寄南風原線</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>f93ed9ac-5354-528a-89b8-c42a3bd0dfe9</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>140.8</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_de973b5b-b560-5ee4-b6b9-89f66272eb97"/>
@@ -3243,7 +3244,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_0fcfa4e3-e81d-520e-8a4e-57d1458121da"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_ef72f154-89d1-5192-b367-ff91cf4ad84e">
-    <cim:IdentifiedObject.name>沖縄電力 66.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>高安線</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>ef72f154-89d1-5192-b367-ff91cf4ad84e</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>1639.7</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_de973b5b-b560-5ee4-b6b9-89f66272eb97"/>
@@ -3291,7 +3292,7 @@
     <cim:Terminal.ConnectivityNode rdf:resource="#_2802941a-a8d9-5112-b089-e68c98ed077a"/>
   </cim:Terminal>
   <cim:ACLineSegment rdf:ID="_343b6a64-3183-5659-b61e-017402a4b2dd">
-    <cim:IdentifiedObject.name>沖縄電力 66.0kV線</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>城間幹線1号</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>343b6a64-3183-5659-b61e-017402a4b2dd</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>291.7</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_de973b5b-b560-5ee4-b6b9-89f66272eb97"/>
@@ -3317,7 +3318,7 @@
   <cim:ACLineSegment rdf:ID="_46154ee4-722a-5ed2-8241-030cc94753a0">
     <cim:IdentifiedObject.name>壷川変電所~久茂地変電所線</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>46154ee4-722a-5ed2-8241-030cc94753a0</cim:IdentifiedObject.mRID>
-    <cim:Conductor.length>1134.0</cim:Conductor.length>
+    <cim:Conductor.length>1133.8</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_de973b5b-b560-5ee4-b6b9-89f66272eb97"/>
   </cim:ACLineSegment>
   <cim:ConnectivityNode rdf:ID="_bb1a4396-883c-58c6-9fec-30a83dfea8cc">
@@ -3341,7 +3342,7 @@
   <cim:ACLineSegment rdf:ID="_648fae2e-68ed-5daf-9888-8a28ca7c07c8">
     <cim:IdentifiedObject.name>沖縄電力 66.0kV線</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>648fae2e-68ed-5daf-9888-8a28ca7c07c8</cim:IdentifiedObject.mRID>
-    <cim:Conductor.length>242.3</cim:Conductor.length>
+    <cim:Conductor.length>248.5</cim:Conductor.length>
     <cim:ConductingEquipment.BaseVoltage rdf:resource="#_de973b5b-b560-5ee4-b6b9-89f66272eb97"/>
   </cim:ACLineSegment>
   <cim:ConnectivityNode rdf:ID="_8088b662-e641-5284-a4f0-032299ee192d">
@@ -3412,6 +3413,7 @@
     <cim:IdentifiedObject.name>うるま市変電所~美里六丁目変電所線</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>65be0de0-97f9-5e17-ab03-64db788ead7d</cim:IdentifiedObject.mRID>
     <cim:Conductor.length>13882.1</cim:Conductor.length>
+    <cim:ConductingEquipment.BaseVoltage rdf:resource="#_de973b5b-b560-5ee4-b6b9-89f66272eb97"/>
   </cim:ACLineSegment>
   <cim:ConnectivityNode rdf:ID="_28676217-8729-5d7d-a3aa-1281158b1773">
     <cim:IdentifiedObject.mRID>28676217-8729-5d7d-a3aa-1281158b1773</cim:IdentifiedObject.mRID>
@@ -3473,10 +3475,19 @@
     <cim:IdentifiedObject.name>大宜味風力発電実証研究設備</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>9d278c18-93f6-5d2e-8c36-e54f7afbe2e8</cim:IdentifiedObject.mRID>
   </cim:WindGeneratingUnit>
-  <cim:GeneratingUnit rdf:ID="_835023b2-e671-52d8-bb62-44b47e2e4250">
-    <cim:IdentifiedObject.name>沖縄電力</cim:IdentifiedObject.name>
+  <cim:ThermalGeneratingUnit rdf:ID="_835023b2-e671-52d8-bb62-44b47e2e4250">
+    <cim:IdentifiedObject.name>久米島電業所</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>835023b2-e671-52d8-bb62-44b47e2e4250</cim:IdentifiedObject.mRID>
-  </cim:GeneratingUnit>
+    <cim:GeneratingUnit.ratedP>16.5</cim:GeneratingUnit.ratedP>
+    <cim:GeneratingUnit.maxOperatingP>16.5</cim:GeneratingUnit.maxOperatingP>
+    <cim:GeneratingUnit.minOperatingP>0</cim:GeneratingUnit.minOperatingP>
+  </cim:ThermalGeneratingUnit>
+  <cim:SynchronousMachine rdf:ID="_193e32c5-38e6-5f76-a682-bf72107cefc6">
+    <cim:IdentifiedObject.name>久米島電業所 gen</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.mRID>193e32c5-38e6-5f76-a682-bf72107cefc6</cim:IdentifiedObject.mRID>
+    <cim:RotatingMachine.ratedS>16.5</cim:RotatingMachine.ratedS>
+    <cim:RotatingMachine.GeneratingUnit rdf:resource="#_835023b2-e671-52d8-bb62-44b47e2e4250"/>
+  </cim:SynchronousMachine>
   <cim:SolarGeneratingUnit rdf:ID="_1aa03da9-2891-53e2-9148-55ae8c9ed9e7">
     <cim:IdentifiedObject.name>石垣市発電所</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>1aa03da9-2891-53e2-9148-55ae8c9ed9e7</cim:IdentifiedObject.mRID>
@@ -3500,15 +3511,15 @@
     <cim:RotatingMachine.GeneratingUnit rdf:resource="#_0f312a92-f1db-56a2-ba33-a152a04851ff"/>
   </cim:SynchronousMachine>
   <cim:ThermalGeneratingUnit rdf:ID="_fd4bcc67-6df4-5770-94c9-d83df4be5949">
-    <cim:IdentifiedObject.name>Gushikawa Power Plant</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>具志川火力発電所</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>fd4bcc67-6df4-5770-94c9-d83df4be5949</cim:IdentifiedObject.mRID>
     <cim:GeneratingUnit.ratedP>312</cim:GeneratingUnit.ratedP>
     <cim:GeneratingUnit.maxOperatingP>312</cim:GeneratingUnit.maxOperatingP>
     <cim:GeneratingUnit.minOperatingP>0</cim:GeneratingUnit.minOperatingP>
-    <cim:IdentifiedObject.description>https://www.gem.wiki/Gushikawa_power_station</cim:IdentifiedObject.description>
+    <cim:IdentifiedObject.description>https://ja.wikipedia.org/wiki/具志川火力発電所</cim:IdentifiedObject.description>
   </cim:ThermalGeneratingUnit>
   <cim:SynchronousMachine rdf:ID="_ae4f67c1-18da-5703-bcc4-92e11a7cd7cd">
-    <cim:IdentifiedObject.name>Gushikawa Power Plant gen</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>具志川火力発電所 gen</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>ae4f67c1-18da-5703-bcc4-92e11a7cd7cd</cim:IdentifiedObject.mRID>
     <cim:RotatingMachine.ratedS>312</cim:RotatingMachine.ratedS>
     <cim:RotatingMachine.GeneratingUnit rdf:resource="#_fd4bcc67-6df4-5770-94c9-d83df4be5949"/>
@@ -3536,7 +3547,7 @@
     <cim:RotatingMachine.GeneratingUnit rdf:resource="#_3da9c9b3-711d-5574-8f2b-1ada456caa04"/>
   </cim:SynchronousMachine>
   <cim:SolarGeneratingUnit rdf:ID="_010223b5-5bcc-57e7-b810-568b4804257a">
-    <cim:IdentifiedObject.name>与那国太陽光発電実証研究設備</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>与那国町太陽光発電所</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>010223b5-5bcc-57e7-b810-568b4804257a</cim:IdentifiedObject.mRID>
   </cim:SolarGeneratingUnit>
   <cim:ThermalGeneratingUnit rdf:ID="_640bf486-e3cb-5396-a2d2-0aa9b8445cb9">
@@ -3588,7 +3599,7 @@
     <cim:RotatingMachine.GeneratingUnit rdf:resource="#_1625eaf1-3f64-5b27-aca4-2ed6ce11eede"/>
   </cim:SynchronousMachine>
   <cim:SolarGeneratingUnit rdf:ID="_2d998380-5531-51b9-8fca-cd8a0012a0c0">
-    <cim:IdentifiedObject.name>つきしろ南城市発電所</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>南城市太陽光発電所</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>2d998380-5531-51b9-8fca-cd8a0012a0c0</cim:IdentifiedObject.mRID>
   </cim:SolarGeneratingUnit>
   <cim:SolarGeneratingUnit rdf:ID="_0ac89103-1daa-57e2-9c45-53961ed6fdf9">
@@ -3616,7 +3627,7 @@
     <cim:IdentifiedObject.description>https://www.gem.wiki/Okinawa_Prefecture_Nago_solar_project_IV</cim:IdentifiedObject.description>
   </cim:SolarGeneratingUnit>
   <cim:SolarGeneratingUnit rdf:ID="_9971c636-f832-5dfa-89bc-43e34ff3a8c6">
-    <cim:IdentifiedObject.name>添石中城村発電所</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>中城村太陽光発電所</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>9971c636-f832-5dfa-89bc-43e34ff3a8c6</cim:IdentifiedObject.mRID>
     <cim:GeneratingUnit.ratedP>2</cim:GeneratingUnit.ratedP>
     <cim:GeneratingUnit.maxOperatingP>2</cim:GeneratingUnit.maxOperatingP>
@@ -3627,24 +3638,29 @@
     <cim:IdentifiedObject.name>北浜中城村発電所</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>e55cb34d-e82b-51c8-9a4b-d8425d17b03b</cim:IdentifiedObject.mRID>
   </cim:SolarGeneratingUnit>
-  <cim:GeneratingUnit rdf:ID="_efe7a8e5-dc7c-5993-9bea-e0007ee3ea80">
-    <cim:IdentifiedObject.name>上地読谷村発電所</cim:IdentifiedObject.name>
-    <cim:IdentifiedObject.mRID>efe7a8e5-dc7c-5993-9bea-e0007ee3ea80</cim:IdentifiedObject.mRID>
-  </cim:GeneratingUnit>
   <cim:WindGeneratingUnit rdf:ID="_2aa2f5da-674f-50ec-9b54-08b20f3dc668">
-    <cim:IdentifiedObject.name>波照間可倒式風力発電実証研究設備</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>竹富町風力発電所</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>2aa2f5da-674f-50ec-9b54-08b20f3dc668</cim:IdentifiedObject.mRID>
   </cim:WindGeneratingUnit>
-  <cim:WindGeneratingUnit rdf:ID="_2e532aa7-7f0a-52aa-90f2-532ea4090dc3">
+  <cim:ThermalGeneratingUnit rdf:ID="_2e532aa7-7f0a-52aa-90f2-532ea4090dc3">
     <cim:IdentifiedObject.name>波照間発電所</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>2e532aa7-7f0a-52aa-90f2-532ea4090dc3</cim:IdentifiedObject.mRID>
-  </cim:WindGeneratingUnit>
+    <cim:GeneratingUnit.ratedP>1.25</cim:GeneratingUnit.ratedP>
+    <cim:GeneratingUnit.maxOperatingP>1.25</cim:GeneratingUnit.maxOperatingP>
+    <cim:GeneratingUnit.minOperatingP>0</cim:GeneratingUnit.minOperatingP>
+  </cim:ThermalGeneratingUnit>
+  <cim:SynchronousMachine rdf:ID="_52e19827-840d-5974-b4fb-fdf2ba09e630">
+    <cim:IdentifiedObject.name>波照間発電所 gen</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.mRID>52e19827-840d-5974-b4fb-fdf2ba09e630</cim:IdentifiedObject.mRID>
+    <cim:RotatingMachine.ratedS>1.25</cim:RotatingMachine.ratedS>
+    <cim:RotatingMachine.GeneratingUnit rdf:resource="#_2e532aa7-7f0a-52aa-90f2-532ea4090dc3"/>
+  </cim:SynchronousMachine>
   <cim:SolarGeneratingUnit rdf:ID="_28add775-06ff-51f8-ab8b-2c8a2aa6b2ec">
-    <cim:IdentifiedObject.name>糸満市風力発電所</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>糸満市太陽光発電所</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>28add775-06ff-51f8-ab8b-2c8a2aa6b2ec</cim:IdentifiedObject.mRID>
   </cim:SolarGeneratingUnit>
   <cim:SolarGeneratingUnit rdf:ID="_33397080-d82b-5ec9-a103-4ed958b434f5">
-    <cim:IdentifiedObject.name>糸満市風力発電所</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>糸満市太陽光発電所</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>33397080-d82b-5ec9-a103-4ed958b434f5</cim:IdentifiedObject.mRID>
   </cim:SolarGeneratingUnit>
   <cim:SolarGeneratingUnit rdf:ID="_0a89690f-6634-5386-9433-6090c8ec96d1">
@@ -3652,12 +3668,28 @@
     <cim:IdentifiedObject.mRID>0a89690f-6634-5386-9433-6090c8ec96d1</cim:IdentifiedObject.mRID>
   </cim:SolarGeneratingUnit>
   <cim:SolarGeneratingUnit rdf:ID="_c544f893-db62-53a5-830a-e403b8a94248">
-    <cim:IdentifiedObject.name>松本五丁目沖縄市発電所</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.name>沖縄市太陽光発電所</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>c544f893-db62-53a5-830a-e403b8a94248</cim:IdentifiedObject.mRID>
   </cim:SolarGeneratingUnit>
   <cim:SolarGeneratingUnit rdf:ID="_2921e8b1-1130-5556-b648-7dc5c8c7a73f">
     <cim:IdentifiedObject.name>石垣市発電所</cim:IdentifiedObject.name>
     <cim:IdentifiedObject.mRID>2921e8b1-1130-5556-b648-7dc5c8c7a73f</cim:IdentifiedObject.mRID>
+  </cim:SolarGeneratingUnit>
+  <cim:SolarGeneratingUnit rdf:ID="_01d0117d-fbb8-54a7-95d9-f2a7f427a2bb">
+    <cim:IdentifiedObject.name>伊是名村太陽光発電所</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.mRID>01d0117d-fbb8-54a7-95d9-f2a7f427a2bb</cim:IdentifiedObject.mRID>
+  </cim:SolarGeneratingUnit>
+  <cim:SolarGeneratingUnit rdf:ID="_c79a6ee1-99e3-5879-ad14-a1adfba844bf">
+    <cim:IdentifiedObject.name>南城市太陽光発電所</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.mRID>c79a6ee1-99e3-5879-ad14-a1adfba844bf</cim:IdentifiedObject.mRID>
+  </cim:SolarGeneratingUnit>
+  <cim:SolarGeneratingUnit rdf:ID="_47c6e845-ea95-5600-836a-fdc99f4150e7">
+    <cim:IdentifiedObject.name>名護市太陽光発電所</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.mRID>47c6e845-ea95-5600-836a-fdc99f4150e7</cim:IdentifiedObject.mRID>
+  </cim:SolarGeneratingUnit>
+  <cim:SolarGeneratingUnit rdf:ID="_c089ba15-2c73-554f-a629-c86a0a1f6eca">
+    <cim:IdentifiedObject.name>今帰仁村太陽光発電所</cim:IdentifiedObject.name>
+    <cim:IdentifiedObject.mRID>c089ba15-2c73-554f-a629-c86a0a1f6eca</cim:IdentifiedObject.mRID>
   </cim:SolarGeneratingUnit>
   <cim:PowerTransformer rdf:ID="_1e34baae-c2bc-5ead-a38c-ddf8b87ad825">
     <cim:IdentifiedObject.name>小禄変電所 66/6kV変圧器</cim:IdentifiedObject.name>

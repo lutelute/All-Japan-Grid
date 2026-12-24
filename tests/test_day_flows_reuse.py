@@ -50,3 +50,21 @@ def test_carry_hourly_keeps_only_reused_hours():
     got = edf._carry_hourly(store, lambda z, h: z == "tokyo" and h == 1)
     assert got == {"tokyo": {"1": {"clipped_mw": 2.0}}}
     assert edf._carry_hourly(None, lambda z, h: True) == {}
+
+
+def test_demand_from_store_takes_that_day_and_the_latest_copy(tmp_path):
+    """控えから需要を読むとき、前の日のファイルを返した区域を捨て、同じ時刻は新しい写しの値を採る。"""
+    import datetime as dt
+    import json
+
+    from scripts.export_day_flows import day_demand_from_store
+
+    day = dt.date(2026, 12, 18)
+    assert day_demand_from_store(day, tmp_path) == {}
+    (tmp_path / "denkiyoho_20261218.json").write_text(json.dumps({
+        "10:25": {"tokyo": {"date": "2026/12/18", "hourly_mw": {"8": 30000, "9": 31500}},
+                  "chubu": {"date": "2026/12/17", "hourly_mw": {"8": 15000}},
+                  "kansai": {"error": "timeout"}},
+        "09:25": {"tokyo": {"date": "2026/12/18", "hourly_mw": {"8": 29000, "9": 0}}},
+    }), encoding="utf-8")
+    assert day_demand_from_store(day, tmp_path) == {"tokyo": {8: 30000.0, 9: 31500.0}}

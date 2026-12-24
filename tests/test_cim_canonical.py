@@ -2,7 +2,7 @@
 
 それまで CIM は地域別のスナップ済みの網(旧系譜)からしか書けなかった
 (docs/reports/project_structure_2026-10-21.md の D4)。--topology canonical は配布ケースと同じ
-正典の網を 4 島ごとに組む。CI では沖縄(100 バス)だけを往復させる。
+正典の網を 4 島ごとに組む。CI では沖縄(152 バス)だけを往復させる。
 """
 import json
 import os
@@ -27,7 +27,7 @@ def test_canonical_okinawa_round_trips(tmp_path):
     assert "okinawa    OK" in r.stdout, r.stdout[-1500:]
     idx = json.loads((out / "cim_level2_index.json").read_text(encoding="utf-8"))
     row = idx["regions"][0]
-    assert row["region"] == "okinawa" and row["buses"] == 100
+    assert row["region"] == "okinawa" and row["buses"] == 152      # 100 → 152: 2026-12-24 の網の完成
     assert row["lineage"].startswith("canonical")
 
 
