@@ -8,15 +8,22 @@ OSM の way には電圧のタグが 1 つしか付かない。電圧タグの�
 
 ``from``・``to`` は way の頂点の座標。頂点の番号ではなく座標で持つのは、OSM の更新で頂点が増減しても、
 向きが逆になっても、同じ所を指せるようにするため。どの区間にも入らない所は、元のまま(電圧の無い線)残す。
-区間の回線数が公表の表で分かるときは ``circuits``(併架は電圧の並びの順に ``2;1``)も書く(介入#85)。
+区間の回線数が公表の表で分かるときは ``circuits``(併架は電圧の並びの順に ``2;1``)も書く(介入#85)。同じ級の線が
+2 本並ぶ区間は、線名の順の回線数を ``line_circuits`` に書く(介入#94)。
 ``"voltage": "cut"`` の区間は線にしない(級の違う 2 本の線を 1 本に描いたときの継ぎ目。残すと、変圧器なしで
 154 kV と 77 kV がつながる)。
+
+way に「使っている線か確かめられない」印(``service_state: unverified``、介入#86)があっても、電圧を書いた区間には
+効かせない。区間の電圧は公表の線などで確かめた所だけに書くので、印が指すのは残りの所になる。
 """
 from __future__ import annotations
 
 import json
 import math
 import os
+
+from src.powerflow.service_state import KEY as STATE
+from src.powerflow.service_state import unverified as _unverified
 
 KEY = "voltage_sections"
 MATCH_KM = 0.1      # これより離れた頂点しか無い区間は、way の形が変わったとみて使わない
@@ -60,12 +67,15 @@ def split_feature(feat: dict) -> list[dict]:
             continue
         spans.append((min(a, b), max(a, b), s))
     spans.sort(key=lambda x: (x[0], x[1]))
-    base = {k: v for k, v in props.items() if k != KEY}
+    base = {k: v for k, v in props.items() if k not in (KEY, "line_circuits")}
     out, at = [], 0
 
     def add(a, b, extra):
         if b > a:
-            out.append({**feat, "properties": {**base, **extra},
+            own = {**base, **extra}
+            if extra and _unverified(own):      # 電圧を確かめた区間は、使っている線
+                del own[STATE]
+            out.append({**feat, "properties": own,
                         "geometry": {"type": "LineString", "coordinates": coords[a:b + 1]}})
 
     for a, b, s in spans:
@@ -77,8 +87,13 @@ def split_feature(feat: dict) -> list[dict]:
             at = b
             continue
         extra = {"voltage": str(s["voltage"])}
-        if s.get("circuits"):
-            extra["circuits"] = str(s["circuits"])
+        for key in ("circuits", "line_circuits"):
+            if s.get(key):
+                extra[key] = str(s[key])
+        if s.get("circuits") and props.get("_src:" + KEY):      # 回線数の出どころは、区間を決めた資料
+            extra["_src:circuits"] = props["_src:" + KEY]
+            if props.get("circuits") and "_src:circuits" not in props:
+                extra["_osm:circuits"] = props["circuits"]
         if s.get("name") and s["name"] != props.get("name"):
             extra["name"], extra["_name_source"] = s["name"], "utility_disclosure"
         add(a, b, extra)

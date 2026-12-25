@@ -4,8 +4,8 @@
     "name_en": "Hokkaido",
     "name_ja": "北海道",
     "frequency_hz": 50,
-    "substations": 597,
-    "lines": 1100,
+    "substations": 595,
+    "lines": 1054,
     "plants": 631,
     "bounding_box": {
       "lat_min": 41.426,
@@ -20,7 +20,7 @@
     "name_ja": "東北",
     "frequency_hz": 50,
     "substations": 1378,
-    "lines": 3085,
+    "lines": 2850,
     "plants": 1681,
     "bounding_box": {
       "lat_min": 36.521,
@@ -35,11 +35,11 @@
     "name_ja": "東京",
     "frequency_hz": 50,
     "substations": 2450,
-    "lines": 5331,
+    "lines": 4884,
     "plants": 7918,
     "bounding_box": {
       "lat_min": 34.627,
-      "lat_max": 37.381,
+      "lat_max": 37.344,
       "lon_min": 137.646,
       "lon_max": 140.856
     }
@@ -49,8 +49,8 @@
     "name_en": "Chubu",
     "name_ja": "中部",
     "frequency_hz": 60,
-    "substations": 1306,
-    "lines": 3680,
+    "substations": 1310,
+    "lines": 3415,
     "plants": 4456,
     "bounding_box": {
       "lat_min": 33.975,
@@ -65,7 +65,7 @@
     "name_ja": "北陸",
     "frequency_hz": 60,
     "substations": 325,
-    "lines": 890,
+    "lines": 825,
     "plants": 535,
     "bounding_box": {
       "lat_min": 35.5,
@@ -79,13 +79,13 @@
     "name_en": "Kansai",
     "name_ja": "関西",
     "frequency_hz": 60,
-    "substations": 1336,
-    "lines": 2792,
+    "substations": 1349,
+    "lines": 2607,
     "plants": 1804,
     "bounding_box": {
       "lat_min": 33.48,
       "lat_max": 35.707,
-      "lon_min": 133.951,
+      "lon_min": 134.025,
       "lon_max": 137.594
     }
   },
@@ -94,14 +94,14 @@
     "name_en": "Chugoku",
     "name_ja": "中国",
     "frequency_hz": 60,
-    "substations": 669,
-    "lines": 1531,
+    "substations": 670,
+    "lines": 1458,
     "plants": 1300,
     "bounding_box": {
-      "lat_min": 33.669,
+      "lat_min": 33.789,
       "lat_max": 36.23,
       "lon_min": 130.804,
-      "lon_max": 134.424
+      "lon_max": 134.514
     }
   },
   {
@@ -110,7 +110,7 @@
     "name_ja": "四国",
     "frequency_hz": 60,
     "substations": 306,
-    "lines": 695,
+    "lines": 655,
     "plants": 739,
     "bounding_box": {
       "lat_min": 32.784,
@@ -124,14 +124,14 @@
     "name_en": "Kyushu",
     "name_ja": "九州",
     "frequency_hz": 60,
-    "substations": 961,
-    "lines": 2038,
+    "substations": 960,
+    "lines": 1935,
     "plants": 4188,
     "bounding_box": {
       "lat_min": 28.277,
       "lat_max": 34.642,
       "lon_min": 128.716,
-      "lon_max": 132.123
+      "lon_max": 131.921
     }
   },
   {
@@ -140,7 +140,7 @@
     "name_ja": "沖縄",
     "frequency_hz": 60,
     "substations": 104,
-    "lines": 160,
+    "lines": 156,
     "plants": 36,
     "bounding_box": {
       "lat_min": 24.331,

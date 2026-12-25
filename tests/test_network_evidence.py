@@ -3,6 +3,7 @@ import json
 
 import pytest
 
+from scripts.check_unverified_lines import adjacent_blocks
 from src.powerflow import freq_membership as fm
 from src.powerflow import snapped_topology as st
 from src.powerflow.connectivity import compute_connectivity
@@ -102,6 +103,31 @@ def test_sections_carry_their_own_circuits_and_public_names():
                    ("22000", "乙線", "utility_disclosure", "4"), (None, "丙線", None, "4")]
 
 
+@pytest.mark.parametrize("source,kept", [("utility_disclosure", "utility_disclosure"), (None, None)])
+def test_circuits_of_a_section_carry_the_source_of_the_sections(source, kept):
+    """区間の回線数の出どころは、区間を決めた資料。way のタグの回線数は元の値として残す(#85)。"""
+    co = [[135.0 + 0.01 * i, 35.0] for i in range(5)]
+    sec = [{"from": co[0], "to": co[2], "voltage": "77000", "name": "甲線", "circuits": "2"},
+           {"from": co[2], "to": co[3], "voltage": "77000", "name": "乙線"}]
+    props = {"_src:voltage_sections": source} if source else {}
+    first, second, rest = (f["properties"] for f in split_sections(
+        [_line(co, 1, name="丙線", voltage="77000", circuits="4", voltage_sections=json.dumps(sec), **props)]))
+    assert (first["circuits"], first.get("_src:circuits")) == ("2", kept)
+    assert first.get("_osm:circuits") == ("4" if source else None)
+    assert [(p["circuits"], p.get("_src:circuits")) for p in (second, rest)] == [("4", None)] * 2      # 回線数を決めていない区間
+
+
+def test_section_with_a_voltage_is_a_line_in_use():
+    """way 全体に「使っている線か確かめられない」印があっても、電圧を確かめた区間には効かない(#74・#86)。"""
+    co = [[135.0 + 0.01 * i, 35.0] for i in range(4)]
+    sec = [{"from": co[0], "to": co[1], "voltage": "77000", "name": "甲線"}]
+    out = split_sections([_line(co, 1, service_state="unverified", voltage_sections=json.dumps(sec))])
+    assert [(p.get("voltage"), p.get("service_state")) for p in (f["properties"] for f in out)] == [
+        ("77000", None), (None, "unverified")]
+    idle, _ = split_sections([_line(co, 1, service_state="out_of_service", voltage_sections=json.dumps(sec))])
+    assert idle["properties"]["service_state"] == "out_of_service"         # いまは無い線は、区間があっても無い
+
+
 # ── 周波数の所属(#66・#67) ──────────────────────────────────────────────
 def test_wrong_frequency_tag_loses_to_operator_and_place():
     aichi = (35.0, 137.1)
@@ -109,6 +135,20 @@ def test_wrong_frequency_tag_loses_to_operator_and_place():
     assert fm.own_evidence(p, aichi) == {60}
     assert fm.own_evidence({"frequency": "50"}, aichi) == {50}       # 会社名が無ければタグに従う
     assert fm.own_evidence({**p, "_src:frequency": "utility_disclosure"}, aichi) == {50}     # 根拠つきの値は覆さない
+
+
+def test_shared_tower_does_not_tell_the_frequency_of_another_class():
+    """級の違う線は、同じ鉄塔を通っていてもつながっていないので、周波数の手がかりにしない(#67)。富士川の東の岩渕-沼津線
+    (JR 東海、77 kV、60 Hz)は、154 kV の富士川線(50 Hz)と鉄塔を 1 基共用していて、東西の両方の網に入っていた。"""
+    def member(hz, region, *others):
+        return fm.line_membership([way, *others], lambda f: [(y, x) for x, y in f["geometry"]["coordinates"]], hz, region)[0]
+    way = _line([[138.85, 35.16], [138.70, 35.20], [138.61, 35.135]], 1, voltage="77000", operator="東海旅客鉄道")
+    end = _line([[138.61, 35.135], [138.50, 35.14]], 2, voltage="154000;77000", frequency="60")
+    tower = [[138.70, 35.25], [138.70, 35.20], [138.70, 35.10]]
+    upper = _line(tower, 3, voltage="154000", frequency="50")
+    assert (member(50, "tokyo", end, upper), member(60, "chubu", end, upper)) == (False, True)
+    same = _line(tower, 3, voltage="77000", frequency="50")            # 級が同じなら、つながっているかもしれない → 場所で決める
+    assert member(50, "tokyo", end, same) and member(60, "chubu", end, same)
 
 
 def test_facility_on_the_other_island_is_left_to_its_own_region():
@@ -125,7 +165,7 @@ def _tip(km):
 
 
 @pytest.mark.parametrize("km,rules,linked", [
-    (0.8, "evidence", True), (1.2, "evidence", False), (1.2, "legacy", True)])
+    (0.8, None, True), (1.2, None, False), (1.2, "legacy", True)])
 def test_tip_is_led_in_only_within_the_supported_distance(tmp_path, km, rules, linked):
     """敷地から 0.6 km までは線の端がそのまま着く。その先 0.75 km までが「推測の引込」。"""
     net = _net(tmp_path, [_yard(135.0, 35.0, 1, name="甲山変電所", voltage="66000")],
@@ -159,8 +199,8 @@ def test_machine_made_line_name_is_not_connection_evidence(tmp_path):
     co = _tip(2.5)
     made = [_line(co, 11, voltage="66000", name="甲山変電所~乙川変電所線", _name_source="endpoints")]
     real = [_line(co, 11, voltage="66000", name="甲山変電所~乙川変電所線")]
-    assert _linked(_net(tmp_path, subs, made), 0) == []
-    assert _linked(_net(tmp_path, subs, real), 0)
+    assert _linked(_net(tmp_path, subs, made, leadin_rules="wide"), 0) == []
+    assert _linked(_net(tmp_path, subs, real, leadin_rules="wide"), 0)
     assert _linked(_net(tmp_path, subs, made, leadin_rules="legacy"), 0)
 
 
@@ -172,7 +212,7 @@ def test_name_from_the_public_table_is_shown_but_is_not_connection_evidence(tmp_
     given = _line(_tip(2.5), 11, voltage="66000", name="甲山線", _name_source="utility_disclosure")
     real = _line([[135.0, 35.4 + k * KM_LAT] for k in (2.5, 5.5, 8.5)], 12, voltage="66000", name="乙川線")
     twin = _line([[135.3, 35.4], [135.3, 35.45]], 13, voltage="66000", name="乙川線", _name_source="utility_disclosure")
-    net = _net(tmp_path, subs, [given, real, twin])
+    net = _net(tmp_path, subs, [given, real, twin], leadin_rules="wide")
     assert _linked(net, 0) == [] and _linked(net, 1)
     assert {"甲山線", "乙川線"} <= {ln.name for ln in net.transmission_lines}
 
@@ -193,8 +233,9 @@ def test_real_line_name_wins_over_machine_made_name():
 def test_substation_without_line_taps_only_a_line_beside_it(tmp_path, km, volt, sub_volt, name, linked):
     y = 35.0 + km * KM_LAT
     lines = [_line([[134.95, y], [134.98, y], [135.02, y], [135.05, y]], 11, voltage=volt)]
-    net = _net(tmp_path, [_yard(135.0, 35.0, 1, name=name, **({"voltage": sub_volt} if sub_volt else {}))], lines)
-    assert bool(_linked(net, 0)) is linked
+    subs = [_yard(135.0, 35.0, 1, name=name, **({"voltage": sub_volt} if sub_volt else {}))]
+    assert bool(_linked(_net(tmp_path, subs, lines, leadin_rules="wide"), 0)) is linked
+    assert _linked(_net(tmp_path, subs, lines), 0) == []          # 裏付けは 0.3 km でも半分ほどなので、既定では着けない
 
 
 @pytest.mark.parametrize("shape", [_sub, _yard])
@@ -205,8 +246,8 @@ def test_high_voltage_line_passing_near_is_not_a_supply(tmp_path, shape):
     """
     subs = [shape(135.0, 35.0, 1, name="丙野変電所"), _yard(135.5, 35.5, 2, name="遠野変電所")]
     trunk = _beside("275000", 11, 35.0 + 0.25 * KM_LAT)
-    assert _linked(_net(tmp_path, subs, [trunk]), 0) == []
-    net = _net(tmp_path, subs, [trunk, _beside("66000", 12, 35.0 - 0.28 * KM_LAT)])
+    assert _linked(_net(tmp_path, subs, [trunk], leadin_rules="wide"), 0) == []
+    net = _net(tmp_path, subs, [trunk, _beside("66000", 12, 35.0 - 0.28 * KM_LAT)], leadin_rules="wide")
     assert _linked(net, 0) and {round(ln.voltage_kv) for ln in _linked(net, 0)} == {66}
 
 
@@ -284,8 +325,9 @@ def test_name_binds_the_end_to_the_other_substation_of_the_name(tmp_path):
     subs = [_yard(135.0, 35.0, 1, name="甲山変電所", voltage="66000"),
             _yard(135.05, 35.0, 2, name="乙川変電所", voltage="66000")]
     line = _line([[135.0, 35.0], [135.01, 35.0], [135.0165, 35.0]], 11, voltage="66000", name="甲山変電所~乙川変電所線")
-    net = _net(tmp_path, subs, [line])
+    net = _net(tmp_path, subs, [line], leadin_rules="wide")
     assert [(x["kind"], x["sub"]) for x in net.leadins] == [("name", "testreg_sub_1")]
+    assert _net(tmp_path, subs, [line]).leadins == []             # 線名だけの結びも、既定では入れない
 
 
 @pytest.mark.parametrize("region,guessed", [("kansai", True), ("chugoku", False)])
@@ -299,15 +341,16 @@ def test_line_cut_at_the_regional_border_is_not_guessed(tmp_path, region, guesse
              _line([[135.05, y(0.2)], [135.15, y(0.2)]], 12, voltage="66000"),
              _line([[135.2, 35.0], [135.25, 35.0]], 13, voltage="66000"),
              _line([[135.225, y(5)], [135.225, y(0.08)]], 14, voltage="66000")]              # 線の端 → 通る線
-    net = _net(tmp_path, subs, lines, region=region)
-    assert sorted(x["kind"] for x in net.leadins) == (["tap", "tip"] if guessed else [])
-    assert [x["kind"] for x in net.tees] == (["tap"] if guessed else [])
+    for rules, kinds in (("wide", ["tap", "tip"]), (None, ["tip"])):      # 変電所 → 通る線(tap)は広い決まりだけ
+        net = _net(tmp_path, subs, lines, region=region, leadin_rules=rules)
+        assert sorted(x["kind"] for x in net.leadins) == (kinds if guessed else [])
+        assert [x["kind"] for x in net.tees] == (["tap"] if guessed else [])
 
 
 @pytest.mark.parametrize("deg,km,linked", [(90, 0.25, True), (90, 0.45, False), (28, 0.25, True), (28, 0.45, False)])
 def test_substation_taps_a_passing_line_by_the_real_distance(tmp_path, deg, km, linked):
     net = _net(tmp_path, [_yard(135.0, 35.0, 1, name="丙野変電所", voltage="66000")],
-               [_line(_slanted(deg, km), 1, voltage="66000")])
+               [_line(_slanted(deg, km), 1, voltage="66000")], leadin_rules="wide")
     assert bool(_linked(net, 0)) is linked
 
 
@@ -315,7 +358,8 @@ def test_substation_taps_a_passing_line_by_the_real_distance(tmp_path, deg, km, 
 def test_small_distribution_box_is_not_guessed_onto_a_grid_line(tmp_path, kind, linked):
     """配電用の小さな箱・小屋には、そばを通る送電線を推測で着けない(#77)。線の端が敷地にあれば、これまでどおり着く。"""
     box = _yard(135.0, 35.0, 1, name="丙野配電塔", voltage="66000", substation=kind)
-    assert bool(_linked(_net(tmp_path, [box], [_beside("66000", 11, 35.0 + 0.25 * KM_LAT)]), 0)) is linked
+    near = [_beside("66000", 11, 35.0 + 0.25 * KM_LAT)]
+    assert bool(_linked(_net(tmp_path, [box], near, leadin_rules="wide"), 0)) is linked
     assert _linked(_net(tmp_path, [box], [_line([[135.0, 35.0], [135.0, 34.95]], 12, voltage="66000")]), 0)
 
 
@@ -371,7 +415,7 @@ def test_supplement_line_ends_exactly_where_it_says(tmp_path):
 
 
 @pytest.mark.parametrize("source,ends_only,rules,linked", [
-    ("gsi", None, "evidence", True), ("straight", None, "evidence", False), ("gsi", "yes", "evidence", False),
+    ("gsi", None, "wide", True), ("straight", None, "wide", False), ("gsi", "yes", "wide", False),
     ("straight", None, "legacy", True), ("gsi", "yes", "legacy", True)])
 def test_nothing_is_tapped_to_a_line_drawn_straight(tmp_path, source, ends_only, rules, linked):
     """道筋が分からず直線で引いた線は、そこを通っていない。そばの変電所も行き止まりの線も寄せない(#77)。
@@ -390,8 +434,8 @@ def test_nothing_is_tapped_to_a_line_drawn_straight(tmp_path, source, ends_only,
 
 
 @pytest.mark.parametrize("location,step,rules,linked", [
-    ("underground", 0.1, "evidence", False), ("underground", 0.1, "legacy", True),
-    ("underground", 0.002, "evidence", True), ("overhead", 0.1, "evidence", True)])
+    ("underground", 0.1, "wide", False), ("underground", 0.1, "legacy", True),
+    ("underground", 0.002, "wide", True), ("overhead", 0.1, "wide", True)])
 def test_nothing_is_tapped_to_a_long_straight_cable(tmp_path, location, step, rules, linked):
     """両端の変電所を直線で結んだだけの地中線には、そばの変電所を着けない。頂点が細かく打たれた地中線と架空線は別(#77)。"""
     y = 35.0 + 0.2 * KM_LAT
@@ -530,7 +574,7 @@ def test_station_drawn_as_two_yards_is_one_station(tmp_path, monkeypatch, part_o
         assert {p for s in net.substations if s.uid == "n2" for p in s.plants} == {"w7"}
 
 
-@pytest.mark.parametrize("km,rules,linked", [(0.12, "evidence", True), (0.3, "evidence", False), (0.3, "legacy", True)])
+@pytest.mark.parametrize("km,rules,linked", [(0.12, None, True), (0.3, None, False), (0.3, "legacy", True)])
 def test_passing_vertex_binds_by_the_yard_not_by_the_centre(tmp_path, km, rules, linked):
     """敷地の形が分かっている変電所には、敷地から離れた途中の頂点を着けない(#77)。"""
     y = 35.0 + 0.0005 + km * KM_LAT                         # 敷地の縁からの距離
@@ -611,6 +655,51 @@ def test_copy_cut_at_the_edge_of_a_file_is_counted_once():
 def test_overlapping_copy_that_leads_somewhere_is_kept(kw):
     out, led = drop_covered_copies(_two_overlapping_files(**kw))
     assert led["n_edges"] == 0 and out["tohoku"]["edges"]
+
+
+def _copy_net(main, copy, *more):
+    """tokyo の枝 main と、tohoku の写し copy。どの端も変電所ではない。more は、ほかの枝(地域, 枝)。"""
+    col = {"tokyo": {"nodes": [], "edges": [main]}, "tohoku": {"nodes": [], "edges": [copy]}}
+    for region, e in more:
+        col[region]["edges"].append(e)
+    for region, v in col.items():
+        v["nodes"] = [_node(*q, region) for q in dict.fromkeys(tuple(e[x]) for e in v["edges"] for x in ("a", "b"))]
+    return col
+
+
+A36, B36, C36 = (36.0, 140.0), (36.1, 140.0), (36.3, 140.0)
+
+
+def test_partner_without_a_path_also_covers_a_copy():
+    """頂点が両端だけの枝は path を持たない。それも相手に数える。"""
+    main = {"a": list(A36), "b": list(C36), "kv": 66.0, "ways": ["w1"]}
+    out, led = drop_covered_copies(_copy_net(main, _edge(A36, B36, "w1")))
+    assert led["n_edges"] == 1 and out["tohoku"]["edges"] == [] and len(out["tokyo"]["edges"]) == 1
+
+
+def test_copy_that_runs_into_the_yard_is_covered():
+    """変電所が片方の抜き出しにしか無いと、もう片方の写しにだけ構内の頂点が残る。相手の端の点までの区間も線形に数える。"""
+    gate = (36.095, 140.0)                                    # 構内の入口。端の点 B36 まで 0.55 km
+    main = dict(_edge(A36, B36, "w1"), path=[list(A36), list(gate)])
+    copy = dict(_edge(A36, B36, "w1"), path=[list(A36), list(gate), list(B36)])
+    out, led = drop_covered_copies(_copy_net(main, copy))
+    assert led["n_edges"] == 1 and len(out["tokyo"]["edges"]) + len(out["tohoku"]["edges"]) == 1
+
+
+def test_other_voltage_on_the_same_towers_is_not_a_copy():
+    """併架の way は、電圧ごとに 1 本ずつ枝になる。番号と線形が同じでも、電圧が違えば別の線。"""
+    out, led = drop_covered_copies(_copy_net(_edge(A36, C36, "w1"), dict(_edge(A36, B36, "w1"), kv=154.0)))
+    assert led["n_edges"] == 0 and out["tohoku"]["edges"]
+
+
+@pytest.mark.parametrize("other_class,dropped", [(True, 1), (False, 0)])
+def test_unknown_line_at_the_end_of_a_copy(other_class, dropped):
+    """写しの端に電圧不明の枝が着いている。別の電圧の枝もそこにあれば、どちらの続きか決まらないので数えない。"""
+    more = [("tohoku", dict(_edge(B36, (36.1, 140.1), "w8"), kv=0.0))]
+    if other_class:
+        more.append(("tohoku", dict(_edge(B36, (36.1, 139.9), "w9"), kv=110.0)))
+    _, led = drop_covered_copies(_copy_net(_edge(A36, C36, "w1"), _edge(A36, B36, "w1"), *more))
+    assert led["n_edges"] == dropped
 
 
 def test_main_system_is_judged_per_island():
@@ -736,6 +825,57 @@ def test_stretch_of_unknown_voltage_keeps_its_own_edge(tmp_path):
     kv = {ln.ways: ln.voltage_kv for ln in net.transmission_lines}
     assert kv == {("w1",): 154.0, ("w2",): 77.0, ("w9",): 0.0}
     assert _reach(net, "w1", "w9") and not _reach(net, "w2", "w9")
+
+
+def test_line_not_known_to_be_in_use_is_drawn_but_not_connected(tmp_path, monkeypatch):
+    """使っている線か確かめられない線(service_state=unverified)は、描いてはおくが、線にも変電所にもつながない(#86)。"""
+    lines = _unknown_between(66, 66)
+    lines[2]["properties"]["service_state"] = "unverified"
+    yard = [_yard(135.15, 35.0, 1, name="甲変電所", voltage="66000")]
+    for subs in ([], yard):
+        net = _net(tmp_path, subs, lines)
+        assert not _reach(net, "w1", "w2") and not _reach(net, "w1", "w9")
+        assert [ln.voltage_kv for ln in net.transmission_lines if "w9" in ln.ways] == [0.0]
+        assert not net.idle_facilities                                     # 「いまは無い線」としては数えない
+        if subs:
+            assert not _linked(net, 0)
+    monkeypatch.setenv("AGJ_SERVICE_STATE", "off")
+    assert _reach(_net(tmp_path, [], lines), "w1", "w2")
+
+
+def test_class_taken_from_the_next_line_is_marked(tmp_path):
+    """電圧の書かれていない線に、つながる先の線の級を当てた枝は、そうと分かる印を持つ(#86)。"""
+    through = [_line([[135.0, 35.0], [135.1, 35.0]], 1, voltage="66000"), _line([[135.1, 35.0], [135.2, 35.0]], 2, voltage="66000")]
+    net = _net(tmp_path, [], [*through, _line([[135.1, 35.0], [135.1, 35.1]], 9)])
+    assert {ln.ways: (ln.voltage_kv, ln.voltage_src) for ln in net.transmission_lines} == {
+        ("w1",): (66.0, ""), ("w2",): (66.0, ""), ("w9",): (66.0, "adjacent")}
+    # タグのある線とひと続きの枝になれば、級はタグの値なので印は付かない
+    net = _net(tmp_path, [], [through[0], _line([[135.1, 35.0], [135.2, 35.0]], 9)])
+    assert [(set(ln.ways), ln.voltage_kv, ln.voltage_src) for ln in net.transmission_lines] == [({"w1", "w9"}, 66.0, "")]
+
+
+def _small_canon(*edges, yards="ABC"):
+    """変電所 A(135.0)・B(135.1)・C(135.2) と、変電所の外の点 p・q・r。枝は「端 端 way 印」。"""
+    at = {"A": 135.0, "B": 135.1, "C": 135.2, "p": 135.02, "q": 135.08, "r": 135.3}
+    return {"nodes": [{"lat": 35.0, "lon": x, "kv": 66, "sub": k in yards} for k, x in at.items()],
+            "edges": [{"id": f"{a}{b}{w}", "a": [35.0, at[a]], "b": [35.0, at[b]], "kv": 66, "ways": [w] if w else [],
+                       **({"kv_src": "adjacent"} if how else {})} for a, b, w, how in edges]}
+
+
+@pytest.mark.parametrize("edges,kinds", [
+    ([("A", "p", "w1", 0), ("p", "q", "w2", 0), ("q", "B", "w3", 0), ("p", "q", "w9", 1)], ["parallel"]),      # 線の途中の 2 点を並べて結ぶ
+    ([("A", "B", "w1", 0), ("A", "B", "w9", 1)], ["parallel"]),                      # 2 つの変電所を並べて結ぶ
+    ([("A", "p", "w1", 0), ("p", "B", "w2", 0), ("p", "r", "w9", 1)], ["branch"]),   # 先が行き止まり
+    ([("A", "p", "w1", 0), ("A", "B", "w2", 0), ("p", "B", "w9", 1)], ["extends"]),  # 行き止まりの端 p から続く
+    ([("A", "B", "w1", 0), ("B", "C", "w9", 1)], ["feeds"]),                         # C にほかの線が無い
+    ([("A", "p", "w1", 0), ("A", "p", "w2", 0), ("B", "q", "w3", 0), ("B", "q", "w4", 0), ("p", "q", "w9", 1)], ["only"]),
+    ([("A", "p", "w1", 0), ("p", "B", "w2", 0), ("p", "q", "w8", 1), ("q", "B", "w9", 1)], ["parallel"]),    # 2 本で 1 つの塊
+])
+def test_check_lists_the_unknown_lines_that_only_run_beside_the_net(edges, kinds):
+    rows = adjacent_blocks(_small_canon(*edges), 60.0)
+    assert [r["kind"] for r in rows] == kinds
+    assert rows[0]["ways"] == sorted(w for _, _, w, how in edges if how)
+    assert adjacent_blocks(_small_canon(*edges), 70.0) == []                         # 公表の一覧に載らない級は見ない
 
 
 # ── 変圧器の無い敷地と、線の無い母線(#87) ────────────────────────────────────

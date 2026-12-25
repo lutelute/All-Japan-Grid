@@ -423,16 +423,47 @@ function osmVal(v, dict, unit) {
     return AGJMap.esc(parts[0]) + (String(v).indexOf(";") >= 0 ? '<span class="val-note">（回線ごと）</span>' : "");
 }
 
-// OSM に回線数が無い線は、導体数から推定する(交流は ÷3、直流は ÷2)。推定と分かる形で出す
-// (src/topology/osm_routes.py の circuits_estimate と同じ考え方。route=power の数からの推定は路線のカードで出す)
-function circuitsEstimate(p) {
-    var cab = String(p._cab || "").trim();
-    if (/^\d+$/.test(cab)) {
-        var c = +cab, dc = String(p._freq || "").trim() === "0";
-        if (dc && c >= 2) return AGJMap.esc(Math.floor(c / 2) + " 回線") + '<span class="val-est">（推定：直流・導体数 ÷ 2）</span>';
-        if (!dc && c >= 3 && c % 3 === 0) return AGJMap.esc(c / 3 + " 回線") + '<span class="val-est">（推定：導体数 ÷ 3）</span>';
-    }
-    return UNKNOWN;
+// 正典の枝の値の根拠(par_src・wires_src。scripts/export_map_tiers_from_built.py が _ps・_ws に焼く)
+var PAR_SRC_JA = { published: "電力会社の公表", manual: "航空写真などで 1 本ずつ確認", tag: "OSM のタグ",
+                   cables: "推定：OSM の導体数 ÷ 3", adjacent: "推定：前後の区間と同じとした" };
+var WIRES_SRC_JA = { impedance: "電力会社の公表のインピーダンス", capacity: "電力会社の公表の設備容量",
+                     tag: "OSM のタグ", osm: "同じ線のほかの区間の OSM のタグ" };
+
+function note(text) { return '<span class="val-note">（' + AGJMap.esc(text) + "）</span>"; }
+function est(text) { return '<span class="val-est">（' + AGJMap.esc(text) + "）</span>"; }
+function km(v) { return v == null ? "" : AGJMap.esc(v < 1 ? Math.round(v * 1000) + " m" : (v < 10 ? v.toFixed(1) : String(Math.round(v))) + " km"); }
+
+// 回線数: 正典の値と、その根拠。OSM のタグが違う値のときは並べて出す
+function circuitsRow(p) {
+    if (!p._par) return UNKNOWN;
+    var why = PAR_SRC_JA[p._ps];
+    var h = AGJMap.esc(p._par + " 回線") + (!why ? '<span class="val-unknown">（記載なし。1 本の線を 1 回線と数えた）</span>'
+                                          : why.indexOf("推定") === 0 ? est(why) : note(why));
+    if (p._cir && p._ps !== "tag" && String(p._cir) !== String(p._par)) h += "<br>" + note("OSM のタグは " + String(p._cir).split("/").join(" / ") + " 回線");
+    return h;
+}
+
+// 素導体数(1 相の電線の本数): 正典の値と根拠。無ければ OSM のタグ、それも無ければ不明
+function wiresRow(p) {
+    if (p._wc) return AGJMap.esc(p._wc + " 本") + note("1 相あたり。" + (WIRES_SRC_JA[p._ws] || "根拠の記載なし"));
+    return osmVal(p._wir, WIRES_JA) + (p._wir ? note("1 相あたり。OSM のタグ") : "");
+}
+
+// 地中・海底: 正典が持つ長さ。無ければ架空
+function cableRow(p) {
+    if (!p._ug) return "なし（架空）";
+    var sea = String(p._loc || "").indexOf("underwater") >= 0;
+    return (p._km && p._ug >= 0.95 * p._km ? "全区間 " : "") + km(p._ug) + (sea ? note("海底を含む") : "");
+}
+
+// 線の形: どこから採った道筋か
+function shapeRow(p) {
+    if (p._geom === "straight") return '<span class="val-unknown">経路未取得（直線は仮・破線）</span>';
+    if (p._geom === "partial") return 'OSM の経路。<span class="val-unknown">一部の区間は経路未取得（直線は仮・破線）</span>';
+    if (p._geom === "found") return "OSM の線をたどる経路を探して当てた（正典の枝には形が無い）";
+    var osm = p._osm && p._osm.length, guess = p._est ? km(p._est) + " は推定の道筋" + est("道路か、並んで走る線に沿わせた") : "";
+    if (guess && p._km && p._est >= 0.95 * p._km) return "推定の道筋" + est("道路か、並んで走る線に沿わせた");
+    return (osm ? "OSM の経路（鉄塔をたどる形）" : "OSM に無い線。地図と航空写真から採った") + (guess ? "。" + guess : "");
 }
 
 function lineCard(p, layer) {
@@ -440,35 +471,33 @@ function lineCard(p, layer) {
     var osmIds = p._osm || [];
     var osmLinks = osmIds.length ? osmIds.slice(0, 4).map(function (id) {
         return '<a href="https://www.openstreetmap.org/way/' + id + '" target="_blank" rel="noopener">way ' + id + "</a>";
-    }).join("・") + (osmIds.length > 4 ? " ほか" : "") : "対応する OSM の線なし（形の無い枝・引込み・同じ敷地のつなぎなど）";
+    }).join("・") + (osmIds.length > 4 ? " ほか" : "")
+        : p._geom ? "対応する OSM の線なし（引込み・同じ敷地のつなぎなど）" : "対応する OSM の線なし（電力会社の公表などから足した線）";
     return {
         kind: "送電線", color: voltageColor(p._voltage_kv || 0),
         title: p._display_name || "名称なし",
         sub: AGJMap.esc([fmtKv(p._voltage_kv), p._region_ja].filter(Boolean).join(" ・ ")),
-        // 回線数・導体数・素導体数・導体の種類・事業者は OSM のタグ(scripts/export_map_tiers_from_built.py が
-        // 枝の形と OSM の線を座標で突き合わせて移した)。無いものは「不明」と出し、値を作らない
-        rows: [["電圧", AGJMap.esc(fmtKv(p._voltage_kv))],
-               ["回線数", p._cir ? osmVal(p._cir, null, " 回線") : circuitsEstimate(p)],
-               ["導体数", osmVal(p._cab, null, " 本")],
-               ["素導体数", osmVal(p._wir, WIRES_JA) + (p._wir ? '<span class="val-note">（1 相あたり）</span>' : "")],
-               ["導体の種類", p._mat ? osmVal(p._mat) : UNKNOWN + '<span class="val-note">（OSM に記載なし）</span>'],
+        // 回線数・素導体数・地中の長さは正典の枝の値(根拠つき)。導体数・導体の種類・事業者は OSM のタグ。
+        // どちらも scripts/export_map_tiers_from_built.py が焼く。無いものは「不明」と出し、値を作らない
+        rows: [["電圧", AGJMap.esc(fmtKv(p._voltage_kv)) + (p._ks ? est("推定：つながる先の線の電圧") : "")],
+               ["回線数", circuitsRow(p)],
+               ["導体数", osmVal(p._cab, null, " 本") + (p._cab ? note("OSM のタグ") : "")],
+               ["素導体数", wiresRow(p)],
+               ["導体の種類", p._mat ? osmVal(p._mat) : UNKNOWN + note("OSM に記載なし")],
+               ["長さ", km(p._km) || "—"],
+               ["地中・海底", cableRow(p)],
                ["事業者", osmVal(p._op)],
-               ["地中・海底", p._loc ? osmVal(p._loc, LOC_JA) : "架空（記載なし）"],
                ["OSM", osmLinks],
-               ["線の形", p._geom === "straight" ? '<span class="val-unknown">経路未取得（直線は仮・破線）</span>'
-                        : p._geom === "partial" ? 'OSM の経路。<span class="val-unknown">一部の区間は経路未取得（直線は仮・破線）</span>'
-                        : p._geom === "found" ? "OSM の線をたどる経路を探して当てた（正典の枝には形が無い）"
-                        : "OSM の経路（鉄塔をたどる形）"],
-               ["モデルの回線数", p._par ? AGJMap.esc(String(p._par)) + '<span class="val-note">（正典が計算に使う値）</span>' : "—"],
+               ["線の形", shapeRow(p)],
                ["地域", AGJMap.esc(p._region_ja || "—")],
                ["つながり", p._main === false ? "本系統から切れている" : "本系統"]],
         // 路線(OSM の way をまとめたもの)は js/osm_routes.js がカードを開いたあとに書き足し、路線の全体を光らせる
         html: window.OSMRoutes ? '<div class="osm-slot-line"><span class="osm-dim">OSM の路線を調べています…</span></div>' : "",
         actions: [{ text: "線の全体を見る", onClick: function () { map.flyToBounds(layer.getBounds(), { padding: [60, 60] }); } },
                   { text: "OpenStreetMap で見る", href: osmLink(mid), blank: true }],
-        note: "回線数・導体数・素導体数・導体の種類・事業者は OpenStreetMap のタグ（© OpenStreetMap contributors, ODbL）。" +
-              "「推定」は OSM の値から計算したもので、OSM に書かれた値ではありません。" +
-              "線の形は OSM、枝とつながりは正典（built）。線路定数は電圧階級ごとの代表値です（実測ではありません）。",
+        note: "OSM のタグと線の形は © OpenStreetMap contributors（ODbL）。" +
+              "「推定」は計算や前後の線から当てた値で、どこかに書かれた値ではありません。" +
+              "線路定数は、電圧・1 相の導体数・架空か地中か・電力会社ごとの代表値です（この線の実測ではありません）。",
         _after: function () { if (window.OSMRoutes) OSMRoutes.afterCanonCard(layer.feature); },
     };
 }
@@ -476,17 +505,39 @@ function lineCard(p, layer) {
 var POSITION_JA = { gsi: "国土地理院の地図", photo: "航空写真", published: "公表の所在地",
                     line_end: "送電線の端", external_map: "外部の地図（おおよそ）" };
 
+// 正典から数えた、級ごとの線。値は「275:4/8/2-4/1;66:6/11//2」= 級:線の数/回線数/1 相の導体数/地中の線の数
+function levelRows(s) {
+    return String(s).split(";").map(function (x) {
+        var kv = x.split(":")[0], v = (x.split(":")[1] || "").split("/");
+        var more = [v[2] ? "1 相 " + v[2].split("-").join("・") + " 導体" : "", +v[3] ? "地中を含む線 " + v[3] : ""].filter(Boolean).join("、");
+        return AGJMap.esc((+kv > 0 ? kv + " kV" : "電圧不明") + "：" + v[0] + " 線 " + v[1] + " 回線") + (more ? note(more) : "");
+    }).join("<br>");
+}
+// 公表の変圧器の台数。値は「275/66x3;66/6x2」。配電用の 6・3 は公表の 6.6・3.3 kV
+var LOW_KV = { "6": "6.6", "3": "3.3" };
+function bankRows(s) {
+    return String(s).split(";").map(function (x) {
+        var v = x.split("x"), kv = v[0].split("/");
+        return AGJMap.esc(kv[0] + "/" + (LOW_KV[kv[1]] || kv[1]) + " kV × " + v[1] + " 台");
+    }).join("<br>") + note("電力会社の公表");
+}
+var SITE_KIND_JA = { traction: "鉄道用変電所", industrial: "需要家変電所", plant: "発電所構内変電所", generation: "発電所構内変電所",
+                     transition: "架空/地中切替所", switching: "開閉所", converter: "周波数変換所/直流変換所", compensation: "調相所" };
+
 function subCard(p, layer) {
     var ll = layer.getLatLng(), name = cleanName(p.name || p._display_name);
     var rows = [["電圧", AGJMap.esc(fmtKv(p._voltage_kv != null ? p._voltage_kv : p.voltage_kv))],
                 ["地域", AGJMap.esc(p._region_ja || p.region_ja || "—")]];
-    if (p.category_ja) rows.push(["種別", AGJMap.esc(p.category_ja)]);
+    if (p.category_ja || SITE_KIND_JA[p._kind]) rows.push(["種別", AGJMap.esc(p.category_ja || SITE_KIND_JA[p._kind])]);
     if (p.operator) rows.push(["運営", AGJMap.esc(p.operator)]);
     if (p.frequency_hz) rows.push(["周波数", AGJMap.esc(p.frequency_hz + " Hz")]);
     // OpenStreetMap に無く、電力会社の公表から足した変電所(位置の出どころも書く)
     if (p._supp) rows.push(["出どころ", (p._src_url ? '<a href="' + AGJMap.esc(p._src_url) + '" target="_blank" rel="noopener">電力会社の公表</a>' : "電力会社の公表") +
         '<span class="val-note">（OpenStreetMap には無い。位置: ' + AGJMap.esc(POSITION_JA[p._pos] || "不明") + "）</span>"]);
     if (p._main != null) rows.push(["つながり", p._main ? "本系統" : "本系統から切れている"]);
+    // 着いている線と変圧器(正典と公表。src/model/canon_sites.py)
+    if (p._lv) rows.push(["着いている線", levelRows(p._lv)]);
+    if (p._tr) rows.push(["変圧器", bankRows(p._tr)]);
     // 同じ敷地の電圧ごとの母線(js/osm_routes.js が正典の変電所一覧から書き足す。1 つだけなら行ごと消す)
     if (window.OSMRoutes && name) rows.push(["母線の電圧", '<span class="osm-slot-site osm-dim">調べています…</span>']);
     return {

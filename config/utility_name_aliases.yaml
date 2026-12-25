@@ -13,29 +13,29 @@
 # alias: (utility_name, model_name, region, evidence)
 aliases:
   - utility_name: 湯山変電所
-    model_name: 天瀬町赤岩変電所
+    model_name: 湯山変電所
     region: kyushu
     evidence: "湯山発電所(way/509498537)隣接同敷地・日田表No.10(66/6kV)・日田図の位置一致。接続済(湯山支線 2026-08-16)"
   - utility_name: 大山変電所
-    model_name: 日田市変電所 110kV
+    model_name: 大山変電所
     region: kyushu
-    evidence: "OSM接続が110kVのみ・日田地区唯一の110/6kV局・日田図の大山(2)=線2終端と位置一致。接続済(大山日田線)"
+    evidence: "松原ダムのそばの 110/6kV 局(補足の点 agj:s:kyushu:大山変電所)。前は 日田市変電所(way/362349560)に対応づけていたが、そちらは下筌ダムのそばで、公表の下筌支線(66kV)が着く下筌変電所(2026-12-24 訂正)"
   - utility_name: 三芳変電所
     model_name: 日田市変電所_2
     region: kyushu
     evidence: "三芳発電所(way/762320864)の800m隣・日田表#7女子畑→三芳。接続済(女子畑三芳線)"
   - utility_name: 沈堕変電所
-    model_name: 大野町小倉木変電所
+    model_name: 沈堕変電所
     region: kyushu
     evidence: "沈堕発電所(way/417730321)隣接60m・佐伯表のハブ(#5沈堕三重/#6沈堕軸丸/#8西大分沈堕)と接続次数3が一致・main接続済"
   - utility_name: 東豊前変電所
-    model_name: 豊前市変電所
+    model_name: 東豊前変電所
     region: kyushu
     evidence: "way/405806514(220/66kV)=モデル豊前市変電所と同一way・豊前表の東豊前(220/66)と電圧構成一致・main接続済(deg6)"
   - utility_name: 相浦変電所
-    model_name: 光町変電所
+    model_name: 相浦変電所
     region: kyushu
-    evidence: "相浦火力発電所(way/219579622)隣接・住所=佐世保市光町・武雄表の相浦(220/66)と電圧構成一致・main接続済"
+    evidence: "way/405827726。前は 光町変電所(way/219579624)に対応づけていたが、武雄表で 220/66kV なのは西佐世保で、相浦は 66/22・66/6kV。西佐世保武雄線(220kV)が着く way/219579624 は西佐世保変電所(2026-12-24 訂正)"
   - utility_name: 古月変電所
     model_name: 大字木月変電所
     region: kyushu

@@ -453,13 +453,8 @@
    "judgement": "unclear",
    "why": "市街地や分岐で、写真だけでは決められない",
    "photo": "nas03 PWS_DB/osm_jp_power/20261107_audit_photos/tokyo_36.31568_139.33113.png",
-   "canon": "split",
+   "canon": "one",
    "canon_nodes": [
-    [
-     "tokyo_jct_36.3157:139.3311:66",
-     66.0,
-     3
-    ],
     [
      "tokyo_jct_36.3157:139.3311:154",
      154.0,

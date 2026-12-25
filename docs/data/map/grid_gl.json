@@ -1,10 +1,10 @@
 {
  "_about": "docs/map_gl.html が読む。scripts/build_map_gl_tiles.py が書く。sources の sha256 が今のファイルと違えば作り直す(tests/test_map_gl_tiles.py)。",
  "sources": {
-  "docs/data/map/lines_all.geojson": "cde42ac90e656fbb70c2fff7e3cf3615e38cd2c2bddb6a30302226fe35b4d0e8",
-  "docs/data/map/subs_all.geojson": "51caaa30032d428176ae6d77007863f8fd263e58a6bbf2913bec733f98f1053e",
+  "docs/data/map/lines_all.geojson": "0bd66f8a61031334be626fb7d4a574b0fe75f0cd78be09d8b5d889e4d62119ad",
+  "docs/data/map/subs_all.geojson": "c413d59920eace7ad06789fa30344cab0e8c0a621711ea6411fbb401c785405f",
   "docs/data/plants_utility.geojson": "4fe81f63273791de467ff48b16484581677e1cf845a281491ef14d7d404ef1fd",
-  "docs/data/map/regions.json": "d408fea744534468fff40afa2f711fdc701e5f6b1ba3b3455a7377362b3208f2"
+  "docs/data/map/regions.json": "18a781cfe6519421045ebf37df851904d687a67cfa910f68a6919fb7f6b63a19"
  },
  "names_en_from": [
   "data/chubu_substations.geojson",
@@ -59,8 +59,8 @@
   "data/tokyo_plants.geojson"
  ],
  "outputs": {
-  "docs/data/map/grid.pmtiles": 9228743,
-  "docs/data/map/names_en.json": 62323
+  "docs/data/map/grid.pmtiles": 10810037,
+  "docs/data/map/names_en.json": 60701
  },
  "zoom": [
   3,
@@ -68,44 +68,44 @@
  ],
  "tippecanoe": "tippecanoe v2.79.0",
  "features": {
-  "lines": 21302,
-  "subs": 9432,
+  "lines": 19839,
+  "subs": 9447,
   "plants": 1079
  },
  "names_en": {
-  "entries": 1417,
-  "osm_conflicts": 28,
+  "entries": 1396,
+  "osm_conflicts": 27,
   "features_with_en": {
-   "lines": 1549,
-   "subs": 1186,
+   "lines": 1451,
+   "subs": 1208,
    "plants": 168
   }
  },
  "counts": {
   "all": {
    "500": {
-    "lines": 345,
-    "subs": 133,
+    "lines": 327,
+    "subs": 134,
     "plants": 1079
    },
    "275": {
-    "lines": 1220,
-    "subs": 427,
+    "lines": 1161,
+    "subs": 429,
     "plants": 1079
    },
    "154": {
-    "lines": 3965,
-    "subs": 1338,
+    "lines": 3646,
+    "subs": 1336,
     "plants": 1079
    },
    "66": {
-    "lines": 20295,
-    "subs": 8558,
+    "lines": 18685,
+    "subs": 8498,
     "plants": 1079
    },
    "0": {
-    "lines": 21302,
-    "subs": 9432,
+    "lines": 19839,
+    "subs": 9447,
     "plants": 1079
    }
   },
@@ -121,99 +121,99 @@
     "plants": 71
    },
    "154": {
-    "lines": 163,
+    "lines": 157,
     "subs": 69,
     "plants": 71
    },
    "66": {
-    "lines": 984,
-    "subs": 492,
+    "lines": 940,
+    "subs": 488,
     "plants": 71
    },
    "0": {
-    "lines": 1100,
-    "subs": 597,
+    "lines": 1054,
+    "subs": 595,
     "plants": 71
    }
   },
   "tohoku": {
    "500": {
-    "lines": 32,
+    "lines": 34,
     "subs": 17,
     "plants": 191
    },
    "275": {
-    "lines": 175,
+    "lines": 177,
     "subs": 73,
     "plants": 191
    },
    "154": {
-    "lines": 721,
+    "lines": 670,
     "subs": 249,
     "plants": 191
    },
    "66": {
-    "lines": 2866,
-    "subs": 1168,
+    "lines": 2631,
+    "subs": 1165,
     "plants": 191
    },
    "0": {
-    "lines": 3085,
+    "lines": 2850,
     "subs": 1378,
     "plants": 191
    }
   },
   "tokyo": {
    "500": {
-    "lines": 92,
-    "subs": 35,
+    "lines": 86,
+    "subs": 36,
     "plants": 106
    },
    "275": {
-    "lines": 345,
-    "subs": 120,
+    "lines": 332,
+    "subs": 122,
     "plants": 106
    },
    "154": {
-    "lines": 1007,
-    "subs": 380,
+    "lines": 931,
+    "subs": 381,
     "plants": 106
    },
    "66": {
-    "lines": 5174,
-    "subs": 2312,
+    "lines": 4723,
+    "subs": 2294,
     "plants": 106
    },
    "0": {
-    "lines": 5331,
+    "lines": 4884,
     "subs": 2450,
     "plants": 106
    }
   },
   "chubu": {
    "500": {
-    "lines": 49,
+    "lines": 44,
     "subs": 17,
     "plants": 254
    },
    "275": {
-    "lines": 257,
+    "lines": 239,
     "subs": 89,
     "plants": 254
    },
    "154": {
-    "lines": 720,
-    "subs": 226,
+    "lines": 635,
+    "subs": 225,
     "plants": 254
    },
    "66": {
-    "lines": 3607,
-    "subs": 1248,
+    "lines": 3297,
+    "subs": 1243,
     "plants": 254
    },
    "0": {
-    "lines": 3680,
-    "subs": 1306,
+    "lines": 3415,
+    "subs": 1310,
     "plants": 254
    }
   },
@@ -224,50 +224,50 @@
     "plants": 102
    },
    "275": {
-    "lines": 79,
+    "lines": 76,
     "subs": 25,
     "plants": 102
    },
    "154": {
-    "lines": 281,
+    "lines": 259,
     "subs": 71,
     "plants": 102
    },
    "66": {
-    "lines": 879,
-    "subs": 313,
+    "lines": 811,
+    "subs": 310,
     "plants": 102
    },
    "0": {
-    "lines": 890,
+    "lines": 825,
     "subs": 325,
     "plants": 102
    }
   },
   "kansai": {
    "500": {
-    "lines": 79,
+    "lines": 70,
     "subs": 24,
     "plants": 65
    },
    "275": {
-    "lines": 267,
+    "lines": 240,
     "subs": 77,
     "plants": 65
    },
    "154": {
-    "lines": 513,
+    "lines": 467,
     "subs": 145,
     "plants": 65
    },
    "66": {
-    "lines": 2576,
-    "subs": 1105,
+    "lines": 2338,
+    "subs": 1095,
     "plants": 65
    },
    "0": {
-    "lines": 2792,
-    "subs": 1336,
+    "lines": 2607,
+    "subs": 1349,
     "plants": 65
    }
   },
@@ -283,18 +283,18 @@
     "plants": 97
    },
    "154": {
-    "lines": 135,
-    "subs": 51,
+    "lines": 137,
+    "subs": 50,
     "plants": 97
    },
    "66": {
-    "lines": 1438,
-    "subs": 619,
+    "lines": 1338,
+    "subs": 610,
     "plants": 97
    },
    "0": {
-    "lines": 1531,
-    "subs": 669,
+    "lines": 1458,
+    "subs": 670,
     "plants": 97
    }
   },
@@ -310,17 +310,17 @@
     "plants": 63
    },
    "154": {
-    "lines": 113,
+    "lines": 98,
     "subs": 44,
     "plants": 63
    },
    "66": {
-    "lines": 665,
+    "lines": 624,
     "subs": 300,
     "plants": 63
    },
    "0": {
-    "lines": 695,
+    "lines": 655,
     "subs": 306,
     "plants": 63
    }
@@ -337,18 +337,18 @@
     "plants": 129
    },
    "154": {
-    "lines": 312,
-    "subs": 103,
+    "lines": 292,
+    "subs": 102,
     "plants": 129
    },
    "66": {
-    "lines": 1947,
-    "subs": 903,
+    "lines": 1828,
+    "subs": 896,
     "plants": 129
    },
    "0": {
-    "lines": 2038,
-    "subs": 961,
+    "lines": 1935,
+    "subs": 960,
     "plants": 129
    }
   },
@@ -369,12 +369,12 @@
     "plants": 1
    },
    "66": {
-    "lines": 159,
-    "subs": 98,
+    "lines": 155,
+    "subs": 97,
     "plants": 1
    },
    "0": {
-    "lines": 160,
+    "lines": 156,
     "subs": 104,
     "plants": 1
    }

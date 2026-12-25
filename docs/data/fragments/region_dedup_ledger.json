@@ -1,26 +1,26 @@
 {
  "what": "地域をまたぐ写し(頂点まで同じ形の枝が 2 つ以上の地域から出る)を 1 つにまとめた帳簿(介入#58 案)",
- "n_groups": 3715,
+ "n_groups": 3455,
  "kinds": {
-  "same_kv": 3707,
+  "same_kv": 3447,
   "kv_differs": 8
  },
- "n_edges_dropped": 3872,
- "n_nodes_dropped": 3438,
+ "n_edges_dropped": 3606,
+ "n_nodes_dropped": 3216,
  "n_kv_filled": 0,
  "pairs": {
-  "chubu|hokuriku": 981,
-  "chubu|kansai": 971,
-  "chugoku|shikoku": 684,
-  "tohoku|tokyo": 414,
-  "chugoku|kyushu": 407,
-  "chubu|hokuriku|kansai": 72,
-  "chugoku|kansai": 62,
-  "kansai|shikoku": 60,
-  "chugoku|kyushu|shikoku": 28,
-  "chugoku|kansai|shikoku": 23,
+  "chubu|hokuriku": 918,
+  "chubu|kansai": 896,
+  "chugoku|shikoku": 644,
+  "chugoku|kyushu": 384,
+  "tohoku|tokyo": 375,
+  "chubu|hokuriku|kansai": 65,
+  "kansai|shikoku": 57,
+  "chugoku|kansai": 57,
+  "chugoku|kyushu|shikoku": 26,
+  "chugoku|kansai|shikoku": 19,
   "chubu|tokyo": 5,
-  "chubu|hokuriku|tohoku": 3,
+  "chubu|hokuriku|tohoku": 4,
   "hokuriku|kansai": 3,
   "chubu|tohoku": 1,
   "kyushu|shikoku": 1
@@ -42,7 +42,7 @@
      0.0
     ]
    },
-   "name": "tohoku_line_2832",
+   "name": "tohoku_line_2612",
    "mid": [
     36.95014,
     137.8919
@@ -64,10 +64,10 @@
      0.0
     ]
    },
-   "name": "tohoku_line_2833",
+   "name": "tohoku_line_2613",
    "mid": [
-    36.98874,
-    137.87149
+    36.98736,
+    137.89999
    ]
   },
   {
@@ -86,32 +86,10 @@
      0.0
     ]
    },
-   "name": "tohoku_line_2841",
+   "name": "tohoku_line_2621",
    "mid": [
     37.00982,
     137.96923
-   ]
-  },
-  {
-   "kind": "kv_differs",
-   "keep": "tohoku",
-   "owner": "tohoku",
-   "regions": [
-    "tohoku",
-    "tokyo"
-   ],
-   "kv": {
-    "tohoku": [
-     154.0
-    ],
-    "tokyo": [
-     0.0
-    ]
-   },
-   "name": "tohoku_line_2842",
-   "mid": [
-    36.98748,
-    137.90163
    ]
   },
   {
@@ -130,7 +108,7 @@
      66.0
     ]
    },
-   "name": "JR 二宮-湯河原線;JR 西相模-平塚線;JR 西相模-鴨宮線",
+   "name": "JR 西相模-平塚線",
    "mid": [
     35.28383,
     139.14505
@@ -168,13 +146,35 @@
    ],
    "kv": {
     "chugoku": [
+     220.0
+    ],
+    "shikoku": [
+     0.0
+    ]
+   },
+   "name": "中国送電線_279",
+   "mid": [
+    34.41142,
+    132.57794
+   ]
+  },
+  {
+   "kind": "kv_differs",
+   "keep": "chugoku",
+   "owner": "chugoku",
+   "regions": [
+    "chugoku",
+    "shikoku"
+   ],
+   "kv": {
+    "chugoku": [
      66.0
     ],
     "shikoku": [
      0.0
     ]
    },
-   "name": "chugoku_line_1899",
+   "name": "chugoku_line_1795",
    "mid": [
     34.39979,
     133.31747
@@ -196,7 +196,7 @@
      22.0
     ]
    },
-   "name": "chugoku_sub_567 intra-substation 110kV stub",
+   "name": "東三原変電所 intra-substation 110kV stub",
    "mid": [
     34.39962,
     133.09831
@@ -205,17 +205,17 @@
  ],
  "ends": {
   "what": "形が同じで端を結ぶ点だけが違う地域の写しの、端の点を 1 つに寄せた帳簿(介入#59 案、#58 の前)",
-  "n_points_aliased": 222,
-  "n_edge_ends_repointed": 331,
+  "n_points_aliased": 229,
+  "n_edge_ends_repointed": 341,
   "n_edges_collapsed": 17,
   "n_nodes_moved": 3,
-  "n_nodes_merged": 227,
+  "n_nodes_merged": 238,
   "n_nodes_kept_other_island": 2,
   "gap_max_m": 600.0,
   "kinds": {
-   "junction_to_substation": 107,
-   "dangling": 110,
-   "other": 4,
+   "junction_to_substation": 109,
+   "dangling": 117,
+   "other": 2,
    "substation_pair": 1
   },
   "rows": [
@@ -292,7 +292,7 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "多良変電所"
+     "海南変電所"
     ],
     "other_ends_at_from": 1,
     "lines": [
@@ -372,8 +372,8 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "土佐山田町新改変電所 187kV",
-     "土佐山田町新改変電所 66kV"
+     "新改変電所 187kV",
+     "新改変電所 66kV"
     ],
     "other_ends_at_from": 0,
     "lines": [
@@ -382,14 +382,14 @@
    },
    {
     "from": [
-     33.63638,
-     133.69061
+     33.63679,
+     133.68832
     ],
     "to": [
      33.63566,
      133.69006
     ],
-    "gap_m": 95.0,
+    "gap_m": 204.5,
     "kind": "junction_to_substation",
     "from_regions": [
      "chugoku"
@@ -399,12 +399,13 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "土佐山田町新改変電所 187kV",
-     "土佐山田町新改変電所 66kV"
+     "新改変電所 187kV",
+     "新改変電所 66kV"
     ],
     "other_ends_at_from": 1,
     "lines": [
-     "伊新線(伊予)"
+     "出合変電所~本山町変電所線",
+     "物部町押谷変電所~新改変電所線"
     ]
    },
    {
@@ -509,7 +510,7 @@
     ],
     "other_ends_at_from": 1,
     "lines": [
-     "大森川線;分水第一線"
+     "分水第一線"
     ]
    },
    {
@@ -558,7 +559,7 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "美波町変電所"
+     "日和佐変電所"
     ],
     "other_ends_at_from": 1,
     "lines": [
@@ -705,10 +706,10 @@
      134.6503
     ],
     "to": [
-     33.87971,
-     134.65213
+     33.8797,
+     134.6521
     ],
-    "gap_m": 175.2,
+    "gap_m": 172.8,
     "kind": "junction_to_substation",
     "from_regions": [
      "chugoku"
@@ -920,10 +921,10 @@
      134.40847
     ],
     "to": [
-     34.00072,
-     134.40816
+     34.00076,
+     134.40821
     ],
-    "gap_m": 127.9,
+    "gap_m": 131.3,
     "kind": "junction_to_substation",
     "from_regions": [
      "kansai"
@@ -1135,7 +1136,7 @@
     "lines": [
      "廿日市変電所~高森線",
      "新西広島変電所~新徳山変電所線",
-     "美和町西畑変電所~新徳山変電所線"
+     "美和変電所~新徳山変電所線"
     ]
    },
    {
@@ -1199,9 +1200,9 @@
     ],
     "to": [
      34.16482,
-     134.55596
+     134.55595
     ],
-    "gap_m": 154.2,
+    "gap_m": 153.9,
     "kind": "dangling",
     "from_regions": [
      "chugoku"
@@ -1218,34 +1219,6 @@
     "other_ends_at_from": 0,
     "lines": [
      "阿波鳴門線"
-    ]
-   },
-   {
-    "from": [
-     34.16905,
-     133.95361
-    ],
-    "to": [
-     34.165,
-     133.95327
-    ],
-    "gap_m": 451.9,
-    "kind": "junction_to_substation",
-    "from_regions": [
-     "kansai"
-    ],
-    "to_regions": [
-     "chugoku",
-     "shikoku"
-    ],
-    "from_subs": [],
-    "to_subs": [
-     "讃岐変電所 187kV",
-     "讃岐変電所 500kV"
-    ],
-    "other_ends_at_from": 1,
-    "lines": [
-     "讃岐鳴門線"
     ]
    },
    {
@@ -1391,10 +1364,10 @@
      134.34278
     ],
     "to": [
-     34.24673,
-     134.34232
+     34.24672,
+     134.34234
     ],
-    "gap_m": 63.1,
+    "gap_m": 61.0,
     "kind": "dangling",
     "from_regions": [
      "kansai"
@@ -1431,7 +1404,7 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "山添変電所"
+     "緑町変電所"
     ],
     "other_ends_at_from": 1,
     "lines": [
@@ -1520,6 +1493,58 @@
    },
    {
     "from": [
+     34.33923,
+     133.00618
+    ],
+    "to": [
+     34.33851,
+     133.00472
+    ],
+    "gap_m": 156.3,
+    "kind": "junction_to_substation",
+    "from_regions": [
+     "shikoku"
+    ],
+    "to_regions": [
+     "chugoku"
+    ],
+    "from_subs": [],
+    "to_subs": [
+     "忠海変電所"
+    ],
+    "other_ends_at_from": 1,
+    "lines": [
+     "忠海長浜一丁目変電所~瀬戸田町沢変電所線"
+    ]
+   },
+   {
+    "from": [
+     34.33993,
+     133.00475
+    ],
+    "to": [
+     34.33851,
+     133.00472
+    ],
+    "gap_m": 158.1,
+    "kind": "junction_to_substation",
+    "from_regions": [
+     "shikoku"
+    ],
+    "to_regions": [
+     "chugoku"
+    ],
+    "from_subs": [],
+    "to_subs": [
+     "忠海変電所"
+    ],
+    "other_ends_at_from": 1,
+    "lines": [
+     "忠海線"
+    ]
+   },
+   {
+    "from": [
      34.35819,
      131.95646
     ],
@@ -1546,41 +1571,15 @@
    },
    {
     "from": [
-     34.38829,
-     134.82641
+     34.40291,
+     132.50458
     ],
     "to": [
-     34.39032,
-     134.82751
+     34.40345,
+     132.50606
     ],
-    "gap_m": 247.5,
-    "kind": "junction_to_substation",
-    "from_regions": [
-     "shikoku"
-    ],
-    "to_regions": [
-     "kansai"
-    ],
-    "from_subs": [],
-    "to_subs": [
-     "五色変電所"
-    ],
-    "other_ends_at_from": 1,
-    "lines": [
-     "西淡野島線"
-    ]
-   },
-   {
-    "from": [
-     34.40326,
-     132.57719
-    ],
-    "to": [
-     34.4035,
-     132.57771
-    ],
-    "gap_m": 54.7,
-    "kind": "junction_to_substation",
+    "gap_m": 148.6,
+    "kind": "dangling",
     "from_regions": [
      "shikoku"
     ],
@@ -1589,11 +1588,12 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "中野五丁目変電所"
+     "東広島変電所 110kV",
+     "東広島変電所 22kV"
     ],
-    "other_ends_at_from": 1,
+    "other_ends_at_from": 0,
     "lines": [
-     "東広島南西条線"
+     "段原線"
     ]
    },
    {
@@ -1602,10 +1602,10 @@
      132.50555
     ],
     "to": [
-     34.40344,
-     132.50605
+     34.40345,
+     132.50606
     ],
-    "gap_m": 48.2,
+    "gap_m": 49.4,
     "kind": "dangling",
     "from_regions": [
      "shikoku"
@@ -1643,13 +1643,13 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "沼隈町大字草深変電所 (untyped)",
-     "沼隈町大字草深変電所 110kV",
-     "沼隈町大字草深変電所 66kV"
+     "沼隈変電所 (untyped)",
+     "沼隈変電所 110kV",
+     "沼隈変電所 66kV"
     ],
     "other_ends_at_from": 2,
     "lines": [
-     "chugoku_line_1899",
+     "chugoku_line_1795",
      "四国送電線_7"
     ]
    },
@@ -1672,7 +1672,7 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "中野五丁目変電所"
+     "瀬野川変電所"
     ],
     "other_ends_at_from": 0,
     "lines": [
@@ -1685,10 +1685,10 @@
      132.50719
     ],
     "to": [
-     34.40344,
-     132.50605
+     34.40345,
+     132.50606
     ],
-    "gap_m": 111.0,
+    "gap_m": 109.7,
     "kind": "dangling",
     "from_regions": [
      "shikoku"
@@ -1713,10 +1713,10 @@
      132.5072
     ],
     "to": [
-     34.40344,
-     132.50605
+     34.40345,
+     132.50606
     ],
-    "gap_m": 113.0,
+    "gap_m": 111.7,
     "kind": "junction_to_substation",
     "from_regions": [
      "shikoku"
@@ -1798,10 +1798,10 @@
      133.17677
     ],
     "to": [
-     34.42165,
-     133.17828
+     34.42162,
+     133.17822
     ],
-    "gap_m": 139.8,
+    "gap_m": 133.9,
     "kind": "junction_to_substation",
     "from_regions": [
      "shikoku"
@@ -1947,8 +1947,35 @@
     ],
     "other_ends_at_from": 1,
     "lines": [
-     "大州四丁目変電所~広島補助き電区分所線",
+     "大州変電所~広島補助き電区分所線",
      "東広島変電所~広島変電所線"
+    ]
+   },
+   {
+    "from": [
+     34.44141,
+     132.53614
+    ],
+    "to": [
+     34.44006,
+     132.53848
+    ],
+    "gap_m": 262.2,
+    "kind": "dangling",
+    "from_regions": [
+     "shikoku"
+    ],
+    "to_regions": [
+     "chugoku"
+    ],
+    "from_subs": [],
+    "to_subs": [
+     "広島変電所 110kV",
+     "広島変電所 220kV"
+    ],
+    "other_ends_at_from": 0,
+    "lines": [
+     "広島中央線"
     ]
    },
    {
@@ -1976,6 +2003,62 @@
     "lines": [
      "受電所~福江町三丁目変電所線",
      "菰池二丁目変電所~福江町三丁目変電所線"
+    ]
+   },
+   {
+    "from": [
+     34.46097,
+     133.24895
+    ],
+    "to": [
+     34.46145,
+     133.24928
+    ],
+    "gap_m": 61.4,
+    "kind": "junction_to_substation",
+    "from_regions": [
+     "shikoku"
+    ],
+    "to_regions": [
+     "chugoku"
+    ],
+    "from_subs": [],
+    "to_subs": [
+     "松永変電所 (untyped)",
+     "松永変電所 110kV"
+    ],
+    "other_ends_at_from": 1,
+    "lines": [
+     "向島変電所~沼隈変電所線",
+     "栗原西一丁目変電所~中国電力（株）本庄変電所線"
+    ]
+   },
+   {
+    "from": [
+     34.46232,
+     133.25025
+    ],
+    "to": [
+     34.46145,
+     133.24928
+    ],
+    "gap_m": 131.6,
+    "kind": "junction_to_substation",
+    "from_regions": [
+     "shikoku"
+    ],
+    "to_regions": [
+     "chugoku"
+    ],
+    "from_subs": [],
+    "to_subs": [
+     "松永変電所 (untyped)",
+     "松永変電所 110kV"
+    ],
+    "other_ends_at_from": 1,
+    "lines": [
+     "向島変電所~沼隈変電所線",
+     "栗原西一丁目変電所~中国電力（株）本庄変電所線"
     ]
    },
    {
@@ -2055,7 +2138,7 @@
     ],
     "other_ends_at_from": 1,
     "lines": [
-     "釜島変電所~古池本町変電所線",
+     "釜島変電所~相生変電所線",
      "関西送電線_209"
     ]
    },
@@ -2065,10 +2148,10 @@
      134.66604
     ],
     "to": [
-     34.84915,
-     134.66772
+     34.84913,
+     134.66771
     ],
-    "gap_m": 201.3,
+    "gap_m": 202.0,
     "kind": "dangling",
     "from_regions": [
      "chugoku"
@@ -2093,9 +2176,9 @@
     ],
     "to": [
      34.86564,
-     135.89694
+     135.89693
     ],
-    "gap_m": 359.3,
+    "gap_m": 360.2,
     "kind": "dangling",
     "from_regions": [
      "chubu"
@@ -2121,9 +2204,9 @@
     ],
     "to": [
      34.86564,
-     135.89694
+     135.89693
     ],
-    "gap_m": 336.5,
+    "gap_m": 337.1,
     "kind": "junction_to_substation",
     "from_regions": [
      "chubu"
@@ -2172,14 +2255,41 @@
    },
    {
     "from": [
+     34.9254,
+     136.63233
+    ],
+    "to": [
+     34.92542,
+     136.63233
+    ],
+    "gap_m": 2.2,
+    "kind": "other",
+    "from_regions": [
+     "chubu",
+     "kansai"
+    ],
+    "to_regions": [
+     "chubu",
+     "kansai"
+    ],
+    "from_subs": [],
+    "to_subs": [],
+    "other_ends_at_from": 4,
+    "lines": [
+     "塩浜楠-1",
+     "大治田町楠-2"
+    ]
+   },
+   {
+    "from": [
      34.98671,
      135.99376
     ],
     "to": [
-     34.98487,
-     135.99262
+     34.98493,
+     135.99266
     ],
-    "gap_m": 229.7,
+    "gap_m": 222.1,
     "kind": "junction_to_substation",
     "from_regions": [
      "chubu"
@@ -2248,8 +2358,34 @@
     ],
     "other_ends_at_from": 0,
     "lines": [
-     "光都一丁目変電所~開閉所線",
-     "山崎開閉所~山崎町変電所線"
+     "山崎智頭線"
+    ]
+   },
+   {
+    "from": [
+     35.07932,
+     136.3959
+    ],
+    "to": [
+     35.07934,
+     136.3959
+    ],
+    "gap_m": 2.2,
+    "kind": "dangling",
+    "from_regions": [
+     "chubu",
+     "kansai"
+    ],
+    "to_regions": [
+     "chubu",
+     "kansai"
+    ],
+    "from_subs": [],
+    "to_subs": [],
+    "other_ends_at_from": 0,
+    "lines": [
+     "黄和田桜谷線",
+     "黄和田線"
     ]
    },
    {
@@ -2308,41 +2444,14 @@
    },
    {
     "from": [
-     35.09928,
-     136.80964
-    ],
-    "to": [
-     35.09983,
-     136.81053
-    ],
-    "gap_m": 101.6,
-    "kind": "junction_to_substation",
-    "from_regions": [
-     "kansai"
-    ],
-    "to_regions": [
-     "chubu"
-    ],
-    "from_subs": [],
-    "to_subs": [
-     "名南変電所 154kV",
-     "名南変電所 77kV"
-    ],
-    "other_ends_at_from": 1,
-    "lines": [
-     "七宝名南-4;名南弥富-1"
-    ]
-   },
-   {
-    "from": [
      35.09977,
      136.8095
     ],
     "to": [
-     35.09983,
-     136.81053
+     35.09981,
+     136.81049
     ],
-    "gap_m": 94.0,
+    "gap_m": 90.3,
     "kind": "dangling",
     "from_regions": [
      "kansai"
@@ -2358,6 +2467,137 @@
     "other_ends_at_from": 0,
     "lines": [
      "西名古屋名南-2"
+    ]
+   },
+   {
+    "from": [
+     35.10589,
+     136.37351
+    ],
+    "to": [
+     35.10587,
+     136.37351
+    ],
+    "gap_m": 2.2,
+    "kind": "dangling",
+    "from_regions": [
+     "chubu"
+    ],
+    "to_regions": [
+     "chubu",
+     "kansai"
+    ],
+    "from_subs": [],
+    "to_subs": [],
+    "other_ends_at_from": 0,
+    "lines": [
+     "黄和田桜谷線",
+     "黄和田線"
+    ]
+   },
+   {
+    "from": [
+     35.10592,
+     136.37363
+    ],
+    "to": [
+     35.1059,
+     136.37363
+    ],
+    "gap_m": 2.2,
+    "kind": "dangling",
+    "from_regions": [
+     "chubu"
+    ],
+    "to_regions": [
+     "chubu",
+     "kansai"
+    ],
+    "from_subs": [],
+    "to_subs": [],
+    "other_ends_at_from": 0,
+    "lines": [
+     "黄和田桜谷線",
+     "黄和田線"
+    ]
+   },
+   {
+    "from": [
+     35.12532,
+     136.72644
+    ],
+    "to": [
+     35.1253,
+     136.72644
+    ],
+    "gap_m": 2.2,
+    "kind": "dangling",
+    "from_regions": [
+     "chubu",
+     "kansai"
+    ],
+    "to_regions": [
+     "chubu",
+     "kansai"
+    ],
+    "from_subs": [],
+    "to_subs": [],
+    "other_ends_at_from": 0,
+    "lines": [
+     "七宝名南-4",
+     "名南弥富-1"
+    ]
+   },
+   {
+    "from": [
+     35.16353,
+     136.81637
+    ],
+    "to": [
+     35.16355,
+     136.81637
+    ],
+    "gap_m": 2.2,
+    "kind": "dangling",
+    "from_regions": [
+     "kansai"
+    ],
+    "to_regions": [
+     "chubu",
+     "kansai"
+    ],
+    "from_subs": [],
+    "to_subs": [],
+    "other_ends_at_from": 0,
+    "lines": [
+     "七宝寛政-1",
+     "沖之島七宝-3"
+    ]
+   },
+   {
+    "from": [
+     35.16814,
+     134.44677
+    ],
+    "to": [
+     35.16972,
+     134.44753
+    ],
+    "gap_m": 189.0,
+    "kind": "junction_to_substation",
+    "from_regions": [
+     "chugoku"
+    ],
+    "to_regions": [
+     "kansai"
+    ],
+    "from_subs": [],
+    "to_subs": [
+     "千種変電所"
+    ],
+    "other_ends_at_from": 1,
+    "lines": [
+     "千種佐用線"
     ]
    },
    {
@@ -2379,13 +2619,12 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "開閉所 220kV",
-     "開閉所 500kV"
+     "智頭変電所 220kV",
+     "智頭変電所 500kV"
     ],
     "other_ends_at_from": 1,
     "lines": [
-     "光都一丁目変電所~開閉所線",
-     "山崎開閉所~山崎町変電所線"
+     "山崎智頭線"
     ]
    },
    {
@@ -2416,40 +2655,14 @@
    },
    {
     "from": [
-     35.2782,
-     136.80999
-    ],
-    "to": [
-     35.27869,
-     136.81029
-    ],
-    "gap_m": 61.0,
-    "kind": "dangling",
-    "from_regions": [
-     "kansai"
-    ],
-    "to_regions": [
-     "chubu"
-    ],
-    "from_subs": [],
-    "to_subs": [
-     "多加木二丁目変電所"
-    ],
-    "other_ends_at_from": 0,
-    "lines": [
-     "大和起線"
-    ]
-   },
-   {
-    "from": [
      35.32892,
      136.81913
     ],
     "to": [
-     35.3274,
-     136.82099
+     35.32746,
+     136.82096
     ],
-    "gap_m": 239.1,
+    "gap_m": 232.5,
     "kind": "junction_to_substation",
     "from_regions": [
      "kansai"
@@ -2488,7 +2701,7 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "中須変電所"
+     "安八変電所"
     ],
     "other_ends_at_from": 4,
     "lines": [
@@ -2878,10 +3091,10 @@
      135.97158
     ],
     "to": [
-     35.55663,
+     35.55662,
      135.97247
     ],
-    "gap_m": 332.7,
+    "gap_m": 331.7,
     "kind": "dangling",
     "from_regions": [
      "hokuriku"
@@ -2906,10 +3119,10 @@
      135.97219
     ],
     "to": [
-     35.55663,
+     35.55662,
      135.97247
     ],
-    "gap_m": 276.1,
+    "gap_m": 275.0,
     "kind": "dangling",
     "from_regions": [
      "chubu",
@@ -2926,7 +3139,7 @@
     ],
     "other_ends_at_from": 0,
     "lines": [
-     "八乙女変電所~嶺南変電所線",
+     "湯尾変電所~嶺南変電所線",
      "越前変電所~疋田変電所線",
      "越前変電所~色浜変電所_2線"
     ]
@@ -2937,10 +3150,10 @@
      135.97584
     ],
     "to": [
-     35.55663,
+     35.55662,
      135.97247
     ],
-    "gap_m": 306.0,
+    "gap_m": 305.9,
     "kind": "junction_to_substation",
     "from_regions": [
      "chubu",
@@ -2968,10 +3181,10 @@
      135.97644
     ],
     "to": [
-     35.55663,
+     35.55662,
      135.97247
     ],
-    "gap_m": 359.6,
+    "gap_m": 359.5,
     "kind": "junction_to_substation",
     "from_regions": [
      "chubu"
@@ -2996,10 +3209,10 @@
      135.97122
     ],
     "to": [
-     35.55663,
+     35.55662,
      135.97247
     ],
-    "gap_m": 248.8,
+    "gap_m": 249.8,
     "kind": "dangling",
     "from_regions": [
      "chubu",
@@ -3016,7 +3229,7 @@
     ],
     "other_ends_at_from": 0,
     "lines": [
-     "manual_connection",
+     "白木一丁目変電所~嶺南変電所線",
      "色浜変電所~疋田変電所線"
     ]
    },
@@ -3026,10 +3239,10 @@
      135.97224
     ],
     "to": [
-     35.55663,
+     35.55662,
      135.97247
     ],
-    "gap_m": 260.2,
+    "gap_m": 261.3,
     "kind": "junction_to_substation",
     "from_regions": [
      "chubu",
@@ -3056,10 +3269,10 @@
      137.53706
     ],
     "to": [
-     35.57306,
-     137.53608
+     35.57343,
+     137.5357
     ],
-    "gap_m": 145.0,
+    "gap_m": 198.6,
     "kind": "dangling",
     "from_regions": [
      "kansai"
@@ -3096,7 +3309,8 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "金原水力変電所"
+     "金原水力変電所 33kV",
+     "金原水力変電所 77kV"
     ],
     "other_ends_at_from": 1,
     "lines": [
@@ -3123,12 +3337,12 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "金原水力変電所"
+     "金原水力変電所 33kV",
+     "金原水力変電所 77kV"
     ],
     "other_ends_at_from": 1,
     "lines": [
-     "山県市変電所~本巣市変電所線",
-     "金原分岐線"
+     "根尾金原線"
     ]
    },
    {
@@ -3150,7 +3364,7 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "関市変電所_2"
+     "富之保変電所"
     ],
     "other_ends_at_from": 1,
     "lines": [
@@ -3212,33 +3426,6 @@
    },
    {
     "from": [
-     35.62228,
-     136.07838
-    ],
-    "to": [
-     35.62227,
-     136.07841
-    ],
-    "gap_m": 2.9,
-    "kind": "other",
-    "from_regions": [
-     "hokuriku"
-    ],
-    "to_regions": [
-     "chubu",
-     "kansai"
-    ],
-    "from_subs": [],
-    "to_subs": [],
-    "other_ends_at_from": 1,
-    "lines": [
-     "manual_connection",
-     "敦賀変電所~樋ノ水町変電所線",
-     "西敦賀線"
-    ]
-   },
-   {
-    "from": [
      35.63595,
      136.96166
     ],
@@ -3291,27 +3478,28 @@
    },
    {
     "from": [
-     35.64282,
-     136.03641
+     35.79946,
+     137.25978
     ],
     "to": [
-     35.64283,
-     136.0364
+     35.7991,
+     137.25855
     ],
-    "gap_m": 1.4,
-    "kind": "other",
+    "gap_m": 118.1,
+    "kind": "junction_to_substation",
     "from_regions": [
      "hokuriku"
     ],
     "to_regions": [
-     "chubu",
-     "kansai"
+     "chubu"
     ],
     "from_subs": [],
-    "to_subs": [],
-    "other_ends_at_from": 2,
+    "to_subs": [
+     "下呂変電所"
+    ],
+    "other_ends_at_from": 1,
     "lines": [
-     "西敦賀線"
+     "東上田下呂線"
     ]
    },
    {
@@ -3334,8 +3522,8 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "奥野々変電所 154kV",
-     "奥野々変電所 275kV"
+     "南条変電所 154kV",
+     "南条変電所 275kV"
     ],
     "other_ends_at_from": 0,
     "lines": [
@@ -3362,7 +3550,7 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "中央一丁目変電所"
+     "西武生変電所"
     ],
     "other_ends_at_from": 0,
     "lines": [
@@ -3448,9 +3636,36 @@
     ],
     "other_ends_at_from": 1,
     "lines": [
-     "八乙女変電所~嶺南変電所線",
+     "湯尾変電所~嶺南変電所線",
      "越前変電所~疋田変電所線",
      "越前変電所~色浜変電所_2線"
+    ]
+   },
+   {
+    "from": [
+     36.05049,
+     136.46977
+    ],
+    "to": [
+     36.05051,
+     136.46977
+    ],
+    "gap_m": 2.2,
+    "kind": "dangling",
+    "from_regions": [
+     "chubu",
+     "hokuriku"
+    ],
+    "to_regions": [
+     "chubu",
+     "hokuriku"
+    ],
+    "from_subs": [],
+    "to_subs": [],
+    "other_ends_at_from": 0,
+    "lines": [
+     "荒土線",
+     "西一線(荒土~壁倉分岐)"
     ]
    },
    {
@@ -3526,7 +3741,7 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "安曇野市変電所_2"
+     "犀川水力発電所"
     ],
     "other_ends_at_from": 1,
     "lines": [
@@ -3593,10 +3808,10 @@
      136.91639
     ],
     "to": [
-     36.49599,
-     136.91655
+     36.496,
+     136.91654
     ],
-    "gap_m": 219.8,
+    "gap_m": 220.8,
     "kind": "dangling",
     "from_regions": [
      "kansai"
@@ -3833,10 +4048,10 @@
      139.70213
     ],
     "to": [
-     36.78556,
-     139.70255
+     36.78552,
+     139.70256
     ],
-    "gap_m": 71.8,
+    "gap_m": 76.0,
     "kind": "dangling",
     "from_regions": [
      "tohoku"
@@ -3984,7 +4199,7 @@
     ],
     "other_ends_at_from": 0,
     "lines": [
-     "tohoku_line_2847",
+     "tohoku_line_2626",
      "中部送電線_855"
     ]
    },
@@ -4012,8 +4227,8 @@
     ],
     "other_ends_at_from": 1,
     "lines": [
-     "tohoku_line_2842",
-     "tokyo_line_4839"
+     "tohoku_line_2613",
+     "tokyo_line_4522"
     ]
    },
    {
@@ -4040,8 +4255,8 @@
     ],
     "other_ends_at_from": 1,
     "lines": [
-     "tohoku_line_2841",
-     "tokyo_line_4839"
+     "tohoku_line_2621",
+     "tokyo_line_4522"
     ]
    },
    {
@@ -4199,7 +4414,7 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "大字青海変電所"
+     "石曽根変電所"
     ],
     "other_ends_at_from": 1,
     "lines": [
@@ -4490,8 +4705,7 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "tohoku_sub_983",
-     "tokyo_sub_1828"
+     "和田変電所"
     ],
     "other_ends_at_from": 1,
     "lines": [
@@ -4755,8 +4969,7 @@
     ],
     "other_ends_at_from": 0,
     "lines": [
-     "富士見山線",
-     "富士見山線 / 小峰線"
+     "富士見山線"
     ]
    },
    {
@@ -4791,10 +5004,10 @@
      140.87409
     ],
     "to": [
-     37.11401,
-     140.87449
+     37.114,
+     140.8745
     ],
-    "gap_m": 150.1,
+    "gap_m": 151.4,
     "kind": "dangling",
     "from_regions": [
      "tokyo"
@@ -4888,8 +5101,7 @@
     ],
     "other_ends_at_from": 0,
     "lines": [
-     "富士見山線",
-     "富士見山線 / 小峰線"
+     "富士見山線"
     ]
    },
    {
@@ -4928,7 +5140,7 @@
      140.2335
     ],
     "gap_m": 15.3,
-    "kind": "dangling",
+    "kind": "junction_to_substation",
     "from_regions": [
      "tokyo"
     ],
@@ -4939,10 +5151,9 @@
     "to_subs": [
      "tohoku_sub_1054"
     ],
-    "other_ends_at_from": 0,
+    "other_ends_at_from": 1,
     "lines": [
-     "富士見山線",
-     "富士見山線 / 小峰線"
+     "富士見山線"
     ]
    },
    {
@@ -5120,7 +5331,7 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "屋敷ノ入変電所"
+     "石川変電所"
     ],
     "other_ends_at_from": 1,
     "lines": [
@@ -5146,7 +5357,7 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "屋敷ノ入変電所"
+     "石川変電所"
     ],
     "other_ends_at_from": 1,
     "lines": [
@@ -5160,10 +5371,10 @@
      138.74713
     ],
     "to": [
-     37.15854,
-     138.74676
+     37.15861,
+     138.7467
     ],
-    "gap_m": 54.4,
+    "gap_m": 63.9,
     "kind": "dangling",
     "from_regions": [
      "tokyo"
@@ -5177,9 +5388,8 @@
     ],
     "other_ends_at_from": 0,
     "lines": [
-     "tohoku_line_2634",
-     "tohoku_line_2636",
-     "tokyo_line_4805"
+     "tohoku_line_2423",
+     "tokyo_line_4489"
     ]
    },
    {
@@ -5188,10 +5398,10 @@
      138.74665
     ],
     "to": [
-     37.15854,
-     138.74676
+     37.15861,
+     138.7467
     ],
-    "gap_m": 181.7,
+    "gap_m": 173.7,
     "kind": "dangling",
     "from_regions": [
      "tokyo"
@@ -5205,8 +5415,8 @@
     ],
     "other_ends_at_from": 0,
     "lines": [
-     "tohoku_line_2635",
-     "tokyo_line_4821"
+     "tohoku_line_2424",
+     "tokyo_line_4504"
     ]
    },
    {
@@ -5241,10 +5451,10 @@
      140.32051
     ],
     "to": [
-     37.16341,
-     140.32005
+     37.16347,
+     140.31998
     ],
-    "gap_m": 99.0,
+    "gap_m": 107.7,
     "kind": "dangling",
     "from_regions": [
      "tokyo"
@@ -5268,10 +5478,10 @@
      140.32021
     ],
     "to": [
-     37.16341,
-     140.32005
+     37.16347,
+     140.31998
     ],
-    "gap_m": 106.7,
+    "gap_m": 101.2,
     "kind": "dangling",
     "from_regions": [
      "tokyo"
@@ -5287,33 +5497,6 @@
     "other_ends_at_from": 0,
     "lines": [
      "泉崎線"
-    ]
-   },
-   {
-    "from": [
-     37.16752,
-     140.22029
-    ],
-    "to": [
-     37.169,
-     140.22003
-    ],
-    "gap_m": 166.4,
-    "kind": "junction_to_substation",
-    "from_regions": [
-     "tokyo"
-    ],
-    "to_regions": [
-     "tohoku"
-    ],
-    "from_subs": [],
-    "to_subs": [
-     "西白河変電所 154kV",
-     "西白河変電所 66kV"
-    ],
-    "other_ends_at_from": 1,
-    "lines": [
-     "富士見山線 / 小峰線"
     ]
    },
    {
@@ -5476,10 +5659,10 @@
      140.31483
     ],
     "to": [
-     37.20175,
+     37.20174,
      140.31489
     ],
-    "gap_m": 8.5,
+    "gap_m": 7.7,
     "kind": "dangling",
     "from_regions": [
      "tokyo"
@@ -5489,11 +5672,37 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "花咲変電所"
+     "矢吹変電所"
     ],
     "other_ends_at_from": 0,
     "lines": [
      "泉崎北線"
+    ]
+   },
+   {
+    "from": [
+     37.20171,
+     140.31483
+    ],
+    "to": [
+     37.20174,
+     140.31489
+    ],
+    "gap_m": 6.3,
+    "kind": "dangling",
+    "from_regions": [
+     "tokyo"
+    ],
+    "to_regions": [
+     "tohoku"
+    ],
+    "from_subs": [],
+    "to_subs": [
+     "矢吹変電所"
+    ],
+    "other_ends_at_from": 0,
+    "lines": [
+     "石川線"
     ]
    },
    {
@@ -5581,7 +5790,7 @@
     ],
     "to": [
      37.24054,
-     136.89297
+     136.89296
     ],
     "gap_m": 194.9,
     "kind": "junction_to_substation",
@@ -5593,8 +5802,8 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "上野変電所_2 154kV",
-     "上野変電所_2 66kV"
+     "鳳至変電所 154kV",
+     "鳳至変電所 66kV"
     ],
     "other_ends_at_from": 1,
     "lines": [
@@ -5620,7 +5829,7 @@
     ],
     "from_subs": [],
     "to_subs": [
-     "岡の台変電所"
+     "鏡石変電所"
     ],
     "other_ends_at_from": 0,
     "lines": [
@@ -5756,30 +5965,6 @@
     "other_ends_at_from": 0,
     "lines": [
      "小野町線"
-    ]
-   },
-   {
-    "from": [
-     37.28239,
-     138.39772
-    ],
-    "to": [
-     37.28241,
-     138.39771
-    ],
-    "gap_m": 2.4,
-    "kind": "other",
-    "from_regions": [
-     "tokyo"
-    ],
-    "to_regions": [
-     "tohoku"
-    ],
-    "from_subs": [],
-    "to_subs": [],
-    "other_ends_at_from": 1,
-    "lines": [
-     "柿崎線;潟町線"
     ]
    },
    {
@@ -6103,8 +6288,8 @@
     ],
     "other_ends_at_from": 0,
     "lines": [
-     "tohoku_line_2606",
-     "tokyo_line_4790"
+     "tohoku_line_2396",
+     "tokyo_line_4474"
     ]
    },
    {
@@ -6243,7 +6428,7 @@
    },
    {
     "region": "tokyo",
-    "name": "tokyo_line_4839",
+    "name": "tokyo_line_4522",
     "kv": 0.0,
     "at": [
      36.98997,
@@ -6266,15 +6451,6 @@
     "at": [
      37.15655,
      140.46111
-    ]
-   },
-   {
-    "region": "hokuriku",
-    "name": "金原分岐線",
-    "kv": 77.0,
-    "at": [
-     35.5755,
-     136.63954
     ]
    },
    {
@@ -6332,6 +6508,15 @@
     ]
    },
    {
+    "region": "shikoku",
+    "name": "向島変電所~沼隈変電所線",
+    "kv": 0.0,
+    "at": [
+     34.46145,
+     133.24928
+    ]
+   },
+   {
     "region": "kyushu",
     "name": "神代線",
     "kv": 66.0,
@@ -6345,26 +6530,20 @@
  },
  "splits": {
   "what": "区切りの違う地域の写しの区切りをそろえた帳簿(介入#60 案、#59・#58 の前。heal は #58 のあと)",
-  "n_shared_segments": 56127,
-  "n_candidate_points": 559,
-  "n_points_skipped_kv": 171,
-  "n_skipped_island": 2,
-  "n_skipped_own_node": 0,
-  "n_edges_split": 306,
-  "n_pieces": 743,
-  "n_nodes_made": 437,
+  "n_shared_segments": 58068,
+  "n_candidate_points": 588,
+  "n_points_skipped_kv": 174,
+  "n_points_skipped_line": 65,
+  "n_skipped_island": 1,
+  "n_skipped_own_node": 1,
+  "n_edges_split": 281,
+  "n_pieces": 662,
+  "n_nodes_made": 380,
   "why": {
-   "end": 502,
+   "end": 532,
    "diverge": 57
   },
   "skipped_island": [
-   [
-    "tohoku",
-    [
-     36.98787,
-     137.87404
-    ]
-   ],
    [
     "tohoku",
     [
@@ -6374,21 +6553,6 @@
    ]
   ],
   "rows": [
-   {
-    "region": "tohoku",
-    "at": [
-     36.71248,
-     139.82858
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 500.0,
-    "by": [
-     "tokyo"
-    ],
-    "name": "南いわき幹線"
-   },
    {
     "region": "tohoku",
     "at": [
@@ -6492,7 +6656,7 @@
     "by": [
      "tokyo"
     ],
-    "name": "栃那線 / 西那須野線"
+    "name": "栃那線"
    },
    {
     "region": "tohoku",
@@ -6617,6 +6781,21 @@
    {
     "region": "tohoku",
     "at": [
+     36.93786,
+     140.87039
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 66.0,
+    "by": [
+     "tokyo"
+    ],
+    "name": "小名浜臨海工業線"
+   },
+   {
+    "region": "tohoku",
+    "at": [
      37.04348,
      138.84692
     ],
@@ -6628,21 +6807,6 @@
      "tokyo"
     ],
     "name": "坂戸線"
-   },
-   {
-    "region": "tohoku",
-    "at": [
-     37.15017,
-     138.2768
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 66.0,
-    "by": [
-     "tokyo"
-    ],
-    "name": "上鳥B線"
    },
    {
     "region": "tohoku",
@@ -6737,21 +6901,6 @@
    {
     "region": "tohoku",
     "at": [
-     37.18706,
-     138.26333
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "tokyo"
-    ],
-    "name": "7H1A線"
-   },
-   {
-    "region": "tohoku",
-    "at": [
      36.98364,
      138.22599
     ],
@@ -6777,7 +6926,7 @@
     "by": [
      "tokyo"
     ],
-    "name": "tohoku_line_2761"
+    "name": "tohoku_line_2543"
    },
    {
     "region": "tohoku",
@@ -6792,7 +6941,7 @@
     "by": [
      "tokyo"
     ],
-    "name": "tohoku_line_2761"
+    "name": "tohoku_line_2543"
    },
    {
     "region": "tohoku",
@@ -6807,7 +6956,7 @@
     "by": [
      "tokyo"
     ],
-    "name": "tohoku_line_2761"
+    "name": "tohoku_line_2543"
    },
    {
     "region": "tohoku",
@@ -6957,7 +7106,7 @@
     "by": [
      "tokyo"
     ],
-    "name": "namebind"
+    "name": "JR湯沢‐塩沢線"
    },
    {
     "region": "tokyo",
@@ -7142,21 +7291,6 @@
    {
     "region": "tokyo",
     "at": [
-     37.0087,
-     140.86068
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "tohoku"
-    ],
-    "name": "東平線"
-   },
-   {
-    "region": "tokyo",
-    "at": [
      36.77787,
      140.68331
     ],
@@ -7168,6 +7302,21 @@
      "tohoku"
     ],
     "name": "勿来線"
+   },
+   {
+    "region": "tokyo",
+    "at": [
+     37.0087,
+     140.86068
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 66.0,
+    "by": [
+     "tohoku"
+    ],
+    "name": "東平線"
    },
    {
     "region": "tokyo",
@@ -7352,51 +7501,6 @@
    {
     "region": "tokyo",
     "at": [
-     37.15815,
-     138.74713
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 154.0,
-    "by": [
-     "tohoku"
-    ],
-    "name": "tokyo_line_4805"
-   },
-   {
-    "region": "tokyo",
-    "at": [
-     37.15017,
-     138.2768
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 66.0,
-    "by": [
-     "tohoku"
-    ],
-    "name": "上鳥B線"
-   },
-   {
-    "region": "tokyo",
-    "at": [
-     37.06474,
-     138.26456
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "tohoku"
-    ],
-    "name": "上鳥A線"
-   },
-   {
-    "region": "tokyo",
-    "at": [
      37.16132,
      138.27867
     ],
@@ -7502,6 +7606,21 @@
    {
     "region": "tokyo",
     "at": [
+     37.06474,
+     138.26456
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 66.0,
+    "by": [
+     "tohoku"
+    ],
+    "name": "上鳥A線"
+   },
+   {
+    "region": "tokyo",
+    "at": [
      37.15193,
      138.37082
     ],
@@ -7547,21 +7666,6 @@
    {
     "region": "tokyo",
     "at": [
-     37.13911,
-     138.73203
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "tohoku"
-    ],
-    "name": "南十日町線"
-   },
-   {
-    "region": "tokyo",
-    "at": [
      37.12576,
      138.72767
     ],
@@ -7573,21 +7677,6 @@
      "tohoku"
     ],
     "name": "南十日町線"
-   },
-   {
-    "region": "tokyo",
-    "at": [
-     37.01524,
-     138.65957
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "tohoku"
-    ],
-    "name": "大割野線"
    },
    {
     "region": "tokyo",
@@ -7697,21 +7786,6 @@
    {
     "region": "tokyo",
     "at": [
-     37.28239,
-     138.39772
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "tohoku"
-    ],
-    "name": "柿崎線;潟町線"
-   },
-   {
-    "region": "tokyo",
-    "at": [
      36.9899,
      137.86549
     ],
@@ -7722,22 +7796,7 @@
     "by": [
      "tohoku"
     ],
-    "name": "tokyo_line_4839"
-   },
-   {
-    "region": "tokyo",
-    "at": [
-     36.98816,
-     137.87362
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 0.0,
-    "by": [
-     "tohoku"
-    ],
-    "name": "tokyo_line_4839"
+    "name": "tokyo_line_4522"
    },
    {
     "region": "tokyo",
@@ -7752,7 +7811,7 @@
     "by": [
      "tohoku"
     ],
-    "name": "tokyo_line_4839"
+    "name": "tokyo_line_4522"
    },
    {
     "region": "tokyo",
@@ -7767,7 +7826,7 @@
     "by": [
      "tohoku"
     ],
-    "name": "tokyo_line_4839"
+    "name": "tokyo_line_4522"
    },
    {
     "region": "tokyo",
@@ -7909,21 +7968,6 @@
     "at": [
      37.10996,
      140.22868
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "tohoku"
-    ],
-    "name": "棚倉線"
-   },
-   {
-    "region": "tokyo",
-    "at": [
-     37.11204,
-     140.23868
     ],
     "why": [
      "end"
@@ -8117,6 +8161,21 @@
    {
     "region": "tokyo",
     "at": [
+     37.11283,
+     140.23874
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 66.0,
+    "by": [
+     "tohoku"
+    ],
+    "name": "富士見山線"
+   },
+   {
+    "region": "tokyo",
+    "at": [
      37.13164,
      140.2337
     ],
@@ -8127,7 +8186,7 @@
     "by": [
      "tohoku"
     ],
-    "name": "富士見山線 / 小峰線"
+    "name": "富士見山線"
    },
    {
     "region": "tokyo",
@@ -8142,67 +8201,7 @@
     "by": [
      "tohoku"
     ],
-    "name": "富士見山線 / 小峰線"
-   },
-   {
-    "region": "tokyo",
-    "at": [
-     37.14246,
-     140.226
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "tohoku"
-    ],
-    "name": "富士見山線 / 小峰線"
-   },
-   {
-    "region": "tokyo",
-    "at": [
-     37.15559,
-     140.21971
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "tohoku"
-    ],
-    "name": "富士見山線 / 小峰線"
-   },
-   {
-    "region": "tokyo",
-    "at": [
-     37.16186,
-     140.21854
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "tohoku"
-    ],
-    "name": "富士見山線 / 小峰線"
-   },
-   {
-    "region": "tokyo",
-    "at": [
-     37.16752,
-     140.22029
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "tohoku"
-    ],
-    "name": "富士見山線 / 小峰線"
+    "name": "富士見山線"
    },
    {
     "region": "tokyo",
@@ -8297,38 +8296,8 @@
    {
     "region": "tokyo",
     "at": [
-     37.03314,
-     138.84184
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "tohoku"
-    ],
-    "name": "舞子線"
-   },
-   {
-    "region": "tokyo",
-    "at": [
-     37.03333,
-     138.84193
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "tohoku"
-    ],
-    "name": "舞子線"
-   },
-   {
-    "region": "tokyo",
-    "at": [
-     37.03333,
-     138.84422
+     37.03264,
+     138.84167
     ],
     "why": [
      "end"
@@ -8383,66 +8352,6 @@
      "kansai"
     ],
     "name": "那加分岐線-2"
-   },
-   {
-    "region": "chubu",
-    "at": [
-     35.64283,
-     136.0842
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "敦賀変電所~樋ノ水町変電所線"
-   },
-   {
-    "region": "chubu",
-    "at": [
-     35.63197,
-     136.08563
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "敦賀変電所~樋ノ水町変電所線"
-   },
-   {
-    "region": "chubu",
-    "at": [
-     35.63052,
-     136.08471
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "敦賀変電所~樋ノ水町変電所線"
-   },
-   {
-    "region": "chubu",
-    "at": [
-     35.62498,
-     136.08117
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "敦賀変電所~樋ノ水町変電所線"
    },
    {
     "region": "chubu",
@@ -8522,6 +8431,36 @@
    {
     "region": "chubu",
     "at": [
+     35.99876,
+     137.29155
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 154.0,
+    "by": [
+     "kansai"
+    ],
+    "name": "飛騨新幹線(笹津~滝越小阪線)"
+   },
+   {
+    "region": "chubu",
+    "at": [
+     36.00573,
+     137.29472
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 154.0,
+    "by": [
+     "kansai"
+    ],
+    "name": "飛騨新幹線(笹津~滝越小阪線)"
+   },
+   {
+    "region": "chubu",
+    "at": [
      35.94306,
      137.26595
     ],
@@ -8552,21 +8491,6 @@
    {
     "region": "chubu",
     "at": [
-     35.99876,
-     137.29155
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 154.0,
-    "by": [
-     "kansai"
-    ],
-    "name": "飛騨新幹線(笹津~滝越小阪線)"
-   },
-   {
-    "region": "chubu",
-    "at": [
      36.1536,
      137.2384
     ],
@@ -8578,36 +8502,6 @@
      "kansai"
     ],
     "name": "飛騨旧幹線(角川~北方)"
-   },
-   {
-    "region": "chubu",
-    "at": [
-     36.11012,
-     137.03505
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 500.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "越美幹線"
-   },
-   {
-    "region": "chubu",
-    "at": [
-     36.1181,
-     137.02941
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 500.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "越美幹線"
    },
    {
     "region": "chubu",
@@ -8856,21 +8750,6 @@
    {
     "region": "chubu",
     "at": [
-     35.64755,
-     136.03037
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "西敦賀線"
-   },
-   {
-    "region": "chubu",
-    "at": [
      35.29732,
      135.99973
     ],
@@ -8886,41 +8765,26 @@
    {
     "region": "chubu",
     "at": [
+     35.80927,
+     136.17549
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 275.0,
+    "by": [
+     "kansai"
+    ],
+    "name": "敦賀火力線"
+   },
+   {
+    "region": "chubu",
+    "at": [
      35.49969,
      136.08775
     ],
     "why": [
      "diverge"
-    ],
-    "kv": 154.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "北陸幹線"
-   },
-   {
-    "region": "chubu",
-    "at": [
-     35.51197,
-     136.08938
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 154.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "北陸幹線"
-   },
-   {
-    "region": "chubu",
-    "at": [
-     35.51715,
-     136.09016
-    ],
-    "why": [
-     "end"
     ],
     "kv": 154.0,
     "by": [
@@ -9006,81 +8870,6 @@
    {
     "region": "chubu",
     "at": [
-     35.6248,
-     136.04793
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "西敦賀線"
-   },
-   {
-    "region": "chubu",
-    "at": [
-     35.63581,
-     136.04123
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "西敦賀線"
-   },
-   {
-    "region": "chubu",
-    "at": [
-     35.80927,
-     136.17549
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 275.0,
-    "by": [
-     "kansai"
-    ],
-    "name": "敦賀火力線"
-   },
-   {
-    "region": "chubu",
-    "at": [
-     35.46463,
-     136.55126
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 77.0,
-    "by": [
-     "kansai"
-    ],
-    "name": "西濃揖斐線-3"
-   },
-   {
-    "region": "chubu",
-    "at": [
-     35.45892,
-     136.56169
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 77.0,
-    "by": [
-     "kansai"
-    ],
-    "name": "leadin"
-   },
-   {
-    "region": "chubu",
-    "at": [
      35.1947,
      136.23358
     ],
@@ -9141,6 +8930,21 @@
    {
     "region": "chubu",
     "at": [
+     37.00553,
+     136.8018
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 66.0,
+    "by": [
+     "hokuriku"
+    ],
+    "name": "高浜線"
+   },
+   {
+    "region": "chubu",
+    "at": [
      37.23879,
      136.89304
     ],
@@ -9156,17 +8960,17 @@
    {
     "region": "chubu",
     "at": [
-     36.52364,
-     136.55467
+     36.06847,
+     136.40941
     ],
     "why": [
      "end"
     ],
-    "kv": 77.0,
+    "kv": 154.0,
     "by": [
      "hokuriku"
     ],
-    "name": "松任連絡線"
+    "name": "九頭竜幹線"
    },
    {
     "region": "chubu",
@@ -9181,7 +8985,7 @@
     "by": [
      "hokuriku"
     ],
-    "name": "福井開閉所~金津変電所線"
+    "name": "坂井線"
    },
    {
     "region": "chubu",
@@ -9241,37 +9045,7 @@
     "by": [
      "hokuriku"
     ],
-    "name": "chubu_line_3314"
-   },
-   {
-    "region": "chubu",
-    "at": [
-     37.00553,
-     136.8018
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "高浜線"
-   },
-   {
-    "region": "chubu",
-    "at": [
-     37.11215,
-     136.83594
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "穴水線"
+    "name": "chubu_line_3075"
    },
    {
     "region": "chubu",
@@ -9291,17 +9065,17 @@
    {
     "region": "chubu",
     "at": [
-     36.57441,
-     136.68785
+     37.11215,
+     136.83594
     ],
     "why": [
      "end"
     ],
-    "kv": 77.0,
+    "kv": 66.0,
     "by": [
      "hokuriku"
     ],
-    "name": "東金沢線"
+    "name": "穴水線"
    },
    {
     "region": "chubu",
@@ -9439,10 +9213,10 @@
     "name": "町屋城南-3"
    },
    {
-    "region": "chubu",
+    "region": "hokuriku",
     "at": [
-     33.93493,
-     135.92931
+     35.99876,
+     137.29155
     ],
     "why": [
      "end"
@@ -9451,7 +9225,22 @@
     "by": [
      "kansai"
     ],
-    "name": "小森新宮線"
+    "name": "飛騨新幹線(笹津~滝越小阪線)"
+   },
+   {
+    "region": "hokuriku",
+    "at": [
+     36.00573,
+     137.29472
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 154.0,
+    "by": [
+     "kansai"
+    ],
+    "name": "飛騨新幹線(笹津~滝越小阪線)"
    },
    {
     "region": "hokuriku",
@@ -9486,21 +9275,6 @@
    {
     "region": "hokuriku",
     "at": [
-     35.99876,
-     137.29155
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 154.0,
-    "by": [
-     "kansai"
-    ],
-    "name": "飛騨新幹線(笹津~滝越小阪線)"
-   },
-   {
-    "region": "hokuriku",
-    "at": [
      36.1536,
      137.2384
     ],
@@ -9516,36 +9290,6 @@
    {
     "region": "hokuriku",
     "at": [
-     36.11012,
-     137.03505
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 500.0,
-    "by": [
-     "chubu"
-    ],
-    "name": "manual_connection"
-   },
-   {
-    "region": "hokuriku",
-    "at": [
-     36.1181,
-     137.02941
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 500.0,
-    "by": [
-     "chubu"
-    ],
-    "name": "manual_connection"
-   },
-   {
-    "region": "hokuriku",
-    "at": [
      35.67536,
      136.65408
     ],
@@ -9557,7 +9301,7 @@
      "chubu",
      "kansai"
     ],
-    "name": "manual_connection"
+    "name": "中部電力パワーグリッド 500.0kV線"
    },
    {
     "region": "hokuriku",
@@ -9800,7 +9544,7 @@
     "by": [
      "chubu"
     ],
-    "name": "高木町変電所~奥野々変電所線"
+    "name": "新武生変電所~南条変電所線"
    },
    {
     "region": "hokuriku",
@@ -9837,22 +9581,6 @@
     "at": [
      35.49969,
      136.08775
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 154.0,
-    "by": [
-     "chubu",
-     "kansai"
-    ],
-    "name": "北陸幹線"
-   },
-   {
-    "region": "hokuriku",
-    "at": [
-     35.51197,
-     136.08938
     ],
     "why": [
      "diverge"
@@ -10040,12 +9768,12 @@
     "why": [
      "end"
     ],
-    "kv": 77.0,
+    "kv": 33.0,
     "by": [
      "chubu",
      "kansai"
     ],
-    "name": "金原分岐線"
+    "name": "根尾金原線"
    },
    {
     "region": "hokuriku",
@@ -10105,7 +9833,7 @@
     "by": [
      "chubu"
     ],
-    "name": "leadin"
+    "name": "久々湊変電所~野村変電所線"
    },
    {
     "region": "hokuriku",
@@ -10185,22 +9913,6 @@
    {
     "region": "hokuriku",
     "at": [
-     35.64755,
-     136.03037
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "chubu",
-     "kansai"
-    ],
-    "name": "西敦賀線"
-   },
-   {
-    "region": "hokuriku",
-    "at": [
      36.76942,
      137.03286
     ],
@@ -10211,7 +9923,7 @@
     "by": [
      "chubu"
     ],
-    "name": "leadin"
+    "name": "二上新変電所~米島変電所線"
    },
    {
     "region": "hokuriku",
@@ -10242,36 +9954,6 @@
      "chubu"
     ],
     "name": "北陸電力送配電 66.0kV線"
-   },
-   {
-    "region": "hokuriku",
-    "at": [
-     36.60302,
-     137.31299
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "chubu"
-    ],
-    "name": "上滝線"
-   },
-   {
-    "region": "hokuriku",
-    "at": [
-     36.6031,
-     137.31304
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "chubu"
-    ],
-    "name": "上滝線"
    },
    {
     "region": "hokuriku",
@@ -10321,23 +10003,8 @@
    {
     "region": "hokuriku",
     "at": [
-     36.01859,
-     136.52149
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 77.0,
-    "by": [
-     "chubu"
-    ],
-    "name": "北陸送電線_139"
-   },
-   {
-    "region": "hokuriku",
-    "at": [
-     35.96052,
-     136.18854
+     35.95834,
+     136.18823
     ],
     "why": [
      "end"
@@ -10366,66 +10033,17 @@
    {
     "region": "hokuriku",
     "at": [
-     35.64283,
-     136.0842
+     35.79946,
+     137.25978
     ],
     "why": [
-     "diverge"
+     "end"
     ],
-    "kv": 77.0,
+    "kv": 33.0,
     "by": [
-     "chubu",
-     "kansai"
+     "chubu"
     ],
-    "name": "manual_connection"
-   },
-   {
-    "region": "hokuriku",
-    "at": [
-     35.63197,
-     136.08563
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "chubu",
-     "kansai"
-    ],
-    "name": "manual_connection"
-   },
-   {
-    "region": "hokuriku",
-    "at": [
-     35.63052,
-     136.08471
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "chubu",
-     "kansai"
-    ],
-    "name": "manual_connection"
-   },
-   {
-    "region": "hokuriku",
-    "at": [
-     35.62498,
-     136.08117
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "chubu",
-     "kansai"
-    ],
-    "name": "manual_connection"
+    "name": "東上田下呂線"
    },
    {
     "region": "hokuriku",
@@ -10442,38 +10060,6 @@
      "kansai"
     ],
     "name": "北近江線"
-   },
-   {
-    "region": "hokuriku",
-    "at": [
-     35.6248,
-     136.04793
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "chubu",
-     "kansai"
-    ],
-    "name": "西敦賀線"
-   },
-   {
-    "region": "hokuriku",
-    "at": [
-     35.63581,
-     136.04123
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "chubu",
-     "kansai"
-    ],
-    "name": "西敦賀線"
    },
    {
     "region": "kansai",
@@ -10504,38 +10090,6 @@
      "chubu"
     ],
     "name": "正法寺新長浜線"
-   },
-   {
-    "region": "kansai",
-    "at": [
-     34.16905,
-     133.95361
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 187.0,
-    "by": [
-     "chugoku",
-     "shikoku"
-    ],
-    "name": "讃岐鳴門線"
-   },
-   {
-    "region": "kansai",
-    "at": [
-     34.17469,
-     133.99861
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 187.0,
-    "by": [
-     "chugoku",
-     "shikoku"
-    ],
-    "name": "讃岐鳴門線"
    },
    {
     "region": "kansai",
@@ -10571,62 +10125,17 @@
    {
     "region": "kansai",
     "at": [
-     35.64283,
-     136.0842
+     34.84042,
+     135.92206
     ],
     "why": [
-     "diverge"
+     "end"
     ],
-    "kv": 77.0,
+    "kv": 500.0,
     "by": [
-     "hokuriku"
+     "chubu"
     ],
-    "name": "敦賀変電所~樋ノ水町変電所線"
-   },
-   {
-    "region": "kansai",
-    "at": [
-     35.63197,
-     136.08563
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "敦賀変電所~樋ノ水町変電所線"
-   },
-   {
-    "region": "kansai",
-    "at": [
-     35.63052,
-     136.08471
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "敦賀変電所~樋ノ水町変電所線"
-   },
-   {
-    "region": "kansai",
-    "at": [
-     35.62498,
-     136.08117
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "敦賀変電所~樋ノ水町変電所線"
+    "name": "南近江線"
    },
    {
     "region": "kansai",
@@ -10785,36 +10294,6 @@
    {
     "region": "kansai",
     "at": [
-     35.06319,
-     136.81421
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 154.0,
-    "by": [
-     "chubu"
-    ],
-    "name": "飛島七宝線 (Tobishima Shippō Sen)"
-   },
-   {
-    "region": "kansai",
-    "at": [
-     35.09928,
-     136.80964
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 77.0,
-    "by": [
-     "chubu"
-    ],
-    "name": "七宝名南-4;名南弥富-1"
-   },
-   {
-    "region": "kansai",
-    "at": [
      34.47629,
      136.81061
     ],
@@ -10841,7 +10320,7 @@
      "chubu",
      "hokuriku"
     ],
-    "name": "八乙女変電所~嶺南変電所線"
+    "name": "湯尾変電所~嶺南変電所線"
    },
    {
     "region": "kansai",
@@ -10901,7 +10380,7 @@
     "by": [
      "chugoku"
     ],
-    "name": "山崎開閉所~山崎町変電所線"
+    "name": "山崎智頭線"
    },
    {
     "region": "kansai",
@@ -11079,22 +10558,6 @@
    {
     "region": "kansai",
     "at": [
-     33.8788,
-     134.27423
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 187.0,
-    "by": [
-     "chugoku",
-     "shikoku"
-    ],
-    "name": "阿南幹線"
-   },
-   {
-    "region": "kansai",
-    "at": [
      34.42943,
      136.83237
     ],
@@ -11142,6 +10605,36 @@
     "at": [
      33.88167,
      135.94477
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 154.0,
+    "by": [
+     "chubu"
+    ],
+    "name": "小森新宮線"
+   },
+   {
+    "region": "kansai",
+    "at": [
+     33.93493,
+     135.92931
+    ],
+    "why": [
+     "diverge"
+    ],
+    "kv": 154.0,
+    "by": [
+     "chubu"
+    ],
+    "name": "小森新宮線"
+   },
+   {
+    "region": "kansai",
+    "at": [
+     33.93379,
+     135.92834
     ],
     "why": [
      "end"
@@ -11217,81 +10710,6 @@
    {
     "region": "kansai",
     "at": [
-     35.64755,
-     136.03037
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "西敦賀線"
-   },
-   {
-    "region": "kansai",
-    "at": [
-     35.49969,
-     136.08775
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 154.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "北陸幹線"
-   },
-   {
-    "region": "kansai",
-    "at": [
-     35.51197,
-     136.08938
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 154.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "北陸幹線"
-   },
-   {
-    "region": "kansai",
-    "at": [
-     35.51715,
-     136.09016
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 154.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "北陸幹線"
-   },
-   {
-    "region": "kansai",
-    "at": [
-     35.71775,
-     136.14232
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 154.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "北陸幹線"
-   },
-   {
-    "region": "kansai",
-    "at": [
      34.79372,
      134.16637
     ],
@@ -11339,22 +10757,6 @@
    {
     "region": "kansai",
     "at": [
-     35.86468,
-     136.17448
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 77.0,
-    "by": [
-     "chubu",
-     "hokuriku"
-    ],
-    "name": "京福線(京福支線分岐~湯尾)"
-   },
-   {
-    "region": "kansai",
-    "at": [
      35.81587,
      136.19183
     ],
@@ -11371,77 +10773,32 @@
    {
     "region": "kansai",
     "at": [
-     35.6248,
-     136.04793
+     35.71775,
+     136.14232
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 154.0,
+    "by": [
+     "hokuriku"
+    ],
+    "name": "北陸幹線"
+   },
+   {
+    "region": "kansai",
+    "at": [
+     35.49969,
+     136.08775
     ],
     "why": [
      "diverge"
     ],
-    "kv": 77.0,
+    "kv": 154.0,
     "by": [
      "hokuriku"
     ],
-    "name": "西敦賀線"
-   },
-   {
-    "region": "kansai",
-    "at": [
-     35.63581,
-     136.04123
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 77.0,
-    "by": [
-     "hokuriku"
-    ],
-    "name": "西敦賀線"
-   },
-   {
-    "region": "kansai",
-    "at": [
-     35.10587,
-     136.37351
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 77.0,
-    "by": [
-     "chubu"
-    ],
-    "name": "関西送電線_661"
-   },
-   {
-    "region": "kansai",
-    "at": [
-     35.1059,
-     136.37363
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 77.0,
-    "by": [
-     "chubu"
-    ],
-    "name": "関西送電線_661"
-   },
-   {
-    "region": "kansai",
-    "at": [
-     35.46445,
-     136.55007
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 77.0,
-    "by": [
-     "chubu"
-    ],
-    "name": "揖斐川町変電所~揖斐変電所線"
+    "name": "北陸幹線"
    },
    {
     "region": "kansai",
@@ -11461,8 +10818,8 @@
    {
     "region": "kansai",
     "at": [
-     34.8852,
-     134.43232
+     34.76818,
+     134.37075
     ],
     "why": [
      "end"
@@ -11471,7 +10828,7 @@
     "by": [
      "chugoku"
     ],
-    "name": "佐用線"
+    "name": "南赤穂線"
    },
    {
     "region": "kansai",
@@ -11581,51 +10938,6 @@
    {
     "region": "chugoku",
     "at": [
-     34.38634,
-     132.55641
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 110.0,
-    "by": [
-     "shikoku"
-    ],
-    "name": "中国送電線_279"
-   },
-   {
-    "region": "chugoku",
-    "at": [
-     34.38648,
-     132.55636
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 110.0,
-    "by": [
-     "shikoku"
-    ],
-    "name": "中国送電線_279"
-   },
-   {
-    "region": "chugoku",
-    "at": [
-     34.22005,
-     132.55559
-    ],
-    "why": [
-     "diverge"
-    ],
-    "kv": 66.0,
-    "by": [
-     "shikoku"
-    ],
-    "name": "大柿線"
-   },
-   {
-    "region": "chugoku",
-    "at": [
      33.61034,
      131.01466
     ],
@@ -11660,7 +10972,7 @@
      130.77968
     ],
     "why": [
-     "end"
+     "diverge"
     ],
     "kv": 220.0,
     "by": [
@@ -11675,7 +10987,7 @@
      130.76959
     ],
     "why": [
-     "end"
+     "diverge"
     ],
     "kv": 220.0,
     "by": [
@@ -11701,8 +11013,23 @@
    {
     "region": "chugoku",
     "at": [
-     34.79319,
-     134.51407
+     33.87031,
+     130.8699
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 66.0,
+    "by": [
+     "kyushu"
+    ],
+    "name": "小倉旦過線"
+   },
+   {
+    "region": "chugoku",
+    "at": [
+     34.88502,
+     134.43226
     ],
     "why": [
      "end"
@@ -11711,7 +11038,22 @@
     "by": [
      "kansai"
     ],
-    "name": "相生線"
+    "name": "佐用線;テクノポリス線"
+   },
+   {
+    "region": "chugoku",
+    "at": [
+     34.89645,
+     134.42049
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 77.0,
+    "by": [
+     "kansai"
+    ],
+    "name": "佐用線;テクノポリス線"
    },
    {
     "region": "chugoku",
@@ -11963,21 +11305,6 @@
    {
     "region": "chugoku",
     "at": [
-     34.25772,
-     133.16411
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 110.0,
-    "by": [
-     "shikoku"
-    ],
-    "name": "中国送電線_256"
-   },
-   {
-    "region": "chugoku",
-    "at": [
      33.66093,
      131.03603
     ],
@@ -12033,7 +11360,7 @@
     "by": [
      "kansai"
     ],
-    "name": "釜島変電所~古池本町変電所線"
+    "name": "釜島変電所~相生変電所線"
    },
    {
     "region": "chugoku",
@@ -12069,32 +11396,47 @@
    {
     "region": "chugoku",
     "at": [
-     33.92411,
-     130.78301
+     35.16925,
+     134.44818
     ],
     "why": [
      "end"
     ],
-    "kv": 66.0,
+    "kv": 33.0,
     "by": [
-     "kyushu"
+     "kansai"
     ],
-    "name": "若松安瀬上線・若松安瀬下線"
+    "name": "千種佐用線"
    },
    {
     "region": "chugoku",
     "at": [
-     33.9234,
-     130.78116
+     35.16814,
+     134.44677
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 33.0,
+    "by": [
+     "kansai"
+    ],
+    "name": "千種佐用線"
+   },
+   {
+    "region": "chugoku",
+    "at": [
+     34.33713,
+     133.82715
     ],
     "why": [
      "end"
     ],
     "kv": 66.0,
     "by": [
-     "kyushu"
+     "shikoku"
     ],
-    "name": "若松安瀬上線・若松安瀬下線"
+    "name": "番の州線"
    },
    {
     "region": "chugoku",
@@ -12110,21 +11452,6 @@
      "kyushu"
     ],
     "name": "西谷前田線"
-   },
-   {
-    "region": "chugoku",
-    "at": [
-     33.63638,
-     133.69061
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 187.0,
-    "by": [
-     "shikoku"
-    ],
-    "name": "伊新線(伊予)"
    },
    {
     "region": "chugoku",
@@ -12174,21 +11501,6 @@
    {
     "region": "chugoku",
     "at": [
-     34.43418,
-     132.9663
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 220.0,
-    "by": [
-     "shikoku"
-    ],
-    "name": "栗原西一丁目変電所~沼田一丁目変電所線"
-   },
-   {
-    "region": "chugoku",
-    "at": [
      35.54236,
      134.50567
     ],
@@ -12234,8 +11546,8 @@
    {
     "region": "chugoku",
     "at": [
-     33.63799,
-     133.68974
+     33.63679,
+     133.68832
     ],
     "why": [
      "end"
@@ -12244,7 +11556,7 @@
     "by": [
      "shikoku"
     ],
-    "name": "三好市変電所~本山町変電所線"
+    "name": "出合変電所~本山町変電所線"
    },
    {
     "region": "chugoku",
@@ -12274,7 +11586,7 @@
     "by": [
      "shikoku"
     ],
-    "name": "大森川線;分水第一線"
+    "name": "分水第一線"
    },
    {
     "region": "chugoku",
@@ -12289,7 +11601,7 @@
     "by": [
      "shikoku"
     ],
-    "name": "大森川線;分水第一線"
+    "name": "分水第一線"
    },
    {
     "region": "chugoku",
@@ -12335,21 +11647,6 @@
      "chugoku"
     ],
     "name": "坂出連絡線"
-   },
-   {
-    "region": "shikoku",
-    "at": [
-     34.42921,
-     132.41479
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 110.0,
-    "by": [
-     "chugoku"
-    ],
-    "name": "西広島線"
    },
    {
     "region": "shikoku",
@@ -12414,21 +11711,6 @@
    {
     "region": "shikoku",
     "at": [
-     34.28145,
-     132.26282
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 66.0,
-    "by": [
-     "chugoku"
-    ],
-    "name": "大野線"
-   },
-   {
-    "region": "shikoku",
-    "at": [
      34.48754,
      132.70205
     ],
@@ -12455,21 +11737,6 @@
      "chugoku"
     ],
     "name": "黒瀬幹線"
-   },
-   {
-    "region": "shikoku",
-    "at": [
-     34.40569,
-     132.51191
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 110.0,
-    "by": [
-     "chugoku"
-    ],
-    "name": "東広島南西条線"
    },
    {
     "region": "shikoku",
@@ -12508,7 +11775,7 @@
      132.55559
     ],
     "why": [
-     "diverge"
+     "end"
     ],
     "kv": 66.0,
     "by": [
@@ -12575,22 +11842,7 @@
     "by": [
      "chugoku"
     ],
-    "name": "大州四丁目変電所~広島補助き電区分所線"
-   },
-   {
-    "region": "shikoku",
-    "at": [
-     34.40079,
-     133.04537
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 110.0,
-    "by": [
-     "chugoku"
-    ],
-    "name": "三原支線;椋梨川線"
+    "name": "大州変電所~広島補助き電区分所線"
    },
    {
     "region": "shikoku",
@@ -12657,51 +11909,6 @@
    {
     "region": "shikoku",
     "at": [
-     34.25801,
-     133.16393
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 110.0,
-    "by": [
-     "chugoku"
-    ],
-    "name": "伯方線"
-   },
-   {
-    "region": "shikoku",
-    "at": [
-     34.39527,
-     134.83164
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 77.0,
-    "by": [
-     "kansai"
-    ],
-    "name": "西淡野島線"
-   },
-   {
-    "region": "shikoku",
-    "at": [
-     34.38829,
-     134.82641
-    ],
-    "why": [
-     "end"
-    ],
-    "kv": 77.0,
-    "by": [
-     "kansai"
-    ],
-    "name": "西淡野島線"
-   },
-   {
-    "region": "shikoku",
-    "at": [
      34.32925,
      134.83891
     ],
@@ -12713,6 +11920,66 @@
      "kansai"
     ],
     "name": "洲本東線"
+   },
+   {
+    "region": "shikoku",
+    "at": [
+     34.33993,
+     133.00475
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 22.0,
+    "by": [
+     "chugoku"
+    ],
+    "name": "忠海線"
+   },
+   {
+    "region": "shikoku",
+    "at": [
+     34.33923,
+     133.00618
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 22.0,
+    "by": [
+     "chugoku"
+    ],
+    "name": "忠海長浜一丁目変電所~瀬戸田町沢変電所線"
+   },
+   {
+    "region": "shikoku",
+    "at": [
+     34.46097,
+     133.24895
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 0.0,
+    "by": [
+     "chugoku"
+    ],
+    "name": "向島変電所~沼隈変電所線"
+   },
+   {
+    "region": "shikoku",
+    "at": [
+     34.46232,
+     133.25025
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 0.0,
+    "by": [
+     "chugoku"
+    ],
+    "name": "向島変電所~沼隈変電所線"
    },
    {
     "region": "shikoku",
@@ -12767,6 +12034,36 @@
     ],
     "why": [
      "end"
+    ],
+    "kv": 220.0,
+    "by": [
+     "chugoku"
+    ],
+    "name": "古賀線"
+   },
+   {
+    "region": "kyushu",
+    "at": [
+     33.79836,
+     130.76959
+    ],
+    "why": [
+     "diverge"
+    ],
+    "kv": 220.0,
+    "by": [
+     "chugoku"
+    ],
+    "name": "古賀線"
+   },
+   {
+    "region": "kyushu",
+    "at": [
+     33.80515,
+     130.77968
+    ],
+    "why": [
+     "diverge"
     ],
     "kv": 220.0,
     "by": [
@@ -12834,7 +12131,22 @@
      "chugoku",
      "shikoku"
     ],
-    "name": "美和町西畑変電所~新徳山変電所線"
+    "name": "美和変電所~新徳山変電所線"
+   },
+   {
+    "region": "kyushu",
+    "at": [
+     34.09294,
+     131.38213
+    ],
+    "why": [
+     "end"
+    ],
+    "kv": 110.0,
+    "by": [
+     "chugoku"
+    ],
+    "name": "山口小郡線"
    },
    {
     "region": "kyushu",
@@ -12991,33 +12303,13 @@
     "name": "柳井火力線"
    }
   ],
-  "n_joints_healed": 94,
-  "n_pieces_left": 198,
-  "n_split_nodes_left": 92
+  "n_joints_healed": 86,
+  "n_pieces_left": 183,
+  "n_split_nodes_left": 75
  },
  "substations": {
-  "n_aligned": 37,
+  "n_aligned": 27,
   "aligned": [
-   [
-    "chubu_sub_1775",
-    "hokuriku_sub_343",
-    1
-   ],
-   [
-    "kansai_sub_1082",
-    "hokuriku_sub_343",
-    1
-   ],
-   [
-    "chubu_sub_1736",
-    "hokuriku_sub_304",
-    48
-   ],
-   [
-    "kansai_sub_1079",
-    "hokuriku_sub_304",
-    48
-   ],
    [
     "kansai_sub_1294",
     "chubu_sub_1792@154",
@@ -13074,29 +12366,19 @@
     16
    ],
    [
-    "chubu_sub_888",
-    "hokuriku_sub_247",
-    124
-   ],
-   [
     "tokyo_sub_1833",
     "tohoku_sub_1000",
     511
    ],
    [
-    "chubu_sub_32",
-    "hokuriku_sub_280",
-    26
-   ],
-   [
-    "kansai_sub_64",
-    "hokuriku_sub_280",
-    26
-   ],
-   [
     "shikoku_sub_261@22",
     "chugoku_sub_567@110",
     46
+   ],
+   [
+    "chubu_sub_707",
+    "hokuriku_sub_7",
+    1
    ],
    [
     "tokyo_sub_1835",
@@ -13109,26 +12391,6 @@
     253
    ],
    [
-    "chubu_sub_724@154",
-    "hokuriku_sub_27@154",
-    6
-   ],
-   [
-    "chubu_sub_726",
-    "hokuriku_sub_30",
-    1
-   ],
-   [
-    "chubu_sub_728",
-    "hokuriku_sub_32",
-    18
-   ],
-   [
-    "chubu_sub_742",
-    "hokuriku_sub_46",
-    3
-   ],
-   [
     "shikoku_sub_62@110",
     "chugoku_sub_131@110",
     227
@@ -13136,7 +12398,7 @@
    [
     "tokyo_sub_1822@154",
     "tohoku_sub_939@154",
-    5
+    6
    ],
    [
     "tokyo_sub_1823@275",
@@ -13156,7 +12418,7 @@
    [
     "tokyo_sub_1841",
     "tohoku_sub_946",
-    86
+    66
    ],
    [
     "tokyo_sub_1824",
@@ -13179,12 +12441,12 @@
     8
    ],
    [
-    "hokuriku_sub_156",
-    "chubu_sub_322",
-    11
+    "chugoku_sub_12@500",
+    "shikoku_sub_6@500",
+    3
    ]
   ],
-  "n_dropped": 103,
+  "n_dropped": 126,
   "dropped": [
    [
     "kansai_sub_1301",
@@ -13309,6 +12571,10 @@
    [
     "chubu_sub_905",
     "hokuriku_sub_264"
+   ],
+   [
+    "shikoku_sub_249",
+    "chugoku_sub_515"
    ],
    [
     "shikoku_sub_250",
@@ -13467,8 +12733,8 @@
     "kyushu_sub_710"
    ],
    [
-    "tokyo_sub_359",
-    "chubu_sub_640"
+    "chubu_sub_640",
+    "tokyo_sub_359"
    ],
    [
     "hokuriku_sub_155",
@@ -13487,12 +12753,16 @@
     "hokuriku_sub_282"
    ],
    [
-    "hokuriku_sub_286",
-    "chubu_sub_1532"
+    "kansai_sub_1022",
+    "chubu_sub_1314"
    ],
    [
-    "chubu_sub_1775",
-    "hokuriku_sub_343"
+    "kansai_sub_1073",
+    "chubu_sub_1728"
+   ],
+   [
+    "hokuriku_sub_286",
+    "chubu_sub_1532"
    ],
    [
     "chugoku_sub_572",
@@ -13503,8 +12773,16 @@
     "tohoku_sub_1225@275"
    ],
    [
-    "chubu_sub_876@154",
-    "hokuriku_sub_220@154"
+    "tokyo_sub_1821",
+    "tohoku_sub_904"
+   ],
+   [
+    "chugoku_sub_402",
+    "shikoku_sub_186"
+   ],
+   [
+    "tokyo_sub_1828",
+    "tohoku_sub_983"
    ],
    [
     "shikoku_sub_23",
@@ -13515,8 +12793,24 @@
     "chubu_sub_433"
    ],
    [
+    "chugoku_sub_537",
+    "kyushu_sub_765"
+   ],
+   [
+    "chugoku_sub_538",
+    "kyushu_sub_766"
+   ],
+   [
+    "chugoku_sub_548",
+    "kyushu_sub_776"
+   ],
+   [
     "tohoku_sub_1061",
     "tokyo_sub_1940"
+   ],
+   [
+    "kansai_sub_86@154",
+    "chubu_sub_37@154"
    ],
    [
     "kansai_sub_87@154",
@@ -13527,8 +12821,16 @@
     "shikoku_sub_32@500"
    ],
    [
+    "kansai_sub_119",
+    "chubu_sub_86"
+   ],
+   [
     "chugoku_sub_50@500",
     "kyushu_sub_585@500"
+   ],
+   [
+    "chubu_sub_709@154",
+    "hokuriku_sub_10@154"
    ],
    [
     "kansai_sub_173@154",
@@ -13543,31 +12845,63 @@
     "chubu_sub_123@154"
    ],
    [
-    "chubu_sub_724@154",
-    "hokuriku_sub_27@154"
+    "tokyo_sub_1835",
+    "tohoku_sub_926"
+   ],
+   [
+    "chubu_sub_747@154",
+    "hokuriku_sub_51@154"
    ],
    [
     "tokyo_sub_1822@154",
     "tohoku_sub_939@154"
    ],
    [
+    "tokyo_sub_1840@154",
+    "tohoku_sub_945@154"
+   ],
+   [
     "kyushu_sub_639",
     "chugoku_sub_196"
    ],
    [
-    "tokyo_sub_1825",
-    "tohoku_sub_953"
+    "tokyo_sub_1826",
+    "tohoku_sub_1009"
    ],
    [
-    "tokyo_sub_320",
-    "chubu_sub_592@154"
+    "kansai_sub_395",
+    "chubu_sub_260"
+   ],
+   [
+    "tokyo_sub_1843",
+    "tohoku_sub_958"
+   ],
+   [
+    "chugoku_sub_322",
+    "kansai_sub_949"
+   ],
+   [
+    "kansai_sub_481@187",
+    "shikoku_sub_118@187"
+   ],
+   [
+    "chugoku_sub_339",
+    "kyushu_sub_709"
+   ],
+   [
+    "chubu_sub_308@154",
+    "kansai_sub_506@154"
+   ],
+   [
+    "shikoku_sub_142@110",
+    "chugoku_sub_352@110"
    ]
   ]
  },
  "fragments": {
   "n_fragments": 5,
   "n_edges": 5,
-  "n_nodes": 9,
+  "n_nodes": 10,
   "rows": [
    {
     "region": "tohoku",
@@ -13580,7 +12914,7 @@
      137.81558
     ],
     "n_edges": 1,
-    "name": "tohoku_line_2846",
+    "name": "tohoku_line_2625",
     "kv": 0.0
    },
    {
@@ -13594,36 +12928,36 @@
      139.14285
     ],
     "n_edges": 1,
-    "name": "JR 二宮-湯河原線;JR 西相模-平塚線;JR 西相模-鴨宮線",
+    "name": "JR 西相模-平塚線",
     "kv": 77.0
    },
    {
     "region": "tokyo",
     "a": [
-     35.16094,
-     138.84574
+     35.28385,
+     139.14505
     ],
     "b": [
-     35.13537,
-     138.61205
+     35.28236,
+     139.14285
     ],
     "n_edges": 1,
-    "name": "岩渕-沼津線",
+    "name": "JR 西相模-鴨宮線",
     "kv": 77.0
    },
    {
-    "region": "chubu",
+    "region": "tokyo",
     "a": [
-     36.93834,
-     137.85842
+     37.16882,
+     140.22065
     ],
     "b": [
-     36.98787,
-     137.87404
+     37.14248,
+     140.226
     ],
     "n_edges": 1,
-    "name": "中部送電線_283",
-    "kv": 154.0
+    "name": "小峰線",
+    "kv": 66.0
    },
    {
     "region": "kansai",
@@ -13642,9 +12976,26 @@
   ]
  },
  "covered": {
-  "n_edges": 120,
-  "km": 583.8,
+  "n_edges": 201,
+  "km": 993.4,
   "rows": [
+   {
+    "region": "tohoku",
+    "a": [
+     36.84272,
+     139.99022
+    ],
+    "b": [
+     36.84278,
+     139.9903
+    ],
+    "km": 0.01,
+    "name": "東北電力ネットワーク 66.0kV線",
+    "kv": 66.0,
+    "of": [
+     "tokyo"
+    ]
+   },
    {
     "region": "kyushu",
     "a": [
@@ -13731,20 +13082,54 @@
     ]
    },
    {
-    "region": "kansai",
+    "region": "chugoku",
     "a": [
-     35.09919,
-     136.80988
+     34.88555,
+     134.43243
     ],
     "b": [
-     35.09983,
-     136.81053
+     34.88566,
+     134.43263
     ],
-    "km": 0.024,
-    "name": "七宝名南-4;名南弥富-1",
+    "km": 0.022,
+    "name": "山崎線",
     "kv": 77.0,
     "of": [
-     "chubu"
+     "kansai"
+    ]
+   },
+   {
+    "region": "kansai",
+    "a": [
+     34.75478,
+     134.37249
+    ],
+    "b": [
+     34.75496,
+     134.37238
+    ],
+    "km": 0.022,
+    "name": "南赤穂線",
+    "kv": 77.0,
+    "of": [
+     "chugoku"
+    ]
+   },
+   {
+    "region": "chubu",
+    "a": [
+     36.73829,
+     137.04965
+    ],
+    "b": [
+     36.7382,
+     137.04989
+    ],
+    "km": 0.024,
+    "name": "中部電力パワーグリッド 66.0kV線",
+    "kv": 66.0,
+    "of": [
+     "hokuriku"
     ]
    },
    {
@@ -13816,6 +13201,40 @@
     ]
    },
    {
+    "region": "tohoku",
+    "a": [
+     36.93895,
+     139.94969
+    ],
+    "b": [
+     36.93876,
+     139.94937
+    ],
+    "km": 0.035,
+    "name": "東京電力パワーグリッド 66.0kV線",
+    "kv": 66.0,
+    "of": [
+     "tokyo"
+    ]
+   },
+   {
+    "region": "chubu",
+    "a": [
+     36.0904,
+     136.28524
+    ],
+    "b": [
+     36.09008,
+     136.28516
+    ],
+    "km": 0.036,
+    "name": "北陸電力送配電 66.0kV線",
+    "kv": 66.0,
+    "of": [
+     "hokuriku"
+    ]
+   },
+   {
     "region": "chugoku",
     "a": [
      33.91153,
@@ -13830,6 +13249,23 @@
     "kv": 66.0,
     "of": [
      "kyushu"
+    ]
+   },
+   {
+    "region": "chubu",
+    "a": [
+     36.90166,
+     137.48496
+    ],
+    "b": [
+     36.9017,
+     137.48539
+    ],
+    "km": 0.039,
+    "name": "中部電力パワーグリッド 66.0kV線",
+    "kv": 66.0,
+    "of": [
+     "hokuriku"
     ]
    },
    {
@@ -13852,18 +13288,35 @@
    {
     "region": "chugoku",
     "a": [
-     33.63566,
-     133.69006
+     34.88555,
+     134.43243
     ],
     "b": [
-     33.6361,
-     133.69033
+     34.8852,
+     134.43232
     ],
-    "km": 0.041,
-    "name": "伊新線(伊予)",
-    "kv": 187.0,
+    "km": 0.04,
+    "name": "山崎線",
+    "kv": 77.0,
     "of": [
-     "shikoku"
+     "kansai"
+    ]
+   },
+   {
+    "region": "chubu",
+    "a": [
+     36.69077,
+     136.98758
+    ],
+    "b": [
+     36.69116,
+     136.98775
+    ],
+    "km": 0.046,
+    "name": "中部電力パワーグリッド 66.0kV線",
+    "kv": 66.0,
+    "of": [
+     "hokuriku"
     ]
    },
    {
@@ -13935,6 +13388,23 @@
     ]
    },
    {
+    "region": "chubu",
+    "a": [
+     36.63962,
+     137.28041
+    ],
+    "b": [
+     36.63958,
+     137.27984
+    ],
+    "km": 0.051,
+    "name": "中部電力パワーグリッド 66.0kV線",
+    "kv": 66.0,
+    "of": [
+     "hokuriku"
+    ]
+   },
+   {
     "region": "tokyo",
     "a": [
      37.10851,
@@ -13986,14 +13456,48 @@
     ]
    },
    {
-    "region": "tokyo",
+    "region": "chugoku",
     "a": [
-     36.96033,
-     140.90133
+     34.33755,
+     133.82799
     ],
     "b": [
+     34.33769,
+     133.82731
+    ],
+    "km": 0.064,
+    "name": "送電線",
+    "kv": 66.0,
+    "of": [
+     "shikoku"
+    ]
+   },
+   {
+    "region": "kansai",
+    "a": [
+     35.1295,
+     136.7866
+    ],
+    "b": [
+     35.12892,
+     136.78657
+    ],
+    "km": 0.065,
+    "name": "蟹江七宝",
+    "kv": 154.0,
+    "of": [
+     "chubu"
+    ]
+   },
+   {
+    "region": "tokyo",
+    "a": [
      36.9601,
      140.90157
+    ],
+    "b": [
+     36.96033,
+     140.90133
     ],
     "km": 0.066,
     "name": "小平線",
@@ -14054,37 +13558,37 @@
     ]
    },
    {
-    "region": "shikoku",
-    "a": [
-     34.4035,
-     132.57771
-    ],
-    "b": [
-     34.40364,
-     132.57787
-    ],
-    "km": 0.075,
-    "name": "東広島南西条線",
-    "kv": 110.0,
-    "of": [
-     "chugoku"
-    ]
-   },
-   {
     "region": "kansai",
     "a": [
      34.00001,
      134.40777
     ],
     "b": [
-     34.00072,
-     134.40816
+     34.00076,
+     134.40821
     ],
     "km": 0.079,
     "name": "南阿波幹線",
     "kv": 500.0,
     "of": [
      "shikoku"
+    ]
+   },
+   {
+    "region": "chubu",
+    "a": [
+     36.01936,
+     136.51867
+    ],
+    "b": [
+     36.0187,
+     136.51826
+    ],
+    "km": 0.082,
+    "name": "中部送電線_909",
+    "kv": 77.0,
+    "of": [
+     "hokuriku"
     ]
    },
    {
@@ -14100,6 +13604,23 @@
     "km": 0.084,
     "name": "東山口幹線 (Higashi Yamaguchi Kansen)",
     "kv": 500.0,
+    "of": [
+     "chugoku"
+    ]
+   },
+   {
+    "region": "kyushu",
+    "a": [
+     34.03504,
+     131.24538
+    ],
+    "b": [
+     34.03549,
+     131.24614
+    ],
+    "km": 0.086,
+    "name": "中国電力ネットワーク 220.0kV線",
+    "kv": 220.0,
     "of": [
      "chugoku"
     ]
@@ -14124,8 +13645,8 @@
    {
     "region": "chugoku",
     "a": [
-     33.87971,
-     134.65213
+     33.8797,
+     134.6521
     ],
     "b": [
      33.87987,
@@ -14193,7 +13714,7 @@
    {
     "region": "chubu",
     "a": [
-     35.55663,
+     35.55662,
      135.97247
     ],
     "b": [
@@ -14294,23 +13815,6 @@
     ]
    },
    {
-    "region": "chubu",
-    "a": [
-     35.96052,
-     136.18854
-    ],
-    "b": [
-     35.96091,
-     136.18883
-    ],
-    "km": 0.132,
-    "name": "chubu_line_4483",
-    "kv": 77.0,
-    "of": [
-     "hokuriku"
-    ]
-   },
-   {
     "region": "kansai",
     "a": [
      35.99524,
@@ -14321,7 +13825,7 @@
      136.41501
     ],
     "km": 0.132,
-    "name": "八乙女変電所~嶺南変電所線",
+    "name": "湯尾変電所~嶺南変電所線",
     "kv": 500.0,
     "of": [
      "hokuriku"
@@ -14338,7 +13842,7 @@
      132.53962
     ],
     "km": 0.132,
-    "name": "大州四丁目変電所~広島補助き電区分所線",
+    "name": "大州変電所~広島補助き電区分所線",
     "kv": 110.0,
     "of": [
      "chugoku"
@@ -14381,8 +13885,8 @@
    {
     "region": "shikoku",
     "a": [
-     34.42165,
-     133.17828
+     34.42162,
+     133.17822
     ],
     "b": [
      34.42218,
@@ -14396,20 +13900,20 @@
     ]
    },
    {
-    "region": "tokyo",
+    "region": "chugoku",
     "a": [
-     37.169,
-     140.22003
+     33.86796,
+     130.80878
     ],
     "b": [
-     37.1688,
-     140.22065
+     33.86722,
+     130.80751
     ],
-    "km": 0.146,
-    "name": "富士見山線 / 小峰線",
-    "kv": 66.0,
+    "km": 0.143,
+    "name": "新日鉄戸畑線",
+    "kv": 220.0,
     "of": [
-     "tohoku"
+     "kyushu"
     ]
    },
    {
@@ -14423,7 +13927,7 @@
      134.50483
     ],
     "km": 0.146,
-    "name": "釜島変電所~古池本町変電所線",
+    "name": "釜島変電所~相生変電所線",
     "kv": 0.0,
     "of": [
      "kansai"
@@ -14461,6 +13965,23 @@
     "kv": 66.0,
     "of": [
      "tohoku"
+    ]
+   },
+   {
+    "region": "chugoku",
+    "a": [
+     34.24959,
+     133.92794
+    ],
+    "b": [
+     34.25084,
+     133.92724
+    ],
+    "km": 0.153,
+    "name": "需要家線",
+    "kv": 66.0,
+    "of": [
+     "shikoku"
     ]
    },
    {
@@ -14510,6 +14031,23 @@
     "km": 0.166,
     "name": "中東京幹線",
     "kv": 275.0,
+    "of": [
+     "tohoku"
+    ]
+   },
+   {
+    "region": "tokyo",
+    "a": [
+     37.09318,
+     137.98892
+    ],
+    "b": [
+     37.09331,
+     137.99107
+    ],
+    "km": 0.179,
+    "name": "能生A,B線",
+    "kv": 66.0,
     "of": [
      "tohoku"
     ]
@@ -14583,6 +14121,23 @@
     ]
    },
    {
+    "region": "chugoku",
+    "a": [
+     33.63566,
+     133.69006
+    ],
+    "b": [
+     33.63537,
+     133.68962
+    ],
+    "km": 0.2,
+    "name": "出合変電所~本山町変電所線",
+    "kv": 66.0,
+    "of": [
+     "shikoku"
+    ]
+   },
+   {
     "region": "kansai",
     "a": [
      35.60545,
@@ -14600,6 +14155,75 @@
     ]
    },
    {
+    "region": "chubu",
+    "a": [
+     34.98493,
+     135.99266
+    ],
+    "b": [
+     34.98489,
+     135.99389
+    ],
+    "km": 0.203,
+    "name": "新北陸幹線(御母衣~栗東)",
+    "kv": 275.0,
+    "of": [
+     "hokuriku",
+     "kansai"
+    ]
+   },
+   {
+    "region": "chubu",
+    "a": [
+     37.24054,
+     136.89296
+    ],
+    "b": [
+     37.24037,
+     136.89423
+    ],
+    "km": 0.205,
+    "name": "鳳至線",
+    "kv": 154.0,
+    "of": [
+     "hokuriku"
+    ]
+   },
+   {
+    "region": "tokyo",
+    "a": [
+     37.21269,
+     138.326
+    ],
+    "b": [
+     37.21502,
+     138.33167
+    ],
+    "km": 0.208,
+    "name": "柿崎線;潟町線",
+    "kv": 66.0,
+    "of": [
+     "tohoku"
+    ]
+   },
+   {
+    "region": "shikoku",
+    "a": [
+     34.40229,
+     132.50589
+    ],
+    "b": [
+     34.40345,
+     132.50606
+    ],
+    "km": 0.214,
+    "name": "海田連絡線",
+    "kv": 22.0,
+    "of": [
+     "chugoku"
+    ]
+   },
+   {
     "region": "hokuriku",
     "a": [
      35.69608,
@@ -14612,6 +14236,108 @@
     "km": 0.216,
     "name": "須原松島線",
     "kv": 154.0,
+    "of": [
+     "chubu"
+    ]
+   },
+   {
+    "region": "chubu",
+    "a": [
+     35.29734,
+     136.00433
+    ],
+    "b": [
+     35.29732,
+     135.99973
+    ],
+    "km": 0.222,
+    "name": "安曇線",
+    "kv": 77.0,
+    "of": [
+     "kansai"
+    ]
+   },
+   {
+    "region": "tokyo",
+    "a": [
+     37.17812,
+     140.30335
+    ],
+    "b": [
+     37.18008,
+     140.30401
+    ],
+    "km": 0.226,
+    "name": "泉崎北線",
+    "kv": 66.0,
+    "of": [
+     "tohoku"
+    ]
+   },
+   {
+    "region": "chugoku",
+    "a": [
+     33.78584,
+     130.99294
+    ],
+    "b": [
+     33.78345,
+     130.99363
+    ],
+    "km": 0.228,
+    "name": "苅田変電所~南苅田系統開閉所線",
+    "kv": 66.0,
+    "of": [
+     "kyushu"
+    ]
+   },
+   {
+    "region": "kyushu",
+    "a": [
+     33.95483,
+     132.12312
+    ],
+    "b": [
+     33.95432,
+     132.12229
+    ],
+    "km": 0.232,
+    "name": "柳井火力連絡線",
+    "kv": 220.0,
+    "of": [
+     "chugoku"
+    ]
+   },
+   {
+    "region": "hokuriku",
+    "a": [
+     35.79875,
+     137.25733
+    ],
+    "b": [
+     35.7991,
+     137.25855
+    ],
+    "km": 0.235,
+    "name": "東上田下呂線",
+    "kv": 33.0,
+    "of": [
+     "chubu"
+    ]
+   },
+   {
+    "region": "kansai",
+    "a": [
+     35.32746,
+     136.82096
+    ],
+    "b": [
+     35.32796,
+     136.82144
+    ],
+    "km": 0.235,
+    "name": "北一宮起-1",
+    "kv": 77.0,
     "of": [
      "chubu"
     ]
@@ -14651,37 +14377,20 @@
     ]
    },
    {
-    "region": "tokyo",
+    "region": "chubu",
     "a": [
-     37.15017,
-     138.2768
+     35.55808,
+     135.97492
     ],
     "b": [
-     37.15285,
-     138.27509
+     35.55662,
+     135.97247
     ],
-    "km": 0.242,
-    "name": "上鳥B線",
-    "kv": 66.0,
+    "km": 0.245,
+    "name": "湖東線",
+    "kv": 275.0,
     "of": [
-     "tohoku"
-    ]
-   },
-   {
-    "region": "shikoku",
-    "a": [
-     34.21961,
-     132.55688
-    ],
-    "b": [
-     34.22005,
-     132.55559
-    ],
-    "km": 0.243,
-    "name": "大柿線",
-    "kv": 66.0,
-    "of": [
-     "chugoku"
+     "kansai"
     ]
    },
    {
@@ -14702,18 +14411,222 @@
     ]
    },
    {
-    "region": "tokyo",
+    "region": "shikoku",
     "a": [
-     37.28241,
-     138.39771
+     34.44006,
+     132.53848
     ],
     "b": [
-     37.28316,
-     138.39371
+     34.43956,
+     132.53967
     ],
-    "km": 0.359,
-    "name": "柿崎線;潟町線",
+    "km": 0.254,
+    "name": "上平原連絡線",
+    "kv": 110.0,
+    "of": [
+     "chugoku"
+    ]
+   },
+   {
+    "region": "chugoku",
+    "a": [
+     33.93944,
+     130.80045
+    ],
+    "b": [
+     33.94084,
+     130.79869
+    ],
+    "km": 0.295,
+    "name": "安瀬ブリヂストン北九州工場線",
     "kv": 66.0,
+    "of": [
+     "kyushu"
+    ]
+   },
+   {
+    "region": "kyushu",
+    "a": [
+     33.41491,
+     132.18665
+    ],
+    "b": [
+     33.41443,
+     132.18694
+    ],
+    "km": 0.296,
+    "name": "九州送電線_366",
+    "kv": 0.0,
+    "of": [
+     "shikoku"
+    ]
+   },
+   {
+    "region": "kansai",
+    "a": [
+     36.40189,
+     137.28777
+    ],
+    "b": [
+     36.4026,
+     137.2911
+    ],
+    "km": 0.309,
+    "name": "牧支線",
+    "kv": 154.0,
+    "of": [
+     "chubu"
+    ]
+   },
+   {
+    "region": "chugoku",
+    "a": [
+     33.66907,
+     133.33273
+    ],
+    "b": [
+     33.6694,
+     133.33376
+    ],
+    "km": 0.34,
+    "name": "分水第一線",
+    "kv": 110.0,
+    "of": [
+     "shikoku"
+    ]
+   },
+   {
+    "region": "hokuriku",
+    "a": [
+     35.5755,
+     136.63954
+    ],
+    "b": [
+     35.57529,
+     136.63896
+    ],
+    "km": 0.357,
+    "name": "金原分岐線",
+    "kv": 77.0,
+    "of": [
+     "chubu"
+    ]
+   },
+   {
+    "region": "chubu",
+    "a": [
+     36.46696,
+     136.96776
+    ],
+    "b": [
+     36.46955,
+     136.97012
+    ],
+    "km": 0.357,
+    "name": "中部電力パワーグリッド 154.0kV線",
+    "kv": 154.0,
+    "of": [
+     "hokuriku"
+    ]
+   },
+   {
+    "region": "hokuriku",
+    "a": [
+     35.54936,
+     136.63369
+    ],
+    "b": [
+     35.55067,
+     136.63504
+    ],
+    "km": 0.366,
+    "name": "金原分岐線",
+    "kv": 77.0,
+    "of": [
+     "chubu"
+    ]
+   },
+   {
+    "region": "chubu",
+    "a": [
+     36.46955,
+     136.97012
+    ],
+    "b": [
+     36.46704,
+     136.96739
+    ],
+    "km": 0.371,
+    "name": "成出線",
+    "kv": 154.0,
+    "of": [
+     "hokuriku"
+    ]
+   },
+   {
+    "region": "chubu",
+    "a": [
+     35.95834,
+     136.18823
+    ],
+    "b": [
+     35.96091,
+     136.18883
+    ],
+    "km": 0.376,
+    "name": "chubu_line_4169",
+    "kv": 77.0,
+    "of": [
+     "hokuriku"
+    ]
+   },
+   {
+    "region": "chubu",
+    "a": [
+     34.42617,
+     136.83003
+    ],
+    "b": [
+     34.42913,
+     136.83217
+    ],
+    "km": 0.384,
+    "name": "山田鵜方線",
+    "kv": 77.0,
+    "of": [
+     "kansai"
+    ]
+   },
+   {
+    "region": "hokuriku",
+    "a": [
+     35.57529,
+     136.63896
+    ],
+    "b": [
+     35.5755,
+     136.63954
+    ],
+    "km": 0.387,
+    "name": "根尾金原線",
+    "kv": 33.0,
+    "of": [
+     "chubu"
+    ]
+   },
+   {
+    "region": "tokyo",
+    "a": [
+     37.03757,
+     140.6214
+    ],
+    "b": [
+     37.03705,
+     140.62282
+    ],
+    "km": 0.416,
+    "name": "鮫川線",
+    "kv": 33.0,
     "of": [
      "tohoku"
     ]
@@ -14736,6 +14649,23 @@
     ]
    },
    {
+    "region": "tokyo",
+    "a": [
+     37.12708,
+     140.83545
+    ],
+    "b": [
+     37.12707,
+     140.83649
+    ],
+    "km": 0.459,
+    "name": "小玉川第一支線",
+    "kv": 66.0,
+    "of": [
+     "tohoku"
+    ]
+   },
+   {
     "region": "tohoku",
     "a": [
      36.68178,
@@ -14750,23 +14680,6 @@
     "kv": 275.0,
     "of": [
      "tokyo"
-    ]
-   },
-   {
-    "region": "chubu",
-    "a": [
-     35.62489,
-     136.05622
-    ],
-    "b": [
-     35.6248,
-     136.04793
-    ],
-    "km": 0.497,
-    "name": "西敦賀線",
-    "kv": 77.0,
-    "of": [
-     "hokuriku"
     ]
    },
    {
@@ -14787,20 +14700,122 @@
     ]
    },
    {
-    "region": "chubu",
+    "region": "chugoku",
     "a": [
-     35.63052,
-     136.08471
+     33.92179,
+     130.80048
     ],
     "b": [
-     35.62498,
-     136.08117
+     33.92293,
+     130.79511
     ],
-    "km": 0.695,
-    "name": "敦賀変電所~樋ノ水町変電所線",
-    "kv": 77.0,
+    "km": 0.512,
+    "name": "安瀬東邦チタニウム線",
+    "kv": 66.0,
     "of": [
-     "hokuriku"
+     "kyushu"
+    ]
+   },
+   {
+    "region": "tokyo",
+    "a": [
+     37.01817,
+     138.65479
+    ],
+    "b": [
+     37.01526,
+     138.65957
+    ],
+    "km": 0.513,
+    "name": "宮野原線",
+    "kv": 66.0,
+    "of": [
+     "tohoku"
+    ]
+   },
+   {
+    "region": "shikoku",
+    "a": [
+     34.15154,
+     134.46705
+    ],
+    "b": [
+     34.1478,
+     134.47032
+    ],
+    "km": 0.514,
+    "name": "板野大内線",
+    "kv": 66.0,
+    "of": [
+     "kansai"
+    ]
+   },
+   {
+    "region": "chubu",
+    "a": [
+     34.86564,
+     135.89693
+    ],
+    "b": [
+     34.86718,
+     135.89481
+    ],
+    "km": 0.526,
+    "name": "甲賀線",
+    "kv": 275.0,
+    "of": [
+     "kansai"
+    ]
+   },
+   {
+    "region": "shikoku",
+    "a": [
+     34.21418,
+     134.40449
+    ],
+    "b": [
+     34.21086,
+     134.40973
+    ],
+    "km": 0.608,
+    "name": "板野大内線",
+    "kv": 66.0,
+    "of": [
+     "kansai"
+    ]
+   },
+   {
+    "region": "tokyo",
+    "a": [
+     37.04333,
+     138.85014
+    ],
+    "b": [
+     37.03898,
+     138.84456
+    ],
+    "km": 0.693,
+    "name": "坂戸線",
+    "kv": 66.0,
+    "of": [
+     "tohoku"
+    ]
+   },
+   {
+    "region": "chugoku",
+    "a": [
+     33.87055,
+     130.86999
+    ],
+    "b": [
+     33.87778,
+     130.87503
+    ],
+    "km": 0.711,
+    "name": "小倉東陶線",
+    "kv": 66.0,
+    "of": [
+     "kyushu"
     ]
    },
    {
@@ -14821,37 +14836,54 @@
     ]
    },
    {
-    "region": "chubu",
+    "region": "tokyo",
     "a": [
-     35.64755,
-     136.03037
+     37.16184,
+     140.8269
     ],
     "b": [
-     35.64283,
-     136.0364
+     37.15976,
+     140.83607
     ],
-    "km": 0.761,
-    "name": "西敦賀線",
-    "kv": 77.0,
+    "km": 0.846,
+    "name": "夏井川線",
+    "kv": 66.0,
     "of": [
-     "hokuriku"
+     "tohoku"
     ]
    },
    {
-    "region": "chubu",
+    "region": "tokyo",
     "a": [
-     35.63581,
-     136.04123
+     37.16184,
+     140.8269
     ],
     "b": [
-     35.64283,
-     136.0364
+     37.15978,
+     140.83607
     ],
-    "km": 0.906,
-    "name": "西敦賀線",
-    "kv": 77.0,
+    "km": 0.846,
+    "name": "小夏線",
+    "kv": 66.0,
     "of": [
-     "hokuriku"
+     "tohoku"
+    ]
+   },
+   {
+    "region": "kyushu",
+    "a": [
+     34.09288,
+     131.38179
+    ],
+    "b": [
+     34.09128,
+     131.37192
+    ],
+    "km": 0.928,
+    "name": "南山口小郡線",
+    "kv": 110.0,
+    "of": [
+     "chugoku"
     ]
    },
    {
@@ -14872,37 +14904,88 @@
     ]
    },
    {
-    "region": "chubu",
+    "region": "chugoku",
     "a": [
-     36.11012,
-     137.03505
+     33.87031,
+     130.8699
     ],
     "b": [
-     36.1181,
-     137.02941
+     33.87778,
+     130.87503
     ],
-    "km": 1.025,
-    "name": "越美幹線",
-    "kv": 500.0,
+    "km": 1.053,
+    "name": "小倉旦過線",
+    "kv": 66.0,
     "of": [
-     "hokuriku"
+     "kyushu"
     ]
    },
    {
-    "region": "chubu",
+    "region": "shikoku",
     "a": [
-     35.64283,
-     136.0842
+     34.39184,
+     133.05397
     ],
     "b": [
-     35.63197,
-     136.08563
+     34.40081,
+     133.04537
     ],
-    "km": 1.388,
-    "name": "敦賀変電所~樋ノ水町変電所線",
+    "km": 1.206,
+    "name": "椋梨川線",
+    "kv": 110.0,
+    "of": [
+     "chugoku"
+    ]
+   },
+   {
+    "region": "tokyo",
+    "a": [
+     37.1492,
+     138.73602
+    ],
+    "b": [
+     37.13913,
+     138.73203
+    ],
+    "km": 1.259,
+    "name": "松代線",
+    "kv": 66.0,
+    "of": [
+     "tohoku"
+    ]
+   },
+   {
+    "region": "chugoku",
+    "a": [
+     34.75753,
+     134.37048
+    ],
+    "b": [
+     34.76818,
+     134.37075
+    ],
+    "km": 1.284,
+    "name": "送電線",
     "kv": 77.0,
     "of": [
-     "hokuriku"
+     "kansai"
+    ]
+   },
+   {
+    "region": "chugoku",
+    "a": [
+     33.80515,
+     130.77968
+    ],
+    "b": [
+     33.79836,
+     130.76959
+    ],
+    "km": 1.425,
+    "name": "九州電力送配電 220.0kV線",
+    "kv": 220.0,
+    "of": [
+     "kyushu"
     ]
    },
    {
@@ -14923,20 +15006,20 @@
     ]
    },
    {
-    "region": "kansai",
+    "region": "chugoku",
     "a": [
-     35.05652,
-     136.79431
+     34.76818,
+     134.37075
     ],
     "b": [
-     35.06239,
-     136.80892
+     34.75478,
+     134.37249
     ],
-    "km": 1.62,
-    "name": "飛島蟹江-4",
+    "km": 1.552,
+    "name": "南赤穂線",
     "kv": 77.0,
     "of": [
-     "chubu"
+     "kansai"
     ]
    },
    {
@@ -14974,23 +15057,6 @@
     ]
    },
    {
-    "region": "chubu",
-    "a": [
-     35.62227,
-     136.07841
-    ],
-    "b": [
-     35.62489,
-     136.05622
-    ],
-    "km": 1.813,
-    "name": "西敦賀線",
-    "kv": 77.0,
-    "of": [
-     "hokuriku"
-    ]
-   },
-   {
     "region": "shikoku",
     "a": [
      34.23793,
@@ -15008,6 +15074,23 @@
     ]
    },
    {
+    "region": "kansai",
+    "a": [
+     35.04524,
+     136.67398
+    ],
+    "b": [
+     35.02928,
+     136.68386
+    ],
+    "km": 2.014,
+    "name": "川越分岐-1",
+    "kv": 77.0,
+    "of": [
+     "chubu"
+    ]
+   },
+   {
     "region": "tokyo",
     "a": [
      37.06688,
@@ -15018,7 +15101,7 @@
      140.8478
     ],
     "km": 2.046,
-    "name": "古川電子線 / 好間線",
+    "name": "好間線",
     "kv": 33.0,
     "of": [
      "tohoku"
@@ -15035,7 +15118,7 @@
      140.8478
     ],
     "km": 2.046,
-    "name": "古川電子線 / 好間線",
+    "name": "古川電子線",
     "kv": 66.0,
     "of": [
      "tohoku"
@@ -15059,6 +15142,23 @@
     ]
    },
    {
+    "region": "chubu",
+    "a": [
+     35.00503,
+     136.00459
+    ],
+    "b": [
+     35.00981,
+     135.98412
+    ],
+    "km": 2.265,
+    "name": "栗東甲西線",
+    "kv": 77.0,
+    "of": [
+     "kansai"
+    ]
+   },
+   {
     "region": "kyushu",
     "a": [
      34.0015,
@@ -15069,41 +15169,41 @@
      130.98508
     ],
     "km": 2.322,
-    "name": "下関火力支線;長府支線;下関小月線",
+    "name": "下関小月線",
     "kv": 66.0,
     "of": [
      "chugoku"
     ]
    },
    {
-    "region": "chugoku",
+    "region": "chubu",
     "a": [
-     34.86154,
-     134.42539
+     35.47532,
+     136.22855
     ],
     "b": [
-     34.88551,
-     134.43243
+     35.46096,
+     136.24371
     ],
-    "km": 2.508,
-    "name": "佐用線",
-    "kv": 77.0,
+    "km": 2.454,
+    "name": "虎姫高月線",
+    "kv": 22.0,
     "of": [
      "kansai"
     ]
    },
    {
-    "region": "kyushu",
+    "region": "shikoku",
     "a": [
-     34.07057,
-     131.8207
+     34.21988,
+     132.55567
     ],
     "b": [
-     34.07773,
-     131.79493
+     34.20341,
+     132.57174
     ],
-    "km": 2.608,
-    "name": "間上線",
+    "km": 2.581,
+    "name": "四国電力送配電 66.0kV線",
     "kv": 66.0,
     "of": [
      "chugoku"
@@ -15112,8 +15212,25 @@
    {
     "region": "kansai",
     "a": [
-     35.40706,
-     136.73597
+     35.23949,
+     136.81315
+    ],
+    "b": [
+     35.22457,
+     136.79261
+    ],
+    "km": 2.61,
+    "name": "岩倉稲沢-3",
+    "kv": 77.0,
+    "of": [
+     "chubu"
+    ]
+   },
+   {
+    "region": "kansai",
+    "a": [
+     35.4071,
+     136.73593
     ],
     "b": [
      35.40605,
@@ -15127,6 +15244,57 @@
     ]
    },
    {
+    "region": "kyushu",
+    "a": [
+     34.06971,
+     131.82066
+    ],
+    "b": [
+     34.07773,
+     131.79493
+    ],
+    "km": 2.704,
+    "name": "間上線",
+    "kv": 66.0,
+    "of": [
+     "chugoku"
+    ]
+   },
+   {
+    "region": "shikoku",
+    "a": [
+     34.42921,
+     132.41479
+    ],
+    "b": [
+     34.40714,
+     132.40413
+    ],
+    "km": 2.735,
+    "name": "北西広島線",
+    "kv": 110.0,
+    "of": [
+     "chugoku"
+    ]
+   },
+   {
+    "region": "chubu",
+    "a": [
+     34.48208,
+     136.75433
+    ],
+    "b": [
+     34.49523,
+     136.73096
+    ],
+    "km": 2.739,
+    "name": "山田鳥羽",
+    "kv": 77.0,
+    "of": [
+     "kansai"
+    ]
+   },
+   {
     "region": "tohoku",
     "a": [
      36.76097,
@@ -15137,10 +15305,27 @@
      139.95349
     ],
     "km": 2.877,
-    "name": "栃那線 / 西那須野線",
+    "name": "栃那線",
     "kv": 154.0,
     "of": [
      "tokyo"
+    ]
+   },
+   {
+    "region": "kansai",
+    "a": [
+     35.05652,
+     136.79431
+    ],
+    "b": [
+     35.06334,
+     136.82441
+    ],
+    "km": 2.936,
+    "name": "飛島蟹江-4",
+    "kv": 77.0,
+    "of": [
+     "chubu"
     ]
    },
    {
@@ -15154,7 +15339,7 @@
      136.54315
     ],
     "km": 3.007,
-    "name": "岸田分岐-1",
+    "name": "岸田分岐",
     "kv": 77.0,
     "of": [
      "chubu"
@@ -15195,6 +15380,23 @@
     ]
    },
    {
+    "region": "kansai",
+    "a": [
+     35.38024,
+     136.78814
+    ],
+    "b": [
+     35.36279,
+     136.81512
+    ],
+    "km": 3.293,
+    "name": "北一宮南岐阜線-2",
+    "kv": 77.0,
+    "of": [
+     "chubu"
+    ]
+   },
+   {
     "region": "tokyo",
     "a": [
      37.3393,
@@ -15212,6 +15414,74 @@
     ]
    },
    {
+    "region": "tokyo",
+    "a": [
+     37.01531,
+     140.86145
+    ],
+    "b": [
+     37.04359,
+     140.88805
+    ],
+    "km": 3.983,
+    "name": "東平線",
+    "kv": 66.0,
+    "of": [
+     "tohoku"
+    ]
+   },
+   {
+    "region": "tokyo",
+    "a": [
+     37.14023,
+     140.2335
+    ],
+    "b": [
+     37.1688,
+     140.22065
+    ],
+    "km": 4.122,
+    "name": "富士見山線",
+    "kv": 66.0,
+    "of": [
+     "tohoku"
+    ]
+   },
+   {
+    "region": "tohoku",
+    "a": [
+     36.81963,
+     139.9261
+    ],
+    "b": [
+     36.79509,
+     139.88887
+    ],
+    "km": 4.336,
+    "name": "大田原線",
+    "kv": 66.0,
+    "of": [
+     "tokyo"
+    ]
+   },
+   {
+    "region": "tohoku",
+    "a": [
+     36.81963,
+     139.9261
+    ],
+    "b": [
+     36.79511,
+     139.88887
+    ],
+    "km": 4.336,
+    "name": "河内線",
+    "kv": 66.0,
+    "of": [
+     "tokyo"
+    ]
+   },
+   {
     "region": "chugoku",
     "a": [
      33.81041,
@@ -15226,6 +15496,125 @@
     "kv": 500.0,
     "of": [
      "kyushu"
+    ]
+   },
+   {
+    "region": "kansai",
+    "a": [
+     34.16614,
+     133.95095
+    ],
+    "b": [
+     34.17471,
+     133.99861
+    ],
+    "km": 4.721,
+    "name": "香川線",
+    "kv": 187.0,
+    "of": [
+     "shikoku"
+    ]
+   },
+   {
+    "region": "kansai",
+    "a": [
+     35.45117,
+     136.7667
+    ],
+    "b": [
+     35.46615,
+     136.80622
+    ],
+    "km": 4.999,
+    "name": "北岐阜北町線",
+    "kv": 77.0,
+    "of": [
+     "chubu"
+    ]
+   },
+   {
+    "region": "chugoku",
+    "a": [
+     33.92179,
+     130.80048
+    ],
+    "b": [
+     33.91336,
+     130.74918
+    ],
+    "km": 5.388,
+    "name": "若松安瀬上線",
+    "kv": 66.0,
+    "of": [
+     "kyushu"
+    ]
+   },
+   {
+    "region": "chugoku",
+    "a": [
+     33.92179,
+     130.80048
+    ],
+    "b": [
+     33.91338,
+     130.74918
+    ],
+    "km": 5.388,
+    "name": "若松安瀬下線",
+    "kv": 66.0,
+    "of": [
+     "kyushu"
+    ]
+   },
+   {
+    "region": "kansai",
+    "a": [
+     35.5092,
+     136.80387
+    ],
+    "b": [
+     35.50929,
+     136.74372
+    ],
+    "km": 6.042,
+    "name": "西濃北岐阜線-1",
+    "kv": 154.0,
+    "of": [
+     "chubu"
+    ]
+   },
+   {
+    "region": "kansai",
+    "a": [
+     35.09919,
+     136.80988
+    ],
+    "b": [
+     35.1112,
+     136.74469
+    ],
+    "km": 6.284,
+    "name": "七宝名南-4",
+    "kv": 77.0,
+    "of": [
+     "chubu"
+    ]
+   },
+   {
+    "region": "kansai",
+    "a": [
+     35.1112,
+     136.74469
+    ],
+    "b": [
+     35.09921,
+     136.80988
+    ],
+    "km": 6.284,
+    "name": "名南弥富-1",
+    "kv": 77.0,
+    "of": [
+     "chubu"
     ]
    },
    {
@@ -15256,10 +15645,44 @@
      138.68439
     ],
     "km": 6.655,
-    "name": "tokyo_line_2945",
+    "name": "tokyo_line_2738",
     "kv": 154.0,
     "of": [
      "tohoku"
+    ]
+   },
+   {
+    "region": "chubu",
+    "a": [
+     33.88167,
+     135.94477
+    ],
+    "b": [
+     33.93379,
+     135.92834
+    ],
+    "km": 6.699,
+    "name": "小森新宮線",
+    "kv": 154.0,
+    "of": [
+     "kansai"
+    ]
+   },
+   {
+    "region": "tohoku",
+    "a": [
+     36.81102,
+     139.63241
+    ],
+    "b": [
+     36.76865,
+     139.67946
+    ],
+    "km": 6.761,
+    "name": "栗山線",
+    "kv": 66.0,
+    "of": [
+     "tokyo"
     ]
    },
    {
@@ -15282,8 +15705,8 @@
    {
     "region": "kansai",
     "a": [
-     34.94514,
-     136.59359
+     34.94515,
+     136.59356
     ],
     "b": [
      34.90599,
@@ -15311,6 +15734,23 @@
     "kv": 154.0,
     "of": [
      "chubu"
+    ]
+   },
+   {
+    "region": "chubu",
+    "a": [
+     34.54581,
+     136.53877
+    ],
+    "b": [
+     34.5085,
+     136.61001
+    ],
+    "km": 7.799,
+    "name": "南勢田丸線",
+    "kv": 77.0,
+    "of": [
+     "kansai"
     ]
    },
    {
@@ -15348,6 +15788,40 @@
     ]
    },
    {
+    "region": "tokyo",
+    "a": [
+     37.08098,
+     138.89167
+    ],
+    "b": [
+     37.05414,
+     138.97572
+    ],
+    "km": 8.995,
+    "name": "7F2G線",
+    "kv": 66.0,
+    "of": [
+     "tohoku"
+    ]
+   },
+   {
+    "region": "tokyo",
+    "a": [
+     37.07375,
+     138.25926
+    ],
+    "b": [
+     37.15278,
+     138.2751
+    ],
+    "km": 9.457,
+    "name": "上鳥B線",
+    "kv": 66.0,
+    "of": [
+     "tohoku"
+    ]
+   },
+   {
     "region": "chugoku",
     "a": [
      34.87843,
@@ -15365,6 +15839,40 @@
     ]
    },
    {
+    "region": "chugoku",
+    "a": [
+     35.15936,
+     134.53845
+    ],
+    "b": [
+     35.16972,
+     134.44753
+    ],
+    "km": 10.142,
+    "name": "千種佐用線",
+    "kv": 33.0,
+    "of": [
+     "kansai"
+    ]
+   },
+   {
+    "region": "tokyo",
+    "a": [
+     37.15278,
+     138.2751
+    ],
+    "b": [
+     37.06474,
+     138.26456
+    ],
+    "km": 10.236,
+    "name": "上鳥A線",
+    "kv": 66.0,
+    "of": [
+     "tohoku"
+    ]
+   },
+   {
     "region": "chubu",
     "a": [
      35.29734,
@@ -15377,6 +15885,57 @@
     "km": 10.5,
     "name": "高島線",
     "kv": 154.0,
+    "of": [
+     "kansai"
+    ]
+   },
+   {
+    "region": "shikoku",
+    "a": [
+     34.38905,
+     132.55204
+    ],
+    "b": [
+     34.40364,
+     132.57787
+    ],
+    "km": 10.595,
+    "name": "東広島南西条線",
+    "kv": 110.0,
+    "of": [
+     "chugoku"
+    ]
+   },
+   {
+    "region": "chubu",
+    "a": [
+     36.06849,
+     136.40913
+    ],
+    "b": [
+     36.09029,
+     136.28441
+    ],
+    "km": 11.82,
+    "name": "H056",
+    "kv": 154.0,
+    "of": [
+     "hokuriku"
+    ]
+   },
+   {
+    "region": "shikoku",
+    "a": [
+     34.32219,
+     134.73661
+    ],
+    "b": [
+     34.39527,
+     134.83164
+    ],
+    "km": 12.119,
+    "name": "西淡洲本線",
+    "kv": 77.0,
     "of": [
      "kansai"
     ]
@@ -15416,6 +15975,23 @@
     ]
    },
    {
+    "region": "kansai",
+    "a": [
+     36.56717,
+     137.21238
+    ],
+    "b": [
+     36.45455,
+     137.25072
+    ],
+    "km": 13.808,
+    "name": "飛騨新幹線(笹津~滝越小阪線)",
+    "kv": 154.0,
+    "of": [
+     "hokuriku"
+    ]
+   },
+   {
     "region": "chubu",
     "a": [
      36.48971,
@@ -15433,20 +16009,20 @@
     ]
    },
    {
-    "region": "chubu",
+    "region": "tokyo",
     "a": [
-     36.12032,
-     136.17555
+     37.27459,
+     140.54035
     ],
     "b": [
-     36.00493,
-     136.13485
+     37.37902,
+     140.42053
     ],
-    "km": 14.899,
-    "name": "北庄丹生線;川西線",
+    "km": 16.118,
+    "name": "宇津峰線",
     "kv": 154.0,
     "of": [
-     "hokuriku"
+     "tohoku"
     ]
    },
    {
@@ -15484,9 +16060,26 @@
     ]
    },
    {
+    "region": "chubu",
+    "a": [
+     37.11215,
+     136.83594
+    ],
+    "b": [
+     36.96996,
+     136.88298
+    ],
+    "km": 16.972,
+    "name": "穴水線",
+    "kv": 66.0,
+    "of": [
+     "hokuriku"
+    ]
+   },
+   {
     "region": "chugoku",
     "a": [
-     34.88551,
+     34.88555,
      134.43243
     ],
     "b": [
@@ -15498,6 +16091,23 @@
     "kv": 77.0,
     "of": [
      "kansai"
+    ]
+   },
+   {
+    "region": "chugoku",
+    "a": [
+     33.74077,
+     133.53764
+    ],
+    "b": [
+     33.6361,
+     133.69033
+    ],
+    "km": 18.702,
+    "name": "伊新線(伊予)",
+    "kv": 187.0,
+    "of": [
+     "shikoku"
     ]
    },
    {
@@ -15528,7 +16138,7 @@
      132.27153
     ],
     "km": 19.727,
-    "name": "美和町西畑変電所~新徳山変電所線",
+    "name": "美和変電所~新徳山変電所線",
     "kv": 220.0,
     "of": [
      "chugoku"
@@ -15569,6 +16179,57 @@
     ]
    },
    {
+    "region": "tohoku",
+    "a": [
+     36.82922,
+     139.67343
+    ],
+    "b": [
+     36.71657,
+     139.82014
+    ],
+    "km": 21.952,
+    "name": "下郷線",
+    "kv": 500.0,
+    "of": [
+     "tokyo"
+    ]
+   },
+   {
+    "region": "tohoku",
+    "a": [
+     36.82922,
+     139.67343
+    ],
+    "b": [
+     36.71659,
+     139.82014
+    ],
+    "km": 21.952,
+    "name": "塩原線",
+    "kv": 500.0,
+    "of": [
+     "tokyo"
+    ]
+   },
+   {
+    "region": "shikoku",
+    "a": [
+     34.47013,
+     134.89038
+    ],
+    "b": [
+     34.32219,
+     134.73661
+    ],
+    "km": 22.318,
+    "name": "西淡野島線",
+    "kv": 77.0,
+    "of": [
+     "kansai"
+    ]
+   },
+   {
     "region": "hokuriku",
     "a": [
      35.73415,
@@ -15583,6 +16244,23 @@
     "kv": 154.0,
     "of": [
      "chubu"
+    ]
+   },
+   {
+    "region": "kansai",
+    "a": [
+     34.06051,
+     134.45994
+    ],
+    "b": [
+     34.16482,
+     134.55595
+    ],
+    "km": 24.727,
+    "name": "阿波鳴門線",
+    "kv": 187.0,
+    "of": [
+     "shikoku"
     ]
    },
    {
@@ -15603,16 +16281,33 @@
     ]
    },
    {
+    "region": "kansai",
+    "a": [
+     34.16612,
+     133.95095
+    ],
+    "b": [
+     34.20817,
+     134.21081
+    ],
+    "km": 25.33,
+    "name": "讃岐鳴門線",
+    "kv": 187.0,
+    "of": [
+     "shikoku"
+    ]
+   },
+   {
     "region": "chugoku",
     "a": [
-     33.76501,
-     133.35693
+     33.76508,
+     133.342
     ],
     "b": [
      33.57349,
      133.45437
     ],
-    "km": 25.132,
+    "km": 26.774,
     "name": "高知幹線",
     "kv": 187.0,
     "of": [
@@ -15673,15 +16368,32 @@
    {
     "region": "chubu",
     "a": [
-     35.0273,
-     136.59212
+     36.20819,
+     136.13814
+    ],
+    "b": [
+     36.38136,
+     136.47919
+    ],
+    "km": 45.887,
+    "name": "第二福井火力線",
+    "kv": 154.0,
+    "of": [
+     "hokuriku"
+    ]
+   },
+   {
+    "region": "chubu",
+    "a": [
+     35.10849,
+     136.63015
     ],
     "b": [
      34.63118,
      135.84532
     ],
-    "km": 85.041,
-    "name": "関西幹線",
+    "km": 95.236,
+    "name": "関西幹線(犬山~新奈良)",
     "kv": 154.0,
     "of": [
      "kansai"
@@ -15701,7 +16413,7 @@
   ]
  },
  "same_place": {
-  "n_folded": 224,
+  "n_folded": 219,
   "folded": [
    [
     "hokkaido_sub_95@66",
@@ -15716,20 +16428,36 @@
     "tohoku_jct_37.0583:140.1155:154"
    ],
    [
-    "tokyo_jct_37.0123:139.6674:500",
-    "tohoku_jct_37.0123:139.6674:500"
+    "tokyo_jct_36.8292:139.6734:500",
+    "tohoku_jct_36.8292:139.6734:500"
    ],
    [
     "tohoku_jct_37.0677:139.261:275",
     "tokyo_jct_split_37.06772:139.26098:275"
    ],
    [
+    "tokyo_jct_36.8196:139.9261:66",
+    "tohoku_jct_36.8196:139.9261:66"
+   ],
+   [
     "tokyo_jct_36.939:139.9497:66",
     "tohoku_jct_36.939:139.9497:66"
    ],
    [
+    "tohoku_jct_37.2746:140.5403:154",
+    "tokyo_jct_split_37.27459:140.54035:154"
+   ],
+   [
+    "tokyo_jct_36.811:139.6324:66",
+    "tohoku_jct_36.811:139.6324:66"
+   ],
+   [
     "tohoku_jct_37.2909:140.629:66",
     "tokyo_jct_split_37.29087:140.62901:66"
+   ],
+   [
+    "tohoku_jct_37.1801:140.304:66",
+    "tokyo_jct_split_37.18008:140.30401:66"
    ],
    [
     "tokyo_jct_split_36.84272:139.99022:66",
@@ -15740,8 +16468,20 @@
     "tokyo_jct_36.9172:140.8144:275"
    ],
    [
-    "tokyo_jct_36.863:140.7709:66",
-    "tohoku_jct_36.863:140.7709:66"
+    "tokyo_jct_36.8475:140.7711:66",
+    "tohoku_jct_36.8475:140.7711:66"
+   ],
+   [
+    "tohoku_jct_36.8949:140.7776:66",
+    "tokyo_jct_36.8949:140.7776:66"
+   ],
+   [
+    "tohoku_jct_37.0153:140.8614:66",
+    "tokyo_jct_37.0153:140.8614:66"
+   ],
+   [
+    "tohoku_jct_37.1618:140.8269:66",
+    "tokyo_jct_37.1618:140.8269:66"
    ],
    [
     "tohoku_jct_36.8334:138.7467:500",
@@ -15766,6 +16506,10 @@
    [
     "tohoku_jct_37.3109:138.8236:66",
     "tokyo_jct_37.3109:138.8236:66"
+   ],
+   [
+    "tohoku_jct_37.0647:138.2646:66",
+    "tokyo_jct_split_37.06474:138.26456:66"
    ],
    [
     "tokyo_jct_split_36.62674:138.80214:500",
@@ -15796,24 +16540,12 @@
     "tohoku_sub_726@u"
    ],
    [
-    "tohoku_sub_904",
-    "tokyo_sub_1821"
-   ],
-   [
-    "tohoku_sub_926",
-    "tokyo_sub_1835"
-   ],
-   [
-    "tohoku_sub_1009",
-    "tokyo_sub_1826"
-   ],
-   [
     "tohoku_sub_1128@66",
     "tohoku_sub_1128@u"
    ],
    [
-    "tokyo_jct_36.7125:139.8286:500",
-    "tohoku_jct_split_36.71248:139.82858:500"
+    "tohoku_jct_split_37.38064:140.80179:500",
+    "tokyo_jct_37.3806:140.8018:500"
    ],
    [
     "tokyo_sub_1771",
@@ -15832,20 +16564,12 @@
     "tohoku_jct_split_36.68178:140.65598:275"
    ],
    [
-    "tohoku_jct_split_37.15017:138.27680:66",
-    "tokyo_jct_split_37.15017:138.27680:66"
-   ],
-   [
     "tokyo_sub_1678",
     "tokyo_jct_36.5638:140.0111:66"
    ],
    [
     "tokyo_sub_851@275",
     "tokyo_jct_35.729:139.7191:275"
-   ],
-   [
-    "tokyo_sub_1996",
-    "tokyo_jct_35.7019:139.793:66"
    ],
    [
     "tokyo_sub_162@66",
@@ -15896,12 +16620,16 @@
     "kansai_jct_35.1295:136.7866:154"
    ],
    [
+    "chubu_jct_35.1085:136.6301:154",
+    "kansai_jct_35.1085:136.6301:154"
+   ],
+   [
     "kansai_jct_35.0843:136.0714:154",
     "chubu_jct_35.0843:136.0714:154"
    ],
    [
-    "chubu_jct_35.0273:136.5921:154",
-    "kansai_jct_35.0273:136.5921:154"
+    "chubu_jct_35.5093:136.7437:154",
+    "kansai_jct_35.5093:136.7437:154"
    ],
    [
     "chubu_jct_34.9318:136.5314:77",
@@ -15916,8 +16644,16 @@
     "kansai_jct_35.0565:136.7943:77"
    ],
    [
+    "kansai_jct_35.005:136.0046:77",
+    "chubu_jct_35.005:136.0046:77"
+   ],
+   [
     "kansai_jct_34.7768:135.9197:154",
     "chubu_jct_34.7768:135.9197:154"
+   ],
+   [
+    "kansai_jct_35.461:136.2437:22",
+    "chubu_jct_35.461:136.2437:22"
    ],
    [
     "hokuriku_jct_36.4599:136.8536:500",
@@ -15928,8 +16664,8 @@
     "chubu_jct_36.4897:136.5437:154"
    ],
    [
-    "hokuriku_jct_36.502:137.2452:154",
-    "chubu_jct_36.502:137.2452:154"
+    "chubu_jct_36.4019:137.2878:154",
+    "kansai_jct_36.4019:137.2878:154"
    ],
    [
     "hokuriku_jct_split_36.63958:137.27984:66",
@@ -15940,12 +16676,8 @@
     "chubu_jct_36.4696:136.9701:154"
    ],
    [
-    "hokuriku_jct_split_36.01859:136.52149:77",
-    "chubu_jct_36.0186:136.5215:77"
-   ],
-   [
-    "hokuriku_jct_36.0194:136.5187:154",
-    "chubu_jct_36.0194:136.5187:154"
+    "hokuriku_jct_36.0194:136.5187:77",
+    "chubu_jct_36.0194:136.5187:77"
    ],
    [
     "hokuriku_jct_split_36.90170:137.48539:66",
@@ -15961,7 +16693,8 @@
    ],
    [
     "chubu_jct_36.4545:137.2507:154",
-    "hokuriku_jct_36.4545:137.2507:154"
+    "hokuriku_jct_36.4545:137.2507:154",
+    "kansai_jct_36.4545:137.2507:154"
    ],
    [
     "hokuriku_jct_split_36.69077:136.98758:66",
@@ -15984,6 +16717,18 @@
     "hokuriku_jct_36.0565:137.8907:77"
    ],
    [
+    "chubu_jct_34.5085:136.61:77",
+    "kansai_jct_34.5085:136.61:77"
+   ],
+   [
+    "chubu_jct_34.4821:136.7543:77",
+    "kansai_jct_34.4821:136.7543:77"
+   ],
+   [
+    "chubu_jct_34.4952:136.731:77",
+    "kansai_jct_34.4952:136.731:77"
+   ],
+   [
     "chubu_jct_34.4262:136.83:77",
     "kansai_jct_split_34.42617:136.83003:77"
    ],
@@ -15992,12 +16737,12 @@
     "kansai_jct_35.2395:136.8131:77"
    ],
    [
-    "chubu_jct_35.2346:136.7997:77",
-    "kansai_jct_35.2346:136.7997:77"
+    "chubu_jct_35.0633:136.8244:77",
+    "kansai_jct_35.0633:136.8244:77"
    ],
    [
-    "hokuriku_jct_split_35.96052:136.18854:77",
-    "chubu_jct_35.9605:136.1885:77"
+    "hokuriku_jct_split_35.95834:136.18823:77",
+    "chubu_jct_35.9583:136.1882:77"
    ],
    [
     "hokuriku_jct_36.4227:136.9309:154",
@@ -16008,20 +16753,12 @@
     "chubu_jct_33.8817:135.9448:154"
    ],
    [
-    "chubu_sub_37@154",
-    "kansai_sub_86@154"
-   ],
-   [
-    "chubu_sub_37@77",
-    "kansai_sub_86@77"
+    "kansai_jct_split_33.93379:135.92834:154",
+    "chubu_jct_33.9338:135.9283:154"
    ],
    [
     "chubu_sub_78@275",
     "chubu_sub_78@u"
-   ],
-   [
-    "chubu_sub_86",
-    "kansai_sub_119"
    ],
    [
     "kansai_sub_127@275",
@@ -16036,16 +16773,16 @@
     "kansai_sub_171"
    ],
    [
+    "chubu_sub_136@77",
+    "chubu_sub_136@u"
+   ],
+   [
     "chubu_sub_269",
     "kansai_sub_409"
    ],
    [
-    "kansai_sub_506@154",
-    "chubu_sub_308@154"
-   ],
-   [
-    "kansai_sub_506@77",
-    "chubu_sub_308@77"
+    "chubu_sub_477@77",
+    "chubu_sub_477@u"
    ],
    [
     "chubu_sub_510@154",
@@ -16072,12 +16809,8 @@
     "chubu_sub_863@154"
    ],
    [
-    "hokuriku_sub_250@154",
-    "chubu_sub_891@154"
-   ],
-   [
-    "hokuriku_sub_250@77",
-    "chubu_sub_891@77"
+    "chubu_sub_883",
+    "hokuriku_sub_240"
    ],
    [
     "chubu_sub_970@154",
@@ -16090,6 +16823,18 @@
    [
     "chubu_sub_1036@77",
     "chubu_sub_1036@u"
+   ],
+   [
+    "chubu_sub_1210@275",
+    "kansai_sub_205@275"
+   ],
+   [
+    "chubu_sub_1210@154",
+    "kansai_sub_205@154"
+   ],
+   [
+    "chubu_sub_1210@77",
+    "kansai_sub_205@77"
    ],
    [
     "chubu_sub_1435@77",
@@ -16112,10 +16857,6 @@
     "kansai_sub_1061@77"
    ],
    [
-    "chubu_sub_1728",
-    "kansai_sub_1073"
-   ],
-   [
     "hokuriku_sub_336",
     "chubu_sub_1768"
    ],
@@ -16128,22 +16869,6 @@
     "kansai_sub_1292"
    ],
    [
-    "hokuriku_jct_split_35.64283:136.08420:77",
-    "chubu_jct_split_35.64283:136.08420:77"
-   ],
-   [
-    "hokuriku_jct_split_35.63197:136.08563:77",
-    "chubu_jct_split_35.63197:136.08563:77"
-   ],
-   [
-    "hokuriku_jct_split_35.63052:136.08471:77",
-    "chubu_jct_split_35.63052:136.08471:77"
-   ],
-   [
-    "hokuriku_jct_split_35.62498:136.08117:77",
-    "chubu_jct_split_35.62498:136.08117:77"
-   ],
-   [
     "chubu_jct_split_35.80065:136.73883:275",
     "hokuriku_jct_split_35.80065:136.73883:275"
    ],
@@ -16154,14 +16879,6 @@
    [
     "chubu_jct_split_35.65562:137.03142:275",
     "hokuriku_jct_split_35.65562:137.03142:275"
-   ],
-   [
-    "chubu_jct_split_36.11012:137.03505:500",
-    "hokuriku_jct_split_36.11012:137.03505:500"
-   ],
-   [
-    "chubu_jct_split_36.11810:137.02941:500",
-    "hokuriku_jct_split_36.11810:137.02941:500"
    ],
    [
     "chubu_jct_split_35.69799:137.67981:154",
@@ -16180,20 +16897,8 @@
     "chubu_jct_split_35.00485:136.02130:275"
    ],
    [
-    "hokuriku_jct_split_35.64755:136.03037:77",
-    "chubu_jct_split_35.64755:136.03037:77"
-   ],
-   [
     "kansai_jct_35.2973:135.9997:77",
     "chubu_jct_split_35.29732:135.99973:77"
-   ],
-   [
-    "hokuriku_jct_split_35.62480:136.04793:77",
-    "chubu_jct_split_35.62480:136.04793:77"
-   ],
-   [
-    "hokuriku_jct_split_35.63581:136.04123:77",
-    "chubu_jct_split_35.63581:136.04123:77"
    ],
    [
     "hokuriku_jct_36.4599:137.2414:154",
@@ -16204,8 +16909,8 @@
     "chubu_jct_split_36.42320:136.93132:154"
    ],
    [
-    "hokuriku_jct_36.5744:136.6879:77",
-    "chubu_jct_split_36.57441:136.68785:77"
+    "hokuriku_jct_37.1122:136.8359:66",
+    "chubu_jct_split_37.11215:136.83594:66"
    ],
    [
     "hokuriku_jct_36.3724:136.8672:154",
@@ -16216,16 +16921,8 @@
     "chubu_jct_split_36.95276:137.65780:66"
    ],
    [
-    "kansai_jct_33.9349:135.9293:154",
-    "chubu_jct_split_33.93493:135.92931:154"
-   ],
-   [
     "kansai_jct_split_35.55478:135.97927:275",
     "hokuriku_jct_35.5548:135.9793:275"
-   ],
-   [
-    "kansai_jct_split_35.51715:136.09016:154",
-    "hokuriku_jct_35.5171:136.0902:154"
    ],
    [
     "kansai_jct_35.7041:135.9843:275",
@@ -16244,10 +16941,6 @@
     "kansai_jct_split_35.53375:135.98872:500"
    ],
    [
-    "hokuriku_sub_27@154",
-    "hokuriku_sub_27@u"
-   ],
-   [
     "hokuriku_sub_177@66",
     "hokuriku_sub_177@u"
    ],
@@ -16260,10 +16953,6 @@
     "hokuriku_jct_split_35.49969:136.08775:154"
    ],
    [
-    "kansai_jct_split_35.51197:136.08938:154",
-    "hokuriku_jct_split_35.51197:136.08938:154"
-   ],
-   [
     "hokuriku_jct_split_35.78909:136.18802:154",
     "kansai_jct_35.7891:136.188:154"
    ],
@@ -16272,8 +16961,12 @@
     "kansai_jct_split_35.81587:136.19183:154"
    ],
    [
-    "kansai_jct_34.3953:134.8316:77",
-    "shikoku_jct_split_34.39527:134.83164:77"
+    "kansai_jct_34.7932:134.5141:0",
+    "chugoku_jct_34.7932:134.5141:0"
+   ],
+   [
+    "kansai_jct_34.4701:134.8904:77",
+    "shikoku_jct_34.4701:134.8904:77"
    ],
    [
     "kansai_jct_34.7827:134.3915:77",
@@ -16284,12 +16977,16 @@
     "chugoku_jct_34.8784:134.3646:33"
    ],
    [
-    "kansai_jct_34.8855:134.4324:77",
-    "chugoku_jct_34.8855:134.4324:77"
-   ],
-   [
     "kansai_jct_34.7748:134.3939:77",
     "chugoku_jct_34.7748:134.3939:77"
+   ],
+   [
+    "kansai_jct_34.8855:134.4324+2:77",
+    "chugoku_jct_34.8855:134.4324+2:77"
+   ],
+   [
+    "kansai_jct_34.7548:134.3725:77",
+    "chugoku_jct_34.7548:134.3725:77"
    ],
    [
     "kansai_sub_109@77",
@@ -16308,10 +17005,6 @@
     "kansai_sub_241@u"
    ],
    [
-    "kansai_sub_306@77",
-    "kansai_sub_306@u"
-   ],
-   [
     "kansai_sub_487@187",
     "shikoku_sub_123@187"
    ],
@@ -16328,10 +17021,6 @@
     "kansai_sub_766@u"
    ],
    [
-    "kansai_sub_839@77",
-    "kansai_sub_839@u"
-   ],
-   [
     "kansai_sub_946@500",
     "chugoku_sub_66@500"
    ],
@@ -16344,6 +17033,10 @@
     "chugoku_sub_66@77"
    ],
    [
+    "kansai_sub_951",
+    "chugoku_sub_365"
+   ],
+   [
     "kansai_sub_956",
     "chugoku_sub_466"
    ],
@@ -16352,8 +17045,8 @@
     "kansai_sub_1101@u"
    ],
    [
-    "kansai_sub_1105@77",
-    "kansai_sub_1105@u"
+    "shikoku_jct_34.2082:134.2108:187",
+    "kansai_jct_split_34.20817:134.21081:187"
    ],
    [
     "shikoku_jct_34.1515:134.4671:66",
@@ -16364,8 +17057,20 @@
     "kansai_jct_split_34.21086:134.40973:66"
    ],
    [
+    "kansai_jct_split_34.76818:134.37075:77",
+    "chugoku_jct_34.7682:134.3707:77"
+   ],
+   [
     "shikoku_jct_split_34.24959:133.92794:66",
     "chugoku_jct_34.2496:133.9279:66"
+   ],
+   [
+    "chugoku_jct_34.4071:132.4041:110",
+    "shikoku_jct_34.4071:132.4041:110"
+   ],
+   [
+    "shikoku_jct_34.3377:133.8273+1:66",
+    "chugoku_jct_34.3377:133.8273+1:66"
    ],
    [
     "chugoku_jct_34.4229:132.3797:110",
@@ -16376,8 +17081,8 @@
     "shikoku_jct_34.3586:132.2941:110"
    ],
    [
-    "chugoku_jct_34.2196:132.5569:66",
-    "shikoku_jct_34.2196:132.5569:66"
+    "chugoku_jct_34.3891:132.552:110",
+    "shikoku_jct_34.3891:132.552:110"
    ],
    [
     "chugoku_jct_34.0015:130.9657:110",
@@ -16388,16 +17093,16 @@
     "kyushu_jct_split_34.27916:132.10547:220"
    ],
    [
-    "chugoku_jct_34.2196:132.5569:0",
-    "shikoku_jct_34.2196:132.5569:0"
-   ],
-   [
     "chugoku_jct_34.2253:132.5647:0",
     "shikoku_jct_34.2253:132.5647:0"
    ],
    [
-    "chugoku_jct_34.0706:131.8207:66",
-    "kyushu_jct_34.0706:131.8207:66"
+    "chugoku_jct_34.2034:132.5717:66",
+    "shikoku_jct_34.2034:132.5717:66"
+   ],
+   [
+    "chugoku_jct_34.0697:131.8207:66",
+    "kyushu_jct_34.0697:131.8207:66"
    ],
    [
     "shikoku_jct_34.0609:134.4669:187",
@@ -16408,8 +17113,12 @@
     "kyushu_jct_34.0099:130.9851:66"
    ],
    [
-    "shikoku_jct_33.765:133.3569:187",
-    "chugoku_jct_33.765:133.3569:187"
+    "shikoku_jct_33.7408:133.5376:187",
+    "chugoku_jct_33.7408:133.5376:187"
+   ],
+   [
+    "chugoku_jct_34.0913:131.3719:110",
+    "kyushu_jct_34.0913:131.3719:110"
    ],
    [
     "chugoku_jct_34.4004:133.2004:22",
@@ -16420,16 +17129,8 @@
     "chugoku_jct_33.9229:130.7951:66"
    ],
    [
-    "chugoku_sub_27@220",
-    "shikoku_sub_22@220"
-   ],
-   [
-    "chugoku_sub_27@110",
-    "shikoku_sub_22@110"
-   ],
-   [
-    "chugoku_sub_27@22",
-    "shikoku_sub_22@22"
+    "shikoku_sub_16",
+    "chugoku_sub_22"
    ],
    [
     "chugoku_sub_58@500",
@@ -16448,8 +17149,16 @@
     "chugoku_sub_59@u"
    ],
    [
+    "chugoku_sub_111@110",
+    "chugoku_sub_111@u"
+   ],
+   [
     "chugoku_sub_119@110",
     "chugoku_sub_119@u"
+   ],
+   [
+    "chugoku_sub_135@110",
+    "chugoku_sub_135@u"
    ],
    [
     "chugoku_sub_144@110",
@@ -16468,32 +17177,12 @@
     "chugoku_sub_193@u"
    ],
    [
-    "kyushu_sub_709",
-    "chugoku_sub_339"
-   ],
-   [
     "chugoku_sub_432@66",
     "chugoku_sub_432@u"
    ],
    [
-    "kyushu_sub_776",
-    "chugoku_sub_548"
-   ],
-   [
-    "chugoku_sub_595@66",
-    "chugoku_sub_595@u"
-   ],
-   [
     "chugoku_sub_602@110",
     "chugoku_sub_602@u"
-   ],
-   [
-    "chugoku_sub_608@110",
-    "shikoku_sub_278@110"
-   ],
-   [
-    "chugoku_sub_608@22",
-    "shikoku_sub_278@22"
    ],
    [
     "chugoku_sub_652@110",
@@ -16512,12 +17201,20 @@
     "shikoku_jct_split_34.48754:132.70205:220"
    ],
    [
-    "chugoku_jct_split_34.22005:132.55559:66",
-    "shikoku_jct_split_34.22005:132.55559:66"
+    "kyushu_jct_split_33.80515:130.77968:220",
+    "chugoku_jct_split_33.80515:130.77968:220"
+   ],
+   [
+    "kyushu_jct_split_33.79836:130.76959:220",
+    "chugoku_jct_split_33.79836:130.76959:220"
    ],
    [
     "kyushu_jct_33.7858:130.9929:66",
     "chugoku_jct_split_33.78584:130.99294:66"
+   ],
+   [
+    "kyushu_jct_33.8703:130.8699:66",
+    "chugoku_jct_split_33.87031:130.86990:66"
    ],
    [
     "kyushu_jct_33.9115:130.9681:66",
@@ -16530,10 +17227,6 @@
    [
     "chugoku_jct_split_34.03504:131.24538:220",
     "kyushu_jct_34.035:131.2454:220"
-   ],
-   [
-    "shikoku_jct_33.638:133.6897:66",
-    "chugoku_jct_split_33.63799:133.68974:66"
    ],
    [
     "kyushu_jct_split_33.91088:130.96912:66",
@@ -16574,10 +17267,6 @@
    [
     "kyushu_sub_407@66",
     "kyushu_sub_407@u"
-   ],
-   [
-    "kyushu_sub_464@66",
-    "kyushu_sub_464@u"
    ],
    [
     "kyushu_sub_465@66",

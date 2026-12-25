@@ -36,7 +36,8 @@ the dashboard lists the tools.
 |---|---|
 | [INTEROP.md](INTEROP.md) | pandapower・PyPSA などへ 1 行で取り込む |
 | [MATPOWER_EXPORT_GUIDE.md](MATPOWER_EXPORT_GUIDE.md) | MATPOWER 形式での書き出し |
-| [CIM_MAPPING.md](CIM_MAPPING.md) | IEC 61970 CIM / CGMES への対応表 |
+| [CIM_PROFILE.md](CIM_PROFILE.md) | 正典の 4 つの同期系を CGMES 2.4.15(Level 2)で書くときの対応表・番号の決まり・仮定・読み方 |
+| [CIM_MAPPING.md](CIM_MAPPING.md) | 地物を 1 つずつ書く Level 1(電気の値を持たない一覧)の対応表 |
 | [../dataset/README.md](../dataset/README.md) | 配布バンドル(clone 不要で潮流計算まで) |
 | [../DATA_CATALOG.md](../DATA_CATALOG.md)・[../DATA_DICTIONARY.md](../DATA_DICTIONARY.md) | 全データファイルの目録と、列の意味 |
 | [../data/structures/README.md](../data/structures/README.md)・[../data/stations/README.md](../data/stations/README.md) | 変電所の構造 DB(SubSLD)と構内結線 DB(node-breaker)の作り方・ファイル |

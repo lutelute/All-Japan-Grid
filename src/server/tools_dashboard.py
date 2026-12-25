@@ -47,7 +47,7 @@ _BROWSE_ROOTS = {
     "built": ("docs/data/built", (".json",), "正典トポロジ(built)"),
     "geojson": ("data", ("_lines.geojson", "_substations.geojson",
                          "_plants.geojson"), "OSM抽出 GeoJSON"),
-    "cim": ("dist/cim_level2", (".xml",), "CIM/CGMES Level2"),
+    "cim": ("dist/cim_canonical", (".xml", ".zip"), "CIM/CGMES Level2(正典の 4 島)"),
     "matpower": ("dist/matpower_national", (".mat", ".csv"),
                  "MATPOWER(国全体・島別)"),
     "reports": ("docs/reports", (".md", ".json", ".png"), "レポート/診断"),

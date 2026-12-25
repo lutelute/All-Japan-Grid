@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24",
+ "generated": "2026-12-26",
  "ybus_version": "5.0.1",
  "changelog": {
   "5.0.1": "base_mva表記バグ修正: 行列はnet.sn_mva(=1MVA)基準puなのにnpz/matがbase_mva=100と誤表記(×100見え・SCRマップ検算で発覚2026-08-17)。base_mvaを実基準(net.sn_mva)で書く。行列値は不変",
@@ -16,11 +16,11 @@
    "island": "hokkaido",
    "f_hz": 50.0,
    "ybus_version": "5.0.1",
-   "fingerprint": "f93ab866f46ded9e",
-   "n_bus": 1018,
-   "nnz": 3183,
-   "density": 0.0030714332583246166,
-   "n_line": 1021,
+   "fingerprint": "b68feee18901ea7f",
+   "n_bus": 976,
+   "nnz": 3045,
+   "density": 0.0031965953372749263,
+   "n_line": 975,
    "n_trafo": 76,
    "trafo_nameplate": {
     "n_applied": 1,
@@ -42,55 +42,55 @@
     "n_lines": 0,
     "note": "介入#23(既定OFF): 未供用線をin_service=Falseで建てる(out-of-service枝はpandapowerがYbusから自動除外)"
    },
-   "n_components_refs": 26,
+   "n_components_refs": 31,
    "dc": {
     "included": true,
-    "nnz": 3183,
+    "nnz": 3045,
     "aligned": true
    },
    "branch_matrices": {
     "included": true,
-    "n_branch": 1097,
+    "n_branch": 1051,
     "order": "lines then trafos (lookup-verified)"
    },
    "backbone": {
     "keep_kv_min": 154.0,
-    "n_bus": 115,
-    "nnz": 1225,
-    "fill_density": 0.0926,
-    "n_dropped_buses": 35,
-    "fingerprint": "11b21470f5dffa02"
+    "n_bus": 110,
+    "nnz": 1206,
+    "fill_density": 0.0997,
+    "n_dropped_buses": 41,
+    "fingerprint": "334d9e8cdae235ee"
    },
    "checks": {
     "symmetry_max_abs_err": 0.0,
     "symmetry_rel_err": 0.0,
-    "offdiag_checked": 1090,
+    "offdiag_checked": 1044,
     "offdiag_rel_err_median": 0.0,
-    "offdiag_rel_err_p99": 1.0255748045361787e-16,
+    "offdiag_rel_err_p99": 1.2336949681688212e-16,
     "branch_order_mismatches": 0,
     "reconstruction_rel_err": 0.0,
     "dc_bus_order_aligned": true,
-    "backbone_symmetry_max_abs_err": 4.547473508864641e-13
+    "backbone_symmetry_max_abs_err": 9.094947017729282e-13
    },
    "gate": {
     "pass": true,
-    "cond_max": 9556244.306664236,
-    "n_islands": 11
+    "cond_max": 4270605.904024992,
+    "n_islands": 12
    },
-   "elapsed_s": 7.3
+   "elapsed_s": 9.0
   },
   "east": {
    "island": "east",
    "f_hz": 50.0,
    "ybus_version": "5.0.1",
-   "fingerprint": "f175d0ed49541013",
-   "n_bus": 7668,
-   "nnz": 24175,
-   "density": 0.0004111518742470861,
-   "n_line": 8013,
-   "n_trafo": 390,
+   "fingerprint": "8b6de2f2013eff6d",
+   "n_bus": 7228,
+   "nnz": 22188,
+   "density": 0.00042469961708892646,
+   "n_line": 7329,
+   "n_trafo": 392,
    "trafo_nameplate": {
-    "n_applied": 3,
+    "n_applied": 10,
     "source": "transformer_sources.jsonl(existing) → structures/*.json(source=nameplate) → sn_mva/parallel (v4)"
    },
    "dedup_nodes": {
@@ -109,31 +109,31 @@
     "n_lines": 0,
     "note": "介入#23(既定OFF): 未供用線をin_service=Falseで建てる(out-of-service枝はpandapowerがYbusから自動除外)"
    },
-   "n_components_refs": 220,
+   "n_components_refs": 406,
    "dc": {
     "included": true,
-    "nnz": 24175,
+    "nnz": 22188,
     "aligned": true
    },
    "branch_matrices": {
     "included": true,
-    "n_branch": 8403,
+    "n_branch": 7721,
     "order": "lines then trafos (lookup-verified)"
    },
    "backbone": {
     "keep_kv_min": 154.0,
-    "n_bus": 1253,
-    "nnz": 48409,
-    "fill_density": 0.0308,
-    "n_dropped_buses": 360,
-    "fingerprint": "edc10babd070efab"
+    "n_bus": 1152,
+    "nnz": 48448,
+    "fill_density": 0.0365,
+    "n_dropped_buses": 560,
+    "fingerprint": "a0f06f5cb7df3ae3"
    },
    "checks": {
     "symmetry_max_abs_err": 0.0,
     "symmetry_rel_err": 0.0,
-    "offdiag_checked": 8339,
+    "offdiag_checked": 7651,
     "offdiag_rel_err_median": 0.0,
-    "offdiag_rel_err_p99": 1.3421854076202206e-16,
+    "offdiag_rel_err_p99": 1.4614125471670572e-16,
     "branch_order_mismatches": 0,
     "reconstruction_rel_err": 0.0,
     "dc_bus_order_aligned": true,
@@ -141,29 +141,29 @@
    },
    "gate": {
     "pass": true,
-    "cond_max": 18931595291.914116,
-    "n_islands": 49
+    "cond_max": 1306331921.9630165,
+    "n_islands": 64
    },
-   "elapsed_s": 64.6
+   "elapsed_s": 48.4
   },
   "west": {
    "island": "west",
    "f_hz": 60.0,
    "ybus_version": "5.0.1",
-   "fingerprint": "c6920dd8d7a21ae7",
-   "n_bus": 10394,
-   "nnz": 33056,
-   "density": 0.00030597424714284886,
-   "n_line": 10926,
-   "n_trafo": 611,
+   "fingerprint": "5d929c223fa05044",
+   "n_bus": 9951,
+   "nnz": 31195,
+   "density": 0.0003150297274654045,
+   "n_line": 10179,
+   "n_trafo": 630,
    "trafo_nameplate": {
-    "n_applied": 4,
+    "n_applied": 8,
     "source": "transformer_sources.jsonl(existing) → structures/*.json(source=nameplate) → sn_mva/parallel (v4)"
    },
    "dedup_nodes": {
     "enabled": true,
     "n_node_merged": 0,
-    "n_edge_dup_removed": 4,
+    "n_edge_dup_removed": 7,
     "note": "介入#21(v5既定ON): bbox二重抽出の除去。--no-dedup-nodes=v4相当"
    },
    "site_trafos": {
@@ -176,52 +176,52 @@
     "n_lines": 0,
     "note": "介入#23(既定OFF): 未供用線をin_service=Falseで建てる(out-of-service枝はpandapowerがYbusから自動除外)"
    },
-   "n_components_refs": 321,
+   "n_components_refs": 429,
    "dc": {
     "included": true,
-    "nnz": 33056,
+    "nnz": 31195,
     "aligned": true
    },
    "branch_matrices": {
     "included": true,
-    "n_branch": 11537,
+    "n_branch": 10809,
     "order": "lines then trafos (lookup-verified)"
    },
    "backbone": {
     "keep_kv_min": 154.0,
-    "n_bus": 1483,
-    "nnz": 17882,
-    "fill_density": 0.0081,
-    "n_dropped_buses": 515,
-    "fingerprint": "b07fb6b5df8a3ae1"
+    "n_bus": 1335,
+    "nnz": 17462,
+    "fill_density": 0.0098,
+    "n_dropped_buses": 732,
+    "fingerprint": "17e1f4a1c8a3f70e"
    },
    "checks": {
     "symmetry_max_abs_err": 0.0,
     "symmetry_rel_err": 0.0,
-    "offdiag_checked": 11422,
+    "offdiag_checked": 10726,
     "offdiag_rel_err_median": 0.0,
-    "offdiag_rel_err_p99": 7.503587767827302e-17,
+    "offdiag_rel_err_p99": 1.0457995592526843e-16,
     "branch_order_mismatches": 0,
     "reconstruction_rel_err": 0.0,
     "dc_bus_order_aligned": true,
-    "backbone_symmetry_max_abs_err": 7.275957614183426e-12
+    "backbone_symmetry_max_abs_err": 1.4551915228366852e-11
    },
    "gate": {
     "pass": true,
-    "cond_max": 16740162991.68623,
-    "n_islands": 139
+    "cond_max": 3664457713.7915516,
+    "n_islands": 221
    },
-   "elapsed_s": 83.5
+   "elapsed_s": 74.9
   },
   "okinawa": {
    "island": "okinawa",
    "f_hz": 60.0,
    "ybus_version": "5.0.1",
-   "fingerprint": "20d8e95c576aff14",
-   "n_bus": 152,
-   "nnz": 466,
-   "density": 0.020169667590027703,
-   "n_line": 151,
+   "fingerprint": "64f1ca760b3e21b3",
+   "n_bus": 148,
+   "nnz": 451,
+   "density": 0.020589846603360117,
+   "n_line": 147,
    "n_trafo": 9,
    "trafo_nameplate": {
     "n_applied": 0,
@@ -243,42 +243,42 @@
     "n_lines": 0,
     "note": "介入#23(既定OFF): 未供用線をin_service=Falseで建てる(out-of-service枝はpandapowerがYbusから自動除外)"
    },
-   "n_components_refs": 8,
+   "n_components_refs": 9,
    "dc": {
     "included": true,
-    "nnz": 466,
+    "nnz": 451,
     "aligned": true
    },
    "branch_matrices": {
     "included": true,
-    "n_branch": 160,
+    "n_branch": 156,
     "order": "lines then trafos (lookup-verified)"
    },
    "backbone": {
     "keep_kv_min": 132.0,
-    "n_bus": 16,
-    "nnz": 88,
-    "fill_density": 0.3438,
-    "n_dropped_buses": 8,
-    "fingerprint": "89823cede5fb8886"
+    "n_bus": 15,
+    "nnz": 81,
+    "fill_density": 0.36,
+    "n_dropped_buses": 9,
+    "fingerprint": "a8534d52e450b3c5"
    },
    "checks": {
     "symmetry_max_abs_err": 0.0,
     "symmetry_rel_err": 0.0,
-    "offdiag_checked": 160,
+    "offdiag_checked": 155,
     "offdiag_rel_err_median": 0.0,
-    "offdiag_rel_err_p99": 6.190362069054011e-17,
+    "offdiag_rel_err_p99": 7.19069785082707e-17,
     "branch_order_mismatches": 0,
     "reconstruction_rel_err": 0.0,
     "dc_bus_order_aligned": true,
-    "backbone_symmetry_max_abs_err": 9.094947017729282e-13
+    "backbone_symmetry_max_abs_err": 2.850153339314201e-13
    },
    "gate": {
     "pass": true,
-    "cond_max": 36714.94532683383,
+    "cond_max": 76525.51764989844,
     "n_islands": 2
    },
-   "elapsed_s": 3.2
+   "elapsed_s": 3.1
   }
  }
 }

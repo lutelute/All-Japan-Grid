@@ -16,7 +16,6 @@
     200.0,
     187.0,
     154.0,
-    151.0,
     132.0,
     115.0,
     110.0,
@@ -54,7 +53,7 @@
     "substations": 7750,
     "lines": 41660,
     "plants": 23150,
-    "transformers": 4579
+    "transformers": 7036
   },
   "regions": [
     {
@@ -63,13 +62,13 @@
         "substations": 488,
         "lines": 4614,
         "plants": 624,
-        "transformers": 352,
+        "transformers": 441,
         "busbar_sections": 520,
         "busbar_sections_inferred": 100,
         "bays": 1498,
-        "switches": 1462
+        "switches": 1488
       },
-      "eq_objects": 32572,
+      "eq_objects": 33317,
       "gl_objects": 60097,
       "base_voltages_kv": [
         500.0,
@@ -84,6 +83,7 @@
         25.0,
         22.0,
         20.0,
+        11.0,
         6.0
       ],
       "eq_file": "hokkaido_EQ.xml",
@@ -95,13 +95,13 @@
         "substations": 1080,
         "lines": 7263,
         "plants": 1656,
-        "transformers": 700,
+        "transformers": 878,
         "busbar_sections": 738,
         "busbar_sections_inferred": 394,
         "bays": 1621,
-        "switches": 1568
+        "switches": 1580
       },
-      "eq_objects": 52475,
+      "eq_objects": 53921,
       "gl_objects": 86735,
       "base_voltages_kv": [
         500.0,
@@ -109,7 +109,6 @@
         250.0,
         187.0,
         154.0,
-        151.0,
         77.0,
         66.6,
         66.0,
@@ -135,20 +134,19 @@
         "substations": 1970,
         "lines": 8743,
         "plants": 7893,
-        "transformers": 652,
+        "transformers": 1565,
         "busbar_sections": 989,
         "busbar_sections_inferred": 853,
         "bays": 432,
-        "switches": 429
+        "switches": 430
       },
-      "eq_objects": 66563,
+      "eq_objects": 73880,
       "gl_objects": 103163,
       "base_voltages_kv": [
         500.0,
         275.0,
         257.0,
         154.0,
-        151.0,
         77.0,
         66.6,
         66.0,
@@ -174,20 +172,19 @@
         "substations": 1225,
         "lines": 6414,
         "plants": 4429,
-        "transformers": 624,
-        "busbar_sections": 597,
-        "busbar_sections_inferred": 403,
+        "transformers": 1050,
+        "busbar_sections": 598,
+        "busbar_sections_inferred": 404,
         "bays": 591,
-        "switches": 584
+        "switches": 590
       },
-      "eq_objects": 48294,
+      "eq_objects": 51751,
       "gl_objects": 94714,
       "base_voltages_kv": [
         500.0,
         275.0,
         200.0,
         154.0,
-        151.0,
         77.0,
         66.0,
         44.0,
@@ -211,13 +208,13 @@
         "substations": 284,
         "lines": 2235,
         "plants": 529,
-        "transformers": 158,
+        "transformers": 230,
         "busbar_sections": 222,
         "busbar_sections_inferred": 107,
         "bays": 452,
-        "switches": 447
+        "switches": 452
       },
-      "eq_objects": 15481,
+      "eq_objects": 16070,
       "gl_objects": 26988,
       "base_voltages_kv": [
         500.0,
@@ -242,13 +239,13 @@
         "substations": 959,
         "lines": 4134,
         "plants": 1786,
-        "transformers": 770,
-        "busbar_sections": 370,
-        "busbar_sections_inferred": 205,
+        "transformers": 1008,
+        "busbar_sections": 373,
+        "busbar_sections_inferred": 208,
         "bays": 458,
         "switches": 458
       },
-      "eq_objects": 33412,
+      "eq_objects": 35364,
       "gl_objects": 55036,
       "base_voltages_kv": [
         500.0,
@@ -277,13 +274,13 @@
         "substations": 571,
         "lines": 3136,
         "plants": 1292,
-        "transformers": 444,
+        "transformers": 714,
         "busbar_sections": 364,
         "busbar_sections_inferred": 212,
         "bays": 465,
-        "switches": 461
+        "switches": 462
       },
-      "eq_objects": 24359,
+      "eq_objects": 26529,
       "gl_objects": 44413,
       "base_voltages_kv": [
         500.0,
@@ -315,13 +312,13 @@
         "substations": 265,
         "lines": 1457,
         "plants": 735,
-        "transformers": 171,
+        "transformers": 308,
         "busbar_sections": 166,
         "busbar_sections_inferred": 109,
         "bays": 224,
-        "switches": 223
+        "switches": 224
       },
-      "eq_objects": 11199,
+      "eq_objects": 12301,
       "gl_objects": 19716,
       "base_voltages_kv": [
         500.0,
@@ -343,13 +340,13 @@
         "substations": 848,
         "lines": 3547,
         "plants": 4171,
-        "transformers": 654,
-        "busbar_sections": 466,
-        "busbar_sections_inferred": 280,
+        "transformers": 760,
+        "busbar_sections": 468,
+        "busbar_sections_inferred": 282,
         "bays": 544,
-        "switches": 537
+        "switches": 540
       },
-      "eq_objects": 32274,
+      "eq_objects": 33139,
       "gl_objects": 55504,
       "base_voltages_kv": [
         500.0,
@@ -376,13 +373,13 @@
         "substations": 60,
         "lines": 117,
         "plants": 35,
-        "transformers": 54,
+        "transformers": 82,
         "busbar_sections": 16,
         "busbar_sections_inferred": 11,
         "bays": 8,
         "switches": 8
       },
-      "eq_objects": 1297,
+      "eq_objects": 1524,
       "gl_objects": 1736,
       "base_voltages_kv": [
         132.0,

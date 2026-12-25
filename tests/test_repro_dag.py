@@ -80,32 +80,34 @@ def test_snakefile_parses_with_snakemake_if_available():
     assert "rule all" in p.stdout or "Job stats" in p.stdout
 
 
-def test_record_osm_snapshot_scan_shape():
-    if not (ROOT / "data" / "osm_raw").exists():
-        pytest.skip("data/osm_raw が無い(生レスポンスは gitignore)")
+def _record():
     spec = importlib.util.spec_from_file_location("record_osm_snapshot", RECORD)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
-    snap = m.scan()
-    assert isinstance(snap, dict)
-    for k in ("oldest", "newest", "n_files_with_timestamp", "n_files_without",
-              "coverage_note", "by_region"):
-        assert k in snap, f"scan() に {k} が無い"
-    if snap["n_files_with_timestamp"]:
-        assert snap["oldest"] <= snap["newest"]
-        assert snap["by_region"], "地域別内訳が空"
+    return m
+
+
+def test_record_osm_snapshot_scan_shape():
+    """基底の 30 ファイル(10 地域 × 線・変電所・発電所)の全部に、OSM の断面の日時がある。"""
+    snap = _record().scan()
+    assert snap["n_files_with_timestamp"] == 30 and snap["n_files_without"] == 0, snap["files_without_timestamp"]
+    assert snap["oldest"] <= snap["newest"] and len(snap["by_region"]) == 10
+
+
+def test_scan_reads_the_head_not_the_features(tmp_path):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/tokyo_lines.geojson").write_text('{"fetched_at": "2026-12-21T21:22:51Z", "features": []}')
+    (tmp_path / "data/kansai_lines.geojson").write_text('{"features": [{"properties": {"fetched_at": "2099-01-01T00:00:00Z"}}]}')
+    snap = _record().scan(str(tmp_path))
+    assert (snap["newest"], snap["n_files_with_timestamp"], snap["n_files_without"]) == ("2026-12-21T21:22:51Z", 1, 29)
 
 
 def test_osm_snapshot_is_stamped_in_model_version_and_datapackage():
-    """刻印済みであること(2026-06-15T13:35〜14:25Z・76/78 ファイル)。"""
-    for path in (MODEL_VERSION, DATAPACKAGE):
-        d = json.loads(path.read_text(encoding="utf-8"))
-        snap = d.get("osm_snapshot")
-        assert snap, f"{path.name} に osm_snapshot が無い"
-        assert re.match(r"\d{4}-\d{2}-\d{2}T", str(snap.get("oldest") or "")), snap
-        assert snap["oldest"] <= snap["newest"]
-        assert snap["n_files_with_timestamp"] >= 1
-        assert "coverage_note" in snap, "被覆の注意書き(基底 geojson の抽出時刻ではない)が要る"
+    """記録が、いまの基底の日時と同じ。OSM を取り直したのに scripts/record_osm_snapshot.py を流し忘れると落ちる。"""
+    m = _record()
+    snap = m.scan()
+    assert json.loads(MODEL_VERSION.read_text(encoding="utf-8"))["osm_snapshot"] == snap
+    assert json.loads(DATAPACKAGE.read_text(encoding="utf-8"))["osm_snapshot"] == m.summary(snap)
 
 
 def test_verify_matrix_gate_passes_on_committed_reports_and_fails_on_regression(tmp_path):

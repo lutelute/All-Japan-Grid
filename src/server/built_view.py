@@ -118,7 +118,7 @@ def built_view(region, data_dir=None, join_untagged_tips=False):
         if n in bare:
             node["no_transformer"] = 1  # 電圧の違う母線があっても変圧器は無い(介入#87)
         if n in kind:
-            node["kind"] = kind[n]      # 需要の無い敷地(発電所の構内・開閉所など。介入#82)
+            node["kind"] = kind[n]      # 需要の無い敷地(発電所の構内・開閉所など。介入#82)・需要家(工場・鉄道。介入#93)
         if pv.get(n):
             node["src"] = pv[n]
         nodes.append(node)
@@ -144,9 +144,12 @@ def built_view(region, data_dir=None, join_untagged_tips=False):
         # 「片方に吸収された」のは描画が1本なだけで、電気的には2回線(容量2倍)を保持している。
         par = int(getattr(ln, "num_parallel", 1) or 1)
         edges.append({"path": path, "main": (a in main and b in main),
-                      "a": ea, "b": eb, "par": par,
-                      "kv": float(getattr(ln, "voltage_kv", 0) or 0),
+                      "a": ea, "b": eb, "par": par, "par_src": ln.circuits_src,     # 回線数と、その根拠
+                      "kv": float(getattr(ln, "voltage_kv", 0) or 0), "kv_src": ln.voltage_src,     # 級と、推し量ったときの印
                       "name": getattr(ln, "name", "") or "",
+                      # 導体数とその根拠、地中の延長、道筋が推定の延長(介入#90・#91)
+                      "wires": int(ln.n_bundle), "wires_src": ln.wires_src,
+                      "cable_km": round(ln.cable_km, 3), "est_km": round(ln.est_km, 3),
                       "ways": list(getattr(ln, "ways", ()) or ())})   # もとになった線の地物(#188 の枝の番号の材料)
     return {
         "region": region, "n_nodes": len(nodes), "n_edges": len(edges),
@@ -158,4 +161,5 @@ def built_view(region, data_dir=None, join_untagged_tips=False):
         "idle": getattr(net, "idle_facilities", []),   # 休止・廃止・建設中で外した設備(点検用)
         "site_twins": getattr(net, "site_twins", []),  # 同じ敷地の 2 つ目の地物(寄せたもの, 残したもの)(点検用)
         "unknown_lines": getattr(net, "unknown_lines", []),   # 級の分からない線の級をどう決めたか(点検用)
+        "crossings": getattr(net, "crossings", []),           # 鉄塔を共用しているだけの線を分けた点(点検用)
     }

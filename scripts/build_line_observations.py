@@ -20,6 +20,7 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import os
 import re
@@ -69,6 +70,10 @@ def scope_family(scope: str) -> str:
 
 
 TEPCO_COL_RX = re.compile(r"^(.+?)\s*[-−–]\s*(.+)$")
+# 公表の CSV そのものの見出しが 1 つ足りず、そこから後ろの値が見出しより 1 列右にあるもの。
+# {(年度, ファイル名): 値がずれ始める列}。2025 年度の 154kV03 は、南川越(変) - 5B から後ろの 78 列。同じ見出しの列を持つ
+# ほかのファイル(154kV01・154kV04・基幹)と 1 時間ごとの値を比べて確かめた。直さないと、となりの線の潮流を読む。
+TEPCO_MISSING_LABEL = {("2025", "jisseki_154kV03.csv"): 159}
 # `1B` `1･2･3･4B` は変圧器バンク。送電線ではないので落とす。
 TEPCO_BANK_RX = re.compile(r"^[0-9０-９･・,\s]*[BＢ]$")
 
@@ -118,8 +123,13 @@ def read_flow_tepco(path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     相手側変電所は列名からは分からない（to は空になる）。
     線路名は OSM の name と直接照合できるので、地図には載せられる。
     """
-    raw = pd.read_csv(path, encoding="cp932", header=None, dtype=str)
+    raw = _read_any(path)
     kv = _tepco_voltage(path)
+    shifted_from = raw.shape[1]
+    if pd.isna(raw.iloc[0, raw.shape[1] - 1]):       # 値の列が見出しより多い
+        shifted_from = TEPCO_MISSING_LABEL.get((fy_from_stamp(raw.iloc[1, 0]), path.name))
+        if shifted_from is None:
+            raise ValueError(f"見出しの足りない列がある(どこからずれるかを確かめて TEPCO_MISSING_LABEL に足す): {path.name}")
     meta = []
     for c in range(1, raw.shape[1]):
         col = str(raw.iloc[0, c]).strip()
@@ -130,7 +140,7 @@ def read_flow_tepco(path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
         if TEPCO_BANK_RX.match(tail):
             continue                     # 変圧器バンクは対象外
         meta.append({
-            "col": c,
+            "col": c + (c >= shifted_from),
             "equipment_no": f"c{c}",     # 東京は設備番号が無いので列位置で代用
             "voltage_kv": kv,
             "name": tail,
@@ -147,7 +157,7 @@ def read_flow(path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     標準様式はヘッダ4行: 送電線No. / 電圧(kV) / 送電線名 / 潮流正方向。
     東京だけ独自形式（ヘッダ1行）なので自動で振り分ける。
     """
-    raw = pd.read_csv(path, encoding="cp932", header=None, dtype=str)
+    raw = _read_any(path)
     if str(raw.iloc[0, 0]).strip() in ("日時", "年月日時"):
         return read_flow_tepco(path)
     # ラベルは社と年度で揺れる。関西は2020年度以降で
@@ -208,14 +218,17 @@ def summarize_flow(ts: pd.DataFrame, col: int) -> dict:
 def _read_any(path: Path) -> pd.DataFrame:
     """社によって CP932 と UTF-8(BOM) が混在するので順に試す。
 
-    東京の空容量CSVは UTF-8 BOM、潮流実績は CP932。決め打ちすると片方で落ちる。
+    東京の空容量CSVは UTF-8 BOM、潮流実績は CP932。東北の潮流実績は 2025 年度から UTF-8 BOM で、基幹の表は
+    どの値の頭にも「'」(表計算ソフトの文字列の印)が付いている。決め打ちすると、読めない年度の表が黙って抜ける。
     """
-    last: Exception | None = None
+    data, last = path.read_bytes(), None
     for enc in ("utf-8-sig", "cp932", "utf-8"):
         try:
-            return pd.read_csv(path, encoding=enc, header=None, dtype=str)
+            text = data.decode(enc)
         except UnicodeDecodeError as exc:
             last = exc
+            continue
+        return pd.read_csv(io.StringIO(re.sub(r"(?m)(^|,)'", r"\1", text)), header=None, dtype=str)
     raise last or ValueError(f"decode failed: {path}")
 
 
@@ -259,6 +272,7 @@ def read_capacity(path: Path) -> pd.DataFrame:
     out = pd.DataFrame({
         "equipment_no": d[cols[0]].astype(str).str.strip(),
         "name": d[pick("送電線名")].astype(str).str.strip() if pick("送電線名") else "",
+        "voltage_kv": num(d[pick("電圧")]) if pick("電圧") else None,
         "circuits": num(d[pick("回線数")]) if pick("回線数") else None,
         "facility_mw": num(d[pick("設備容量")]) if pick("設備容量") else None,
         "operational_mw": num(d[pick("運用容量値", "運用容量")]) if pick("運用容量値", "運用容量") else None,
@@ -361,6 +375,11 @@ def main() -> int:
                     # 番号では突き合わない。**線路名**で結ぶ。
                     key = norm_name(m["name"])
                     c = cap[cap["name"].map(norm_name) == key]
+                    # 電圧も、東京の潮流実績ではファイル名からしか分からない。基幹のファイルには変電所の 154 kV の線も、
+                    # 154 kV のファイルには 275 kV の線も入っている(1,905 行のうち 201 行)ので、一覧の電圧を使う
+                    kvs = set(c["voltage_kv"].dropna())
+                    if len(kvs) == 1:
+                        rec["voltage_kv"] = kvs.pop()
                     if len(c) > 1:
                         # 同名の線路が複数県に実在する（小北線=埼玉126MW/栃木1131MW 等、
                         # 1,057本中159本が重複）。東京の潮流実績には県の情報が無いので

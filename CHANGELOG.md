@@ -9,26 +9,55 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **The national network was rebuilt from its inputs, checked against maps, aerial photographs and the operators' disclosures**
-  (interventions #66–#88, `docs/reports/network_completion_2026-12-24.md`). OSM snapshot 2026-12-21; 3,544 lines and 1,956
-  substations that the ten operators disclose but OSM lacks were added, each marked with its source. Nodes 15,605→19,271,
-  edges 17,510→21,302. Of the 9,212 substation pairs the operators list as connected, 9,199 now have a path of one voltage
-  class (was 5,836), and 4,389 of the 4,423 pairs with a disclosed circuit count have at least that many circuits (was 2,208).
+  (interventions #66–#94, `docs/reports/network_completion_2026-12-24.md`). OSM snapshot 2026-12-21; 3,670 lines and 1,965
+  substations that the ten operators disclose but OSM lacks were added, each marked with its source. Nodes 15,605→18,340,
+  edges 17,510→19,839. Of the 9,212 substation pairs the operators list as connected, 9,200 now have a path of one voltage
+  class (was 5,836), and 4,390 of the 4,423 pairs with a disclosed circuit count have at least that many circuits (was 2,208).
   Lines that changed voltage without a transformer 59→0. AC load flow converges on all four synchronous systems without
-  pruning any branch; lines above 100 % 579→184, transformers above 100 % 134→15.
+  pruning any branch; lines above 100 % 579→198, transformers above 100 % 134→5.
+- **Nothing is connected on a guess any more.** Lines that only share a tower are kept apart (#94, 1,729 towers), lines whose use
+  could not be confirmed stay on the map but out of the network (98 lines), and the 225 connections that rest on an assumption are
+  listed in `data/reference/connection_candidates.jsonl` instead of being built. The 636 lines drawn by hand in 2026-06 are gone.
+- **Line constants follow the conductors** (#89, `config/line_constants.yaml`): bundled conductors, overhead or cable, 50 or
+  60 Hz, from the operators' published impedances and ratings. Before, every line of a voltage class had one set of values,
+  cables included. `AGJ_LINE_CONSTANTS=legacy` restores the old table.
+- **Transformers follow the published number of units** (#92, 5,828 sites) and **demand is spread by distribution transformer
+  capacity and by customer substations** instead of evenly over a prefecture's buses (#93).
+- **Routes that were straight lines now follow terrain** (#91): the national map's transmission lines, towers in photographs, or
+  roads for cables. `est_km` on an edge says how much of its route is an estimate.
+- **CIM/CGMES export: every identifier has changed.** An `mRID` is now a UUIDv5 of the canon's own ids, so it stays the same
+  across rebuilds; there is no table from the old ones. One circuit is one `ACLineSegment`, one unit one `PowerTransformer`, one
+  site one `Substation` (the old Level 2 put a whole region into one `Substation`). Level 1 now gives line length in **km** (was m).
+  Conductor counts and cable sections are in a separate file, `<system>_L2_ASSET.xml`. The committed sample is
+  `dist/cim_canonical/okinawa_L2.zip`; `dist/cim_level2/` is the pre-canon lineage, kept for comparison. See `docs/CIM_PROFILE.md`.
 - `scripts/build_editor_data.py` alone now builds the canon. The eleven scripts that used to rewrite `all.json` afterwards
   are retired: they stay in the repository but refuse `--write`.
+- `scripts/regenerate_all.py` runs unrelated steps in parallel (`--jobs`, about 17 → 6 minutes), stops at the first failure without
+  stamping a version, and can check its own list of inputs and outputs (`--check-io`).
 - Transformer ratings are the median of the disclosed ratings per voltage pair (`config/transformer_capacity_by_pair.json`).
 - The plant layer no longer contains National Land Numerical Information P03 (its terms are non-commercial).
 - `src/powerflow/ybus_gate.py`: the threshold is now 1e11, derived from double precision instead of from the 2026-06 regional
   networks. The solution error is below 1e-10 pu on every system.
+- `osm_snapshot` in `docs/data/MODEL_VERSION.json` and `datapackage.json` is read from the base files themselves. It said 2026-06-15
+  after the base had moved to 2026-12-21.
 
 ### Added
+- Canon edges carry what is known about the line and where it came from: `par_src` (circuits: 95.7 % of the length has a source),
+  `wires` / `wires_src` (conductors per phase: 67.0 % of the overhead length), `kv_src`, `cable_km` (4,698 km) and `est_km`.
+- Canon substations carry `sub_props`: lines, circuits and conductors per voltage level, published transformer units, and the source of
+  each. The map cards show them.
 - Stable ids: canon nodes carry `uid` (OSM id, or `agj:s:…` for added substations) and edges carry `id`; `net.bus` and
   `net.line` carry `canon_id`. **Node `id`s such as `chubu_sub_12` are renumbered by every rebuild** — keep `uid` + `kv`.
-- `docs/data/fragments/reasons.json`: a reason for each of the 570 pieces that are not connected to the main network.
-- `scripts/check_disclosed_connections.py`, `scripts/audit_dead_end_load.py`, `scripts/explain_fragments.py`.
+- `scripts/regenerate_derived.py`: rebuilds only the outputs whose inputs have changed (`--list`, `--check`; CI runs `--check`).
+- `docs/data/fragments/reasons.json`: a reason for each piece that is not connected to the main network.
+- `scripts/check_disclosed_connections.py`, `scripts/check_unverified_lines.py`, `scripts/audit_dead_end_load.py`,
+  `scripts/explain_fragments.py`, `scripts/build_line_constants.py`.
 - `ac_tolerance_mva` and `ac_q_lims_enforced` in `docs/data/powerflow_full/summary.json`. The west solution published before
   this version had only stopped at a 10 MVA tolerance; it was not a solution.
+
+### Fixed
+- A 77 kV railway line (60 Hz) that shares one tower with a 154 kV line (50 Hz) was in both the east and the west network.
+- The map's line drawing no longer pulls lines the canon already has a route for onto a neighbouring line.
 
 ## [1.9.0] - 2026-10-20
 

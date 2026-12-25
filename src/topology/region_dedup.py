@@ -71,6 +71,9 @@ def live_synthetic_ties() -> set:
     return set() if sewn else set(SEAM_TIES)
 
 
+#: 枝の延長の内訳の欄(地中・道筋が推定)。枝を区切るときは長さで按分し、つなぎ直すときは足す
+KM_FIELDS = ("cable_km", "est_km")
+
 # 寄せる 2 点の間の上限。67 組の実測の最大は 507 m(線の端を変電所の点に結ぶ距離)。これを超える組は寄せない
 END_GAP_MAX_M = 600.0
 
@@ -107,7 +110,7 @@ def dedup_region_copies(collected: Dict[str, dict], owner_of=None) -> Tuple[Dict
                 continue
             groups[path_sig(e)][reg].append(i)
     drop: Dict[str, set] = collections.defaultdict(set)
-    kv_set: Dict[Tuple[str, int], float] = {}
+    kv_set: Dict[Tuple[str, int], Tuple[float, str]] = {}
     rows = []
     pair = collections.Counter()
     kinds = collections.Counter()
@@ -129,8 +132,10 @@ def dedup_region_copies(collected: Dict[str, dict], owner_of=None) -> Tuple[Dict
         kinds[kind] += 1
         pair[tuple(sorted(by))] += 1
         if kind == "kv0_filled":
+            src = next(e.get("kv_src") or "" for r in regs if r != keep for e in (collected[r]["edges"][i] for i in by[r])
+                       if float(e.get("kv") or 0) == others_known[0])
             for i in by[keep]:
-                kv_set[(keep, i)] = others_known[0]
+                kv_set[(keep, i)] = others_known[0], src
         for r, ix in by.items():
             if r != keep:
                 drop[r].update(ix)
@@ -148,7 +153,8 @@ def dedup_region_copies(collected: Dict[str, dict], owner_of=None) -> Tuple[Dict
             if i in drop.get(reg, ()):
                 continue
             if (reg, i) in kv_set:
-                e = dict(e, kv=kv_set[(reg, i)], kv_from_copy=1)
+                kv, src = kv_set[(reg, i)]
+                e = dict(e, kv=kv, kv_src=src, kv_from_copy=1)
             edges.append(e)
         touched = set()
         for i in drop.get(reg, ()):
@@ -433,6 +439,28 @@ def _seg(u, w) -> tuple:
     return (u, w) if u <= w else (w, u)
 
 
+def _apart_points(collected: Dict[str, dict], at) -> set:
+    """at の頂点のうち、どこかの地域で、同じ電圧の 2 本以上の線がつながらずに通る所(介入#94)。
+
+    通り抜ける枝は 1 本ずつ別の線と数え、そこで終わる枝は、着く点ごとに 1 本と数える(同じ点に着く枝はつながっている)。
+    """
+    out = set()
+    for v in collected.values():
+        lines = collections.defaultdict(set)          # (頂点, 電圧) → 通り抜ける枝の番号・着く点
+        for i, e in enumerate(v["edges"]):
+            if e.get("tie") or not e.get("a") or not e.get("b"):
+                continue
+            p, kv = _pts(e), float(e.get("kv") or 0)
+            for q in p[1:-1]:
+                if q in at:
+                    lines[(q, kv)].add(i)
+            for c, q in zip(_ends_by_side(e, p), (p[0], p[-1])):
+                if q in at:
+                    lines[(q, kv)].add(c)
+        out |= {q for (q, _), x in lines.items() if len(x) >= 2}
+    return out
+
+
 def align_copy_splits(collected: Dict[str, dict], island_of=None) -> Tuple[Dict[str, dict], dict]:
     """介入#60(案): 区切りの違う地域の写しを、区切りをそろえて形が同じ写しにする(#59・#58 の前に呼ぶ)。
 
@@ -449,6 +477,8 @@ def align_copy_splits(collected: Dict[str, dict], island_of=None) -> Tuple[Dict[
         愛知・静岡の 60 Hz の所の東京の写しを区切って落とすと、残った切れ端を #34 が東の断片として 116 km 先の
         東清水変電所へつないだ(2026-11-08 の試算)
       - 区切る地域に、もうそこを通る枝のものでない点がある(区切るとその点につながってしまう)
+      - どこかの地域で、同じ電圧の 2 本以上の線が、つながらずにその頂点を通っている(介入#94: 鉄塔を共用しているだけの線。
+        座標だけの線分では、どちらの線の写しか分からない。両方を同じ座標で区切ると、離してあった線が 1 点でつながる)
     island_of: (lat, lon, 地域) → 島。既定は #59 と同じ。検査で差し替える。
     Returns: (区切った collected, 帳簿)
     """
@@ -508,6 +538,7 @@ def align_copy_splits(collected: Dict[str, dict], island_of=None) -> Tuple[Dict[
                     cand[q].add(why)
                     by_of[(reg, q)] |= by
     kv_skip = {q for q in cand if len(kv_at[q]) >= 2}
+    line_skip = _apart_points(collected, cand) - kv_skip
     isl_cache = {}
 
     def isl(q, r):
@@ -529,7 +560,7 @@ def align_copy_splits(collected: Dict[str, dict], island_of=None) -> Tuple[Dict[
             cuts = []
             for k in range(1, len(p) - 1):
                 q = p[k]
-                if (reg, q) not in by_of or q in kv_skip:
+                if (reg, q) not in by_of or q in kv_skip or q in line_skip:
                     continue
                 if q not in made and (reg, q) in node_at:
                     own_skip.add((reg, q))
@@ -548,12 +579,15 @@ def align_copy_splits(collected: Dict[str, dict], island_of=None) -> Tuple[Dict[
                 a, b = b, a                           # a を形の最初の頂点の側にそろえる
             ks = [0] + cuts + [len(p) - 1]
             m = len(ks) - 1
+            leg = [_m(q, r) for q, r in zip(p, p[1:])]
             for j in range(m):
                 lo, hi = ks[j], ks[j + 1]
                 pa = a if j == 0 else p[lo]
                 pb = b if j == m - 1 else p[hi]
+                share = sum(leg[lo:hi]) / (sum(leg) or 1.0)
                 edges.append(dict(e, a=[pa[0], pa[1]], b=[pb[0], pb[1]],
-                                  path=[list(x) for x in e["path"][lo:hi + 1]], _split=(reg, i, j, m)))
+                                  path=[list(x) for x in e["path"][lo:hi + 1]], _split=(reg, i, j, m),
+                                  **{k: e[k] * share for k in KM_FIELDS if e.get(k)}))
                 n_pieces += 1
             kv = float(e.get("kv") or 0)
             for k in cuts:
@@ -570,7 +604,8 @@ def align_copy_splits(collected: Dict[str, dict], island_of=None) -> Tuple[Dict[
     ledger = {
         "what": "区切りの違う地域の写しの区切りをそろえた帳簿(介入#60 案、#59・#58 の前。heal は #58 のあと)",
         "n_shared_segments": len(shared), "n_candidate_points": len(cand),
-        "n_points_skipped_kv": len(kv_skip), "n_skipped_island": len(island_skip), "n_skipped_own_node": len(own_skip),
+        "n_points_skipped_kv": len(kv_skip), "n_points_skipped_line": len(line_skip),
+        "n_skipped_island": len(island_skip), "n_skipped_own_node": len(own_skip),
         "n_edges_split": n_split, "n_pieces": n_pieces, "n_nodes_made": len(rows),
         "why": dict(collections.Counter(w for ws in cand.values() for w in ws)),
         "skipped_island": sorted([r, list(q)] for r, q in island_skip),
@@ -609,14 +644,16 @@ def heal_copy_splits(collected: Dict[str, dict]) -> Tuple[Dict[str, dict], dict]
                 q = _k5(*cur["b"])
                 if (nx["_split"][2] == cur.get("_hi", cur["_split"][2]) + 1 and q == _k5(*nx["a"]) and ends[q] == 2
                         and q not in others_at and cur.get("kv") == nx.get("kv") and cur.get("par") == nx.get("par")):
-                    run[-1] = dict(cur, b=nx["b"], path=cur["path"] + nx["path"][1:], _hi=nx["_split"][2])
+                    run[-1] = dict(cur, b=nx["b"], path=cur["path"] + nx["path"][1:], _hi=nx["_split"][2],
+                                   **{k: cur.get(k, 0.0) + nx.get(k, 0.0) for k in KM_FIELDS if k in cur or k in nx})
                     n_heal += 1
                 else:
                     run.append(nx)
             for e in run:
                 if not (e["_split"][2] == 0 and e.get("_hi", 0) == e["_split"][3] - 1):
                     n_left += 1
-                keep.append({k: x for k, x in e.items() if k not in ("_split", "_hi")})
+                keep.append({k: round(x, 3) if k in KM_FIELDS else x
+                             for k, x in e.items() if k not in ("_split", "_hi")})
         live = set()
         for e in keep:
             live.add(_k5(*e["a"]))
@@ -812,8 +849,13 @@ def drop_covered_copies(collected: Dict[str, dict]) -> Tuple[Dict[str, dict], di
     区切りをそろえる #60 は、電圧の違う線が同じ鉄塔を通る頂点では区切らない(同じ座標に電圧の違う点ができるため)。
     抜き出しの矩形の端がそこに当たる写しは、#58 でまとまらずに残り、同じ回線を 2 回数えてしまう
     (例: 六地蔵—本巣の 275 kV が、関西と中部の両方から 121 km ずつ入っていた)。
-    同じ線かどうかは、もとの地物の番号(ways)と線形(FRAGMENT_COPY_M 以内)で見る。消すのは、両端がどちらも次のどれかの
-    ときだけ: 先に同じ電圧の枝が無い端(変電所でもない)、または、重なる相手の枝の端でもある点。
+    同じ線かどうかは、もとの地物の番号(ways)・電圧(どちらかが不明なら合うものとする)・線形(FRAGMENT_COPY_M 以内)で見る。
+    相手の線形には、枝を結ぶ点まで(変電所の構内の区間)を足して測る。変電所が片方の抜き出しにしか無いと、もう片方の
+    写しにだけ構内の頂点が残るため(例: 飛騨新幹線の北笹津変電所、北一宮南岐阜線の川島変電所)。同じ理由で、先に
+    何も着いていない端の側の頂点は、相手の枝が着く変電所の点から END_GAP_MAX_M(#59 と同じ)以内なら、線形から離れていても
+    よい(例: 讃岐鳴門線の讃岐変電所の北の鉄塔)。残りの頂点が 2 つ以上、線形の上にあることを条件にする。
+    消すのは、両端がどちらも次のどれかのときだけ: 先に同じ電圧の枝が無い端(変電所でもない)、または、重なる相手の枝の
+    端でもある点。
     """
     alive: Dict[tuple, tuple] = {}
     by_way = collections.defaultdict(set)
@@ -828,8 +870,10 @@ def drop_covered_copies(collected: Dict[str, dict]) -> Tuple[Dict[str, dict], di
             a, b, kv = _k5(*e["a"]), _k5(*e["b"]), float(e.get("kv") or 0)
             deg[(isl, a)][kv] += 1
             deg[(isl, b)][kv] += 1
-            if e.get("ways") and len(e.get("path") or []) > 1:
-                alive[(reg, i)] = (isl, a, b, _pts(e), tuple(e["ways"]), kv)
+            if e.get("ways") and a != b:                      # 頂点が両端だけの枝は path を持たない(_pts は両端を返す)
+                path = _pts(e)
+                first, last = _ends_by_side(e, path)
+                alive[(reg, i)] = (isl, a, b, path, tuple(e["ways"]), kv, [first, *path, last])
                 for w in e["ways"]:
                     by_way[(isl, w)].add((reg, i))
 
@@ -837,26 +881,42 @@ def drop_covered_copies(collected: Dict[str, dict]) -> Tuple[Dict[str, dict], di
         return sum(_m(p, q) for p, q in zip(path, path[1:])) / 1000.0
 
     def dangling(isl, p, kv) -> bool:
-        """この枝のほかに、同じ電圧(どちらかが不明なら合うものとする)の枝が着いていない、変電所でない点か。"""
-        n = sum(c for k, c in deg[(isl, p)].items() if kv == 0 or k in (kv, 0.0))
+        """この枝のほかに、同じ電圧の枝が着いていない、変電所でない点か。
+
+        電圧の分からない枝は、そこに別の電圧の枝も着いていれば数えない(どちらの続きか決まらない。例: 下関小月線の端の鉄塔)。
+        """
+        here = deg[(isl, p)]
+        other = any(c for k, c in here.items() if k not in (kv, 0.0))
+        n = sum(c for k, c in here.items() if kv == 0 or k == kv or (k == 0 and not other))
         return n <= 1 and (isl, p) not in subs
     gone = collections.defaultdict(set)
     rows = []
     for key in sorted(alive, key=lambda k: (km(alive[k][3]), k)):
-        isl, a, b, path, ways, kv = alive[key]
+        isl, a, b, path, ways, kv, _ = alive[key]
         twins = []
         for w in ways:
-            other = [k for k in by_way[(isl, w)] if k[0] != key[0] and k in alive]
+            other = [k for k in by_way[(isl, w)] if k[0] != key[0] and k in alive
+                     and (kv == 0 or alive[k][5] in (kv, 0.0))]
             if not other:
                 break
             twins += other
         else:
             ends = {p for k in twins for p in alive[k][1:3]}
-            lines = [alive[k][3] for k in dict.fromkeys(twins)]
+            lines = [alive[k][6] for k in dict.fromkeys(twins)]
             if not all(p in ends or dangling(isl, p, kv) for p in (a, b)):
                 continue
-            if any(min(_to_path_m(q, x) for x in lines) > FRAGMENT_COPY_M for q in path):
-                continue
+            on = [min(_to_path_m(q, x) for x in lines) <= FRAGMENT_COPY_M for q in path]
+            if not all(on):
+                yards = [p for p in ends if (isl, p) in subs]
+                near = [any(_m(q, s) <= END_GAP_MAX_M for s in yards) for q in path]
+                first, last = alive[key][6][0], alive[key][6][-1]
+                i, j = 0, len(path) - 1                       # 先に何も着いていない端から、線形の上の最初の頂点まで
+                while i < j and not on[i] and near[i] and dangling(isl, first, kv):
+                    i += 1
+                while j > i and not on[j] and near[j] and dangling(isl, last, kv):
+                    j -= 1
+                if j - i < 1 or not all(on[i:j + 1]):
+                    continue
             del alive[key]
             deg[(isl, a)][kv] -= 1
             deg[(isl, b)][kv] -= 1

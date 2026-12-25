@@ -29,8 +29,8 @@ DEST="$NAS/$VER"
 # git 管理下なので含めない。
 TARGETS=(
   "dist/cim"                  # CGMES EQ/GL 全国(node-breaker層込み)
-  "dist/cim_level2"           # CGMES Level-2(EQ/TP/SSH/SV・解ける潮流ケース)
-  "dist/matpower_canonical"   # MATPOWER 正典エクスポート
+  "dist/cim_canonical"        # CGMES Level-2(正典の 4 島・EQ/TP/SSH/SV/GL・解ける潮流ケース)
+  "dist/matpower_national"    # MATPOWER(正典の 4 島)
   "data/structures"           # 変電所構造DB(node-breaker)
   "data/subsld"               # 実証ペア図ギャラリー(7,239所・745MB・再生成に約1時間)
   "data/osm_raw_towers"       # OSM 鉄塔(Overpass生)

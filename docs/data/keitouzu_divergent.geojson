@@ -3,7 +3,7 @@
  "name": "keitouzu_divergent_candidates",
  "_meta": {
   "source": "open-keitouzu (CC BY 4.0) crosscheck vs AGJ built",
-  "report": "keitouzu_crosscheck_2026-12-24.json",
+  "report": "keitouzu_crosscheck_2026-12-26.json",
   "pinned_commit": "db1c6c6597e7210195b692a15fff4ad7de32a6db",
   "note": "公式系統図のみが主張する接続。built正典には未採用(人間判断待ち)。幾何は両端直線で実経路ではない。"
  },
@@ -52,8 +52,8 @@
       35.58298
      ],
      [
-      139.75588,
-      36.2446
+      139.75591,
+      36.24459
      ]
     ]
    },
@@ -121,7 +121,7 @@
      ],
      [
       139.91753,
-      36.65501
+      36.65499
      ]
     ]
    },
@@ -188,8 +188,8 @@
       35.58298
      ],
      [
-      139.94009,
-      36.62387
+      139.94014,
+      36.62384
      ]
     ]
    },
@@ -222,8 +222,8 @@
       35.51509
      ],
      [
-      139.79065,
-      35.64757
+      139.79062,
+      35.64751
      ]
     ]
    },
@@ -241,8 +241,42 @@
     "keitouzu_uuid": "2ac8adcd-d81c-4c19-a800-3ea39f0b2a9b",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 6,
+    "_built_hops": 7,
     "_span_deg": 0.14,
+    "_xwalk_suspect": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.46633,
+      35.89112
+     ],
+     [
+      139.51765,
+      35.67846
+     ]
+    ]
+   },
+   "properties": {
+    "line": "西南川越線",
+    "voltage_kv": "275",
+    "region": "tokyo",
+    "from_name": "南川越",
+    "to_name": "多摩",
+    "from_alias": "南川越",
+    "to_alias": "多摩",
+    "confidence": "extracted",
+    "source_ref": "tokyo-keitozu-tokyo_kikan154",
+    "evidence": "同一線名が3ノード以上に出現した多端線。定向復核パスで隣接を確定。原confidence=clear。復核メモ: 3端子T分岐。3脚（南狭山・南川越・多摩）は同一分岐点で合流するので 南狭山–多摩 も直結。実潮流が乗っているのは 南川越–多摩 の100MWのみ;ev:kikan_p2 r2-4/c1-3 接合で追跡。南川越「西南川越線 ↓100」から立ち上がった線が水平幹線（ページ y≈1023）となり、その中間 x≈3287 から南下して多摩「西南川越線 ↑100」に達する（オーバーレイでT字確認、潮流も 100 対 100 で一致）",
+    "keitouzu_uuid": "2f2da371-68ee-4fc6-86c0-0e666a726825",
+    "_status": "unadopted_candidate",
+    "_geometry_note": "straight_line_between_substations_not_actual_route",
+    "_built_hops": 6,
+    "_span_deg": 0.22,
     "_xwalk_suspect": false
    }
   },
@@ -275,7 +309,7 @@
     "keitouzu_uuid": "1be6d21c-dfa9-411b-9580-7a95535a63e0",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 8,
+    "_built_hops": 9,
     "_span_deg": 1.51,
     "_xwalk_suspect": false
    }
@@ -290,7 +324,7 @@
       36.38811
      ],
      [
-      136.6284,
+      136.62842,
       36.5795
      ]
     ]
@@ -309,7 +343,7 @@
     "keitouzu_uuid": "906b2285-5189-4da6-88bc-584199338ba8",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 10,
+    "_built_hops": 11,
     "_span_deg": 1.62,
     "_xwalk_suspect": false
    }
@@ -389,7 +423,7 @@
     "coordinates": [
      [
       136.94292,
-      35.21476
+      35.21472
      ],
      [
       136.83883,
@@ -427,7 +461,7 @@
      ],
      [
       136.61589,
-      35.08364
+      35.08342
      ]
     ]
    },
@@ -445,7 +479,7 @@
     "keitouzu_uuid": "ab36fc6e-44ec-4401-a2bc-532ba317aed7",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 8,
+    "_built_hops": 9,
     "_span_deg": 1.7,
     "_xwalk_suspect": false
    }
@@ -457,7 +491,7 @@
     "coordinates": [
      [
       136.61589,
-      35.08364
+      35.08342
      ],
      [
       136.96459,
@@ -479,7 +513,7 @@
     "keitouzu_uuid": "bc9145a4-d95f-4231-b32f-333a687c6ac1",
     "_status": "unadopted_candidate",
     "_geometry_note": "straight_line_between_substations_not_actual_route",
-    "_built_hops": 8,
+    "_built_hops": 9,
     "_span_deg": 1.7,
     "_xwalk_suspect": false
    }
@@ -494,8 +528,8 @@
       34.70896
      ],
      [
-      137.99732,
-      35.71028
+      137.99713,
+      35.71036
      ]
     ]
    },
@@ -528,8 +562,8 @@
       35.1031
      ],
      [
-      137.4701,
-      34.8439
+      137.47011,
+      34.84396
      ]
     ]
    },
@@ -563,7 +597,7 @@
      ],
      [
       133.11548,
-      35.47008
+      35.47005
      ]
     ]
    },
@@ -631,7 +665,7 @@
      ],
      [
       133.11548,
-      35.47008
+      35.47005
      ]
     ]
    },
@@ -729,7 +763,7 @@
     "coordinates": [
      [
       130.62518,
-      32.50752
+      32.50751
      ],
      [
       130.45587,
@@ -864,12 +898,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      136.82491,
-      36.4991
+      136.8249,
+      36.49911
      ],
      [
-      136.82491,
-      36.4991
+      136.8249,
+      36.49911
      ]
     ]
    },
@@ -889,6 +923,40 @@
     "_geometry_note": "straight_line_between_substations_not_actual_route",
     "_built_hops": null,
     "_span_deg": 0.0,
+    "_xwalk_suspect": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      138.69204,
+      35.17566
+     ],
+     [
+      138.04941,
+      34.86332
+     ]
+    ]
+   },
+   "properties": {
+    "line": "753/751/780",
+    "voltage_kv": "275",
+    "region": "chubu",
+    "from_name": "駿河変電所",
+    "to_name": "静岡変電所",
+    "from_alias": "駿河変電所",
+    "to_alias": "静岡変電所",
+    "confidence": "extracted",
+    "source_ref": "chubu-keitozu-chubu_kikan154",
+    "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=uncertain; ev:駿河母線から V(798.6,577.0→567.9) が線751の水平導体 H(751.1,567.4)-(799.3,567.4) w=2.0 に接続。その導体は V(769.4,566.9→541.4)(番号780)で静岡変電所の275kV母線(y≈541)へ。番号「753」(801.9,56",
+    "keitouzu_uuid": "758b4f89-2837-49d7-8458-0ff055f2101b",
+    "_status": "unadopted_candidate",
+    "_geometry_note": "straight_line_between_substations_not_actual_route",
+    "_built_hops": 6,
+    "_span_deg": 0.71,
     "_xwalk_suspect": false
    }
   },
@@ -1034,8 +1102,8 @@
     "type": "LineString",
     "coordinates": [
      [
-      139.51007,
-      35.60138
+      139.50814,
+      35.60166
      ],
      [
       139.76155,

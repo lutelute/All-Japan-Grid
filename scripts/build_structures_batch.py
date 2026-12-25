@@ -138,7 +138,7 @@ def apply_transformer_provenance(region, structures):
         target.sn_mva = float(sn["value"])
         if nu is not None:
             target.n_parallel = int(nu["value"])
-            target.units_known = True
+            target.units_known, target.units_source = True, "nameplate"
         target.source = "nameplate"
         target.note = f"{sn['source_url']} | {sn['quote'][:80]}"
         n_applied += 1
@@ -151,18 +151,21 @@ def build_region(region, data_dir="data", observed_trafos=True, published_trafos
     observed_trafos: 介入 #48。True(既定)= data/stations/observed_transformer_pairs.json の
     OSM で観測した変圧器の組を梯子より先に張る。False = 従来の梯子だけ(回帰比較用)。
     published_trafos: 介入 #49。True(既定)= data/reference/published_transformer_pairs.json の
-    各社の公表一覧の組を、観測より先に張る。
+    各社の公表一覧の組を、観測より先に張る。同じ一覧の変圧器の台数(介入 #92、
+    data/reference/transformer_bank_counts.jsonl)もここで入れる(AGJ_BANK_COUNTS=off で台数なし)。
     """
     t0 = time.time()
     subs, lines = load(region, data_dir)
     pways = prepare_ways(lines)
     owned, membership = owned_internal_ways(subs["features"], pways)
-    observed = published = missing_levels = None
+    observed = published = missing_levels = banks = None
     if observed_trafos or published_trafos:
-        from src.model.site_transformers import MISSING_LEVELS_PATH, PUBLISHED_PATH, by_structure_site
+        from src.model.site_transformers import (MISSING_LEVELS_PATH, PUBLISHED_PATH, banks_enabled,
+                                                 by_structure_site, load_banks)
         observed = by_structure_site() if observed_trafos else None
         published = by_structure_site(PUBLISHED_PATH) if published_trafos else None
         missing_levels = by_structure_site(MISSING_LEVELS_PATH) if published_trafos else None
+        banks = load_banks() if published_trafos and banks_enabled() else None
     structures = []
     seen_ids = {}
     dup_features = 0
@@ -172,7 +175,7 @@ def build_region(region, data_dir="data", observed_trafos=True, published_trafos
             s, _ways, _poly = extract_structure(region, ft, pways, owned=owned[i],
                                                 observed_by_site=observed,
                                                 published_by_site=published,
-                                                missing_levels_by_site=missing_levels)
+                                                missing_levels_by_site=missing_levels, banks_by_uid=banks)
         except Exception as exc:   # noqa: BLE001 — 全数生成ゲートで報告
             nm = (ft.get("properties") or {}).get("name")
             errors.append({"index": i, "name": nm,
@@ -217,6 +220,7 @@ def build_region(region, data_dir="data", observed_trafos=True, published_trafos
         "n_vl_published": sum(1 for s in structures for v in s.voltage_levels
                               if v.kv_source == "published"),
         "n_trafo_nameplate": n_nameplate,
+        "n_trafo_units_known": sum(1 for s in structures for t in s.transformers if t.units_known),
         "sites_with_known_kv": vl_known,
         "n_connections": len(conns),
         "elapsed_s": round(time.time() - t0, 1),

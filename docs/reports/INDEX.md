@@ -10,13 +10,13 @@
 
 | 日付 | レポート | 台帳 |
 |---|---|:---:|
+| 12-26 | [N-1 全枝スクリーニング — LODF で全枝開放を一括評価（2026-12-26）](n1_screening_2026-12-26.md) |  |
+| 12-26 | [keitouzu crosswalk 地理整合裁定（スクリーニング） — 2026-12-26](keitouzu_xwalk_adjudication_2026-12-26.md) |  |
+| 12-26 | [open-keitouzu × built 正典 突合検証 — 2026-12-26](keitouzu_crosscheck_2026-12-26.md) |  |
+| 12-26 | [keitouzu 食い違い裁定キュー — 2026-12-26](keitouzu_adjudication_queue_2026-12-26.md) |  |
 | 12-24 | [全国の送電網を、目で見て組み直した（網の完成・2026-12-24）](network_completion_2026-12-24.md) | ● |
-| 12-24 | [N-1 全枝スクリーニング — LODF で全枝開放を一括評価（2026-12-24）](n1_screening_2026-12-24.md) |  |
-| 12-24 | [keitouzu crosswalk 地理整合裁定（スクリーニング） — 2026-12-24](keitouzu_xwalk_adjudication_2026-12-24.md) |  |
-| 12-24 | [open-keitouzu × built 正典 突合検証 — 2026-12-24](keitouzu_crosscheck_2026-12-24.md) |  |
-| 12-24 | [keitouzu 食い違い裁定キュー — 2026-12-24](keitouzu_adjudication_queue_2026-12-24.md) |  |
 | 12-24 | [発電所の容量はどれだけ実際の値に基づいているか（2026-12-24）](generation_fleet_audit_2026-12-24.md) |  |
-| 12-21 | [送電線のつながりの点検（OSM 2026-12-21 取得・正典 bf814533f428）](route_connectivity_audit_2026-12-21.md) |  |
+| 12-21 | [送電線のつながりの点検（OSM 2026-12-21 取得・正典 a1d27725fa9f）](route_connectivity_audit_2026-12-21.md) |  |
 
 ## 2026-11
 

@@ -19,8 +19,8 @@ Checks per model (a set of files treated as one exchange):
   5. **FullModel header** — at least one ``md:FullModel`` with a ``Model.profile``.
 
 Usage:
-    python scripts/validate_cgmes.py --all --dir dist/cim_level2
-    python scripts/validate_cgmes.py --region okinawa --dir dist/cim_level2
+    python scripts/validate_cgmes.py --all --dir dist/cim_canonical
+    python scripts/validate_cgmes.py --region okinawa --dir dist/cim_canonical
     python scripts/validate_cgmes.py a_EQ.xml a_TP.xml … AllJapan_EQ_BD.xml
 
 Exit code is non-zero if any model fails — usable in CI.
@@ -126,7 +126,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("files", nargs="*", help="profile files forming one model")
-    ap.add_argument("--dir", default="dist/cim_level2", help="CGMES output dir")
+    ap.add_argument("--dir", default="dist/cim_canonical", help="CGMES output dir")
     ap.add_argument("--region", help="validate this region's L2 set + boundary")
     ap.add_argument("--all", action="store_true",
                     help="validate every region found in --dir")

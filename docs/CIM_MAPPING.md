@@ -67,7 +67,7 @@ A `dist/cim/cim_index.json` manifest lists per-region counts and base voltages.
 
 | Feature | CIM class | Attributes / references |
 |---|---|---|
-| `data/<r>_lines.geojson` feature | `ACLineSegment` | `.name`, `.mRID`, `Conductor.length` (m, Haversine), `ConductingEquipment.BaseVoltage →` |
+| `data/<r>_lines.geojson` feature | `ACLineSegment` | `.name`, `.mRID`, `Conductor.length` (km, Haversine), `ConductingEquipment.BaseVoltage →` |
 | line endpoints ×2 | `Terminal` | `ACDCTerminal.sequenceNumber` (1,2), `.ConductingEquipment →`, `.ConnectivityNode →` |
 | connection points ×2 | `ConnectivityNode` | (Level-1: independent per line; see §6) |
 | geometry (LineString vertices) | `Location` + N `PositionPoint` | GL — full polyline preserved |
@@ -125,35 +125,17 @@ separate analysis concern (`_clean_voltage` in `build_snapped_topology.py`).
   voltage, regional container and geographic location. Line `ConnectivityNode`s
   are **independent per line** — a valid *equipment catalogue*, but lines are
   not yet electrically joined at shared buses.
-- **Level 2 (`src/cim/level2.py`, `scripts/export_cim_level2.py`):** built from
-  the *solved* snapped pandapower network, emitting **EQ + TP + SSH + SV + GL**
-  with **shared `ConnectivityNode`s** + `TopologicalNode`s,
-  `PowerTransformer` + `PowerTransformerEnd` (with magnetizing g/b),
-  `EnergyConsumer` loads, PV `SynchronousMachine`s (each with a voltage
-  `RegulatingControl`) and a slack `ExternalNetworkInjection`
-  (`referencePriority` + `controlEnabled`). **Validated end-to-end:** the
-  export preserves parallel circuits / transformer banks (effective bundle
-  impedance), `in_service` switching states (`ACDCTerminal.connected`) and km
-  line lengths, so the cim2pp round-trip is **electrically identical** to the
-  solved element network (regression-tested to vm differences < 1e-4 pu in
-  `tests/test_cim_level2.py`). Across the full country `runpp` converges for
-  **all 10 regions**: 8 natively (hokkaido, tohoku, tokyo, chubu, chugoku,
-  shikoku, kyushu, okinawa), while the two ill-conditioned regions ship as
-  **balanced demand-scaled cases** — hokuriku at x0.8 and kansai at x0.3,
-  with generation redispatched to `load x 1.05` so the SSH stays physically
-  consistent (recorded as `solve_mode` per region, and the SV profile is the
-  solved state of the SSH it ships with). Ybus analysis
-  (`scripts/diagnose_ybus.py`) traced kansai's non-convergence to a huge
-  admittance spread (|Ydiag| ratio 6.9e20) from ~5 m vertex-snap lines plus a
-  demand/capacity shortfall — so the demand scaling is a deliberate, documented
-  model adjustment, not a change to the underlying topology. Per-region object
-  counts, convergence verdicts and solve modes are recorded in
-  `dist/cim_level2/cim_level2_index.json`. The full method
-for judging solvability from Ybus is documented in `docs/YBUS_SOLVABILITY.md`. `BaseVoltage` objects are factored
-  into a shared **CGMES boundary set** (`AllJapan_EQ_BD.xml` + `AllJapan_TP_BD.xml`,
-  `src/cim/boundary.py`) that the EQ/TP profiles reference by mRID — the standard
-  convention for interoperability with PowerFactory / CIMverter. Load the
-  boundary files alongside the per-region EQ/TP/SSH/SV/GL when importing.
+- **Level 2 (`src/cim/level2.py`, `scripts/export_cim_level2.py`):** the *solved* canonical network
+  (`docs/data/built/all.json`), written per synchronous island (`okinawa`, `hokkaido`, `east`, `west`) as
+  **EQ + TP + SSH + SV + GL** plus a shared **CGMES boundary set** (`AllJapan_EQ_BD.xml` + `AllJapan_TP_BD.xml`,
+  `src/cim/boundary.py`). One circuit is one `ACLineSegment`, one unit is one `PowerTransformer`, one yard is one
+  `Substation`, and mRIDs come from the ids of the canon. The class mapping, the mRID rules, the assumptions and
+  how to read the files are in **[CIM_PROFILE.md](CIM_PROFILE.md)**. `--verify` reads the files back with
+  pandapower `cim2pp`, solves them and compares voltages, angles and losses with the original network
+  (`dist/cim_canonical/cim_level2_index.json`; regression-tested in `tests/test_cim_canonical.py`).
+
+  Level 2(正典の 4 つの同期系を解いた網)の対応表・番号の決まり・仮定・読み方は [CIM_PROFILE.md](CIM_PROFILE.md) にある。
+  地域別の旧系譜の網(`--topology snapped`、出力 `dist/cim_level2/`)は比較用に残してある。
 
 ---
 

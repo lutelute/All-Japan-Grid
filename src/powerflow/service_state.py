@@ -17,6 +17,10 @@ OSM では、使われなくなった線も、まだ建設中の線も ``power=l
 
 印が実際と違うときは、手直し(enrichments)の ``service_state`` に ``in_service`` か ``out_of_service`` を入れると、
 そちらを優先する。``standby`` は、発電所の層で、系統に電気を送らない非常用の発電機(データセンターなど)。
+
+``unverified`` は、線は描かれているが、使っている線か確かめられないもの(介入#86)。会社の公表の線の一覧にも地図にも無く、
+電圧も書かれていないのに、いまの網の 2 点を並べて結んでいる線に付ける。線は地図に残すが、網にはつながない
+(付け漏れは scripts/check_unverified_lines.py が並べる)。
 無効化: 環境変数 ``AGJ_SERVICE_STATE=off``。
 """
 from __future__ import annotations
@@ -52,6 +56,11 @@ def idle_plant(props, copies: bool = False) -> Optional[str]:
     if copies and props.get("plant_site"):
         return "same_site"
     return out_of_service(props)
+
+
+def unverified(props) -> bool:
+    """線は描かれているが、使っている線か確かめられないか。網にはつながない。"""
+    return enabled() and str(props.get(KEY) or "").strip() == "unverified"
 
 
 def out_of_service(props) -> Optional[str]:

@@ -82,7 +82,10 @@ def test_pair_capacity_file_holds_aggregates_only():
     d = json.load(open(Path(__file__).resolve().parents[1] / "config/transformer_capacity_by_pair.json"))
     for k, v in d["pairs"].items():
         hv, lv = (int(x) for x in k.split("/"))
-        assert hv > lv and set(v) == {"median_mva", "n_sites"} and v["n_sites"] >= 5
+        assert hv > lv and v["n_sites"] >= 5 and v.get("n_units", 5) >= 5
+        assert set(v) - {"unit_median_mva", "n_units"} == {"median_mva", "n_sites"}          # 1 台ぶんの中央値と台数(#92)
+    for table in d["median_mva_by_count"].values():                                          # 会社・組・台数ごと(#93)
+        assert all(set(row) <= {"1", "2", "3", "4"} for row in table.values())
 
 
 def test_missing_levels_file_holds_voltage_pairs_only():

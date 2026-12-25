@@ -1,33 +1,33 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-26",
  "upstream": "https://github.com/ibarapascal/open-keitouzu",
  "pinned_commit": "db1c6c6597e7210195b692a15fff4ad7de32a6db",
- "built_nodes": 19271,
+ "built_nodes": 18340,
  "crosswalk_ajg": {
   "total": 641,
   "resolved_exact": 641,
   "raw_id_present": 192,
   "rebase": {
-   "by_name": 628,
+   "by_name": 597,
    "new_id": 609,
    "same_id": 32,
-   "by_coord": 13
+   "by_coord": 44
   }
  },
  "edges": {
   "active": 1487,
-  "hop1": 563,
-  "hop2_4": 176,
-  "divergent": 33,
+  "hop1": 554,
+  "hop2_4": 183,
+  "divergent": 35,
   "unmappable": 689,
   "xwalk_excluded": 26
  },
  "by_region": {
   "chubu": {
-   "divergent": 7,
+   "divergent": 8,
    "hop1": 60,
    "unmappable": 105,
-   "hop2_4": 26,
+   "hop2_4": 25,
    "xwalk_excluded": 11
   },
   "chugoku": {
@@ -75,21 +75,21 @@
   },
   "shikoku": {
    "unmappable": 19,
-   "hop1": 23,
-   "hop2_4": 1
+   "hop1": 22,
+   "hop2_4": 2
   },
   "tohoku": {
    "unmappable": 123,
-   "hop1": 98,
-   "hop2_4": 23,
+   "hop1": 97,
+   "hop2_4": 24,
    "divergent": 2,
    "xwalk_excluded": 5
   },
   "tokyo": {
    "unmappable": 137,
-   "hop1": 212,
-   "hop2_4": 86,
-   "divergent": 14,
+   "hop1": 205,
+   "hop2_4": 92,
+   "divergent": 15,
    "xwalk_excluded": 2
   }
  },
@@ -288,6 +288,34 @@
    "confidence": "verified",
    "source_ref": "tokyo-keitozu-tokyo_kikan154",
    "evidence": "同一線名が3ノード以上に出現した多端線。定向復核パスで隣接を確定。原confidence=likely。復核メモ: T分岐の分岐点が図上に描かれていないため、大井ふ頭が東川崎—新豊洲の途中に串刺しになっている可能性は完全には排除できない（ただし大井ふ頭には川崎豊洲線のベイが1つしかなく、通過站なら2つ必要なので直列の線は薄い）;uncertain;ev:kikan_p2_r3c6 の新豊洲275kV母線下側『川崎豊洲線 ↑1170』（母線へ向かう＝流入）。東川崎の流出1640から大井ふ頭の470を引いた残り1170と厳密一致。3站とも『川崎豊洲線』の記載は1回ずつ＝全て終端側であり、東川崎を共通端とするT分岐と判断",
+   "built_hops": 7
+  },
+  {
+   "keitouzu_uuid": "2f2da371-68ee-4fc6-86c0-0e666a726825",
+   "line": "西南川越線",
+   "voltage_kv": "275",
+   "region": "tokyo",
+   "from": {
+    "name": "南川越",
+    "aliases": [
+     "南川越"
+    ],
+    "ajg": [
+     "tokyo_sub_68@275"
+    ]
+   },
+   "to": {
+    "name": "多摩",
+    "aliases": [
+     "多摩"
+    ],
+    "ajg": [
+     "tokyo_sub_93"
+    ]
+   },
+   "confidence": "extracted",
+   "source_ref": "tokyo-keitozu-tokyo_kikan154",
+   "evidence": "同一線名が3ノード以上に出現した多端線。定向復核パスで隣接を確定。原confidence=clear。復核メモ: 3端子T分岐。3脚（南狭山・南川越・多摩）は同一分岐点で合流するので 南狭山–多摩 も直結。実潮流が乗っているのは 南川越–多摩 の100MWのみ;ev:kikan_p2 r2-4/c1-3 接合で追跡。南川越「西南川越線 ↓100」から立ち上がった線が水平幹線（ページ y≈1023）となり、その中間 x≈3287 から南下して多摩「西南川越線 ↑100」に達する（オーバーレイでT字確認、潮流も 100 対 100 で一致）",
    "built_hops": 6
   },
   {
@@ -319,7 +347,7 @@
    "confidence": "extracted",
    "source_ref": "hokuriku-keitozu-hokuriku_kikan154",
    "evidence": "加賀は154kV図では275kV変電所記号(HSS005);ev:御所右端から東へ進み直角に折れて加賀(二重丸)上端に入るL字線、ラベル垂線距離9.4",
-   "built_hops": 8
+   "built_hops": 9
   },
   {
    "keitouzu_uuid": "906b2285-5189-4da6-88bc-584199338ba8",
@@ -349,7 +377,7 @@
    "confidence": "extracted",
    "source_ref": "hokuriku-keitozu-hokuriku_kikan154",
    "evidence": "相手端は分岐点であり北金沢と直結ではない。御所寄りに×平常時開放点あり;uncertain;ev:御所から伸びる線がH043(新富山–北金沢)線上にT分岐。分岐点は北金沢寄り。クロップ画像で目視確認",
-   "built_hops": 10
+   "built_hops": 11
   },
   {
    "keitouzu_uuid": "87e84fa8-3b87-4b2a-9a29-5a7cb6c354ea",
@@ -465,7 +493,7 @@
    "confidence": "extracted",
    "source_ref": "chubu-keitozu-chubu_kikan154",
    "evidence": "uncertain;ev:ベクトル解析：赤字送電線番号30081が付いた線分から両方向に追跡し、最初に到達した母線／変電所記号",
-   "built_hops": 8
+   "built_hops": 9
   },
   {
    "keitouzu_uuid": "bc9145a4-d95f-4231-b32f-333a687c6ac1",
@@ -495,7 +523,7 @@
    "confidence": "extracted",
    "source_ref": "chubu-keitozu-chubu_kikan154",
    "evidence": "ev:ベクトル解析：赤字送電線番号30100が付いた線分から両方向に追跡し、最初に到達した母線／変電所記号",
-   "built_hops": 8
+   "built_hops": 9
   },
   {
    "keitouzu_uuid": "6cd800e2-858a-468c-b7cd-1f5d0aa4fc75",
@@ -845,6 +873,36 @@
    "source_ref": "interconnect-pass-20260803",
    "evidence": "link_class=inter_area | R2:中部側=chuden kikan p1 x150-430/y130-330 の描画で、岐阜開閉所から北へ延びる自社500kV縦線上に BTB 記号（ラベル『南福光BTB』)があり、その北で波線＋『至 北陸』(至210.1,132.7／北陸222.1,132.7)。北陸側=rikuden-keitozu-kikan154kVijou p1 全図描画：南福光(二 | 輪1の指摘どおり BTB 設備そのもののノードは両 registry に無い（連系所は中部側構内）。北陸側の方位(東=中部)は図と整合するが、対向先の明示は北陸図には無い",
    "built_hops": null
+  },
+  {
+   "keitouzu_uuid": "758b4f89-2837-49d7-8458-0ff055f2101b",
+   "line": "753/751/780",
+   "voltage_kv": "275",
+   "region": "chubu",
+   "from": {
+    "name": "駿河変電所",
+    "aliases": [
+     "駿河変電所",
+     "2032"
+    ],
+    "ajg": [
+     "tokyo_sub_151@154"
+    ]
+   },
+   "to": {
+    "name": "静岡変電所",
+    "aliases": [
+     "静岡変電所",
+     "9"
+    ],
+    "ajg": [
+     "chubu_sub_572@500"
+    ]
+   },
+   "confidence": "extracted",
+   "source_ref": "chubu-keitozu-chubu_kikan154",
+   "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=uncertain; ev:駿河母線から V(798.6,577.0→567.9) が線751の水平導体 H(751.1,567.4)-(799.3,567.4) w=2.0 に接続。その導体は V(769.4,566.9→541.4)(番号780)で静岡変電所の275kV母線(y≈541)へ。番号「753」(801.9,56",
+   "built_hops": 6
   },
   {
    "keitouzu_uuid": "7d644ef7-6cd8-48e9-a8c6-d7e4b7408498",

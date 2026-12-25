@@ -29,12 +29,13 @@
     "busbar:outside": 27,
     "busbar:partly_covered": 1
    },
-   "n_transformers": 352,
-   "n_trafo_osm_observed": 66,
-   "n_trafo_published": 198,
-   "n_vl_published": 200,
+   "n_transformers": 441,
+   "n_trafo_osm_observed": 21,
+   "n_trafo_published": 375,
+   "n_vl_published": 296,
    "n_trafo_nameplate": 1,
-   "sites_with_known_kv": 459,
+   "n_trafo_units_known": 369,
+   "sites_with_known_kv": 466,
    "n_connections": 721
   },
   "tohoku": {
@@ -50,7 +51,7 @@
     "polygon": 1619,
     "vertex-shared": 1496
    },
-   "n_busbars": 747,
+   "n_busbars": 746,
    "n_busbars_inferred": 0,
    "n_bays": 1637,
    "internal_way_membership": {
@@ -62,12 +63,13 @@
     "bay:partly_covered": 333,
     "busbar:covered": 660
    },
-   "n_transformers": 700,
-   "n_trafo_osm_observed": 173,
-   "n_trafo_published": 185,
-   "n_vl_published": 153,
+   "n_transformers": 878,
+   "n_trafo_osm_observed": 26,
+   "n_trafo_published": 685,
+   "n_vl_published": 342,
    "n_trafo_nameplate": 3,
-   "sites_with_known_kv": 1026,
+   "n_trafo_units_known": 680,
+   "sites_with_known_kv": 1036,
    "n_connections": 1788
   },
   "tokyo": {
@@ -96,12 +98,13 @@
     "busbar:crossing_sites": 3,
     "busbar:outside": 22
    },
-   "n_transformers": 652,
-   "n_trafo_osm_observed": 47,
-   "n_trafo_published": 47,
-   "n_vl_published": 34,
-   "n_trafo_nameplate": 7,
-   "sites_with_known_kv": 1732,
+   "n_transformers": 1565,
+   "n_trafo_osm_observed": 3,
+   "n_trafo_published": 1202,
+   "n_vl_published": 962,
+   "n_trafo_nameplate": 8,
+   "n_trafo_units_known": 1202,
+   "sites_with_known_kv": 1744,
    "n_connections": 3079
   },
   "chubu": {
@@ -133,12 +136,13 @@
     "busbar:outside": 10,
     "busbar:partly_covered": 14
    },
-   "n_transformers": 624,
-   "n_trafo_osm_observed": 62,
-   "n_trafo_published": 261,
-   "n_vl_published": 277,
-   "n_trafo_nameplate": 0,
-   "sites_with_known_kv": 1029,
+   "n_transformers": 1050,
+   "n_trafo_osm_observed": 0,
+   "n_trafo_published": 885,
+   "n_vl_published": 741,
+   "n_trafo_nameplate": 1,
+   "n_trafo_units_known": 855,
+   "sites_with_known_kv": 1069,
    "n_connections": 1520
   },
   "hokuriku": {
@@ -166,12 +170,13 @@
     "busbar:covered": 147,
     "busbar:outside": 6
    },
-   "n_transformers": 158,
-   "n_trafo_osm_observed": 53,
-   "n_trafo_published": 36,
-   "n_vl_published": 39,
+   "n_transformers": 230,
+   "n_trafo_osm_observed": 0,
+   "n_trafo_published": 189,
+   "n_vl_published": 119,
    "n_trafo_nameplate": 0,
-   "sites_with_known_kv": 250,
+   "n_trafo_units_known": 181,
+   "sites_with_known_kv": 258,
    "n_connections": 401
   },
   "kansai": {
@@ -187,7 +192,7 @@
     "polygon": 1190,
     "vertex-shared": 452
    },
-   "n_busbars": 408,
+   "n_busbars": 407,
    "n_busbars_inferred": 10,
    "n_bays": 528,
    "internal_way_membership": {
@@ -200,12 +205,13 @@
     "busbar:outside": 90,
     "busbar:partly_covered": 6
    },
-   "n_transformers": 770,
-   "n_trafo_osm_observed": 33,
-   "n_trafo_published": 489,
-   "n_vl_published": 528,
+   "n_transformers": 1008,
+   "n_trafo_osm_observed": 2,
+   "n_trafo_published": 875,
+   "n_vl_published": 783,
    "n_trafo_nameplate": 5,
-   "sites_with_known_kv": 763,
+   "n_trafo_units_known": 858,
+   "sites_with_known_kv": 801,
    "n_connections": 967
   },
   "chugoku": {
@@ -221,7 +227,7 @@
     "polygon": 1245,
     "vertex-shared": 434
    },
-   "n_busbars": 373,
+   "n_busbars": 374,
    "n_busbars_inferred": 4,
    "n_bays": 465,
    "internal_way_membership": {
@@ -235,12 +241,13 @@
     "busbar:outside": 11,
     "busbar:partly_covered": 3
    },
-   "n_transformers": 444,
-   "n_trafo_osm_observed": 46,
-   "n_trafo_published": 252,
-   "n_vl_published": 237,
+   "n_transformers": 714,
+   "n_trafo_osm_observed": 5,
+   "n_trafo_published": 638,
+   "n_vl_published": 512,
    "n_trafo_nameplate": 1,
-   "sites_with_known_kv": 516,
+   "n_trafo_units_known": 622,
+   "sites_with_known_kv": 530,
    "n_connections": 891
   },
   "shikoku": {
@@ -256,7 +263,7 @@
     "polygon": 588,
     "vertex-shared": 195
    },
-   "n_busbars": 168,
+   "n_busbars": 169,
    "n_busbars_inferred": 0,
    "n_bays": 224,
    "internal_way_membership": {
@@ -266,12 +273,13 @@
     "busbar:covered": 71,
     "busbar:outside": 1
    },
-   "n_transformers": 171,
-   "n_trafo_osm_observed": 14,
-   "n_trafo_published": 105,
-   "n_vl_published": 116,
+   "n_transformers": 308,
+   "n_trafo_osm_observed": 3,
+   "n_trafo_published": 287,
+   "n_vl_published": 255,
    "n_trafo_nameplate": 1,
-   "sites_with_known_kv": 245,
+   "n_trafo_units_known": 277,
+   "sites_with_known_kv": 253,
    "n_connections": 424
   },
   "kyushu": {
@@ -287,7 +295,7 @@
     "polygon": 1288,
     "vertex-shared": 547
    },
-   "n_busbars": 483,
+   "n_busbars": 485,
    "n_busbars_inferred": 11,
    "n_bays": 562,
    "internal_way_membership": {
@@ -301,12 +309,13 @@
     "busbar:outside": 9,
     "busbar:partly_covered": 1
    },
-   "n_transformers": 654,
-   "n_trafo_osm_observed": 75,
-   "n_trafo_published": 337,
-   "n_vl_published": 296,
+   "n_transformers": 760,
+   "n_trafo_osm_observed": 3,
+   "n_trafo_published": 684,
+   "n_vl_published": 407,
    "n_trafo_nameplate": 0,
-   "sites_with_known_kv": 773,
+   "n_trafo_units_known": 674,
+   "sites_with_known_kv": 782,
    "n_connections": 1250
   },
   "okinawa": {
@@ -331,22 +340,23 @@
     "busbar:buffer": 2,
     "busbar:covered": 4
    },
-   "n_transformers": 54,
+   "n_transformers": 82,
    "n_trafo_osm_observed": 1,
-   "n_trafo_published": 33,
-   "n_vl_published": 34,
+   "n_trafo_published": 62,
+   "n_vl_published": 65,
    "n_trafo_nameplate": 0,
-   "sites_with_known_kv": 52,
+   "n_trafo_units_known": 44,
+   "sites_with_known_kv": 55,
    "n_connections": 55
   }
  },
  "totals": {
   "sites": 7744,
   "terminals": 49540,
-  "busbars": 4606,
+  "busbars": 4608,
   "bays": 6418,
-  "transformers": 4579,
+  "transformers": 7036,
   "connections": 11096,
-  "cross_region_alias_pairs": 1226
+  "cross_region_alias_pairs": 1285
  }
 }

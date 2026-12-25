@@ -5,7 +5,7 @@
 # All-Japan-Grid
 
 <!-- [[[cog import cog, scripts.readme_numbers as n; cog.out(n.badges()) ]]] -->
-[![release](https://img.shields.io/badge/release-v1.9.0-2f6fde)](CHANGELOG.md) [![dataset](https://img.shields.io/badge/dataset-v1.9.0-1f9d6b)](https://lutelute.github.io/All-Japan-Grid/download.html) [![interventions](https://img.shields.io/badge/%E4%BB%8B%E5%85%A5%E5%8F%B0%E5%B8%B3-82_%E4%BB%B6-b5561d)](docs/MODEL_INTERVENTIONS.md) [![data: ODbL](https://img.shields.io/badge/data-ODbL-555)](https://opendatacommons.org/licenses/odbl/) [![code: MIT](https://img.shields.io/badge/code-MIT-555)](LICENSE)
+[![release](https://img.shields.io/badge/release-v1.9.0-2f6fde)](CHANGELOG.md) [![dataset](https://img.shields.io/badge/dataset-v1.9.0-1f9d6b)](https://lutelute.github.io/All-Japan-Grid/download.html) [![interventions](https://img.shields.io/badge/%E4%BB%8B%E5%85%A5%E5%8F%B0%E5%B8%B3-88_%E4%BB%B6-b5561d)](docs/MODEL_INTERVENTIONS.md) [![data: ODbL](https://img.shields.io/badge/data-ODbL-555)](https://opendatacommons.org/licenses/odbl/) [![code: MIT](https://img.shields.io/badge/code-MIT-555)](LICENSE)
 <!-- [[[end]]] -->
 
 **誰も持たない電気の地図。**
@@ -30,8 +30,8 @@ disaster scenarios. Every modelling assumption is listed in the intervention reg
 | ダウンロード / Download | https://lutelute.github.io/All-Japan-Grid/download.html |
 
 <!-- [[[cog cog.out(n.scale()) ]]] -->
-**規模** — OSM から抽出: 送電線 41,660 本・変電所 7,750 か所・発電所 23,288 か所(10 地域)。OSM に無い線 5,188 本・変電所 2,299 か所を、電力会社の公表などから出どころの印つきで足した。潮流計算に使う正典モデル(`docs/data/built/`)は 19,271 ノード・21,302 枝。モデルに加えた仮定は介入台帳に 82 件。リリース v1.9.0・配布データセット v1.9.0。
-/ **Scale** — extracted from OSM: 41,660 lines, 7,750 substations, 23,288 plants across 10 regions. 5,188 lines and 2,299 substations that OSM lacks were added, mostly from the operators' disclosures, each tagged with its source. The canonical model used for power flow has 19,271 nodes and 21,302 branches; 82 modelling assumptions are listed in the intervention registry. Release v1.9.0, dataset v1.9.0.
+**規模** — OSM から抽出: 送電線 41,660 本・変電所 7,750 か所・発電所 23,288 か所(10 地域)。OSM に無い線 4,536 本・変電所 2,308 か所を、電力会社の公表などから出どころの印つきで足した。潮流計算に使う正典モデル(`docs/data/built/`)は 18,340 ノード・19,839 枝。モデルに加えた仮定は介入台帳に 88 件。リリース v1.9.0・配布データセット v1.9.0。
+/ **Scale** — extracted from OSM: 41,660 lines, 7,750 substations, 23,288 plants across 10 regions. 4,536 lines and 2,308 substations that OSM lacks were added, mostly from the operators' disclosures, each tagged with its source. The canonical model used for power flow has 18,340 nodes and 19,839 branches; 88 modelling assumptions are listed in the intervention registry. Release v1.9.0, dataset v1.9.0.
 <!-- [[[end]]] -->
 
 ---
@@ -67,7 +67,7 @@ moving light (direction). **⚡NOW** re-solves the grid against the utilities' p
 ### 変電所の中を見る / Look inside every substation
 
 <!-- [[[cog cog.out(n.subsld_paragraph()) ]]] -->
-6,507 か所の変電所それぞれに、航空写真の上の構内図(OSM の実線形と端子)と、その場で描く
+8,289 か所の変電所それぞれに、航空写真の上の構内図(OSM の実線形と端子)と、その場で描く
 単線結線図(母線・回線数・流向・変圧器)を並べます。推定した母線や流向は推定と明記します。
 制御所ビューでは開閉器をクリックして開け閉めでき、母線の明暗で充電状態がわかります。
 <!-- [[[end]]] -->
@@ -158,7 +158,7 @@ PYTHONPATH=. uvicorn src.server.app:app --host 127.0.0.1 --port 8088   # → htt
 
 - **地理トポロジが出発点**です。OSM 由来で、事業者の公式データではありません。線路の所有者(`operator`)も保証しません。
   / It starts from OSM geography, not official utility data; operator attribution is not guaranteed.
-- 電気的に解けるようにするための仮定(インピーダンスの標準値、降圧点の補完、回線数、容量の較正など)は
+- 電気的に解けるようにするための仮定(導体数と地中の別から計算した線路定数、公表の台数と容量の中央値で組んだ変圧器、需要の配り方など)は
   **[介入台帳](docs/MODEL_INTERVENTIONS.md)** に根拠・帳簿・無効化の方法つきで全件載せています。線ごとの値は仮定を重ねた推定で、個別に引用できる値ではありません。
   / Every assumption needed to make it solvable is in the intervention registry; per-line values are estimates.
 - 実績需要に合わせた NOW 断面では 4 つの同期島すべてで AC 潮流が収束します。発電機の無効電力制約を課した東のピーク断面はまだ収束せず、診断中です。

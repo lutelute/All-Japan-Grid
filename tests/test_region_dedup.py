@@ -229,6 +229,22 @@ def test_vertex_with_two_voltages_is_not_split():
     assert ls["n_points_skipped_kv"] == 1 and ls["n_edges_split"] == 0
 
 
+def test_lines_that_only_share_a_tower_are_not_split_there():
+    """chubu では、P3 の鉄塔を 2 本の線がつながらずに通り抜けている(介入#94)。kansai の写しが P3 で止まっていても、
+    そこで区切らない(両方を同じ座標で区切ると、離してあった 2 本が 1 点でつながる)。"""
+    south, north = (34.95, 137.03), (35.05, 137.03)
+    other = {"a": list(south), "b": list(north), "kv": 66.0, "par": 1, "name": "乙線",
+             "path": [list(south), list(P[3]), list(north)]}
+    ends = [_n(*P[0], 66.0), _n(*P[6], 66.0)]
+    kansai = {"nodes": [_n(*P[0], 66.0), _n(*P[3], 66.0)], "edges": [_line(P[0], P[3], 0, 3)]}
+    alone = {"kansai": kansai, "chubu": {"nodes": ends, "edges": [_line(P[0], P[6], 0, 6)]}}
+    crossed = {"kansai": kansai, "chubu": {"nodes": [*ends, _n(*south, 66.0), _n(*north, 66.0)],
+                                           "edges": [_line(P[0], P[6], 0, 6), other]}}
+    assert align_copy_splits(alone, island_of=SAME)[1]["n_edges_split"] == 1
+    _, ls = align_copy_splits(crossed, island_of=SAME)
+    assert ls["n_edges_split"] == 0 and ls["n_points_skipped_line"] == 1
+
+
 def test_copies_of_different_islands_are_not_split():
     """区切りの理由になった地域と潮流計算の島が違えば区切らない(周波数の境)。"""
     col = {

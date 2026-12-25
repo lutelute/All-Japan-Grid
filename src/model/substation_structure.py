@@ -50,6 +50,7 @@ class SubstationSite:
     region: str                       # primary region (owner of the record)
     operator: Optional[str] = None
     substation_type: Optional[str] = None   # OSM substation=* (transmission/...)
+    uid: Optional[str] = None         # 正典の点の uid と同じ番号("w123"・"agj:s:…")。2 つに分けて描かれた敷地は、残すほうの番号
     osm_keys: list = field(default_factory=list)   # geometry keys / osm ids
     aliases: list = field(default_factory=list)    # duplicate ids in other regions
     lat: Optional[float] = None       # representative point (polygon centroid)
@@ -187,6 +188,7 @@ class TransformerSpec:
     lv_vl_id: str                     # end 2
     n_parallel: int = 1               # bank count
     units_known: bool = False         # n_parallel が、出典にある変電所全体の台数か(False=台数は分からない)
+    units_source: Optional[str] = None   # 台数の出どころ。published(各社の公表一覧・介入 #92)| nameplate(銘板の出典)
     sn_mva: Optional[float] = None
     # Ratio tap changer (schema mirrors db substation_attributes tap_*):
     tap_neutral: Optional[float] = None

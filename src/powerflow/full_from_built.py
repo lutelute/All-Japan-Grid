@@ -14,11 +14,12 @@ connectivity is treated as ground truth ("OSM で繋がっているものは極�
 
 Key modelling choices (stated, not fabricated):
   * Bus     = built node (lat/lon/kv/sub/region preserved; id is unique).
-  * Branch  = built edge. R/X/C and ampacity come from the committed per-class
-              reference table (config/line_types.yaml via line_parameters), at
-              the island frequency (50 Hz east / 60 Hz west). ``par`` sets the
-              number of parallel circuits. edge kv==0 inherits the max kv of its
-              endpoints. Branch length = haversine over the stored polyline.
+  * Branch  = built edge. R/X/C and ampacity come from src/converter/line_constants.py
+              (介入#89): voltage class, conductors per phase (``wires``), underground
+              share (``cable_km``) and the island frequency (50 Hz east / 60 Hz west),
+              with medians of the published values (config/line_constants.yaml).
+              ``par`` sets the number of parallel circuits. edge kv==0 inherits the max
+              kv of its endpoints. Branch length = haversine over the stored polyline.
   * Transformer = a SITE that hosts >1 distinct voltage (co-located nodes of
               different kv). We connect the voltage levels with an ideal-ish
               pandapower 2-winding transformer instead of a zero-length line or
@@ -67,7 +68,9 @@ sys.path.insert(0, ROOT)
 import networkx as nx
 import pandapower as pp
 
+from src.converter import line_constants  # 介入#89
 from src.converter.line_parameters import get_line_parameters_safe
+from src.model.site_transformers import BANKS_PATH, banks_enabled, load_banks, resolve_banks  # 介入#92
 from src.powerflow.connectivity import pick_class
 from src.powerflow.junction_cuts import (  # 介入#57・#87
     JUNCTION_CUTS_DEFAULT, apply_junction_cuts, crossing_points, load_cut_points, no_transformer)
@@ -79,6 +82,8 @@ from src.powerflow.plant_terminals import enabled as terminals_enabled
 from src.powerflow.plant_terminals import home_enabled as plant_home_enabled
 from src.powerflow.site_kind import NO_LOAD_KINDS  # 介入#82
 from src.powerflow.site_kind import enabled as no_load_kinds_enabled
+from src.powerflow.site_kind import merge_kind
+from src.powerflow import substation_demand  # 介入#93
 from src.powerflow import island_demand  # 介入#88
 from src.topology.region_dedup import live_synthetic_ties
 
@@ -153,6 +158,11 @@ def _load_not_in_service():
         return []
 
 
+def _pair_key(e):
+    """枝の両端の座標(向きに依らない)と電圧。同じ 2 点を結ぶ回線を数えるため。"""
+    return (*sorted((_k5(*e["a"]), _k5(*e["b"]))), float(e.get("kv") or 0.0))
+
+
 def _nearest_kv(kv):
     if kv and kv > 0:
         return min(VALID_KV, key=lambda k: abs(k - kv))
@@ -213,10 +223,16 @@ def load_nameplates(structures_dir=STRUCTURES_DIR):
             out.setdefault(key, []).extend(
                 {"hv_kv": _kv(t.get("hv_vl_id")), "lv_kv": _kv(t.get("lv_vl_id")),
                  "sn_mva": float(t["sn_mva"]),
-                 "n_parallel": max(int(t.get("n_parallel") or 1), 1),
-                 "units_known": bool(t.get("units_known"))}
+                 **_plate_units(t)}
                 for t in plates)
     return out
+
+
+def _plate_units(spec):
+    """銘板の行の台数。公表一覧から入れた台数(介入 #92)は、それを切ったときは使わない。"""
+    if spec.get("units_source") == "published" and not banks_enabled():
+        return {"n_parallel": 1, "units_known": False}
+    return {"n_parallel": max(int(spec.get("n_parallel") or 1), 1), "units_known": bool(spec.get("units_known"))}
 
 
 def _get_nameplates():
@@ -287,6 +303,12 @@ PUBLISHED_TRAFOS_DEFAULT = True
 # 100 MVA が足りず、東 121 台・西 189 台・沖縄は 9 台すべてが過負荷になった。中央値の無い組(沖縄の 132/66 など)は、
 # 下位の電圧が同じで上位の電圧がいちばん近い組の値で代える。台数の記録が無い銘板は 1 台ぶんの値とみる(trafo_rating)。
 # 前の範囲に戻す=AGJ_PAIR_CAPACITY=direct。
+#
+# ── 介入#92(2026-12-24): 変圧器の台数。公表の一覧に台数のある変電所は、組ごとの「1 台の容量の中央値」× 公表の台数にする
+# (入力=data/reference/transformer_bank_counts.jsonl。正典の点の uid で引く)。前は台数が分からず、どの変電所も「合計の中央値」
+# の 1 台だった。公表の値と照らすと、2 倍以内に入る割合は 500/275 で 86 → 100%、154/66 で 76 → 95%、77/33 で 52 → 91%。
+# 1 台止まったときに残る容量(N-1)と、CIM に書く変圧器の台数もこれで決まる。組(どの級とどの級か)も同じ表から取る
+# (#49 の表は、前のモデルと食い違う 97 か所だけ)。無効化=AGJ_BANK_COUNTS=off。
 PAIR_CAPACITY_DEFAULT = True
 PAIR_CAPACITY_PATH = os.path.join(ROOT, "config", "transformer_capacity_by_pair.json")
 
@@ -303,22 +325,29 @@ def pair_capacity_of(table, hv_kv, lv_kv):
     return float(table[(-min(near)[1], l)]), "@pairnear"
 
 
-def trafo_rating(hv_kv, lv_kv, plates, table, default_mva, whole=True):
-    """変電所の 1 つの組の変圧器の (1 台の容量 MVA, 台数, 印)。銘板 → 組ごとの公表容量の中央値 → default_mva の順。
+def trafo_rating(hv_kv, lv_kv, plates, table, default_mva, whole=True, units=0, unit_table=None):
+    """変電所の 1 つの組の変圧器の (1 台の容量 MVA, 台数, 印)。
 
+    順に 銘板 → 公表の台数 ``units`` × 組ごとの 1 台の中央値("@units"、介入#92)→ 組ごとの合計の中央値 1 台 → default_mva。
     台数の記録が無い銘板(units_known が偽で 1 台)は、1 台ぶんの値。出典の「主要変電所の整備計画」の台数は取り替える
-    台数で、変電所の全台数ではない。変電所全体の容量としては小さすぎるので、中央値と比べて大きいほうを採る。
-    whole=False は 2026-12-24 より前の扱い(銘板をそのまま変電所全体の容量とし、中央値は使わない)。"""
+    台数で、変電所の全台数ではない。公表の台数があればそれを掛け、無ければ、変電所全体の容量としては小さすぎるので、
+    中央値と比べて大きいほうを採る。whole=False は 2026-12-24 より前の扱い(銘板をそのまま変電所全体の容量とし、中央値は使わない)。"""
     med, mark = pair_capacity_of(table, hv_kv, lv_kv) if table and whole else (None, "")
+    unit = pair_capacity_of(unit_table, hv_kv, lv_kv)[0] if unit_table and units and whole else None
     for p in plates:
         if p["hv_kv"] is None or abs(p["hv_kv"] - hv_kv) > 0.5:
             continue
         if p["lv_kv"] is None or abs(p["lv_kv"] - lv_kv) > 0.5:
             continue
-        counted = p.get("units_known") or p["n_parallel"] > 1
-        if counted or not med or p["sn_mva"] >= med:
+        if p.get("units_known") or p["n_parallel"] > 1:
+            return p["sn_mva"], p["n_parallel"], "@nameplate"
+        if unit:
+            return p["sn_mva"], int(units), "@nameplate"
+        if not med or p["sn_mva"] >= med:
             return p["sn_mva"], p["n_parallel"], "@nameplate"
         break
+    if unit:
+        return unit, int(units), "@units"
     return (med, 1, mark) if med else (default_mva, 1, "")
 
 
@@ -370,12 +399,20 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
     if pair_capacity is None:
         _env = os.environ.get("AGJ_PAIR_CAPACITY", "")
         pair_capacity = (_env == "1") if _env in ("0", "1") else PAIR_CAPACITY_DEFAULT
-    _pair_cap = {}
+    _pair_cap, _unit_cap = {}, {}
     if pair_capacity and os.path.exists(PAIR_CAPACITY_PATH):
         with open(PAIR_CAPACITY_PATH, encoding="utf-8") as _f:
-            _pair_cap = {tuple(int(x) for x in k.split("/")): v["median_mva"]
-                         for k, v in json.load(_f)["pairs"].items()}
-    n_pair_cap = 0
+            _pairs = {tuple(int(x) for x in k.split("/")): v for k, v in json.load(_f)["pairs"].items()}
+        _pair_cap = {k: v["median_mva"] for k, v in _pairs.items()}
+        _unit_cap = {k: v["unit_median_mva"] for k, v in _pairs.items() if v.get("unit_median_mva")}
+    _banks = load_banks() if _pair_cap and pair_scope_all and banks_enabled() else {}      # 介入#92
+
+    def _units_at(idxs, levels):
+        """同じ変電所のバス群 → 公表の台数 {(上位, 下位): 台数}(級は kV の切り捨て整数)。"""
+        return resolve_banks([b for u in sorted({nodes[j].get("uid") for j in idxs} & _banks.keys())
+                              for b in _banks[u][1]], levels)
+
+    n_pair_cap = n_units = 0
     # 帳簿は介入を切っていても作る(結び直す候補の変電所と、その変圧器の潮流を前後で比べるため)
     obs_ledger = []
     import re as _re48
@@ -439,7 +476,7 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
     unknown_kv = _unknown_node_kv(coord_nodes, {**node_kv, **{i: node_kv[t] for i, t in top_of.items()}},
                                   edges, pick)
     bus_of = {}
-    bus_kind = {}           # 変電所のバス -> 需要の無い敷地の種類(介入#82)。同じバスの点の全部がそうのときだけ
+    bus_kind = {}           # 変電所のバス -> 種類(需要の無い敷地 #82・需要家 #93)。同じバスの点の全部がそうのときだけ
     dedup_key = {}          # (lat6,lon6,kv1) -> bus (B案: 重複ノードを畳む)
     n_dedup_merged = 0
     for i, n in isl_nodes:
@@ -452,8 +489,8 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
             key = (round(float(n["lat"]), 6), round(float(n["lon"]), 6), node_kv[i])
             if key in dedup_key:
                 bus_of[i] = dedup_key[key]   # 同一物理点の二重抽出 -> 既存バスへ
-                if n.get("sub") and not n.get("kind"):
-                    bus_kind.pop(bus_of[i], None)
+                if n.get("sub"):
+                    bus_kind[bus_of[i]] = merge_kind(bus_kind.get(bus_of[i], ""), n.get("kind") or "")
                 n_dedup_merged += 1
                 continue
         b = pp.create_bus(net, vn_kv=vn, name=str(n.get("name") or n["id"]),
@@ -467,6 +504,22 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
             dedup_key[key] = b
     bus_of.update({i: bus_of[top] for i, top in top_of.items()})
     net.bus["kind"] = [bus_kind.get(b, "") for b in net.bus.index]
+    # 介入#93: 変電所の母線ごとの、配電用変圧器の容量(MVA)と特別高圧の需要家の契約電力の目安(MW)。需要を配る重み
+    if _banks and substation_demand.enabled():
+        feeder, customer = defaultdict(float), defaultdict(float)
+        for c in sub_coords:
+            at = {}                                     # 級 -> 母線
+            for j in coord_nodes[c]:
+                if nodes[j].get("sub"):
+                    at.setdefault(float(net.bus.at[bus_of[j], "vn_kv"]), bus_of[j])
+            uids = sorted({nodes[j].get("uid") for j in coord_nodes[c]} & _banks.keys())
+            kinds = {bus_kind.get(b, "") for b in at.values()}
+            for bank in [_banks[u] for u in uids] or [None]:
+                for kv, (f, k) in substation_demand.site_capacity(bank, at, "" if "" in kinds else min(kinds)).items():
+                    feeder[at[kv]] += f
+                    customer[at[kv]] += k
+        net.bus["feeder_mva"] = [round(feeder.get(b, 0.0), 3) for b in net.bus.index]
+        net.bus["customer_mw"] = [round(customer.get(b, 0.0), 3) for b in net.bus.index]
     # 正典の点の id(issue #188)。1 つのバスにまとまった点が 2 つ以上あるときは、代表のほかを帳簿に残す
     merged = defaultdict(list)
     for i, n in isl_nodes:
@@ -485,6 +538,11 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
     seen_edges = {}         # (min bus, max bus, kv, path署名) -> line idx(B案 エッジ側)
     line_ends = {}          # 線 -> (from 側の座標, to 側の座標, 枝の kV, 名前)。介入#57 が使う
     line_canon = {}         # 線 -> 正典の枝の id(issue #188)
+    line_media = {}         # 線 -> (1 相の導体数〔0 = 不明〕, その根拠, 地中の延長 km)。介入#89・#90
+    line_theo = {}          # 線 -> 理論定格 kA(接続規則の判定に使う。下の #45・#89 の注)
+    pair_circuits = Counter()   # (両端, kV) -> 同じ 2 点を結ぶ回線の数。1 回線だけの線は許容電流が低い(介入#89)
+    for e in edges:
+        pair_circuits[_pair_key(e)] += max(int(e.get("par") or 1), 1) * (not (e.get("tie") or e.get("dc_tie")))
     for e in edges:
         ka, kb = _k5(*e["a"]), _k5(*e["b"])
         ca, cb = coord_nodes.get(ka), coord_nodes.get(kb)
@@ -514,14 +572,6 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
                     max(int(e.get("par") or 1), 1))
                 n_edge_dup += 1
                 continue
-        # AGJ_CALIBRATED_LINES=1 で line_types.yaml の calibrated 値（介入#27:
-        # 187kV r=0.060 等・既定OFF）を使う。影響測定・採否判断用のスイッチ。
-        params = get_line_parameters_safe(
-            _nearest_kv(kv) or kv, freq,
-            calibrated=os.environ.get("AGJ_CALIBRATED_LINES", "") == "1")
-        if params is None:
-            n_edge_skipped += 1
-            continue
         # A reviewed identity alias may change a bus coordinate while retaining
         # the original endpoint-based length estimate (no observed line path).
         # This reference is an estimate, not a newly observed wire geometry.
@@ -529,6 +579,11 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
         length = _path_len_km(e.get("path") or length_reference)
         if length <= 0:
             length = max(_haversine_km(*length_reference[0], *length_reference[1]), 0.05)
+        # 介入#89: 級・導体数・地中の割合・周波数・会社から。AGJ_LINE_CONSTANTS=legacy と AGJ_CALIBRATED_LINES=1(#46)は前の表
+        params = line_constants.edge_params(e, kv, freq, length, nodes[ja].get("region"), pair_circuits[_pair_key(e)])
+        if params is None:
+            n_edge_skipped += 1
+            continue
         x = params["x_ohm_per_km"] or 0.001
         # 介入#31(2026-08-17 オーナー承認): 合成連系タイ(tie)とDC連系枝(dc_tie/dc)は
         # in_service=False で建てる。実連系線の実線形が既にあり二重計上(タイは直線・
@@ -539,8 +594,8 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
         keep_live = str(e.get("name") or "") in KEEP_LIVE_TIES
         # 介入#45: 運用容量較正(係数は (エリア, 階級) → 全国 → 全体 の順に引き帳簿へ)
         ika = params["max_i_ka"]
-        if cap_calib:
-            ika = ika * _cap_factor(kv, nodes[ja].get("region"), cap_ledger)
+        if cap_calib:       # 係数は前の表の定格に対する比なので、前の表の定格に掛ける
+            ika = line_constants.legacy_params(kv, freq)["max_i_ka"] * _cap_factor(kv, nodes[ja].get("region"), cap_ledger)
         li = pp.create_line_from_parameters(
             net, from_bus=fa, to_bus=ta, length_km=length,
             r_ohm_per_km=params["r_ohm_per_km"], x_ohm_per_km=x,
@@ -548,18 +603,19 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
             name=str(e.get("name") or f"line_{n_line}"),
             parallel=max(int(e.get("par") or 1), 1),
             in_service=(not synthetic) or keep_live or synthetic_ties_live)
-        if cap_calib:
-            # 較正前の理論定格を残す。接続規則(#24 cap/capkv: bus_incident_mva・
-            # class_branch_mva)は**理論定格**で判定する — 較正を通すと繋ぎ先が変わり
-            # 潮流解そのものが動いてしまう(2026-09-02 実測: west AC→dc_fallback)。
-            # 較正は「制約側の数字(loading%)」だけに効かせる
-            net.line.at[li, "max_i_ka_theo"] = float(params["max_i_ka"])
+        # 理論定格(級ごとに 1 組の前の表)を残す。接続規則(#24 cap/capkv: bus_incident_mva・class_branch_mva、#83 の
+        # TERMINAL_OVER)は**理論定格**で判定する — 較正(#45)や、公表の設備容量の中央値(#89)で量ると繋ぎ先が変わる。
+        # 較正: west AC→dc_fallback(2026-09-02 実測)。#89: 発電所の出口の地中線は級の中央値より太く(東京湾岸の 275 kV は
+        # 1.3〜2 倍)、東扇島・堺港(各 2,000 MW)が自分の 275 kV の線では運べないとみなされ、隣の 154 kV へ移った(2026-12-24)。
+        # しきい値(2 倍)も前の表で決めたもの。較正と #89 は「制約側の数字(loading%)」とインピーダンスだけに効かせる
+        line_theo[int(li)] = float((line_constants.legacy_params(kv, freq) or params)["max_i_ka"])
         if synthetic and not (keep_live or synthetic_ties_live):
             n_tie_nis += 1
         if dedup_nodes:
             seen_edges[esig] = li
         line_ends[int(li)] = (ka, kb, ekv, str(e.get("name") or ""))
         line_canon[int(li)] = str(e.get("id") or "")
+        line_media[int(li)] = (int(e.get("wires") or 0), str(e.get("wires_src") or ""), float(e.get("cable_km") or 0.0))
         if nis_rules:
             enm = str(e.get("name") or "")
             for rule in nis_rules:
@@ -577,6 +633,8 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
         geom_out[(b5, a5)] = list(reversed(coords))
         if e.get("id"):
             geom_out[e["id"]] = (a5, coords)      # 同じ 2 点を結ぶ別の道の線は、両端では引き分けられない
+    if any(ika != net.line.max_i_ka.at[li] for li, ika in line_theo.items()):
+        net.line["max_i_ka_theo"] = net.line.index.map(line_theo)
 
     # ---- 介入#57(2026-11-07。2026-12-23 に変電所でない点の全部へ): 線が交差するか同じ鉄塔に載るだけの所では、
     #      線の端を自分の電圧のバスへ付け替え、下の「同じ座標の変圧器」を張らない(線とバスの電圧がそろうので
@@ -631,7 +689,10 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
                     plates.extend(nameplates.get(key, ()))
         links = [(h, l, "ladder") for h, l in zip(kvs, kvs[1:])]
         site_rec = None
+        units = _units_at(idxs, kvs)
         pub, pub_name = _observed_for(idxs, _pub_index) if _pub_index else ((), None)
+        if not pub and units:
+            pub, pub_name = list(units), nodes[idxs[0]].get("name")
         obs, obs_name = _observed_for(idxs) if _obs_index else ((), None)
         # 優先: 公表(#49) > 観測(#48) > 梯子。切っている介入は「候補」として帳簿にだけ残す
         if pub and published_trafos:
@@ -662,12 +723,14 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
                      * (get_line_parameters_safe(_nearest_kv(lv_kv) or lv_kv, freq) or
                         {"max_i_ka": 1.0})["max_i_ka"])
             # 介入#50: 銘板が無ければ、組ごとの公表容量の中央値(2026-12-24 から梯子で張った変圧器にも)
-            sn, par, tag = trafo_rating(hv_kv, lv_kv, plates, _pair_cap, sn, whole=pair_scope_all)
+            sn, par, tag = trafo_rating(hv_kv, lv_kv, plates, _pair_cap, sn, whole=pair_scope_all,
+                                        units=units.get((int(hv_kv + 1e-9), int(lv_kv + 1e-9)), 0), unit_table=_unit_cap)
             if not tag and link_src in ("osm", "published"):      # AGJ_PAIR_CAPACITY=direct(前の範囲)
                 med, mark = pair_capacity_of(_pair_cap, hv_kv, lv_kv)
                 if mark == "@pairmed":
                     sn, tag = med, mark
             n_pair_cap += tag.startswith("@pair")
+            n_units += tag == "@units"
             try:
                 ti = pp.create_transformer_from_parameters(
                     net, hv_bus=hb, lv_bus=lb, sn_mva=sn,
@@ -741,6 +804,7 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
                         if key not in seen_site:
                             seen_site.add(key)
                             plates.extend(nameplates.get(key, ()))
+                units = _units_at(cl, kvs2)
                 for hv_kv, lv_kv in zip(kvs2, kvs2[1:]):
                     hb, lb = bus_of[by_kv2[hv_kv]], bus_of[by_kv2[lv_kv]]
                     if hb == lb or frozenset((hb, lb)) in linked:
@@ -749,8 +813,10 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
                              * (get_line_parameters_safe(
                                  _nearest_kv(lv_kv) or lv_kv, freq) or
                                 {"max_i_ka": 1.0})["max_i_ka"])
-                    sn, par, tag = trafo_rating(hv_kv, lv_kv, plates, _pair_cap, sn, whole=pair_scope_all)
+                    sn, par, tag = trafo_rating(hv_kv, lv_kv, plates, _pair_cap, sn, whole=pair_scope_all,
+                                                units=units.get((int(hv_kv + 1e-9), int(lv_kv + 1e-9)), 0), unit_table=_unit_cap)
                     n_pair_cap += tag.startswith("@pair")
+                    n_units += tag == "@units"
                     try:
                         pp.create_transformer_from_parameters(
                             net, hv_bus=hb, lv_bus=lb, sn_mva=sn,
@@ -814,10 +880,15 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
     # 正典の id を写す(issue #188)。介入で足したバス(#32・#43a)は正典に無いので空。変圧器は両側のバスの id で表す
     net.bus["canon_id"] = net.bus["canon_id"].fillna("")
     net.line["canon_id"] = [line_canon.get(int(li), "") for li in net.line.index]
+    for k, col in enumerate(("n_conductors", "conductors_src", "cable_km")):
+        net.line[col] = [line_media.get(int(li), (0, "", 0.0))[k] for li in net.line.index]
     net.trafo["canon_id"] = [f"{net.bus.at[h, 'canon_id']}/{net.bus.at[lo, 'canon_id']}"
                              for h, lo in zip(net.trafo.hv_bus, net.trafo.lv_bus)]
+    if n_units:
+        k = net.trafo["name"].str.contains("@units")
+        print(f"  介入#92 bank-counts: 公表の台数で組んだ変圧器 {n_units} 組・{int(net.trafo.parallel[k].sum())} 台")
     if n_pair_cap:
-        print(f"  介入#50 pair-capacity: 組ごとの公表容量の中央値で容量を決めた変圧器 {n_pair_cap} 台")
+        print(f"  介入#50 pair-capacity: 組ごとの公表容量の中央値で容量を決めた変圧器 {n_pair_cap} 組")
     if observed_trafos or published_trafos:
         n_osm = int(net.trafo["name"].str.contains("@osm").sum())
         n_pub = int(net.trafo["name"].str.contains("@pub").sum())
@@ -827,7 +898,7 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
     return net, bus_of, {"n_bus": len(net.bus), "n_line": n_line,
                          "bus_canon_ids": bus_canon_ids,
                          "n_trafo": n_trafo, "n_trafo_nameplate": n_trafo_nameplate,
-                         "observed_trafos": obs_ledger, "n_pair_capacity": n_pair_cap,
+                         "observed_trafos": obs_ledger, "n_pair_capacity": n_pair_cap, "n_bank_counts": n_units,
                          "n_edge_skipped": n_edge_skipped,
                          "n_dedup_merged": n_dedup_merged,
                          "n_edge_dup_removed": n_edge_dup,
@@ -1032,10 +1103,14 @@ def model_recipe_tag() -> str:
     h.update(f"{island_demand.enabled()}".encode())                                                       # 介入#88
     with open(island_demand.CONFIG, "rb") as f:
         h.update(f.read())
+    h.update(f"{line_constants.enabled()}".encode())                                                      # 介入#89
+    h.update(line_constants.CONFIG.read_bytes())
     h.update(f"{PAIR_CAPACITY_DEFAULT}|{os.environ.get('AGJ_PAIR_CAPACITY', '')}".encode())               # 介入#50
-    if os.path.exists(PAIR_CAPACITY_PATH):
-        with open(PAIR_CAPACITY_PATH, "rb") as f:
-            h.update(f.read())
+    h.update(f"{banks_enabled()}|{substation_demand.enabled()}".encode())                                 # 介入#92・#93
+    for path in (PAIR_CAPACITY_PATH, BANKS_PATH):
+        if os.path.exists(path):
+            with open(path, "rb") as f:
+                h.update(f.read())
     return h.hexdigest()[:10]
 
 
@@ -1067,7 +1142,7 @@ def bus_incident_mva(net):
         if not r["in_service"]:
             continue
         kv = float(net.bus.at[int(r["from_bus"]), "vn_kv"])
-        # 介入#45 較正 ON でも接続規則は理論定格(max_i_ka_theo)で判定する
+        # 介入#45 較正 ON でも、介入#89 の定数でも、接続規則は理論定格(max_i_ka_theo)で判定する
         ika = r.get("max_i_ka_theo")
         ika = float(r["max_i_ka"]) if ika is None or ika != ika else float(ika)
         mva = ika * kv * math.sqrt(3.0) * max(1, int(r.get("parallel") or 1))
@@ -1450,6 +1525,10 @@ def allocate_loads(net, cfg, pref_gwh=None, point_demand=None,
       住民人口は代理変数(工業・業務需要は乖離) — 帳簿に開示。
       False=従来(回帰比較用)。帳簿=net._pop_tilt_ledger。
 
+    介入#93(2026-12-24): 県の分かる区画は、母線の列 feeder_mva・customer_mw(build_island_net が公表の台数から作る)と
+      電圧別の需要の統計で配る(src/powerflow/substation_demand.py)。列が無い網、県を渡さない呼び方、#65・#40 を使うときは
+      電圧の重みのまま。帳簿=net._substation_demand_ledger。無効化=AJG_SUBSTATION_DEMAND=0。
+
     dist_share: **介入#65(2026-11-17・既定 OFF)**。{"radius_km": R} を渡すと、県内(またはzone内)の
       配り方を ajg-dist の配電の需要(下から積んだ起点ごとの需要)の割合にする(src/powerflow/dist_load.py)。
       起点の需要を半径 R km の中の 77 kV 以下の需要の点へ電圧の重み × ガウスでならす。県・zone の合計は不変。
@@ -1460,6 +1539,7 @@ def allocate_loads(net, cfg, pref_gwh=None, point_demand=None,
     lf = cfg.get("load_factor", 0.85)
     pf = cfg.get("power_factor", 0.95)
     vw = cfg.get("voltage_weights", {})
+    tower = float(cfg.get("tower_weight", 1.0))         # 介入#64: 柱の上などの小さな変電塔
     tan_phi = math.tan(math.acos(pf))
     total = 0.0
     is_sub = net.bus["type"] != "n"
@@ -1505,9 +1585,10 @@ def allocate_loads(net, cfg, pref_gwh=None, point_demand=None,
     def _vweight(b):
         vn = float(net.bus.at[b, "vn_kv"])
         key = int(round(vn))
-        return vw.get(key) or vw.get(min(
+        w = vw.get(key) or vw.get(min(
             [k for k in vw if isinstance(k, (int, float)) and k > 0] or [0],
             key=lambda k: abs(k - vn)), 0.5)
+        return w * tower if "変電塔" in str(net.bus.at[b, "name"]) else w
 
     dist_w = None
     if dist_share:
@@ -1523,8 +1604,29 @@ def allocate_loads(net, cfg, pref_gwh=None, point_demand=None,
               f"・母線 {dled['n_bus_weighted']}・半径 {dled['radius_km']} km"
               f"(観測の近くで使わない {dled['n_points_near_pinned']})")
 
-    def _spread(idxs, target):
+    by_capacity = (substation_demand.enabled() and "feeder_mva" in net.bus and dist_w is None and not pop_f)
+    feeder = net.bus["feeder_mva"].to_dict() if by_capacity else {}
+    customer = net.bus["customer_mw"].to_dict() if by_capacity else {}
+    tower_of = lambda b: tower if "変電塔" in str(net.bus.at[b, "name"]) else 1.0  # noqa: E731
+    if by_capacity:
+        net._substation_demand_ledger = {"n_feeder_bus": 0, "n_customer_bus": 0, "feeder_mw": 0.0, "customer_mw": 0.0,
+                                         "by_voltage_weight": []}
+
+    def _spread(idxs, target, pref=None):
         nonlocal total
+        if by_capacity:
+            led = net._substation_demand_ledger
+            got = pref and substation_demand.split(pref, target, idxs, {b: feeder[b] * tower_of(b) for b in idxs}, customer)
+            if got:
+                for b, (f, c) in got.items():
+                    pp.create_load(net, bus=b, p_mw=f + c, q_mvar=(f + c) * tan_phi, name=f"load_{b}")
+                    total += f + c
+                    led["n_feeder_bus"] += f > 0
+                    led["n_customer_bus"] += c > 0
+                    led["feeder_mw"] += f
+                    led["customer_mw"] += c
+                return
+            led["by_voltage_weight"].append({"pref": pref, "n_bus": len(idxs), "mw": round(target, 1)})
         if dist_w is not None and sum(dist_w.get(b, 0.0) for b in idxs) > 0:
             weights = [dist_w.get(b, 0.0) for b in idxs]
         else:
@@ -1605,7 +1707,7 @@ def allocate_loads(net, cfg, pref_gwh=None, point_demand=None,
         for pref, ps in parts.items():
             for name, gwh, buses in ps:
                 t_part = target * (gwh / tg)
-                _spread(buses, t_part)
+                _spread(buses, t_part, pref)
                 if name is not None:
                     w = sum(map(_vweight, buses)) / (sum(map(_vweight, by_pref[pref])) or 1.0)
                     islands.append({"name": name, "pref": pref, "zone": zone, "n_bus": len(buses),
@@ -1616,6 +1718,13 @@ def allocate_loads(net, cfg, pref_gwh=None, point_demand=None,
         ledger["zones"][zone] = zl
     if ledger is not None:
         net._pref_demand_ledger = ledger
+    if by_capacity and pref_gwh is not None:
+        led = net._substation_demand_ledger
+        led.update(feeder_mw=round(led["feeder_mw"], 1), customer_mw=round(led["customer_mw"], 1))
+        print(f"  介入#93 需要の配り方: 配電用変圧器の容量で {led['n_feeder_bus']} 母線 {led['feeder_mw']:,.0f} MW・"
+              f"特別高圧の需要家 {led['n_customer_bus']} 母線 {led['customer_mw']:,.0f} MW"
+              + (f"・電圧の重みのまま {len(led['by_voltage_weight'])} 区画 "
+                 f"{sum(r['mw'] for r in led['by_voltage_weight']):,.0f} MW" if led["by_voltage_weight"] else ""))
     if islands:
         net._island_demand_ledger = islands
         print(f"  介入#88 離島の需要を人口の割合に: {len(islands)} 島 {sum(r['even_mw'] for r in islands):,.0f} → "
@@ -2370,6 +2479,7 @@ def main():
             "plant_home": gstats.get("plant_home"),            # 介入#84 の帳簿
             "no_load_sites": getattr(net, "_no_load_ledger", None),   # 介入#82 の帳簿
             "island_demand": getattr(net, "_island_demand_ledger", None),   # 介入#88 の帳簿
+            "substation_demand": getattr(net, "_substation_demand_ledger", None),   # 介入#93 の帳簿(None=無効)
             "split_154": split_ledger,             # 介入#56 台帳(None=無効)
             "provisional_infeed": infeed_ledger,   # 介入#37 全件台帳((仮)明記)
             "implicit_stepdown": bstats.get("implicit_stepdown_ledger", []),  # 介入#43a

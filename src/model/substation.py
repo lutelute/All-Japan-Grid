@@ -171,10 +171,11 @@ class Substation:
         no_transformer: Lines of different voltages meet in this yard but
             nothing transforms between them (cable risers, switching stations,
             customers fed twice) — one bus per class, no transformer (介入#87).
-        kind: Set only on sites with no demand of their own (power-plant yards,
-            switching/converter stations, cable risers; the keys of
-            ``src.powerflow.site_kind.NO_LOAD_KINDS``) — the load allocation
-            skips them (介入#82).
+        kind: Empty for utility substations. Sites with no demand of their own
+            (power-plant yards, switching/converter stations, cable risers;
+            the keys of ``src.powerflow.site_kind.NO_LOAD_KINDS``) are skipped
+            by the load allocation (介入#82); customers' own substations are
+            ``industrial`` / ``traction`` (介入#93).
     """
 
     id: str

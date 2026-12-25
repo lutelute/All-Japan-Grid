@@ -1,41 +1,53 @@
-"""Guards the interop recipes documented in docs/INTEROP.md.
+"""docs/INTEROP.md に書いた取り込み方が、書いてあるとおりに動く。
 
-The whole value of publishing CIM/CGMES + MATPOWER is that an outside user can
-load a region in ~1 line. These tests pin (a) the exact pandapower import paths
-the docs tell people to use — if pandapower renames them, the docs are wrong and
-this fails — and (b) that the tracked Level-2 profile set actually loads into a
-solvable pandapower network.
+CIM/CGMES と MATPOWER を公開する目的は、外の人が 1 行で島を読み込めること。文書が使えと書いている pandapower の関数が
+同じ場所にあることと、追跡している見本(沖縄・正典)を読み込んで解けることを確かめる。
 """
-
-import os
+import subprocess
+import sys
+from pathlib import Path
 
 import pytest
 
 pp = pytest.importorskip("pandapower")
 
-from examples.import_quickstart import (  # noqa: E402
-    CIM_DIR,
-    load_region_from_cgmes,
-)
+from examples import import_quickstart as q  # noqa: E402
 
-_HAS_OKINAWA_CIM = os.path.exists(os.path.join(CIM_DIR, "okinawa_L2_EQ.xml"))
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_documented_import_paths_exist():
-    """The one-line recipes in docs/INTEROP.md must stay importable."""
     from pandapower.converter.cim.cim2pp.from_cim import from_cim  # noqa: F401
     from pandapower.converter.matpower.from_mpc import from_mpc  # noqa: F401
     from pandapower.converter.pypower.to_ppc import to_ppc  # noqa: F401
 
 
-@pytest.mark.skipif(not _HAS_OKINAWA_CIM, reason="okinawa L2 profiles absent")
+def test_sample_files_named_in_the_docs_are_tracked():
+    """文書と例が挙げる見本は、clone しただけで手元にある"""
+    names = ("dist/cim_canonical/okinawa_L2.zip", "dist/cim_canonical/AllJapan_BD.zip")
+    text = (ROOT / "docs/INTEROP.md").read_text(encoding="utf-8")
+    for name in names:
+        assert name in text and (ROOT / name).is_file(), name
+        assert subprocess.run(["git", "check-ignore", "-q", name], cwd=ROOT).returncode != 0, f"{name} は追跡しない設定になっている"
+
+
 def test_load_okinawa_from_cgmes_is_solvable():
-    """from_cim on the tracked profile set yields a runnable network."""
-    net = load_region_from_cgmes("okinawa")
-    assert len(net.bus) > 0
-    assert len(net.line) > 0
-    assert len(net.ext_grid) >= 1, "CGMES import must carry a slack"
+    net = q.load_island_from_cgmes("okinawa")
+    assert len(net.bus) > 100 and len(net.line) > 100 and len(net.ext_grid) >= 1
     pp.runpp(net, max_iteration=100)
-    assert net.converged
-    # Synthetic-but-physical: voltages stay in a sane band.
-    assert 0.5 < net.res_bus.vm_pu.min() <= net.res_bus.vm_pu.max() < 1.5
+    assert net.converged and 0.9 < net.res_bus.vm_pu.min() <= net.res_bus.vm_pu.max() < 1.1
+
+
+def test_missing_island_says_how_to_write_it(tmp_path):
+    with pytest.raises(FileNotFoundError, match="ajgrid cim --regions east"):
+        q.load_island_from_cgmes("east", str(tmp_path))
+
+
+def test_unknown_island_is_refused(capsys):
+    assert q.main(["kansai"]) == 2 and "okinawa, hokkaido, east, west" in capsys.readouterr().out
+
+
+def test_help_text_matches_the_code():
+    out = subprocess.run([sys.executable, "-c", "import examples.import_quickstart as q; print(q.__doc__)"],
+                         cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    assert all(i in out for i in q.ISLANDS) and "cim_canonical" in out and "cim_level2" not in out

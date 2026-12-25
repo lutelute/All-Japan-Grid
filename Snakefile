@@ -21,9 +21,10 @@
 #   uv run --with snakemake snakemake --dag | dot -Tsvg > docs/figures/dag.svg
 #
 # 既知の限界(正直に):
-#   - raw OSM の再取得(Overpass)は DAG に含めない。data/osm_raw/ の断面
-#     (2026-06-15、scripts/record_osm_snapshot.py が刻印)を基底とする。
-#     再取得は明示操作(取得スクリプト)であり、黙って上書きしない設計。
+#   - raw OSM の再取得(Overpass)は DAG に含めない。基底は git にある
+#     data/<地域>_{lines,substations,plants}.geojson で、断面の日時は各ファイルの
+#     先頭の fetched_at(scripts/record_osm_snapshot.py が版の記録に写す)。
+#     再取得は明示操作(scripts/osm_refresh_inplace.py)であり、黙って上書きしない設計。
 #   - 変電所の属性は all.json に書き足す段なので、そこだけの再実行は
 #     build_editor_data の結果に対して行う(all.json から作り直すのが正)。
 
@@ -120,7 +121,8 @@ rule subsld_pages:
 
 
 rule map_tiers:
-    input: f"{STAMP}/built_ready.done"
+    # 地域の名前と発電所の数(docs/data/regions.json)は static_site が書く
+    input: f"{STAMP}/built_ready.done", f"{STAMP}/static_site.done"
     output: touch(f"{STAMP}/map_tiers.done")
     # 変電所の属性(地図のカードと CSV)を作ってから、地図の層に結合する(2026-12-24)
     shell:
@@ -160,15 +162,16 @@ rule matpower:
     shell: f"{PY} scripts/export_matpower_canonical.py"
 
 
+# 見出し(作った日時・版)を MODEL_VERSION.json から取るので、版の刻印のあとに走らせる
 rule cim:
-    input: f"{STAMP}/built_ready.done"
+    input: f"{STAMP}/built_ready.done", "docs/data/MODEL_VERSION.json"
     output: touch(f"{STAMP}/cim.done")
     shell: f"{PY} scripts/export_cim.py"
 
 
 # 正典の 4 島から CIM/CGMES Level 2(dist/cim_canonical・2026-10-21)。cim2pp で読み戻して確かめる
 rule cim_canonical:
-    input: f"{STAMP}/built_ready.done", f"{STAMP}/capacity_sources.done"
+    input: f"{STAMP}/built_ready.done", f"{STAMP}/capacity_sources.done", "docs/data/MODEL_VERSION.json"
     output: touch(f"{STAMP}/cim_canonical.done")
     shell: f"{PY} scripts/export_cim_level2.py --topology canonical --verify"
 

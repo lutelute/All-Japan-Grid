@@ -10,7 +10,9 @@
    場所の周波数とも食い違うときはタグの誤りとみて会社の周波数を使う(#66)。根拠つきで直した値
    (``_src:frequency`` の印がある)は、そのまま使う
 2. 一般送配電の会社名(``operator``)
-3. 頂点を共有してつながる線の根拠。根拠の無い線が続くときはその先まで(#67)
+3. 頂点を共有してつながる線の根拠。根拠の無い線が続くときはその先まで(#67)。電圧の級の違う線は、同じ鉄塔を通って
+   いてもつながっていないので数えない(JR 東海の 77 kV の岩渕-沼津線は、東電の 154 kV の富士川線と鉄塔を 1 基共用していて、
+   50 Hz と 60 Hz の両方の網に入っていた)
 4. 建っている場所の周波数。静岡は富士川、長野・新潟は境界の資料
    (``data/reference/freq_boundary_mixed.geojson``)の外だけ。飛び地の中は決めない
 
@@ -28,6 +30,8 @@ import os
 from collections import defaultdict
 from functools import lru_cache
 from typing import Dict, List, Optional, Sequence, Tuple
+
+from src.utils.voltage import KV_CLASSES, voltage_values_kv
 
 LatLon = Tuple[float, float]
 
@@ -106,6 +110,13 @@ def _vkey(p: LatLon) -> Tuple[float, float]:
     return (round(p[0], 5), round(p[1], 5))
 
 
+def _classes(props) -> frozenset:
+    """線の電圧の級。書いていない線と、区間ごとに級の違う線(``voltage_sections``)は空(どの線ともつながりうる)。"""
+    if props.get("voltage_sections"):
+        return frozenset()
+    return frozenset(min(KV_CLASSES, key=lambda k: abs(k - v)) for v in voltage_values_kv(props.get("voltage")))
+
+
 @lru_cache(maxsize=200_000)
 def _island_of_place(lat: float, lon: float) -> Optional[str]:
     from src.powerflow.region_attribution import area_of_coord
@@ -132,6 +143,7 @@ def line_membership(features: Sequence[dict], coords_of, region_hz: int,
     for i, f in enumerate(features):
         c = co[i]
         ev[i] = own_evidence(f["properties"], c[len(c) // 2] if c else None)
+    kv = [_classes(f["properties"]) for f in features]
     at: Dict[tuple, List[int]] = defaultdict(list)
     for i in range(n):
         for p in co[i]:
@@ -151,6 +163,8 @@ def line_membership(features: Sequence[dict], coords_of, region_hz: int,
             group.append(j)
             for p in co[j]:
                 for k in at[_vkey(p)]:
+                    if kv[j] and kv[k] and not kv[j] & kv[k]:
+                        continue            # 級の違う線は、鉄塔が同じだけ
                     if ev[k] is not None:
                         if len(ev[k]) == 1 and 0 not in ev[k]:
                             seen |= ev[k]

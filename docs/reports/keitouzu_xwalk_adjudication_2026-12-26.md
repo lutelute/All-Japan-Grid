@@ -1,4 +1,4 @@
-# keitouzu crosswalk 地理整合裁定（スクリーニング） — 2026-12-24
+# keitouzu crosswalk 地理整合裁定（スクリーニング） — 2026-12-26
 
 AGJ ノード座標 vs keitouzu 発行 region の bbox（+0.3°バッファ）による機械裁定。
 **接頭辞 region の不一致だけでは誤マッチと断定できない**（OSM抽出bboxの越境スピルオーバー、
@@ -36,11 +36,11 @@ AGJ ノード座標 vs keitouzu 発行 region の bbox（+0.3°バッファ）�
 | 梅原変電所 (chubu) | 梅原変電所 `kansai_sub_122` | 34.26,135.14 | 0.86 | name_t1_national |
 | 潮見変電所 (chubu) | 潮見変電所 `tokyo_sub_864` | 35.37,139.91 | 0.71 | name_t1_national |
 | 松川 (tokyo) | 松川村変電所 `chubu_sub_529` | 36.43,137.84 | 0.56 | name_t3_national |
-| 開G (kansai) | 成出変電所 275kV `chubu_sub_930` | 36.36,136.88 | 0.56 | deanon |
+| 開G (kansai) | 成出発電所 275kV `chubu_sub_930` | 36.36,136.88 | 0.56 | deanon |
 | 新信濃 (tokyo) | 新信濃変電所 500kV `tokyo_sub_1731` | 36.14,137.88 | 0.52 | name_t1_region |
 | 南いわき (tokyo) | 南いわき開閉所 `tohoku_sub_168` | 37.38,140.81 | 0.38 | name_t1_national |
 | 新福島 (tokyo) | 新福島変電所 500kV `tohoku_sub_153@500` | 37.36,140.96 | 0.36 | name_t1_national |
-| 御所 (hokuriku) | 御所変電所 `chubu_sub_674` | 36.39,138.24 | 0.34 | name_t1_national |
+| 御所 (hokuriku) | 南上田変電所 `chubu_sub_674` | 36.39,138.24 | 0.34 | name_t1_national |
 
 ## エッジ文脈裁定 — 直線2°超の辺の有罪端点
 

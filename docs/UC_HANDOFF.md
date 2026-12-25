@@ -40,7 +40,7 @@ PYTHONPATH=. python -m src.powerflow.ybus_gate --backbone tokyo # 縮約モデ�
 ## モデル側の既知の限界（正直な注意書き）
 
 - 需要 = 実測ピン(東電開示1,222変電所) + 合成残差。時系列ではなく断面
-- 定格(max_i_ka)は標準値ベース — UC の線路制約に使うなら余裕係数を
+- 定格(max_i_ka)は、公表の設備容量の中央値(会社・級・導体数・回線数ごと)で、線ごとの値ではない — UC の線路制約に使うなら余裕係数を
 - 西（中部以西）の交流は、2026-12-24 の網から、線を間引かずに 0.01 MVA で解ける（配布ケースは 1e-6 MVA）。最低の電圧は 0.884 pu。
   それより前の版の値は、10 MVA の許容誤差で止まったもので、本当の解ではない（[報告](reports/network_completion_2026-12-24.md)）
 - 詳細: README「66 kV Programme — Verdict & Ceiling」・docs/reports/IMPROVEMENT_LOG.md

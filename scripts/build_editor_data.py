@@ -43,6 +43,10 @@ from src.server.built_view import REGIONS_ALL, built_view  # noqa: E402
 
 OUT_DIR = os.path.join(PROJECT_ROOT, "docs", "data", "built")
 
+#: 枝の線の素性(src/powerflow/line_media.py): 級を隣の線から当てた印、回線数の根拠、架空の導体数とその根拠、地中の延長 km、
+#: 道筋が推定の延長 km。無い欄は書かない
+LINE_FACTS = ("kv_src", "par_src", "wires", "wires_src", "cable_km", "est_km")
+
 
 def _compact_nodes(nodes: list) -> list:
     """Trim a built_view node list to the fields the static editor needs."""
@@ -90,6 +94,7 @@ def _compact_edges(edges: list, with_path: bool) -> list:
             rec["name"] = nm
         if e.get("ways"):
             rec["ways"] = e["ways"]
+        rec.update({k: e[k] for k in LINE_FACTS if e.get(k)})
         if with_path:
             path = e.get("path") or []
             # Drop a degenerate path that is just the two endpoints (the editor
@@ -213,6 +218,7 @@ def build_national(collected: dict) -> dict:
                    | ({"tie": 1} if e.get("tie") else {})
                    | ({"disclosure": e["disclosure"], "dc_tie": True} if e.get("dc_tie") else {})
                    | ({"name": e["name"]} if e.get("name") else {})
+                   | {k: e[k] for k in LINE_FACTS if e.get(k)}
                    | ({"ways": e["ways"]} if e.get("ways") else {}))
                   for e in edges],
     }

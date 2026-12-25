@@ -20,6 +20,9 @@ node-breaker 観測層から書き出す。追跡しているので PBF が無�
 観測より先にその組を張る(``published``)。入力は ``data/reference/published_transformer_pairs.json``
 (``scripts/score_transformer_topology.py --export`` が、今のモデルと公表が食い違う変電所だけを書き出す。
 電圧の組だけで、台数・容量は含まない)。優先は 公表 > 観測 > 梯子。
+
+介入 #92(2026-12-24): 同じ公表一覧の、変電所ごとの変圧器の台数(``data/reference/transformer_bank_counts.jsonl``)。
+:func:`load_banks` で読み、:func:`units_between` で 2 つの級の間の台数を引く。組もここから取る(#49 の表より広い)。
 """
 
 from __future__ import annotations
@@ -33,6 +36,10 @@ OBSERVED_PATH = os.path.join(_ROOT, "data", "stations", "observed_transformer_pa
 PUBLISHED_PATH = os.path.join(_ROOT, "data", "reference", "published_transformer_pairs.json")
 # 公表一覧にあって構造 DB に無い電圧階級の組(構造 DB だけが読む。潮流モデルは読まない)
 MISSING_LEVELS_PATH = os.path.join(_ROOT, "data", "reference", "published_missing_levels.json")
+
+
+# 変電所ごとの変圧器の台数(介入 #92。scripts/score_transformer_topology.py --export-banks)
+BANKS_PATH = os.path.join(_ROOT, "data", "reference", "transformer_bank_counts.jsonl")
 
 
 def kv_class(kv) -> int:
@@ -113,3 +120,30 @@ def by_region_name(norm, path: str = OBSERVED_PATH) -> dict:
         for region in s["regions"]:
             out[(region, norm(s["name"]))].append((s["lat"], s["lon"], pairs))
     return dict(out)
+
+
+def load_banks(path: str = BANKS_PATH) -> dict:
+    """正典の点の ``uid`` → ``(会社, [(上位の級 | None, 下位の級, 台数), ...])``。級は kV の切り捨て整数。
+
+    東京電力PG の一覧は、配電用変電所と 22 kV の変電所に上位の電圧を書いていない(上位が None)。"""
+    with open(path, encoding="utf-8") as f:
+        return {r["uid"]: (r["utility"], [tuple(b) for b in r["banks"]]) for r in map(json.loads, f)}
+
+
+def banks_enabled() -> bool:
+    """無効化: ``AGJ_BANK_COUNTS=off``(変圧器を全部 1 台とみなし、容量を組ごとの合計の中央値にする前の扱い)。"""
+    return os.environ.get("AGJ_BANK_COUNTS", "") != "off"
+
+
+def resolve_banks(banks, levels) -> dict:
+    """公表の台数を、その変電所にある級の組 ``{(上位, 下位): 台数}`` にする。両端の級がそろう組だけ。
+
+    上位の書かれていない行は、下位より高い級のうちいちばん低いものから降ろしているとみる。"""
+    have = sorted({kv_class(v) for v in levels if v})
+    out = {}
+    for hv, lv, n in banks:
+        if hv is None:
+            hv = next((v for v in have if v > lv), None)
+        if hv in have and lv in have and hv > lv:
+            out[hv, lv] = out.get((hv, lv), 0) + n
+    return out

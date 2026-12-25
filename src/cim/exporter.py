@@ -12,6 +12,9 @@ with its nominal voltage (``BaseVoltage``), regional container and geographic
 location. Line terminals are given independent ``ConnectivityNode``s (a valid
 equipment catalogue); shared-node connectivity for power-flow studies is the
 **Level-2** export built from the snapped topology (``GridNetwork``).
+
+Level-1 は交換用の一式ではない。電気の値(r・x など)を持たないので、CGMES 2.4.15 の EQ の必須の属性を満たせない。
+交換には Level-2(:mod:`src.cim.level2`)を使う。
 """
 
 from __future__ import annotations
@@ -23,7 +26,8 @@ import unicodedata
 from typing import Dict, List, Optional, Tuple
 
 from ..regions import REGION_EN as REGION_NAME  # noqa: F401
-from .core import PROFILE_EQ, PROFILE_GL, RdfWriter, base_voltage_mrid, mrid
+from .core import (MODELING_AUTHORITY, PROFILE_EQ, PROFILE_EQ_OPERATION, PROFILE_GL, RdfWriter, base_voltage_mrid,
+                   load_model_info, mrid)
 
 # REGION_NAME (English region names for IdentifiedObject.name of
 # SubGeographicalRegion) is the canonical map from src.regions, re-exported
@@ -183,8 +187,12 @@ class CimExporter:
     def __init__(self, region: str) -> None:
         """Create empty EQ/GL writers for ``region`` (call :meth:`header` next)."""
         self.region = region
-        self.eq = RdfWriter(PROFILE_EQ, mrid("model", "eq", region))
-        self.gl = RdfWriter(PROFILE_GL, mrid("model", "gl", region))
+        info = load_model_info(modeling_authority=f"{MODELING_AUTHORITY}#{region}-L1", description=(
+            f"All-Japan-Grid {region} の設備の目録(Level 1)。OpenStreetMap などの公開データの地物を 1 つずつ CIM の"
+            "クラスにしたもので、電気の値とつながりを持たない(© OpenStreetMap contributors、ODbL 1.0)。"))
+        # 線と変圧器の端に ConnectivityNode を置くので、Operation のプロファイルも名乗る
+        self.eq = RdfWriter((PROFILE_EQ, PROFILE_EQ_OPERATION), info=info)
+        self.gl = RdfWriter(PROFILE_GL, info=info)
         self._base_voltages: Dict[float, str] = {}
         self._geo_region_m: Optional[str] = None
         self._sub_region_m: Optional[str] = None
@@ -329,7 +337,7 @@ class CimExporter:
         attrs: Dict[str, object] = {"IdentifiedObject.name": name, "IdentifiedObject.mRID": m}
         length_m = _polyline_length_m(coords)
         if length_m > 0:
-            attrs["Conductor.length"] = round(length_m, 1)
+            attrs["Conductor.length"] = round(length_m / 1000.0, 4)     # CGMES の Length は km
         self.eq.obj(
             "ACLineSegment",
             m,
@@ -723,6 +731,7 @@ def export_region(region: str, data_dir: str, out_dir: str) -> dict:
     os.makedirs(out_dir, exist_ok=True)
     eq_path = os.path.join(out_dir, f"{region}_EQ.xml")
     gl_path = os.path.join(out_dir, f"{region}_GL.xml")
+    exporter.gl.depends_on(exporter.eq.model_id)
     exporter.eq.write(eq_path)
     exporter.gl.write(gl_path)
     return {

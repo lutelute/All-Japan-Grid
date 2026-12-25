@@ -228,7 +228,7 @@ def build_structure(region, name, data_dir="data"):
 
 
 def extract_structure(region, ft, pways, owned=None, observed_by_site=None, published_by_site=None,
-                      missing_levels_by_site=None):
+                      missing_levels_by_site=None, banks_by_uid=None):
     """変電所 feature 1件から node-breaker 構造を抽出する(一括生成の実体)。
 
     Args:
@@ -243,8 +243,13 @@ def extract_structure(region, ft, pways, owned=None, observed_by_site=None, publ
         published_by_site: 構造 DB の site_id → 各社の公表一覧の変圧器の組(介入 #49)。あれば観測より先に張る。
         missing_levels_by_site: site_id → 公表一覧にあって、この変電所の階級に無い電圧を含む組。無い階級を
             VoltageLevel(kv_source="published")として足し、その組の変圧器も張る(配電用の 6/22 kV など)。
+        banks_by_uid: 変電所の uid → (会社, [(上位, 下位, 台数)])。公表一覧の変圧器の台数(介入 #92、
+            ``src.model.site_transformers.load_banks``)。組を先に張り、台数を書く。下位の級(6 kV など)が
+            構造 DB に無ければ足す。上位の級が無い組は、同名の別の変電所の値かもしれないので使わない。
     """
     from shapely.geometry import Point, shape
+
+    from src.powerflow.snapped_topology import _feature_uid
 
     props = ft.get("properties") or {}
     poly = shape(ft["geometry"])
@@ -256,6 +261,7 @@ def extract_structure(region, ft, pways, owned=None, observed_by_site=None, publ
     site = SubstationSite(
         site_id=site_id, name=canon_name, region=region,
         operator=props.get("operator"), substation_type=props.get("substation"),
+        uid=str(props.get("part_of") or _feature_uid(props, cy, cx)),
         osm_keys=[_geom_key(_outline_coords(poly), canon_name)],
         lat=round(cy, 6), lon=round(cx, 6))
 
@@ -417,8 +423,18 @@ def extract_structure(region, ft, pways, owned=None, observed_by_site=None, publ
             if kv > 0 and kv not in vls:
                 vls[kv] = VoltageLevel(vl_id=f"{site_id}@{kv}", site_id=site_id,
                                        nominal_kv=float(kv), kv_source="published")
+    units = {}
+    if banks_by_uid and site.uid in banks_by_uid:
+        from src.model.site_transformers import resolve_banks
+        rows = banks_by_uid[site.uid][1]
+        units = resolve_banks(rows, [kv for kv in vls if kv > 0] + [lv for _, lv, _ in rows])
+        units = {(h, l): n for (h, l), n in units.items() if h in vls or any(h == low for _, low in units)}
+        for _, lv in units:
+            if lv not in vls:
+                vls[lv] = VoltageLevel(vl_id=f"{site_id}@{lv}", site_id=site_id,
+                                       nominal_kv=float(lv), kv_source="published")
     ladder = sorted((kv for kv in vls if kv > 0), reverse=True)
-    published = list((published_by_site or {}).get(site_id) or []) + list(missing)
+    published = list(units) + list((published_by_site or {}).get(site_id) or []) + list(missing)
     observed = (observed_by_site or {}).get(site_id)
     if published or observed:
         from src.model.site_transformers import link_levels
@@ -431,6 +447,8 @@ def extract_structure(region, ft, pways, owned=None, observed_by_site=None, publ
         structure.transformers.append(TransformerSpec(
             trafo_id=f"{site_id}/tr{i}", site_id=site_id,
             hv_vl_id=vls[hv].vl_id, lv_vl_id=vls[lv].vl_id,
+            n_parallel=units.get((hv, lv), 1), units_known=(hv, lv) in units,
+            units_source="published" if (hv, lv) in units else None,
             source=spec_source[src]))
 
     # --- SwitchSpec: ベイから開閉点を導出(オーナー指示 2026-08-28

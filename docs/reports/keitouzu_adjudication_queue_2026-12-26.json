@@ -1,6 +1,6 @@
 {
- "date": "2026-12-24",
- "source_report": "keitouzu_crosscheck_2026-12-24.json",
+ "date": "2026-12-26",
+ "source_report": "keitouzu_crosscheck_2026-12-26.json",
  "verdict_enum": [
   "adopt_candidate",
   "built_missing_confirmed",
@@ -150,6 +150,31 @@
   },
   {
    "group": "B_hop7+",
+   "keitouzu_uuid": "2ac8adcd-d81c-4c19-a800-3ea39f0b2a9b",
+   "line": "川崎豊洲線",
+   "voltage_kv": "275",
+   "region": "tokyo",
+   "from": "東川崎",
+   "to": "新豊洲",
+   "ajg_from": [
+    "tokyo_sub_771"
+   ],
+   "ajg_to": [
+    "tokyo_sub_1039@500"
+   ],
+   "built_hops": 7,
+   "confidence": "verified",
+   "evidence": "同一線名が3ノード以上に出現した多端線。定向復核パスで隣接を確定。原confidence=likely。復核メモ: T分岐の分岐点が図上に描かれていないため、大井ふ頭が東川崎—新豊洲の途中に串刺しになっている可能性は完全には排除できない（ただし大井ふ頭には川崎豊洲線のベイが1つしかなく、通過站なら2つ必要なので直列の線は薄い）;uncertain;ev:kikan_p2_r3c6 の新豊洲275kV母線下側『川崎豊洲線 ↑1170』（母線へ向かう＝流入）。東川崎の流出1640から大井ふ頭の470を引いた残り1170と厳密一致。3站とも『川崎豊洲線』の記載は1回ずつ＝全て終端側であり、東川崎を共通端とするT分岐と判断",
+   "source_ref": "tokyo-keitozu-tokyo_kikan154",
+   "source_urls": [
+    "http://web.archive.org/web/20260413144431/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_kikan.pdf?251028",
+    "http://web.archive.org/web/20260413140018/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_154kV.pdf?251028"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "B_hop7+",
    "keitouzu_uuid": "5349eaf1-91df-4442-88f4-7eb73953e619",
    "line": "小北線",
    "voltage_kv": "154",
@@ -262,7 +287,7 @@
    "ajg_to": [
     "hokuriku_sub_8"
    ],
-   "built_hops": 8,
+   "built_hops": 9,
    "confidence": "extracted",
    "evidence": "加賀は154kV図では275kV変電所記号(HSS005);ev:御所右端から東へ進み直角に折れて加賀(二重丸)上端に入るL字線、ラベル垂線距離9.4",
    "source_ref": "hokuriku-keitozu-hokuriku_kikan154",
@@ -287,7 +312,7 @@
    "ajg_to": [
     "hokuriku_sub_41@154"
    ],
-   "built_hops": 10,
+   "built_hops": 11,
    "confidence": "extracted",
    "evidence": "相手端は分岐点であり北金沢と直結ではない。御所寄りに×平常時開放点あり;uncertain;ev:御所から伸びる線がH043(新富山–北金沢)線上にT分岐。分岐点は北金沢寄り。クロップ画像で目視確認",
    "source_ref": "hokuriku-keitozu-hokuriku_kikan154",
@@ -312,7 +337,7 @@
    "ajg_to": [
     "chubu_sub_66@275"
    ],
-   "built_hops": 8,
+   "built_hops": 9,
    "confidence": "extracted",
    "evidence": "uncertain;ev:ベクトル解析：赤字送電線番号30081が付いた線分から両方向に追跡し、最初に到達した母線／変電所記号",
    "source_ref": "chubu-keitozu-chubu_kikan154",
@@ -337,7 +362,7 @@
    "ajg_to": [
     "hokuriku_sub_166"
    ],
-   "built_hops": 8,
+   "built_hops": 9,
    "confidence": "extracted",
    "evidence": "ev:ベクトル解析：赤字送電線番号30100が付いた線分から両方向に追跡し、最初に到達した母線／変電所記号",
    "source_ref": "chubu-keitozu-chubu_kikan154",
@@ -698,25 +723,50 @@
   },
   {
    "group": "C_hop5-6",
-   "keitouzu_uuid": "2ac8adcd-d81c-4c19-a800-3ea39f0b2a9b",
-   "line": "川崎豊洲線",
+   "keitouzu_uuid": "2f2da371-68ee-4fc6-86c0-0e666a726825",
+   "line": "西南川越線",
    "voltage_kv": "275",
    "region": "tokyo",
-   "from": "東川崎",
-   "to": "新豊洲",
+   "from": "南川越",
+   "to": "多摩",
    "ajg_from": [
-    "tokyo_sub_771"
+    "tokyo_sub_68@275"
    ],
    "ajg_to": [
-    "tokyo_sub_1039@500"
+    "tokyo_sub_93"
    ],
    "built_hops": 6,
-   "confidence": "verified",
-   "evidence": "同一線名が3ノード以上に出現した多端線。定向復核パスで隣接を確定。原confidence=likely。復核メモ: T分岐の分岐点が図上に描かれていないため、大井ふ頭が東川崎—新豊洲の途中に串刺しになっている可能性は完全には排除できない（ただし大井ふ頭には川崎豊洲線のベイが1つしかなく、通過站なら2つ必要なので直列の線は薄い）;uncertain;ev:kikan_p2_r3c6 の新豊洲275kV母線下側『川崎豊洲線 ↑1170』（母線へ向かう＝流入）。東川崎の流出1640から大井ふ頭の470を引いた残り1170と厳密一致。3站とも『川崎豊洲線』の記載は1回ずつ＝全て終端側であり、東川崎を共通端とするT分岐と判断",
+   "confidence": "extracted",
+   "evidence": "同一線名が3ノード以上に出現した多端線。定向復核パスで隣接を確定。原confidence=clear。復核メモ: 3端子T分岐。3脚（南狭山・南川越・多摩）は同一分岐点で合流するので 南狭山–多摩 も直結。実潮流が乗っているのは 南川越–多摩 の100MWのみ;ev:kikan_p2 r2-4/c1-3 接合で追跡。南川越「西南川越線 ↓100」から立ち上がった線が水平幹線（ページ y≈1023）となり、その中間 x≈3287 から南下して多摩「西南川越線 ↑100」に達する（オーバーレイでT字確認、潮流も 100 対 100 で一致）",
    "source_ref": "tokyo-keitozu-tokyo_kikan154",
    "source_urls": [
     "http://web.archive.org/web/20260413144431/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_kikan.pdf?251028",
     "http://web.archive.org/web/20260413140018/https://www4.tepco.co.jp/pg/consignment/system/pdf/jisseki_154kV.pdf?251028"
+   ],
+   "verdict": "",
+   "verdict_note": ""
+  },
+  {
+   "group": "C_hop5-6",
+   "keitouzu_uuid": "758b4f89-2837-49d7-8458-0ff055f2101b",
+   "line": "753/751/780",
+   "voltage_kv": "275",
+   "region": "chubu",
+   "from": "駿河変電所",
+   "to": "静岡変電所",
+   "ajg_from": [
+    "tokyo_sub_151@154"
+   ],
+   "ajg_to": [
+    "chubu_sub_572@500"
+   ],
+   "built_hops": 6,
+   "confidence": "extracted",
+   "evidence": "孤立站の原図照合で補完 2026-08-04; agent_conf=uncertain; ev:駿河母線から V(798.6,577.0→567.9) が線751の水平導体 H(751.1,567.4)-(799.3,567.4) w=2.0 に接続。その導体は V(769.4,566.9→541.4)(番号780)で静岡変電所の275kV母線(y≈541)へ。番号「753」(801.9,56",
+   "source_ref": "chubu-keitozu-chubu_kikan154",
+   "source_urls": [
+    "https://web.archive.org/web/20260806093227/https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/rule/rule_63.pdf",
+    "https://web.archive.org/web/20260806093248/https://powergrid.chuden.co.jp/resource/goannai/hatsuden_kouri/takuso_kyokyu/rule/rule_87.pdf"
    ],
    "verdict": "",
    "verdict_note": ""

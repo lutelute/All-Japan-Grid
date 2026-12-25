@@ -66,7 +66,12 @@ class TransmissionLine:
     description: str = ""
     num_parallel: int = 1  # parallel circuits merged by vertex-snap (>=1)
     is_cable: bool = False  # OSM power=cable / underground (XLPE params)
-    n_bundle: int = 0  # OSM wires tag (conductors per phase; 0 = no evidence)
+    n_bundle: int = 0  # 架空の区間の 1 相の導体数(0 = 分からない)
+    circuits_src: str = ""  # num_parallel の根拠(published / manual / tag / cables / adjacent。空は記載なし)
+    voltage_src: str = ""  # adjacent なら、電圧の書かれていない線に、つながる先の線の級を当てたもの
+    wires_src: str = ""  # 導体数の根拠(impedance / tag / osm / capacity。src/powerflow/line_media.py)
+    cable_km: float = 0.0  # length_km のうち地中・水底の延長
+    est_km: float = 0.0  # length_km のうち道筋が測ったものでない延長(道路に沿わせた・直線・推測の引込)
     ways: Tuple[str, ...] = ()  # もとになった線の地物の番号(w<OSM の way 番号>、補足は agj_id)
 
     def __post_init__(self) -> None:

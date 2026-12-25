@@ -4,7 +4,7 @@
 (`python -m cogapp -I . -r DATA_CATALOG.md`。古くなっていれば CI の `--check` が落ちる)。
 
 <!-- [[[cog import cog, scripts.readme_numbers as n; cog.out(n.catalog_model()) ]]] -->
-**正典モデル** `docs/data/built/all.json`: 19,271 点・21,302 枝。本系統につながらない塊 570(1 件ずつの理由は `docs/data/fragments/reasons.json`)。潮流の結果は `docs/data/powerflow_full/`、N-1 は `docs/data/n1_canon/`。
+**正典モデル** `docs/data/built/all.json`: 18,340 点・19,839 枝。本系統につながらない塊 870(1 件ずつの理由は `docs/data/fragments/reasons.json`)。潮流の結果は `docs/data/powerflow_full/`、N-1 は `docs/data/n1_canon/`。
 <!-- [[[end]]] -->
 
 ---
@@ -18,17 +18,17 @@ OSM の日本全体の抜き出し(Geofabrik、2026-12-21T21:22:51Z)に、DB の
 <!-- [[[cog cog.out(n.catalog_regions()) ]]] -->
 | 地域 / Region | 周波数 | 変電所 substations | 送電線 lines | 発電所 plants | 足した変電所 | 足した線 |
 |---|---:|---:|---:|---:|---:|---:|
-| 北海道 / hokkaido | 50 Hz | 488 | 4,614 | 631 | 56 | 136 |
-| 東北 / tohoku | 50 Hz | 1,080 | 7,263 | 1,681 | 148 | 399 |
-| 東京 / tokyo | 50 Hz | 1,970 | 8,743 | 7,918 | 458 | 783 |
-| 中部 / chubu | 60 Hz | 1,225 | 6,414 | 4,456 | 582 | 1,241 |
-| 北陸 / hokuriku | 60 Hz | 284 | 2,235 | 535 | 79 | 491 |
-| 関西 / kansai | 60 Hz | 959 | 4,134 | 1,804 | 488 | 1,384 |
-| 中国 / chugoku | 60 Hz | 571 | 3,136 | 1,300 | 231 | 327 |
-| 四国 / shikoku | 60 Hz | 265 | 1,457 | 739 | 122 | 219 |
-| 九州 / kyushu | 60 Hz | 848 | 3,547 | 4,188 | 99 | 167 |
-| 沖縄 / okinawa | 60 Hz | 60 | 117 | 36 | 36 | 41 |
-| **合計 / Total** | — | **7,750** | **41,660** | **23,288** | **2,299** | **5,188** |
+| 北海道 / hokkaido | 50 Hz | 488 | 4,614 | 631 | 56 | 141 |
+| 東北 / tohoku | 50 Hz | 1,080 | 7,263 | 1,681 | 148 | 413 |
+| 東京 / tokyo | 50 Hz | 1,970 | 8,743 | 7,918 | 458 | 647 |
+| 中部 / chubu | 60 Hz | 1,225 | 6,414 | 4,456 | 583 | 1,261 |
+| 北陸 / hokuriku | 60 Hz | 284 | 2,235 | 535 | 79 | 176 |
+| 関西 / kansai | 60 Hz | 959 | 4,134 | 1,804 | 494 | 1,119 |
+| 中国 / chugoku | 60 Hz | 571 | 3,136 | 1,300 | 233 | 335 |
+| 四国 / shikoku | 60 Hz | 265 | 1,457 | 739 | 122 | 226 |
+| 九州 / kyushu | 60 Hz | 848 | 3,547 | 4,188 | 99 | 174 |
+| 沖縄 / okinawa | 60 Hz | 60 | 117 | 36 | 36 | 44 |
+| **合計 / Total** | — | **7,750** | **41,660** | **23,288** | **2,308** | **4,536** |
 <!-- [[[end]]] -->
 
 地域の抜き出しは四角いので、境の設備は隣の地域のファイルにも入っている(合計はのべの数)。
@@ -53,19 +53,19 @@ OSM の日本全体の抜き出し(Geofabrik、2026-12-21T21:22:51Z)に、DB の
 <!-- [[[cog cog.out(n.catalog_layers()) ]]] -->
 | ファイル(`docs/data/`) | 地物の数 | 役割 |
 |---|---:|---|
-| `map/subs_all.geojson` | 9,432 | **正典**の変電所(電圧ごとに 1 点)。地図が描く。事業者・電圧の出どころ・足した変電所の印つき |
-| `map/subs_275kv.geojson` | 427 | 同、275 kV 以上 |
-| `map/subs_154kv.geojson` | 1,338 | 同、154 kV 以上 |
-| `map/lines_all.geojson` | 21,302 | **正典**の枝。地図が描く。OSM の回線数・導体数のタグと、形の質の印つき |
-| `map/lines_275kv.geojson` | 1,220 | 同、275 kV 以上 |
-| `map/lines_154kv.geojson` | 3,965 | 同、154 kV 以上 |
+| `map/subs_all.geojson` | 9,447 | **正典**の変電所(電圧ごとに 1 点)。地図が描く。事業者・電圧の出どころ・足した変電所の印つき |
+| `map/subs_275kv.geojson` | 429 | 同、275 kV 以上 |
+| `map/subs_154kv.geojson` | 1,336 | 同、154 kV 以上 |
+| `map/lines_all.geojson` | 19,839 | **正典**の枝。地図が描く。OSM の回線数・導体数のタグと、形の質の印つき |
+| `map/lines_275kv.geojson` | 1,161 | 同、275 kV 以上 |
+| `map/lines_154kv.geojson` | 3,646 | 同、154 kV 以上 |
 | `subs_all.geojson` | 7,750 | 基底 OSM の変電所を全地域まとめたもの(`_region`/`_display_name`/`_voltage_kv`) |
 | `subs_275kv.geojson` | 379 | 同、275 kV 以上 |
-| `subs_154kv.geojson` | 1,021 | 同、154 kV 以上 |
+| `subs_154kv.geojson` | 1,019 | 同、154 kV 以上 |
 | `substations.geojson` | 7,750 | 基底の変電所の属性(`operator`・`voltage_kv`・`voltage_source`・`frequency_hz` ほか)。地図のカードと CSV のもと |
 | `lines_all.geojson` | 41,660 | 基底 OSM の送電線を全地域まとめたもの |
-| `lines_275kv.geojson` | 4,992 | 同、275 kV 以上 |
-| `lines_154kv.geojson` | 12,734 | 同、154 kV 以上 |
+| `lines_275kv.geojson` | 4,994 | 同、275 kV 以上 |
+| `lines_154kv.geojson` | 12,720 | 同、154 kV 以上 |
 | `plants_all.geojson` | 23,288 | 基底の発電所を全地域まとめたもの(出典つきの容量 `capacity_mw_sourced` を含む) |
 | `plants_utility.geojson` | 1,079 | 同、電力会社の発電所 |
 | `plants_ipp.geojson` | 949 | 同、電力会社でない発電所(太陽光は 10 MW 以上だけ) |
@@ -196,15 +196,15 @@ OSM の日本全体の抜き出し(Geofabrik、2026-12-21T21:22:51Z)に、DB の
 
 ---
 
-## SubSLD法レイヤ（v1.8.0 追加・2026-08-27）
+## SubSLD法レイヤ（v1.8.0 追加・2026-08-27、数は 2026-12-26）
 
 | ファイル | 内容 | 実測 |
 |---|---|---|
-| `data/structures/{region}.json`（非追跡・再生成可能） | node-breaker構造DB（Site/VL/Busbar/Bay/Terminal/Trafo・推定母線含む） | 7,239サイト・端子47,979・母線5,228（うち推定2,669） |
-| `data/structures/summary.json` | 全国カタログ（binding分布等） | vertex 15.7% / polygon 29.3% / leadin 55.0% |
-| `docs/data/substation_properties.json` | 変電所×電圧階級の回線数・導体数集約（証拠/推計分離） | 6,165サイト・6.2MB |
-| `docs/data/subsld_pages.json` | Pagesビューア用compact（結線・敷地リング・証拠マーカー） | 6,165サイト・3.2MB |
-| `docs/data/subsld_ways/{region}.json` | 実線形（20m簡約）・GeoPane重畳用 | 40,087 way・計4.4MB |
+| `data/structures/{region}.json`（非追跡・再生成可能） | node-breaker構造DB（Site/VL/Busbar/Bay/Terminal/Trafo・推定母線含む） | 7,744サイト・端子49,540・母線4,608 |
+| `data/structures/summary.json` | 全国カタログ（binding分布等） | vertex 11.8% / polygon 29.1% / leadin 59.1% |
+| `docs/data/substation_properties.json` | 変電所ごと・電圧の級ごとの線・回線数・導体数（正典から）、変圧器の台数（会社の公表から）、構内の母線・ベイ・変圧器の数（OSM から） | 8,289か所・2.6MB |
+| `docs/data/subsld_pages.json` | Pagesビューア用compact（結線・敷地リング・証拠マーカー） | 8,289か所・3.8MB |
+| `docs/data/subsld_ways/{region}.json` | 実線形（20m簡約）・GeoPane重畳用 | 41,660 way・計4.7MB |
 | `docs/subsld.html` | 全所ビューア（GeoPane×SLDPane・地図/写真トグル） | — |
 | `docs/data/fragments/osm_edit_candidates.json` | OSM編集候補（issue #49判読） | 10件 |
 

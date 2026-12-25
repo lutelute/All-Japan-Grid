@@ -1,0 +1,207 @@
+# 送電線の線路定数(介入#89)。src/converter/line_constants.py が読む。
+#
+# 架空線の X と C は導体の並び(geometry)から式で出し、R と許容電流は公表の中央値(medians)を使う。
+# 地中線は級ごとの代表値(cable)。導体数の分からない線は、級の普通の数(default)で計算する。
+# 公表との比べと、medians の作り直しは scripts/build_line_constants.py。
+# AGJ_LINE_CONSTANTS=legacy で、前の表(config/line_types.yaml。地中線も架空の値、50 Hz と 60 Hz が同じ X)に戻る。
+
+overhead:
+  # 級 → 等価線間距離 m、素導体の間隔 m、素導体の半径 mm。
+  # 公表の %X・%B(様式5)の中央値に合うように決めた。導体の半径は ACSR 160〜810 mm² の外径の半分にあたる。
+  geometry:
+    500: {gmd_m: 14.5, spacing_m: 0.50, radius_mm: 17.1}
+    275: {gmd_m: 9.5, spacing_m: 0.40, radius_mm: 14.25}
+    220: {gmd_m: 8.0, spacing_m: 0.40, radius_mm: 14.25}
+    187: {gmd_m: 7.0, spacing_m: 0.40, radius_mm: 12.65}
+    154: {gmd_m: 5.6, spacing_m: 0.40, radius_mm: 12.65}
+    132: {gmd_m: 5.0, spacing_m: 0.40, radius_mm: 12.65}
+    110: {gmd_m: 4.3, spacing_m: 0.40, radius_mm: 11.2}
+    77: {gmd_m: 3.6, spacing_m: 0.40, radius_mm: 9.7}
+    66: {gmd_m: 3.3, spacing_m: 0.40, radius_mm: 9.1}
+    33: {gmd_m: 1.8, spacing_m: 0.40, radius_mm: 6.5}
+    22: {gmd_m: 1.5, spacing_m: 0.40, radius_mm: 6.5}
+  # 級 → 1 相の導体数の普通の値(OSM の wires タグのある延長で、いちばん多い数)
+  default: {500: 4, 275: 2, 220: 2, 187: 1, 154: 1, 132: 1, 110: 1, 77: 1, 66: 1, 33: 1, 22: 1}
+
+# 地中線の代表値(CV・OF ケーブル)。X は 50 Hz の値で、60 Hz では 1.2 倍。C は周波数に依らない。
+# X/R と特性インピーダンスは、公表の地中線(275 kV 42 Ω・X/R 14、154 kV 41 Ω・7.6、66 kV 39 Ω・2.4)に合う。
+# 許容電流は medians の cable を使い、公表の本数が足りない級だけここの値を使う。
+cable:
+  500: {r_ohm_per_km: 0.008, x_ohm_per_km_50hz: 0.130, c_nf_per_km: 210, max_i_ka: 1.2}
+  275: {r_ohm_per_km: 0.012, x_ohm_per_km_50hz: 0.120, c_nf_per_km: 239, max_i_ka: 0.75}
+  154: {r_ohm_per_km: 0.016, x_ohm_per_km_50hz: 0.120, c_nf_per_km: 223, max_i_ka: 0.9}
+  110: {r_ohm_per_km: 0.030, x_ohm_per_km_50hz: 0.120, c_nf_per_km: 255, max_i_ka: 0.55}
+  77: {r_ohm_per_km: 0.050, x_ohm_per_km_50hz: 0.110, c_nf_per_km: 318, max_i_ka: 0.45}
+  66: {r_ohm_per_km: 0.050, x_ohm_per_km_50hz: 0.110, c_nf_per_km: 350, max_i_ka: 0.5}
+  33: {r_ohm_per_km: 0.100, x_ohm_per_km_50hz: 0.120, c_nf_per_km: 255, max_i_ka: 0.35}
+  22: {r_ohm_per_km: 0.080, x_ohm_per_km_50hz: 0.110, c_nf_per_km: 286, max_i_ka: 0.35}
+
+# 架空と地中がまじる線は、地中の割合がこれ以上なら、許容電流を小さいほうにする。
+# 公表の設備容量は、77 kV で地中が 5〜20 % の線から下がり始め、90 % 以上で地中線の値になる。
+cable_limits_from: 0.1
+
+# 公表の特性インピーダンス √(X/B) [Ω] → 1 相の導体数。cable_below より小さければ地中線。間の値は決めない。
+# 500 kV の 226〜237 Ω には、相の間隔が広い 1000 kV 設計の 8 導体の線(西群馬幹線・東群馬幹線)が入る。
+surge:
+  cable_below: 110
+  conductors:
+    500: {4: [238, 335], 6: [195, 225]}
+    275: {1: [345, 460], 2: [268, 330], 4: [195, 262]}
+    220: {1: [345, 460], 2: [255, 315], 4: [195, 240]}
+    187: {1: [345, 460], 2: [255, 315], 4: [195, 240]}
+    154: {1: [335, 460], 2: [230, 300]}
+
+# medians: 級 → 1 相の導体数(cable = 地中) → 1 回線の許容電流 kA(max_i_ka。1 回線だけの線は one_circuit_ka)と抵抗 Ω/km の、
+#          全国の代表値。i_n・r_n は使った線・回線の数(0 = いちばん近い導体数の行から出した値)。許容電流は公表の設備容量の
+#          中央値。抵抗は、110 kV 以上は公表の抵抗(様式5)の中央値、77 kV 以下は「損失の合う抵抗」= 線ごとの太さの抵抗を
+#          公表の予想潮流の 2 乗で重み付けした平均
+# areas:   会社(地域)→ 級 → 導体数 → 同じもの。10 線以上あるものだけで、ある所は medians より先に使う
+# ── この下は scripts/build_line_constants.py --write が公表の資料から書く。手で直さない ──
+medians:
+  500:
+    4: {max_i_ka: 3.999, i_n: 101, r_ohm_per_km: 0.013, r_n: 194}
+    6: {max_i_ka: 5.998, i_n: 0, r_ohm_per_km: 0.0071, r_n: 26}
+  275:
+    1: {max_i_ka: 0.999, i_n: 0, r_ohm_per_km: 0.05, r_n: 13}
+    2: {max_i_ka: 1.998, i_n: 168, r_ohm_per_km: 0.0323, r_n: 68}
+    4: {max_i_ka: 4.0, i_n: 33, r_ohm_per_km: 0.0109, r_n: 30}
+    cable: {max_i_ka: 0.811, i_n: 36}
+  220:
+    1: {max_i_ka: 0.87, i_n: 17, r_ohm_per_km: 0.0702, r_n: 42}
+    2: {max_i_ka: 2.696, i_n: 50, r_ohm_per_km: 0.031, r_n: 71}
+  187:
+    1: {max_i_ka: 1.154, i_n: 53, r_ohm_per_km: 0.0785, r_n: 80}
+    2: {max_i_ka: 2.307, i_n: 11, r_ohm_per_km: 0.0371, r_n: 24}
+  154:
+    1: {max_i_ka: 1.014, one_circuit_ka: 0.533, i_n: 452, r_ohm_per_km: 0.0749, r_n: 90}
+    2: {max_i_ka: 3.542, i_n: 28, r_ohm_per_km: 0.0256, r_n: 13}
+    cable: {max_i_ka: 0.877, i_n: 42}
+  110:
+    1: {max_i_ka: 0.724, one_circuit_ka: 0.453, i_n: 240, r_ohm_per_km: 0.089, r_n: 67}
+    2: {max_i_ka: 2.0, i_n: 31, r_ohm_per_km: 0.0443, r_n: 82}
+    cable: {max_i_ka: 0.552, i_n: 47}
+  77:
+    1: {max_i_ka: 0.726, one_circuit_ka: 0.395, i_n: 1427, r_ohm_per_km: 0.0782, r_n: 1239}
+    2: {max_i_ka: 1.058, i_n: 11, r_ohm_per_km: 0.0391, r_n: 0}
+    cable: {max_i_ka: 0.45, i_n: 532}
+  66:
+    1: {max_i_ka: 0.608, one_circuit_ka: 0.414, i_n: 2443, r_ohm_per_km: 0.0867, r_n: 2893}
+    2: {max_i_ka: 1.363, i_n: 11, r_ohm_per_km: 0.0434, r_n: 0}
+    cable: {max_i_ka: 0.571, i_n: 257}
+  33:
+    1: {max_i_ka: 0.35, one_circuit_ka: 0.276, i_n: 173, r_ohm_per_km: 0.3678, r_n: 113}
+  22:
+    1: {max_i_ka: 0.47, one_circuit_ka: 0.276, i_n: 55, r_ohm_per_km: 0.3077, r_n: 39}
+    cable: {max_i_ka: 0.359, i_n: 21}
+areas:
+  hokkaido:
+    275:
+      2: {r_ohm_per_km: 0.0239}
+    187:
+      1: {max_i_ka: 0.994, r_ohm_per_km: 0.0738}
+    110:
+      1: {max_i_ka: 0.246, r_ohm_per_km: 0.2001}
+    66:
+      1: {max_i_ka: 0.516, one_circuit_ka: 0.295, r_ohm_per_km: 0.1411}
+      cable: {max_i_ka: 0.566}
+    33:
+      1: {max_i_ka: 0.203, r_ohm_per_km: 0.461}
+    22:
+      1: {max_i_ka: 0.193, r_ohm_per_km: 0.3479}
+  tohoku:
+    275:
+      2: {max_i_ka: 1.706, r_ohm_per_km: 0.0423}
+    154:
+      1: {max_i_ka: 0.852, one_circuit_ka: 0.533, r_ohm_per_km: 0.0763}
+    66:
+      1: {max_i_ka: 0.534, one_circuit_ka: 0.451, r_ohm_per_km: 0.133}
+      cable: {max_i_ka: 0.47}
+    33:
+      1: {max_i_ka: 0.276, r_ohm_per_km: 0.3581}
+    22:
+      1: {max_i_ka: 0.249}
+  tokyo:
+    500:
+      4: {max_i_ka: 6.63, r_ohm_per_km: 0.011}
+      6: {r_ohm_per_km: 0.0072}
+    275:
+      2: {max_i_ka: 2.0, r_ohm_per_km: 0.0313}
+      4: {max_i_ka: 6.044, r_ohm_per_km: 0.0111}
+      cable: {max_i_ka: 0.738}
+    154:
+      1: {max_i_ka: 1.014, r_ohm_per_km: 0.0623}
+      2: {max_i_ka: 3.895, r_ohm_per_km: 0.0238}
+      cable: {max_i_ka: 0.752}
+    66:
+      1: {max_i_ka: 0.847, one_circuit_ka: 0.47, r_ohm_per_km: 0.0634}
+      cable: {max_i_ka: 0.953}
+  chubu:
+    500:
+      4: {max_i_ka: 4.0, r_ohm_per_km: 0.0182}
+      6: {r_ohm_per_km: 0.0069}
+    275:
+      2: {max_i_ka: 2.999, r_ohm_per_km: 0.0261}
+      4: {r_ohm_per_km: 0.01}
+    154:
+      1: {max_i_ka: 1.117, one_circuit_ka: 0.481, r_ohm_per_km: 0.0583}
+    77:
+      1: {max_i_ka: 0.845, one_circuit_ka: 0.466, r_ohm_per_km: 0.0676}
+      cable: {max_i_ka: 0.412}
+  hokuriku:
+    154:
+      1: {max_i_ka: 1.058, r_ohm_per_km: 0.051}
+    77:
+      1: {max_i_ka: 0.691, one_circuit_ka: 0.379, r_ohm_per_km: 0.0791}
+      cable: {max_i_ka: 0.379}
+    66:
+      1: {max_i_ka: 0.691, one_circuit_ka: 0.378, r_ohm_per_km: 0.1206}
+  kansai:
+    500:
+      4: {max_i_ka: 3.999, r_ohm_per_km: 0.0098}
+    275:
+      2: {max_i_ka: 1.457, r_ohm_per_km: 0.0397}
+    154:
+      1: {max_i_ka: 0.727, r_ohm_per_km: 0.0974}
+      cable: {max_i_ka: 0.965}
+    77:
+      1: {max_i_ka: 0.568, one_circuit_ka: 0.584, r_ohm_per_km: 0.0872}
+      cable: {max_i_ka: 0.466}
+    33:
+      1: {max_i_ka: 0.295, one_circuit_ka: 0.295, r_ohm_per_km: 0.3585}
+    22:
+      1: {max_i_ka: 0.373}
+      cable: {max_i_ka: 0.304}
+  chugoku:
+    500:
+      4: {max_i_ka: 3.999, r_ohm_per_km: 0.0173}
+    220:
+      1: {r_ohm_per_km: 0.0685}
+      2: {max_i_ka: 2.699, r_ohm_per_km: 0.0291}
+    110:
+      1: {max_i_ka: 0.724, one_circuit_ka: 0.619, r_ohm_per_km: 0.089}
+      2: {max_i_ka: 2.0, r_ohm_per_km: 0.0443}
+      cable: {max_i_ka: 0.552}
+    66:
+      1: {max_i_ka: 0.451, one_circuit_ka: 0.295, r_ohm_per_km: 0.1613}
+    22:
+      1: {max_i_ka: 0.442}
+  shikoku:
+    187:
+      1: {max_i_ka: 1.154, r_ohm_per_km: 0.0888}
+      2: {max_i_ka: 2.307, r_ohm_per_km: 0.0381}
+    110:
+      1: {r_ohm_per_km: 0.1347}
+    66:
+      1: {max_i_ka: 0.727, one_circuit_ka: 0.327, r_ohm_per_km: 0.0841}
+      cable: {max_i_ka: 0.35}
+  kyushu:
+    500:
+      4: {max_i_ka: 6.0, r_ohm_per_km: 0.0092}
+    220:
+      1: {r_ohm_per_km: 0.0703}
+      2: {max_i_ka: 2.696, r_ohm_per_km: 0.031}
+    110:
+      1: {max_i_ka: 0.47}
+    66:
+      1: {max_i_ka: 0.727, one_circuit_ka: 0.47}
+      cable: {max_i_ka: 0.847}

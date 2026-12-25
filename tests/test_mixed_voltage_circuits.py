@@ -156,9 +156,10 @@ def test_builder_gives_each_class_its_own_count(tmp_path, monkeypatch, circuits,
     assert got == parallels
 
 
-@pytest.mark.parametrize("disclosed,parallel", [(None, 2), ("off", 1)])
-def test_counts_from_the_public_tables_can_be_switched_off(tmp_path, monkeypatch, disclosed, parallel):
-    """公表の表から入れた回線数(印は _src:circuits = utility_disclosure)は、環境変数で使わないようにできる。"""
+@pytest.mark.parametrize("disclosed,osm,parallel", [(None, None, 2), ("off", None, 1), (None, "4", 2), ("off", "4", 4)])
+def test_counts_from_the_public_tables_can_be_switched_off(tmp_path, monkeypatch, disclosed, osm, parallel):
+    """公表の表から入れた回線数(印は _src:circuits = utility_disclosure)は、環境変数で使わないようにできる。
+    公表の値に直す前の OSM のタグの値(_osm:circuits)があれば、そこへ戻る。"""
     import json
     from src.powerflow.snapped_topology import build_network_snapped
     if disclosed:
@@ -168,7 +169,7 @@ def test_counts_from_the_public_tables_can_be_switched_off(tmp_path, monkeypatch
             for i, (lat, n) in enumerate([(35.0, "甲"), (35.1, "乙")], 1)]
     line = {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[135.0, 35.0], [135.0, 35.1]]},
             "properties": {"power": "line", "voltage": "66000", "circuits": "2", "_src:circuits": "utility_disclosure",
-                           "osm_type": "way", "osm_id": 9}}
+                           "osm_type": "way", "osm_id": 9, **({"_osm:circuits": osm} if osm else {})}}
     for name, feats in (("substations", subs), ("lines", [line])):
         (tmp_path / f"testreg_{name}.geojson").write_text(json.dumps({"features": feats}))
     net = build_network_snapped("testreg", data_dir=str(tmp_path))
