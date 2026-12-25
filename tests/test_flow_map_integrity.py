@@ -52,16 +52,23 @@ def test_meta_signature_matches_base(island):
 
 
 def test_latest_day_archives_cover_all_islands():
-    """直近 3 日の日別断面は、4 島とも今の基準と同じ線構成で入っていること。"""
+    """直近の日別断面は、4 島とも今の基準と同じ線構成で入っていること。
+
+    新しいほうから 2 日(昨日と今日)は、毎時の処理が main の網で書き足し、線構成が変われば次の回に計算し直す。
+    正典を変えた PR では、まだ前の線構成でよい(画面は「線構成が古い」と出す)。その前の日は
+    scripts/regenerate_derived.py --days が計算し直すので、合っていなければならない。
+    """
     meta = json.loads((FM / "meta.json").read_text(encoding="utf-8"))
-    days = sorted((FM / "days").glob("2*.json"))[-3:]
-    assert days, "日別断面が無い"
+    days = sorted((FM / "days").glob("2*.json"))[-5:]
+    assert len(days) == 5, "日別断面が足りない"
     for p in days:
         d = json.loads(p.read_text(encoding="utf-8"))
         for isl in ISLANDS:
             D = (d.get("islands") or {}).get(isl)
             assert D, f"{p.name}: {isl} が無い(線順不一致の再発?)"
-            assert D.get("base_sig") == meta[isl]["sig"], f"{p.name}: {isl} が古い線構成で計算されている"
+            if D.get("base_sig") != meta[isl]["sig"]:
+                assert p in days[-2:], f"{p.name}: {isl} が古い線構成で計算されている"
+                continue
             n = len(_flows(isl))
             assert len(D["p"]) == n and len(D["ld"]) == n
 

@@ -7,7 +7,8 @@
   1. 台帳 data/reference/fragment_reasons.jsonl(地図・航空写真・公表の表で 1 件ずつ確かめたもの)
   2. 規則(離島の範囲、鉄道会社の設備、発電所の構内・工場の受電設備・配電の小さな設備〔OSM の種類の印〕、33 kV 以下の設備、
      級の違う線に触れる「級の分からない線」、電圧も線名も分からない線)
-  3. どれにも当たらなければ「未確認」。網を作り直して新しい断片ができたときは、ここに出る
+  3. 候補の表 data/reference/connection_candidates.jsonl(受ける線の推測はあるが、確かめられないので網に入れていない変電所)
+  4. どれにも当たらなければ「未確認」。網を作り直して新しい断片ができたときは、ここに出る
 
 結果は docs/data/fragments/reasons.json(--write)。未確認が無いことは tests/test_fragment_reasons.py が見る。
 
@@ -33,6 +34,7 @@ from src.powerflow.connectivity import compute_connectivity  # noqa: E402
 
 BUILT = ROOT / "docs" / "data" / "built" / "all.json"
 LEDGER = ROOT / "data" / "reference" / "fragment_reasons.jsonl"
+CANDIDATES = ROOT / "data" / "reference" / "connection_candidates.jsonl"
 OUT = ROOT / "docs" / "data" / "fragments" / "reasons.json"
 
 #: 理由の区分。値は、ページと報告に出す説明
@@ -46,6 +48,8 @@ REASONS = {
     "class_conflict": "級の分からない線(触れている線と級が合わず、つなぐと違う電圧の系統がつながってしまう)",
     "unlisted_line": "電圧も線名も分からず、公表の線に当たらない線",
     "unfed": "電力会社の変電所だが、受ける線が公表にも地図にも無い",
+    "candidate": "受ける線が公表にも地図にも無い変電所(どの線から受けるかの推測は候補の表にあり、網には入れていない)",
+    "to_join": "つながる相手が分かっているもの(次に正典を組み直すときにつなぐ)",
     "hvdc": "直流連系の設備",
     "duplicate": "同じ線の古い道筋・二重に描かれた一部",
     "yard": "変電所の構内の母線・短い線(両端とも同じ構内か、相手の線が地図に無い)",
@@ -70,6 +74,7 @@ ISLANDS_OFF_GRID = {
 }
 RAIL = re.compile("旅客鉄道|鉄道|電鉄|電気軌道|交通局|地下鉄|メトロ|モノレール|ライトレール|高速交通|新交通|JR|ＪＲ|き電|新幹線")
 LOW_KV = 33.0
+CANDIDATE_KM = 0.35     # 候補の線の端が、変電所の点からこの距離までにあれば、その変電所の候補とみる(線の端は敷地の縁に置いてある)
 
 
 def _k5(q):
@@ -158,7 +163,21 @@ def site_properties(data_dir=ROOT / "data"):
     return out
 
 
-def explain(part, ledger, props):
+def load_candidates(path=CANDIDATES):
+    """つなぎの候補の行。無ければ空。"""
+    if not Path(path).exists():
+        return []
+    return [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def candidate_note(part, candidates):
+    """断片の変電所から出る候補のうち、いちばん近いものの説明。無ければ None。"""
+    near = [(_km([(lat, lon), at]), row["id"], row["note"]) for row in candidates
+            for lon, lat in (row["path"][0], row["path"][-1]) for at in part["pts"]]
+    return min(near)[2] if near and min(near)[0] <= CANDIDATE_KM else None
+
+
+def explain(part, ledger, props, candidates=()):
     """1 つの断片 → (理由, 説明)。"""
     rows = [ledger[k] for k in [*part["subs"], *sorted(part["ways"])] if k in ledger]
     if rows:
@@ -188,15 +207,16 @@ def explain(part, ledger, props):
         if touch:
             return "class_conflict", "触れている線: " + "・".join(f"{kv:g} kV" for kv in touch)
         return "unlisted_line", ""
-    return UNEXPLAINED, ""
+    note = candidate_note(part, candidates) if part["subs"] else None
+    return ("candidate", note) if note else (UNEXPLAINED, "")
 
 
-def run(built=BUILT, ledger=LEDGER, data_dir=ROOT / "data"):
+def run(built=BUILT, ledger=LEDGER, data_dir=ROOT / "data", candidates=CANDIDATES):
     canon = json.loads(Path(built).read_text(encoding="utf-8"))
     parts, rows, props = fragments(canon["nodes"], canon["edges"]), load_ledger(ledger), site_properties(data_dir)
-    items = []
+    guesses, items = load_candidates(candidates), []
     for part in parts:
-        reason, note = explain(part, rows, props)
+        reason, note = explain(part, rows, props, guesses)
         items.append({"island": part["island"], "reason": reason, "note": note, "at": list(part["at"]),
                       "kv": max(part["kvs"] or {0}), "km": round(part["km"], 2),
                       "subs": [{"uid": u, "name": n} for u, n in sorted(part["subs"].items())],

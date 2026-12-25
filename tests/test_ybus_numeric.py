@@ -85,10 +85,11 @@ def test_regression_pin_okinawa(okinawa_ybus):
     (n_trafo と dedup 件数は不変)。
     2026-12-24 網の完成(docs/reports/network_completion_2026-12-24.md): 公表の変電所・線を補い 100→152・
     nnz 324→466。公表に無い 132 kV の級を外して変圧器 19→9(#73・#78)。二重に取り出したノードは
-    正典を組むときにまとめる(#75)ので、ここで消すものは 0 件になった。"""
+    正典を組むときにまとめる(#75)ので、ここで消すものは 0 件になった。
+    2026-12-26 鉄塔を共用するだけの線を分け(#94)、推測の引込を網から外した(#79 の見直し)ので 152→148・nnz 466→451。"""
     _out, meta = okinawa_ybus
-    assert meta["n_bus"] == 152
-    assert meta["nnz"] == 466
+    assert meta["n_bus"] == 148
+    assert meta["nnz"] == 451
     assert meta["n_trafo"] == 9
     assert meta["dedup_nodes"]["enabled"]
     assert meta["dedup_nodes"]["n_node_merged"] == 0

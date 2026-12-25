@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""2026-12-24 の網の組み直し(介入#66〜#88)の、前と後の図を描く。
+"""2026-12 の網の組み直し(介入#66〜#94)の、前と後の図を描く。
 
 前の網は git の --before(既定 f8642084 = 組み直しの直前の main)から、後の網は作業ツリーから読む。
 
   disclosed  公表の接続のうち、モデルでは同じ電圧でつながっていないもの(全国)
              照合の表(手元だけ。git には入れない)が要る: scripts/check_disclosed_connections.py
   cities     6 つの都市で、本系統につながっている線・変電所と、つながっていないもの
+  cables     東京と大阪で、架空線と地中線の道筋
   overload   交流の潮流で、負荷率が 100% を超える線(全国)
 
-使い方: python scripts/plot_network_completion.py [disclosed cities overload]
+使い方: python scripts/plot_network_completion.py [disclosed cities cables overload]
 出力:   docs/reports/figs/network_completion_2026-12-24_*.png
 """
 from __future__ import annotations
@@ -32,6 +33,7 @@ FIGS = ROOT / "docs" / "reports" / "figs"
 STEM = "network_completion_2026-12-24"
 REGIONS = ("hokkaido", "tohoku", "tokyo", "chubu", "hokuriku", "kansai", "chugoku", "shikoku", "kyushu", "okinawa")
 OK, NG, INK, SUB, LAND, NET = "#257de0", "#d03b3b", "#191919", "#666666", "#f1f1ef", "#c4c4c0"
+CABLE, ROUTED = "#f47230", "#00b894"        # 地中線: 道筋が OSM に描かれているもの・道路に沿わせたもの
 #: (題, 緯度, 経度, 中心からの半分の幅 km)
 CITIES = (("札幌", 43.06, 141.36, 13), ("東京 23 区", 35.69, 139.75, 14), ("名古屋", 35.13, 136.90, 14),
           ("大阪", 34.67, 135.49, 14), ("広島・呉", 34.31, 132.47, 20), ("沖縄本島", 26.29, 127.78, 22))
@@ -156,9 +158,65 @@ def cities(before):
                         Line2D([], [], color=SUB, lw=1.7, label="太い線ほど電圧が高い")],
                loc="lower left", bbox_to_anchor=(0.008, 0.02), ncol=3, frameon=False, fontsize=11)
     fig.text(0.012, 0.010, "変電所の数は敷地の数。送電線: © OpenStreetMap contributors、国土地理院の送電線(加工)、各社の公表資料。"
-             "道筋の分からない地中線は直線", fontsize=9, color=SUB)
+             "道筋の公開されていない地中線は道路に沿わせてある", fontsize=9, color=SUB)
     fig.subplots_adjust(left=0.012, right=0.99, top=0.935, bottom=0.06, wspace=0.05, hspace=0.12)
     save(fig, "cities")
+
+
+def _km(p, q):
+    return math.hypot((p[1] - q[1]) * 110.95, (p[0] - q[0]) * 111.32 * math.cos(math.radians(p[1])))
+
+
+def _pieces(feature, sections):
+    """線の地物 → [(種類, 折れ線)]。種類は 0 架空・1 地中(OSM の道筋)・2 地中(道路に沿わせた道筋)。
+
+    OSM の地中線のうち、道筋を略して直線で描いた区間は、正典と同じように道路に沿わせた道筋に替える。
+    """
+    from src.powerflow import line_media
+    p, line = feature["properties"], feature["geometry"]["coordinates"]
+    if p.get("power") != "cable" and p.get("location") != "underground":
+        return [(0, line)]
+    if p.get("geometry_source") in line_media.ESTIMATED:
+        return [(2, line)]
+    routes = line_media.routes_of(p, [(q[1], q[0]) for q in line], sections)
+    return [(2, [(lo, la) for la, lo in routes[j][0]]) if j in routes else (1, line[j - 1:j + 1]) for j in range(1, len(line))]
+
+
+def cables(before):
+    """入力の線(OSM と、公表資料から足した線)を、架空・地中(OSM の道筋)・地中(道路に沿わせた道筋)に分けて描く。"""
+    from src.powerflow import line_media
+    prefs = at(None, "data/reference/japan_prefectures_simplified.geojson")["features"]
+    fig, axes = plt.subplots(2, 2, figsize=(12.6, 13.2), facecolor="white")
+    kinds = (("架空線", OK, 0.8), ("地中線(道筋は OSM)", CABLE, 1.3), ("地中線(両端を道路に沿って結んだ推定の道筋)", ROUTED, 1.3))
+    sections = {before: {}, None: line_media.cable_sections(str(ROOT / "data" / line_media.SECTIONS_FILE))}
+    for row, (name, lat, lon, half, region) in zip(axes, (("東京 23 区", 35.69, 139.75, 14, "tokyo"), ("大阪", 34.67, 135.49, 14, "kansai"))):
+        dy, dx = half / 111.2, half / (111.2 * math.cos(math.radians(lat)))
+        box = (lon - dx, lon + dx, lat - dy, lat + dy)
+        for ax, (when, ref) in zip(row, (("前", before), ("後", None))):
+            land(ax, prefs)
+            segs, km = ([], [], []), [0.0, 0.0, 0.0]
+            for suffix in ("", "_supplement"):
+                for f in at(ref, f"data/{region}_lines{suffix}.geojson")["features"]:
+                    if f["geometry"]["type"] != "LineString" or f["properties"].get("service_state"):
+                        continue
+                    for kind, line in _pieces(f, sections[ref]):
+                        inside = [_km(a, b) for a, b in zip(line, line[1:]) if box[0] < a[0] < box[1] and box[2] < a[1] < box[3]]
+                        if inside:
+                            segs[kind].append(line)
+                            km[kind] += sum(inside)
+            for z, (lines, (_, col, w)) in enumerate(zip(segs, kinds), 2):
+                ax.add_collection(LineCollection(lines, colors=col, linewidths=w, zorder=z))
+            frame(ax, *box)
+            ax.set_title(f"{name}・{when}", fontsize=13, loc="left", pad=5)
+            ax.text(1.0, 1.013, f"架空 {km[0]:,.0f} km  地中 {km[1] + km[2]:,.0f} km", transform=ax.transAxes, ha="right",
+                    fontsize=10.5, color=SUB)
+    fig.suptitle("架空線と地中線の道筋", fontsize=16, x=0.015, ha="left", y=0.985, fontweight="bold")
+    fig.legend(handles=[Line2D([], [], color=c, lw=2.4, label=n) for n, c, _ in kinds], loc="lower left",
+               bbox_to_anchor=(0.008, 0.022), ncol=3, frameon=False, fontsize=11)
+    fig.text(0.015, 0.011, "長さは描いた線の長さ(図の枠の中)。線: © OpenStreetMap contributors、国土地理院の送電線(加工)、"
+             "各社の公表資料。県の形: 国土数値情報を簡略化", fontsize=9, color=SUB)
+    fig.subplots_adjust(left=0.015, right=0.985, top=0.94, bottom=0.062, wspace=0.04, hspace=0.08)
+    save(fig, "cables")
 
 
 def overload(before):
@@ -181,12 +239,12 @@ def overload(before):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", nargs="*", default=["disclosed", "cities", "overload"])
+    ap.add_argument("what", nargs="*", default=["disclosed", "cities", "cables", "overload"])
     ap.add_argument("--before", default="f8642084", help="前の網を読む git の版")
     args = ap.parse_args()
     sys.path.insert(0, str(ROOT))
     for w in args.what:
-        {"disclosed": disclosed, "cities": cities, "overload": overload}[w](args.before)
+        {"disclosed": disclosed, "cities": cities, "cables": cables, "overload": overload}[w](args.before)
 
 
 if __name__ == "__main__":

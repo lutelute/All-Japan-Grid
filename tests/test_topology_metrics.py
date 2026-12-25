@@ -86,18 +86,21 @@ def test_okinawa_builder_pins(okinawa_topo):
     # 無かった変電所と線を補い(#69)、引込と線の続きを足した(#76・#79)。公表に無い 132 kV の級は
     # 外した(#73・#78)。回線数は公表の値で入れた(#85)ので、2 回線以上の枝が 38 → 107 本になった。
     # (79->104 real, 22->48 jct, 115->160 branches, 22->27 gens, 7->8 components)
+    # 2026-12-26: 鉄塔を共用するだけの線を分け(#94)、推測の引込を網から外した(#79 の見直し)。鉄塔から出て同じ
+    # 鉄塔へ戻る輪の分を回線数に足さない(#85 の追補)ので、5 回線の枝は 4 回線になった。
+    # (48->44 jct, 160->156 branches, 8->9 components, 107->106 multi, max_parallel 5->4)
     assert m["n_real_subs"] == 104
-    assert m["n_junctions"] == 48
-    assert m["n_branches"] == 160
+    assert m["n_junctions"] == 44
+    assert m["n_branches"] == 156
     assert m["n_gens"] == 27
-    assert m["n_components"] == 8
-    assert m["multi_circuit_branches"] == 107
-    assert m["max_parallel"] == 5
+    assert m["n_components"] == 9
+    assert m["multi_circuit_branches"] == 106
+    assert m["max_parallel"] == 4
 
 
 def test_okinawa_quality_floors(okinawa_topo):
     m = okinawa_topo
-    assert m["largest_comp_share"] >= 0.90    # 2026-12-24: 0.947
+    assert m["largest_comp_share"] >= 0.90    # 2026-12-26: 0.939
     assert m["unknown_kv_share"] <= 0.03
     # circuits/cables tags must keep driving the parallel counts.
     # Floor recalibrated 0.40 -> 0.38 (ledger 85): tip joints and explicit
@@ -132,7 +135,7 @@ def test_okinawa_solved_quality():
     # real islands are solved in place via multi_slack.
     # (4 → 3: 2026-12-24 の網の完成で、本島の断片が 1 つ本系統につながった)
     assert s["n_components"] == 3
-    assert s["synthetic_rate"] <= 0.05       # 2026-12-24: 5/156 = 3.2% (phase-10c は 11.1%)
+    assert s["synthetic_rate"] <= 0.05       # 2026-12-26: 6/153 = 3.9% (phase-10c は 11.1%)
     # 0.647 (2026-06) → 0.770 (2026-08) → 0.934 (2026-12-24): 北部の 66 kV が 1 回線の長い枝
     # だったのを、公表の回線数と欠けていた線で直した。
     assert 0.90 < s["ac_vm_min"] <= 1.05

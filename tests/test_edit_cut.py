@@ -8,7 +8,7 @@ import json
 import os
 import shutil
 
-from src.powerflow.snapped_topology import build_network_snapped, _normalize_cuts
+from src.powerflow.snapped_topology import _haversine_km, _normalize_cuts, build_network_snapped
 from src.server import edit_apply, edit_log
 
 
@@ -120,14 +120,23 @@ def test_verify_applies_disconnect(monkeypatch):
 
 
 def test_segment_cut_splits_line_not_whole_edge():
-    """セグメント切断(オーナー要件): 2点の「間の1区間」だけ消え、長距離の枝全体は消えない。"""
+    """セグメント切断(オーナー要件): 2点の「間の1区間」だけ消え、長距離の枝全体は消えない。
+
+    切る区間は、どの変電所からも最も離れた所にする。切り口が変電所から 0.75 km 以内にあると、線の端とみて
+    推測の引込(leadin)が付き、また変電所につながる(2026-12-26 に喜瀬変電所のそばで分かった、切断の弱い所)。
+    """
     lines = json.load(open("data/okinawa_lines.geojson", encoding="utf-8"))["features"]
     long = max(lines, key=lambda f: len(f["geometry"]["coordinates"]))
     coords = long["geometry"]["coordinates"]            # [lon, lat]
-    mid = len(coords) // 2
-    p0 = (coords[mid - 1][1], coords[mid - 1][0])        # (lat, lon)
-    p1 = (coords[mid][1], coords[mid][0])
     base = build_network_snapped("okinawa", db=None)
+    yards = [(s.latitude, s.longitude) for s in base.substations if "junction" not in s.name]
+
+    def clear(i):
+        return min(_haversine_km(c[1], c[0], *y) for c in coords[i - 1:i + 1] for y in yards)
+    at = max(range(1, len(coords)), key=clear)
+    assert clear(at) > 1.0
+    p0 = (coords[at - 1][1], coords[at - 1][0])          # (lat, lon)
+    p1 = (coords[at][1], coords[at][0])
     cut = build_network_snapped("okinawa", db=None, cuts=[[list(p0), list(p1)]])
     # 1区間だけ切れた(枝まるごと除去=0)
     assert cut.metadata.get("cut_segments") == "1"
@@ -137,5 +146,5 @@ def test_segment_cut_splits_line_not_whole_edge():
         return sum(ln.length_km for ln in net.transmission_lines if (ln.name or "") == name)
     nm = long["properties"].get("name")
     base_len, cut_len = tlen(base, nm), tlen(cut, nm)
-    assert cut_len < base_len            # その区間は消えた
-    assert cut_len > base_len * 0.8      # でも大半は残る(=長距離の枝全体は消えていない)
+    # その区間の長さだけ短くなる(=長距離の枝全体は消えていない)
+    assert abs(base_len - cut_len - _haversine_km(*p0, *p1)) < 0.01

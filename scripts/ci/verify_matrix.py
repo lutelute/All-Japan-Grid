@@ -10,7 +10,7 @@ okinawa と hokkaido のピーク断面 1 本ずつだけを解き(合計数分)
   - vm_min / slack_abs_mw / served_frac の閾値
 
 で fail させる。発電機の無効電力の上限を守る解で解けること・66 kV 以上の網の最低電圧も見る。
-閾値は committed の実測(docs/reports/uc_pf_built_*_sel_2026-12-24.json)に
+閾値は committed の実測(docs/reports/uc_pf_built_*_sel_2026-12-26.json)に
 余裕を持たせた値(下記 THRESHOLDS に出典と実測を併記)。east/west フルは重いので載せない。
 
 使い方:
@@ -27,21 +27,18 @@ import json
 import os
 import sys
 
-# 島 → 閾値。実測(2026-12-24・fy2023r2・built_full_v4_nameplate、
-# docs/reports/uc_pf_built_{hokkaido,okinawa}_sel_2026-12-24.json):
-#   hokkaido h18: 上限を守る解・vm_min 0.627(浜益 22 kV)・66 kV 以上 0.860 / slack 761.2 MW / served 1.0 / n_bus 1,018
-#   okinawa  h11: 上限を守る解・vm_min 0.900(海洋博 66 kV) / slack 34.8 MW / served 1.0 / n_bus 152
-# 余裕: vm_min は実測 −0.02〜0.03、slack は実測の約 1.5 倍(沖縄は 100 MW)、served は 0.99。
-# CI には銘板(data/structures・gitignore)が無いので、銘板の変圧器は組ごとの公表容量の中央値へ戻る。
-# 実測はその環境でも同じだった(2026-12-24 に、追跡しているファイルだけの写しで確かめた)。
+# 島 → 閾値。実測(2026-12-26・fy2023r2・built_full_v4_nameplate、
+# docs/reports/uc_pf_built_{hokkaido,okinawa}_sel_2026-12-26.json。追跡しているファイルだけの写し = CI と同じ条件で測った):
+#   hokkaido h18: 上限を守る解・vm_min 0.690(浜益 22 kV)・66 kV 以上 0.854(東根室) / slack 447.6 MW / served 1.0 / n_bus 976
+#   okinawa  h11: 上限を守る解・vm_min 0.925(本部 66 kV) / slack 33.7 MW / served 1.0 / n_bus 148
+# 手元だけの表(変電所ごとの需要。再配布できない)があると、北海道は 66 kV 以上 0.890・slack 794.1 MW になる。沖縄は同じ。
+# 手元の作り直し(scripts/regenerate_derived.py の uc_gate)もこの閾値で見るので、両方で通る値にする。
+# 余裕: vm_min は低いほうの実測 −0.02〜0.03、slack は大きいほうの実測の約 1.5 倍(沖縄は 100 MW)、served は 0.99。
 #
-# 2026-12-24 に、網の完成(介入#66〜#88)のあとの実測で決め直した。やり方は 2026-11-15 と同じ。
-#   沖縄: 前の下限 0.94 は、発電機の無効電力の上限を外した解の実測 0.961 から決めた値だった。変圧器の容量を公表容量の
+# 網の完成(介入#66〜#94)のあとの実測で決め直した。やり方は 2026-11-15 と同じ。前(2026-11-15)との違い:
+#   沖縄 0.94 → 0.90: 前の下限は、発電機の無効電力の上限を外した解の実測 0.961 から決めた値だった。変圧器の容量を公表容量の
 #         中央値にして(介入#50 追補)、上限を守る解で初めて解けた。その解の実測で決め直し、「上限を守る解で解けること」も見る
-#   北海道: 石狩の海沿いの 22 kV の鎖の先(浜益)が 0.680 → 0.627。つながりと需要は前と同じで、当別から浜益までの線の長さが
-#         45.9 → 48.4 km になったことと、根元の当別の 22 kV が 0.013 下がったことが、半分ずつ効いている(全規模の潮流で
-#         片方だけ前の値に戻して測った)。網が 860 → 1,018 バスになっても 66 kV 以上は 0.714 → 0.860 に上がったので、
-#         66 kV 以上の下限は 0.69 → 0.83 に上げた
+#   北海道 0.65 → 0.66、66 kV 以上 0.69 → 0.83: 網が 860 → 976 バスになり、66 kV 以上の最低は 0.714 → 0.854 に上がった
 #   母線の数の下限も上げた(北海道 700 → 900・沖縄 80 → 130。つながりが減ったら落とす)
 #
 # 2026-11-15 に北海道の下限を決め直した(先生「1 でいい」)。それまでの下限 0.83 は 09-02 の実測 0.8555 から
@@ -51,9 +48,9 @@ import sys
 # (require_q_lims)も見る。上限を外した解に戻ったら、電圧が高く出ても落とす。
 # 66 kV 以上の網の最低(vm_min_66kv_up)も別に見る(22・33 kV の鎖に隠れて上の網が下がるのを捕まえる)。
 THRESHOLDS = {
-    "hokkaido": {"vm_min": 0.60, "vm_min_66kv_up": 0.83, "require_q_lims": True,
+    "hokkaido": {"vm_min": 0.66, "vm_min_66kv_up": 0.83, "require_q_lims": True,
                  "slack_abs_mw": 1200.0, "served_frac": 0.99, "n_bus_min": 900},
-    "okinawa": {"vm_min": 0.87, "vm_min_66kv_up": 0.87, "require_q_lims": True,
+    "okinawa": {"vm_min": 0.90, "vm_min_66kv_up": 0.90, "require_q_lims": True,
                 "slack_abs_mw": 100.0, "served_frac": 0.99, "n_bus_min": 130},
 }
 

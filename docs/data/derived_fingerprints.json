@@ -27,7 +27,7 @@
     "data/shikoku_plants.geojson": "47e5386effca471d",
     "data/stations/observed_transformer_pairs.json": "6ff84b416bd1e61c",
     "data/structures/summary.json": "38c7ec6081c95e58",
-    "docs/MODEL_INTERVENTIONS.md": "05db6655a744559f",
+    "docs/MODEL_INTERVENTIONS.md": "a99de312797059f7",
     "docs/data/built/all.json": "a1d27725fa9f449f",
     "docs/data/plants_all.geojson": "4986d0fb68211066",
     "pytest.ini": "9acd479a4ba4568d",
@@ -137,7 +137,7 @@
     "data/tokyo_lines.geojson": "73b8b1d86964db73",
     "data/tokyo_lines_supplement.geojson": "aa283d9ab4d72bf0",
     "data/tokyo_substations.geojson": "fd82da4bd3fc9f5f",
-    "docs/MODEL_INTERVENTIONS.md": "05db6655a744559f",
+    "docs/MODEL_INTERVENTIONS.md": "a99de312797059f7",
     "docs/data/MODEL_VERSION.json": "eaae7c2d77ee4157",
     "docs/data/built/all.json": "a1d27725fa9f449f",
     "docs/data/built/index.json": "984369c902947c3e",
@@ -227,11 +227,11 @@
     "data/tokyo_plants.geojson": "4563af287bc21ce2",
     "data/tokyo_substations.geojson": "fd82da4bd3fc9f5f",
     "data/tokyo_substations_supplement.geojson": "5d5bc004da19b181",
-    "docs/MODEL_INTERVENTIONS.md": "05db6655a744559f",
+    "docs/MODEL_INTERVENTIONS.md": "a99de312797059f7",
     "docs/data/MODEL_VERSION.json": "eaae7c2d77ee4157",
     "docs/data/built/all.json": "a1d27725fa9f449f",
     "docs/data/built/index.json": "984369c902947c3e",
-    "docs/data/fragments/reasons.json": "5709a3775db3afaa",
+    "docs/data/fragments/reasons.json": "1cd7d70e50b15103",
     "docs/data/generators.geojson": "4988fba8c384a781",
     "docs/data/lines_154kv.geojson": "96c7e22970802041",
     "docs/data/lines_275kv.geojson": "60f526204b0d8fef",
@@ -945,7 +945,7 @@
     "docs/data/plants_all.geojson": "4986d0fb68211066",
     "docs/data/substations.geojson": "0a5804f746a56ab1",
     "scripts/__init__.py": "e3b0c44298fc1c14",
-    "scripts/export_obs_compare.py": "3724e212d1b828fc",
+    "scripts/export_obs_compare.py": "b9cfaf727a0957ad",
     "scripts/match_impedance_to_model.py": "15ca3f3e2fa6375d",
     "scripts/run_full_powerflow_from_db.py": "4694415202a13b96",
     "src/__init__.py": "d6efdaecad6a2192",
@@ -982,6 +982,17 @@
     "src/utils/geo_utils.py": "5be442d0e28ed5be",
     "src/utils/logging_config.py": "68f68e8907c5f79c",
     "src/utils/voltage.py": "98e71ec2d3e9de63"
+   },
+   "local": {
+    "data/external/system_disclosure/normalized/line_observations.csv": "2eb48d73d5055373"
+   }
+  },
+  "obs_local": {
+   "command": [
+    "python scripts/export_obs_local.py"
+   ],
+   "inputs": {
+    "scripts/export_obs_local.py": "b2d0f37e62780bea"
    },
    "local": {
     "data/external/system_disclosure/normalized/line_observations.csv": "2eb48d73d5055373"
@@ -1056,7 +1067,7 @@
     "python scripts/build_reports_index.py"
    ],
    "inputs": {
-    "docs/reports/*.md": "4c3d9945a59c5e4f",
+    "docs/reports/*.md": "505b5ef7324ec0f7",
     "scripts/build_reports_index.py": "601da5b95767f373"
    }
   },
@@ -1240,7 +1251,7 @@
     "docs/data/built/all.json": "a1d27725fa9f449f",
     "docs/data/plants_all.geojson": "4986d0fb68211066",
     "scripts/__init__.py": "e3b0c44298fc1c14",
-    "scripts/ci/verify_matrix.py": "c3a4e972df4df1f2",
+    "scripts/ci/verify_matrix.py": "2f0d59460c671e35",
     "scripts/run_full_powerflow_from_db.py": "4694415202a13b96",
     "scripts/uc_to_pf_built.py": "68cad2bab48df20a",
     "src/__init__.py": "d6efdaecad6a2192",

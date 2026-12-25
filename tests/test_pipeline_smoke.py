@@ -51,8 +51,9 @@ def test_build_info_shape(okinawa_solved):
     # 2026-12-24 網の完成(docs/reports/network_completion_2026-12-24.md): 公表の一覧の変電所・線を補い
     # (101->152 buses, 100->156 lines, 22->27 gens)、公表に無い 132 kV の級を外したので変圧器は
     # 18 -> 9 台(#73・#78。実在しない 132/66 kV の変圧器が消えた)。
-    assert info["n_buses"] == 152
-    assert info["n_lines"] == 156
+    # 2026-12-26: 鉄塔を共用するだけの線を分け(#94)、推測の引込を網から外した(#79 の見直し)ので 152->148・156->153。
+    assert info["n_buses"] == 148
+    assert info["n_lines"] == 153
     assert info["n_gens"] == 27
     assert info["n_trafos"] == 9
 
@@ -61,7 +62,7 @@ def test_dc_and_ac_converge(okinawa_solved):
     _dc, dc_res, net_ac, ac_res, _info, _geom = okinawa_solved
     assert dc_res["converged"] is True
     assert ac_res["converged"] is True
-    assert len(net_ac.bus) == 152
+    assert len(net_ac.bus) == 148
     vmin = float(net_ac.res_bus.vm_pu.min())
     # 0.770 measured (2026-08-16 の基底刷新前は 0.647): voltage propagation
     # typed the northern 66 kV spur

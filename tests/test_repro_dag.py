@@ -115,10 +115,10 @@ def test_verify_matrix_gate_passes_on_committed_reports_and_fails_on_regression(
     spec = importlib.util.spec_from_file_location("verify_matrix", VERIFY)
     vm = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(vm)
-    # 2026-12-24 から両島とも「上限を守る解」の記録で決めた下限(北海道は 2026-11-15 から)
-    hok = json.loads((ROOT / "docs/reports/uc_pf_built_hokkaido_sel_2026-12-24.json")
+    # 両島とも「上限を守る解」の記録で決めた下限(北海道は 2026-11-15 から、沖縄は 2026-12 から)
+    hok = json.loads((ROOT / "docs/reports/uc_pf_built_hokkaido_sel_2026-12-26.json")
                      .read_text(encoding="utf-8"))
-    oki = json.loads((ROOT / "docs/reports/uc_pf_built_okinawa_sel_2026-12-24.json")
+    oki = json.loads((ROOT / "docs/reports/uc_pf_built_okinawa_sel_2026-12-26.json")
                      .read_text(encoding="utf-8"))
     merged = {"meta": hok["meta"], "islands": {**hok["islands"], **oki["islands"]}}
     good = tmp_path / "good.json"

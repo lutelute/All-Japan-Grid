@@ -58,6 +58,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - A 77 kV railway line (60 Hz) that shares one tower with a 154 kV line (50 Hz) was in both the east and the west network.
 - The map's line drawing no longer pulls lines the canon already has a route for onto a neighbouring line.
+- The comparison with the operators' published flows (`docs/data/flow_map/obs_compare.json`) counted some Tokyo lines twice, because
+  the same measurement is listed in two of the operator's tables, and called every value FY2024 although 95 % are FY2025. Each
+  measurement now counts once and carries its fiscal year (`fy`). `obs_local.json` still held Tohoku's FY2024 table with a stray
+  apostrophe in the line names; it is rebuilt, and `regenerate_derived.py` now keeps it up to date.
 
 ## [1.9.0] - 2026-10-20
 

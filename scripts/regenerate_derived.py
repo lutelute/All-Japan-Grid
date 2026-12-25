@@ -103,6 +103,8 @@ DERIVED = [
             seconds=37, what="潮流マップと日別断面の桁を落とす"),
     Derived("obs_compare", (py("scripts/export_obs_compare.py"),), reads=(*FLOW_BASE, DAYS, STRUCTURES_SUM), seconds=84,
             writes=(FLOW + "obs_compare.json",), needs=(STRUCTURES, OBSERVATIONS), what="潮流マップの、公表の潮流実績との比べ"),
+    Derived("obs_local", (py("scripts/export_obs_local.py"),), writes=(FLOW + "obs_local.json",), needs=(OBSERVATIONS,), seconds=1,
+            what="公表の潮流実績の年統計(潮流マップと系統計画のページが、線名で引く)"),
     Derived("uc_gate", (py("scripts/uc_to_pf_built.py --islands hokkaido okinawa --out logs/regenerate/verify_matrix.json"),
                         py("scripts/ci/verify_matrix.py --report logs/regenerate/verify_matrix.json")),
             reads=(STRUCTURES_SUM,), needs=(STRUCTURES,), seconds=45, what="検査: 北海道・沖縄の断面が、決めた電圧と潮流の範囲で解ける"),

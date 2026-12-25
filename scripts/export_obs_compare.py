@@ -22,7 +22,8 @@ ratio_* に分け、素の名前は作らない。
   6. モデル側の値は、観測の起点側の最初の区間(平行線は合算)の潮流を、観測の from→to の向きに
      揃えて使う。観測が回線ごと(「1号線」)でモデルが複数回線をまとめているときは回線数で按分する
 
-比べる統計: 平均(符号つき)・p95(絶対値)・最大(絶対値)。観測は 2024 年度の 1 時間値 8,760 点、
+比べる統計: 平均(符号つき)・p95(絶対値)・最大(絶対値)。観測は、線ごとに公表されている最新の年度
+(大半は 2025 年度。線の fy と scorecard.fiscal_years)の 1 時間値、
 モデルは UC(fy2023)の代表日 24 時刻と、実績需要で解いた日別断面の全時刻。**同じ時刻どうしの
 比較ではなく分布の規模の比較**(観測の生の時系列は公開できないため年統計を使う)。
 
@@ -38,7 +39,7 @@ import json
 import math
 import sys
 import warnings
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 warnings.filterwarnings("ignore")
@@ -119,6 +120,7 @@ def kv_ok(model_kv: float, obs_kv: float) -> bool:
 
 def load_obs() -> list[dict]:
     rows = []
+    first: dict = {}   # 同じ実績 → 最初に載っていたファイル
     with OBS.open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r.get("is_latest", "True") == "False":   # 古い年の公表は使わない(build_line_observations)
@@ -132,12 +134,18 @@ def load_obs() -> list[dict]:
             if mean != mean or p95 != p95:
                 continue
             mx = float(r["flow_max_abs_mw"]) if r.get("flow_max_abs_mw") not in ("", None) else None
+            # 東京電力は同じ線の同じ実績を、基幹・154 kV の表と地域別の表の両方に載せている。名前・電圧・両端・値の
+            # 全部が同じ行が別のファイルにあれば、1 つだけ数える(2026-12-26。同じファイルの中の並行する回線は残す)
+            src = os.path.basename(r.get("source_flow") or "")
+            obs = {"mean": round(mean, 1), "p95": round(p95, 1), "max": None if mx is None or mx != mx else round(mx, 1)}
+            same = (r["utility"], r["name"], kv, r["from_node"], r["to_node"], *obs.values())
+            if first.setdefault(same, src) != src:
+                continue
             # src = 元にした公表ファイルの名前(公表した年月が入る)。画面はこれで「いつの公表か」を出す(2026-10-21)
             rows.append({"util": r["utility"], "name": r["name"], "kv": kv,
-                         "src": os.path.basename(r.get("source_flow") or ""),
+                         "src": src, "fy": r.get("year"),
                          "from": r["from_node"], "to": r["to_node"], "n": int(float(r["n_obs"] or 0)),
-                         "obs": {"mean": round(mean, 1), "p95": round(p95, 1),
-                                 "max": None if mx is None or mx != mx else round(mx, 1)}})
+                         "obs": obs})
     return rows
 
 
@@ -380,7 +388,7 @@ def compare(matched: list[dict]) -> list[dict]:
                 vals.append(round(v * scale, 1) if ok else None)
             return vals
         n_act = max((len(act.get(k, [])) for k, _, _ in seg0), default=0)
-        rec = {k: m[k] for k in ("util", "name", "kv", "src", "from", "to", "island", "conf") if k in m}
+        rec = {k: m[k] for k in ("util", "name", "kv", "src", "fy", "from", "to", "island", "conf") if k in m}
         rec.update({k: m[k] for k in ("path_km", "straight_km", "single_ended") if k in m})
         rec["keys"] = [[k, sg] for seg in m["segs"] for k, sg, _ in seg]
         if scale != 1.0:
@@ -415,7 +423,9 @@ def scorecard(recs: list[dict], tally: dict, n_obs: int) -> dict:
         groups.setdefault(f"island:{r['island']}", []).append(r)
         groups.setdefault(f"kv:{int(r['kv'])}", []).append(r)
         groups.setdefault(f"conf:{r['conf']}", []).append(r)
+    years = Counter(str(r.get("fy")) for r in recs)
     return {"n_observed_with_stats": n_obs, "n_matched": len(recs), "match_tally": tally,
+            "fiscal_years": dict(sorted(years.items(), reverse=True)),
             "groups": {g: {"uc": summ(rs, "uc"), "act": summ(rs, "act")} for g, rs in groups.items()}}
 
 
@@ -435,7 +445,9 @@ def main() -> int:
         return 0
     recs = compare(matched)
     sc = scorecard(recs, tally, len(obs))
-    out = {"note": ("観測(公表実績の年統計・2024 年度)とモデル(UC 代表日 / 実績需要で解いた日別断面)の"
+    top, n_top = max(sc["fiscal_years"].items(), key=lambda kv: kv[1])
+    out = {"note": (f"観測(公表実績の年統計。線ごとに最新の年度で、{100 * n_top / max(len(recs), 1):.0f}% は {top} 年度)と"
+                    "モデル(UC 代表日 / 実績需要で解いた日別断面)の"
                     "線ごとの突き合わせ。同時刻の比較ではなく分布の規模の比較。観測は年統計 3 値のみ"
                     "(生の時系列は収録しない)。出典=各一般送配電事業者 系統情報公表(潮流実績)。"),
            "method": "scripts/export_obs_compare.py の docstring", "scorecard": sc, "lines": recs}

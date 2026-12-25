@@ -478,7 +478,7 @@ python scripts/diagnostics/test_west_reactive.py
 | `plot_leadin_gap.py` |  | 「変電所に入っていく線」を使わずに代表点へ直線を引いている箇所を可視化する。 |
 | `plot_leadin_overrun.py` |  | 距離上限を破った leadin / namebind を全国地図に出す（#46 の可視化）。 |
 | `plot_linename_fixable.py` |  | 線名照合と変電所名照合が食い違った線（fixable）を並べて描く（#47）。 |
-| `plot_network_completion.py` 🔒 |  | 2026-12-24 の網の組み直し(介入#66〜#88)の、前と後の図を描く。 |
+| `plot_network_completion.py` 🔒 |  | 2026-12 の網の組み直し(介入#66〜#94)の、前と後の図を描く。 |
 | `plot_ratio_chord_vs_route.py` |  | X_モデルの長さ基準を「弦距離」から「実線形長」に変えると比がどう動くか。 |
 | `plot_synthetic_edges.py` |  | 「直線で無理やり繋いでいる」箇所を全国地図に出す。 |
 | `plot_tower_scale.py` |  | 「線間距離 42 m が必要」がどれほど非現実的かを、鉄塔の実寸で示す。 |

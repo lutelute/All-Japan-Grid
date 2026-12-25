@@ -61,7 +61,8 @@ def test_review_forms_match_canon():
     assert c[("misconnect", "43a")] == 4
     assert c[("misconnect", "none")] == 1
     # 今(2026-12-24): 26 か所のどこにも変圧器は無い。級ごとに線を分けて組むので、10 か所は正典の点そのものが無くなった。
-    # 18 番は、中部と北陸の切り出しにあった同じ 154 kV の点を 1 行にした(介入#75)ので split→one
+    # 18 番は、中部と北陸の切り出しにあった同じ 154 kV の点を 1 行にした(介入#75)ので split→one。
+    # 17 番は、66 kV の毛里田線と藪塚線が 154 kV の線と鉄塔を共用して通り抜けるだけなので(介入#94)、66 kV の点が無くなった
     assert {it["powerflow"] for it in rv["items"]} == {"none"}
     form = collections.Counter(it["canon"] for it in rv["items"])
-    assert form == {"none": 10, "one": 11, "split": 5}, form
+    assert form == {"none": 10, "one": 12, "split": 4}, form
