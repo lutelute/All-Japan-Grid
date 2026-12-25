@@ -131,6 +131,17 @@ def test_success_updates_only_its_own_fields_of_the_stamp(small):
     assert '"osm_snapshot": 1' in text and '"old"' not in text and (small.dir / "b.txt").exists()
 
 
+def test_stamp_only_keeps_when_and_how_long_the_last_run_took(small):
+    """出力を作り直さないので、作り直した日時と段ごとの秒数は残す(秒数は、次に段を並べるときに使う)"""
+    before = {"model_version": "old", "git_dirty": True, "generated_at": "2026-01-02T03:04:05+00:00",
+              "steps": {"a": {"status": "ok", "elapsed_s": 12.5}}}
+    small.stamp.write_text(json.dumps(before))
+    small([sys.executable, "-c", "raise SystemExit(1)"], "--stamp-only")            # 段を流せば失敗する
+    after = json.loads(small.stamp.read_text())
+    assert after["model_version"] != "old" and after["git_dirty"] is False
+    assert (after["generated_at"], after["steps"]) == (before["generated_at"], before["steps"])
+
+
 def test_steps_see_the_version_of_this_run_before_it_is_recorded(small, monkeypatch):
     """版の記録は全段が成功してから書く。CIM の見出しは、その前でも今回の日時と版になる"""
     monkeypatch.delenv("AJG_MODEL_STAMP", raising=False)

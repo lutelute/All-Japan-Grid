@@ -26,7 +26,7 @@ Usage:
   PYTHONPATH=. python scripts/regenerate_all.py --skip-n1-screening   # 段を選んで飛ばす(--skip-<段の名前>)
   PYTHONPATH=. python scripts/regenerate_all.py --plan          # 段と、それぞれが待つ段を表示するだけ
   PYTHONPATH=. python scripts/regenerate_all.py --light --check-io   # 段の読み書きを記録し、STEP_IO と違えば終了コード 1
-  PYTHONPATH=. python scripts/regenerate_all.py --stamp-only    # MODEL_VERSION のみ更新
+  PYTHONPATH=. python scripts/regenerate_all.py --stamp-only    # 出力をコミットしたあと、MODEL_VERSION の版だけをそのコミットに書き換える
 """
 from __future__ import annotations
 
@@ -461,7 +461,7 @@ def main():
     ap.add_argument("--plan", action="store_true", help="段と、それぞれが待つ段を表示するだけ")
     ap.add_argument("--check-io", action="store_true",
                     help="段が実際に読み書きしたファイルを記録し、STEP_IO に無いものがあれば終了コード 1")
-    ap.add_argument("--stamp-only", action="store_true", help="MODEL_VERSION のみ更新")
+    ap.add_argument("--stamp-only", action="store_true", help="MODEL_VERSION の版だけを書き換える(作り直した日時と段ごとの秒数は残す)")
     ap.add_argument("--allow-missing-inputs", action="store_true",
                     help="追跡している入力(data/・config/)が欠けていても作り直す(結果は正典と一致しない)")
     for name, _argv, _heavy in STEPS:
@@ -534,11 +534,16 @@ def main():
     os.makedirs(os.path.dirname(MODEL_VERSION_PATH), exist_ok=True)
     # 自分の欄だけを更新する(2026-10-21)。上書きすると、別のスクリプトが刻んだ欄
     # (record_osm_snapshot.py の osm_snapshot など)が消えていた
-    stamp = {**_previous_stamp(), **stamp}
+    previous = _previous_stamp()
+    if args.stamp_only:
+        # 出力は作り直していない。作り直した日時と、段ごとの秒数(次に段を並べるときに使う)は前回のまま残す
+        stamp = {k: v for k, v in stamp.items() if k in ("model_version", "git_dirty") or k not in previous}
+    stamp = {**previous, **stamp}
     with open(MODEL_VERSION_PATH, "w", encoding="utf-8") as f:
         json.dump(stamp, f, ensure_ascii=False, indent=2)
     print(f"\nMODEL_VERSION: {head}{' (dirty)' if dirty else ''} → {MODEL_VERSION_PATH}")
-    print(f"  steps: {[(k, v['status']) for k, v in results.items()]}")
+    if not args.stamp_only:
+        print(f"  steps: {[(k, v['status']) for k, v in results.items()]}")
     print("  地図のタイル・Ybus・感度など、ここに無い派生物は scripts/regenerate_derived.py で作り直す(--list で古い物が分かる)")
 
 
