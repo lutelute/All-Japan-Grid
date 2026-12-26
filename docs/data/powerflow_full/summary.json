@@ -3,7 +3,7 @@
     "source": "docs/data/built/all.json",
     "n_nodes": 18290,
     "n_edges": 19785,
-    "generated": "2026-12-26 08:25:13",
+    "generated": "2026-12-26 09:28:08",
     "scale": "full (no voltage-class reduction)"
   },
   "islands": {
@@ -525,10 +525,10 @@
       "ac_vm_min": 0.6897391638,
       "ac_vm_max": 1.018883123,
       "ac_max_loading_pct": 137.3885275,
-      "ac_n_line_overloaded": 9,
+      "ac_n_line_overloaded": 8,
       "ac_n_trafo_overloaded": 0,
       "ac_max_trafo_loading_pct": 93.2983272,
-      "dc_max_loading_pct": 128.2920703,
+      "dc_max_loading_pct": 124.4939498,
       "ac_total_loss_mw": 137.9931893,
       "slack_spread": {
         "dc": {
@@ -548,7 +548,7 @@
           "spread_mw": 155.0
         }
       },
-      "solve_seconds": 8.5
+      "solve_seconds": 9.0
     },
     "east": {
       "frequency_hz": 50,
@@ -764,12 +764,12 @@
           "result": [
             {
               "name": "trafo_500/275kV@nameplate@pub",
-              "p_hv_mw": -133.0,
+              "p_hv_mw": -132.9,
               "loading_pct": 5.1
             },
             {
               "name": "trafo_500/66kV@units@pub",
-              "p_hv_mw": 71.6,
+              "p_hv_mw": 71.5,
               "loading_pct": 12.0
             }
           ]
@@ -2705,14 +2705,14 @@
       "ac_tolerance_mva": 0.01,
       "ac_q_lims_enforced": true,
       "dc_converged": true,
-      "ac_vm_min": 0.8862970325,
-      "ac_vm_max": 1.024793296,
-      "ac_max_loading_pct": 280.1856199,
+      "ac_vm_min": 0.8862972412,
+      "ac_vm_max": 1.024793377,
+      "ac_max_loading_pct": 280.1857488,
       "ac_n_line_overloaded": 30,
       "ac_n_trafo_overloaded": 2,
-      "ac_max_trafo_loading_pct": 163.8960062,
+      "ac_max_trafo_loading_pct": 163.8960045,
       "dc_max_loading_pct": 266.78139,
-      "ac_total_loss_mw": 592.3555608,
+      "ac_total_loss_mw": 592.391274,
       "slack_spread": {
         "dc": {
           "applied": true,
@@ -2731,7 +2731,7 @@
           "spread_mw": 765.2
         }
       },
-      "solve_seconds": 62.1
+      "solve_seconds": 61.2
     },
     "west": {
       "frequency_hz": 60,
@@ -6490,14 +6490,14 @@
       "ac_tolerance_mva": 0.01,
       "ac_q_lims_enforced": false,
       "dc_converged": true,
-      "ac_vm_min": 0.8976182543,
-      "ac_vm_max": 1.03948686,
-      "ac_max_loading_pct": 426.9371991,
-      "ac_n_line_overloaded": 144,
+      "ac_vm_min": 0.8976182545,
+      "ac_vm_max": 1.039827093,
+      "ac_max_loading_pct": 426.940723,
+      "ac_n_line_overloaded": 145,
       "ac_n_trafo_overloaded": 3,
-      "ac_max_trafo_loading_pct": 131.003469,
+      "ac_max_trafo_loading_pct": 131.0018874,
       "dc_max_loading_pct": 427.3046371,
-      "ac_total_loss_mw": 872.5576055,
+      "ac_total_loss_mw": 872.7226518,
       "slack_spread": {
         "dc": {
           "applied": true,
@@ -6511,12 +6511,12 @@
           "applied": true,
           "slack": "slack_3101",
           "n_gen": 10631,
-          "slack_before_mw": 1118.5,
-          "slack_after_mw": 0.0,
-          "spread_mw": 1118.5
+          "slack_before_mw": 1118.7,
+          "slack_after_mw": 0.1,
+          "spread_mw": 1118.6
         }
       },
-      "solve_seconds": 96.5
+      "solve_seconds": 93.6
     },
     "okinawa": {
       "frequency_hz": 60,
@@ -6634,7 +6634,7 @@
           "spread_mw": 12.7
         }
       },
-      "solve_seconds": 4.1
+      "solve_seconds": 2.6
     }
   },
   "regions": {
@@ -6709,8 +6709,8 @@
       "solved_mode": "ac",
       "ac_converged": true,
       "dc_converged": true,
-      "vm_min": 0.9379,
-      "vm_max": 1.0395,
+      "vm_min": 0.9375,
+      "vm_max": 1.0398,
       "n_buses": 2308,
       "n_buses_exported": 2308,
       "n_lines_exported": 2389

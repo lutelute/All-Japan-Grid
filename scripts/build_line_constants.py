@@ -48,7 +48,8 @@ sys.path.insert(0, str(ROOT))
 
 from src.converter import line_constants as lc  # noqa: E402
 from src.powerflow.line_media import _COMPANY, base_name, tagged_wires  # noqa: E402
-from src.powerflow.snapped_topology import _line_name_list, _voltage_class_list  # noqa: E402
+from src.powerflow.line_names import line_name_list  # noqa: E402
+from src.powerflow.snapped_topology import _voltage_class_list  # noqa: E402
 
 RAW = ROOT / "data" / "external" / "system_disclosure"
 TABLE = ROOT / "data" / "reference" / "conductor_counts.jsonl"
@@ -160,7 +161,7 @@ def features() -> tuple[dict, dict]:
             path = ROOT / "data" / name
             for f in json.load(open(path, encoding="utf-8"))["features"] if path.exists() else ():
                 p, g = f["properties"], f["geometry"]
-                classes, names = _voltage_class_list(p.get("voltage")), _line_name_list(p.get("name"))
+                classes, names = _voltage_class_list(p.get("voltage")), line_name_list(p.get("name"))
                 if g["type"] != "LineString" or not classes or not names:
                     continue
                 co = g["coordinates"]

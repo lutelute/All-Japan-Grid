@@ -2,9 +2,9 @@
 <rdf:RDF xmlns:cim="http://iec.ch/TC57/2013/CIM-schema-cim16#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:md="http://iec.ch/TC57/61970-552/ModelDescription/1#">
   <md:FullModel rdf:about="urn:uuid:16bb7e01-6011-59e2-b30a-35a29825b3a2">
     <md:Model.scenarioTime>2026-12-21T21:22:51Z</md:Model.scenarioTime>
-    <md:Model.created>2026-12-25T23:24:39Z</md:Model.created>
+    <md:Model.created>2026-12-26T00:27:34Z</md:Model.created>
     <md:Model.description>All-Japan-Grid okinawa の設備の目録(Level 1)。OpenStreetMap などの公開データの地物を 1 つずつ CIM のクラスにしたもので、電気の値とつながりを持たない(© OpenStreetMap contributors、ODbL 1.0)。</md:Model.description>
-    <md:Model.version>2026122523</md:Model.version>
+    <md:Model.version>2026122600</md:Model.version>
     <md:Model.profile>http://entsoe.eu/CIM/EquipmentCore/3/1</md:Model.profile>
     <md:Model.profile>http://entsoe.eu/CIM/EquipmentOperation/3/1</md:Model.profile>
     <md:Model.modelingAuthoritySet>https://github.com/lutelute/All-Japan-Grid#okinawa-L1</md:Model.modelingAuthoritySet>

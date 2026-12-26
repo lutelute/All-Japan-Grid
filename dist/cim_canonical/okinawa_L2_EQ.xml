@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rdf:RDF xmlns:cim="http://iec.ch/TC57/2013/CIM-schema-cim16#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:md="http://iec.ch/TC57/61970-552/ModelDescription/1#" xmlns:entsoe="http://entsoe.eu/CIM/SchemaExtension/3/1#">
-  <md:FullModel rdf:about="urn:uuid:cdfaa2f3-6148-54e9-8be1-ace54042ed85">
+  <md:FullModel rdf:about="urn:uuid:26a1ddff-d4b1-5814-9090-7a79e48a0345">
     <md:Model.scenarioTime>2026-12-21T21:22:51Z</md:Model.scenarioTime>
-    <md:Model.created>2026-12-25T23:24:39Z</md:Model.created>
-    <md:Model.description>All-Japan-Grid 正典の同期系 okinawa(60 Hz)の潮流計算の網(母線・枝型)。正典の版 5053ea0e、all.json の sha256 9e4d2bf354da0c46。公開データ(© OpenStreetMap contributors、ODbL 1.0 ほか)から機械で組んだ推定のモデルで、実際の系統の運用値ではない。scenarioTime は設備のもとデータの日時。需要と発電は代表の 1 断面で、特定の日時の実績ではない。</md:Model.description>
-    <md:Model.version>2026122523</md:Model.version>
+    <md:Model.created>2026-12-26T00:27:34Z</md:Model.created>
+    <md:Model.description>All-Japan-Grid 正典の同期系 okinawa(60 Hz)の潮流計算の網(母線・枝型)。正典の版 c3411703、all.json の sha256 805308d52f13c7f6。公開データ(© OpenStreetMap contributors、ODbL 1.0 ほか)から機械で組んだ推定のモデルで、実際の系統の運用値ではない。scenarioTime は設備のもとデータの日時。需要と発電は代表の 1 断面で、特定の日時の実績ではない。</md:Model.description>
+    <md:Model.version>2026122600</md:Model.version>
     <md:Model.profile>http://entsoe.eu/CIM/EquipmentCore/3/1</md:Model.profile>
     <md:Model.modelingAuthoritySet>https://github.com/lutelute/All-Japan-Grid#okinawa</md:Model.modelingAuthoritySet>
     <md:Model.DependentOn rdf:resource="urn:uuid:0774f4c3-e8ab-5013-84ad-c807ff3d9276"/>
@@ -5811,7 +5811,7 @@
   </cim:OperationalLimitSet>
   <cim:CurrentLimit rdf:ID="_e2355f40-ddcd-5d8b-83ec-6c3fad080012">
     <cim:IdentifiedObject.name>連続</cim:IdentifiedObject.name>
-    <cim:CurrentLimit.value>877</cim:CurrentLimit.value>
+    <cim:CurrentLimit.value>856</cim:CurrentLimit.value>
     <cim:OperationalLimit.OperationalLimitSet rdf:resource="#_3df0dc9e-de29-56d0-98db-56e6bfbd6871"/>
     <cim:OperationalLimit.OperationalLimitType rdf:resource="#_004fc0c5-640c-57dd-a74e-757f8edc5f11"/>
   </cim:CurrentLimit>
@@ -5842,7 +5842,7 @@
   </cim:OperationalLimitSet>
   <cim:CurrentLimit rdf:ID="_86eec1ad-cd51-5f26-bbe8-a69dcad1b3be">
     <cim:IdentifiedObject.name>連続</cim:IdentifiedObject.name>
-    <cim:CurrentLimit.value>877</cim:CurrentLimit.value>
+    <cim:CurrentLimit.value>856</cim:CurrentLimit.value>
     <cim:OperationalLimit.OperationalLimitSet rdf:resource="#_8c808dd7-96a3-578d-9128-440f0ee70a58"/>
     <cim:OperationalLimit.OperationalLimitType rdf:resource="#_004fc0c5-640c-57dd-a74e-757f8edc5f11"/>
   </cim:CurrentLimit>
@@ -9655,7 +9655,7 @@
   </cim:OperationalLimitSet>
   <cim:CurrentLimit rdf:ID="_53d1c096-2c96-573f-9f40-d227dfcc00f5">
     <cim:IdentifiedObject.name>連続</cim:IdentifiedObject.name>
-    <cim:CurrentLimit.value>877</cim:CurrentLimit.value>
+    <cim:CurrentLimit.value>856</cim:CurrentLimit.value>
     <cim:OperationalLimit.OperationalLimitSet rdf:resource="#_c8597216-fb85-5704-b821-4ca8efa53cc1"/>
     <cim:OperationalLimit.OperationalLimitType rdf:resource="#_004fc0c5-640c-57dd-a74e-757f8edc5f11"/>
   </cim:CurrentLimit>
@@ -9686,7 +9686,7 @@
   </cim:OperationalLimitSet>
   <cim:CurrentLimit rdf:ID="_723366aa-e33c-524f-b495-9dfb64fc49d6">
     <cim:IdentifiedObject.name>連続</cim:IdentifiedObject.name>
-    <cim:CurrentLimit.value>877</cim:CurrentLimit.value>
+    <cim:CurrentLimit.value>856</cim:CurrentLimit.value>
     <cim:OperationalLimit.OperationalLimitSet rdf:resource="#_e6996b2f-5ecb-56bb-81e2-038ac55be65c"/>
     <cim:OperationalLimit.OperationalLimitType rdf:resource="#_004fc0c5-640c-57dd-a74e-757f8edc5f11"/>
   </cim:CurrentLimit>
@@ -9717,7 +9717,7 @@
   </cim:OperationalLimitSet>
   <cim:CurrentLimit rdf:ID="_9df384fb-f594-581d-91b6-a2592ef35e49">
     <cim:IdentifiedObject.name>連続</cim:IdentifiedObject.name>
-    <cim:CurrentLimit.value>877</cim:CurrentLimit.value>
+    <cim:CurrentLimit.value>856</cim:CurrentLimit.value>
     <cim:OperationalLimit.OperationalLimitSet rdf:resource="#_933748db-86fe-5e17-9d14-78c289466c57"/>
     <cim:OperationalLimit.OperationalLimitType rdf:resource="#_004fc0c5-640c-57dd-a74e-757f8edc5f11"/>
   </cim:CurrentLimit>
@@ -9748,7 +9748,7 @@
   </cim:OperationalLimitSet>
   <cim:CurrentLimit rdf:ID="_086dec02-3c77-5ff1-86c2-1f6d799aea61">
     <cim:IdentifiedObject.name>連続</cim:IdentifiedObject.name>
-    <cim:CurrentLimit.value>877</cim:CurrentLimit.value>
+    <cim:CurrentLimit.value>856</cim:CurrentLimit.value>
     <cim:OperationalLimit.OperationalLimitSet rdf:resource="#_840be935-0cfd-500c-a4fa-abada534bbb8"/>
     <cim:OperationalLimit.OperationalLimitType rdf:resource="#_004fc0c5-640c-57dd-a74e-757f8edc5f11"/>
   </cim:CurrentLimit>
@@ -9779,7 +9779,7 @@
   </cim:OperationalLimitSet>
   <cim:CurrentLimit rdf:ID="_a430a725-9bc6-558d-8e96-2288aa117dc8">
     <cim:IdentifiedObject.name>連続</cim:IdentifiedObject.name>
-    <cim:CurrentLimit.value>877</cim:CurrentLimit.value>
+    <cim:CurrentLimit.value>856</cim:CurrentLimit.value>
     <cim:OperationalLimit.OperationalLimitSet rdf:resource="#_58f70662-e109-50a3-8449-2dac8678b917"/>
     <cim:OperationalLimit.OperationalLimitType rdf:resource="#_004fc0c5-640c-57dd-a74e-757f8edc5f11"/>
   </cim:CurrentLimit>
@@ -9810,7 +9810,7 @@
   </cim:OperationalLimitSet>
   <cim:CurrentLimit rdf:ID="_7529ffee-9664-5960-9c28-2b289506823b">
     <cim:IdentifiedObject.name>連続</cim:IdentifiedObject.name>
-    <cim:CurrentLimit.value>877</cim:CurrentLimit.value>
+    <cim:CurrentLimit.value>856</cim:CurrentLimit.value>
     <cim:OperationalLimit.OperationalLimitSet rdf:resource="#_423954aa-dbb1-5291-a0bf-355a5f8ae5ba"/>
     <cim:OperationalLimit.OperationalLimitType rdf:resource="#_004fc0c5-640c-57dd-a74e-757f8edc5f11"/>
   </cim:CurrentLimit>
@@ -10151,7 +10151,7 @@
   </cim:OperationalLimitSet>
   <cim:CurrentLimit rdf:ID="_dd0caa38-b9ca-5468-a641-c608ce8d6079">
     <cim:IdentifiedObject.name>連続</cim:IdentifiedObject.name>
-    <cim:CurrentLimit.value>877</cim:CurrentLimit.value>
+    <cim:CurrentLimit.value>856</cim:CurrentLimit.value>
     <cim:OperationalLimit.OperationalLimitSet rdf:resource="#_c04fb384-8989-585a-8788-8dfd5507dae2"/>
     <cim:OperationalLimit.OperationalLimitType rdf:resource="#_004fc0c5-640c-57dd-a74e-757f8edc5f11"/>
   </cim:CurrentLimit>
@@ -10182,7 +10182,7 @@
   </cim:OperationalLimitSet>
   <cim:CurrentLimit rdf:ID="_8267d1b3-a9b0-5dc0-8cf0-29a9f3ca039d">
     <cim:IdentifiedObject.name>連続</cim:IdentifiedObject.name>
-    <cim:CurrentLimit.value>877</cim:CurrentLimit.value>
+    <cim:CurrentLimit.value>856</cim:CurrentLimit.value>
     <cim:OperationalLimit.OperationalLimitSet rdf:resource="#_1488d296-f9d3-5c54-b8c9-64e0b59a3d34"/>
     <cim:OperationalLimit.OperationalLimitType rdf:resource="#_004fc0c5-640c-57dd-a74e-757f8edc5f11"/>
   </cim:CurrentLimit>
@@ -10213,7 +10213,7 @@
   </cim:OperationalLimitSet>
   <cim:CurrentLimit rdf:ID="_c2bf65b3-aae9-5f4d-a39c-f457b92aa9df">
     <cim:IdentifiedObject.name>連続</cim:IdentifiedObject.name>
-    <cim:CurrentLimit.value>877</cim:CurrentLimit.value>
+    <cim:CurrentLimit.value>856</cim:CurrentLimit.value>
     <cim:OperationalLimit.OperationalLimitSet rdf:resource="#_3821759a-8f95-5bec-bb46-c561eaa25ccb"/>
     <cim:OperationalLimit.OperationalLimitType rdf:resource="#_004fc0c5-640c-57dd-a74e-757f8edc5f11"/>
   </cim:CurrentLimit>

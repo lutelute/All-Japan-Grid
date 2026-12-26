@@ -6,7 +6,7 @@
   "obs_dir_match": 18,
   "obs_dir_mismatch": 8,
   "sig": "c95968a794e9",
-  "model_sig": "aa35e65c28e0"
+  "model_sig": "f645e24ab4c2"
  },
  "east": {
   "ac": true,
@@ -15,7 +15,7 @@
   "obs_dir_match": 169,
   "obs_dir_mismatch": 49,
   "sig": "ec8483e1ca7e",
-  "model_sig": "2ca0b13736c0"
+  "model_sig": "64fef5dabffe"
  },
  "west": {
   "ac": true,
@@ -24,7 +24,7 @@
   "obs_dir_match": 93,
   "obs_dir_mismatch": 39,
   "sig": "733938c8914e",
-  "model_sig": "5005249c4236"
+  "model_sig": "210591a5ca69"
  },
  "okinawa": {
   "ac": true,
@@ -33,6 +33,6 @@
   "obs_dir_match": 6,
   "obs_dir_mismatch": 1,
   "sig": "1c450160707f",
-  "model_sig": "108c98abb3a6"
+  "model_sig": "a892dc6198df"
  }
 }

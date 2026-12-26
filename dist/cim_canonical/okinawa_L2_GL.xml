@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rdf:RDF xmlns:cim="http://iec.ch/TC57/2013/CIM-schema-cim16#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:md="http://iec.ch/TC57/61970-552/ModelDescription/1#">
-  <md:FullModel rdf:about="urn:uuid:475f5cd0-4846-5c8d-805d-90c716696b47">
+  <md:FullModel rdf:about="urn:uuid:0331ac55-4c5e-5890-911e-8a07087c887e">
     <md:Model.scenarioTime>2026-12-21T21:22:51Z</md:Model.scenarioTime>
-    <md:Model.created>2026-12-25T23:24:39Z</md:Model.created>
-    <md:Model.description>All-Japan-Grid 正典の同期系 okinawa(60 Hz)の潮流計算の網(母線・枝型)。正典の版 5053ea0e、all.json の sha256 9e4d2bf354da0c46。公開データ(© OpenStreetMap contributors、ODbL 1.0 ほか)から機械で組んだ推定のモデルで、実際の系統の運用値ではない。scenarioTime は設備のもとデータの日時。需要と発電は代表の 1 断面で、特定の日時の実績ではない。</md:Model.description>
-    <md:Model.version>2026122523</md:Model.version>
+    <md:Model.created>2026-12-26T00:27:34Z</md:Model.created>
+    <md:Model.description>All-Japan-Grid 正典の同期系 okinawa(60 Hz)の潮流計算の網(母線・枝型)。正典の版 c3411703、all.json の sha256 805308d52f13c7f6。公開データ(© OpenStreetMap contributors、ODbL 1.0 ほか)から機械で組んだ推定のモデルで、実際の系統の運用値ではない。scenarioTime は設備のもとデータの日時。需要と発電は代表の 1 断面で、特定の日時の実績ではない。</md:Model.description>
+    <md:Model.version>2026122600</md:Model.version>
     <md:Model.profile>http://entsoe.eu/CIM/GeographicalLocation/2/1</md:Model.profile>
     <md:Model.modelingAuthoritySet>https://github.com/lutelute/All-Japan-Grid#okinawa</md:Model.modelingAuthoritySet>
-    <md:Model.DependentOn rdf:resource="urn:uuid:cdfaa2f3-6148-54e9-8be1-ace54042ed85"/>
+    <md:Model.DependentOn rdf:resource="urn:uuid:26a1ddff-d4b1-5814-9090-7a79e48a0345"/>
   </md:FullModel>
   <cim:CoordinateSystem rdf:ID="_8dcdacc5-f41e-5f8d-8700-3781469812c3">
     <cim:IdentifiedObject.name>WGS84</cim:IdentifiedObject.name>

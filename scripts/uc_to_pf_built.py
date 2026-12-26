@@ -803,6 +803,9 @@ def main():
             inj_issues = {r: d for r, d in inj_issues.items() if d}
             if inj_issues:
                 hrep["injection_issues"] = inj_issues
+            netted = {r: inj[r]["injection"]["netted"] for r in regions if inj[r]["injection"]["netted"]}
+            if netted:
+                hrep["storage_netted_mw"] = netted      # 需要から引いた、場所の無い蓄電池の放電
             if conv and used == "ac":
                 hrep["q_lims_enforced"] = bool(net_s.get("_ajg_q_lims", False))
                 vm = net_s.res_bus.vm_pu

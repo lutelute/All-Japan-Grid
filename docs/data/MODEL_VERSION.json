@@ -1,19 +1,19 @@
 {
-  "model_version": "5053ea0e",
+  "model_version": "c3411703",
   "git_dirty": true,
-  "generated_at": "2026-12-25T23:24:39+00:00",
+  "generated_at": "2026-12-26T00:27:34+00:00",
   "steps": {
     "build_structures": {
       "status": "ok",
-      "elapsed_s": 5.8
+      "elapsed_s": 5.5
     },
     "build_editor_data": {
       "status": "ok",
-      "elapsed_s": 28.8
+      "elapsed_s": 28.6
     },
     "explain_fragments": {
       "status": "ok",
-      "elapsed_s": 0.6
+      "elapsed_s": 0.7
     },
     "substation_properties": {
       "status": "ok",
@@ -21,7 +21,7 @@
     },
     "subsld_pages": {
       "status": "ok",
-      "elapsed_s": 3.7
+      "elapsed_s": 2.4
     },
     "subsld_ways": {
       "status": "ok",
@@ -33,11 +33,11 @@
     },
     "export_substations": {
       "status": "ok",
-      "elapsed_s": 1.1
+      "elapsed_s": 1.0
     },
     "build_static_site": {
       "status": "ok",
-      "elapsed_s": 2.0
+      "elapsed_s": 1.8
     },
     "apply_capacity_sources": {
       "status": "ok",
@@ -45,15 +45,15 @@
     },
     "export_generators": {
       "status": "ok",
-      "elapsed_s": 6.4
+      "elapsed_s": 6.0
     },
     "export_map_tiers": {
       "status": "ok",
-      "elapsed_s": 8.7
+      "elapsed_s": 6.2
     },
     "run_full_powerflow": {
       "status": "ok",
-      "elapsed_s": 175.4
+      "elapsed_s": 171.3
     },
     "gen_sld": {
       "status": "ok",
@@ -61,11 +61,11 @@
     },
     "gen_national_overview": {
       "status": "ok",
-      "elapsed_s": 1.3
+      "elapsed_s": 1.1
     },
     "n1_screening": {
       "status": "ok",
-      "elapsed_s": 238.4
+      "elapsed_s": 241.3
     },
     "export_n1_pages": {
       "status": "ok",
@@ -73,19 +73,19 @@
     },
     "export_matpower_canonical": {
       "status": "ok",
-      "elapsed_s": 172.4
+      "elapsed_s": 167.7
     },
     "export_cim": {
       "status": "ok",
-      "elapsed_s": 4.3
+      "elapsed_s": 3.9
     },
     "export_cim_canonical": {
       "status": "ok",
-      "elapsed_s": 194.2
+      "elapsed_s": 189.1
     },
     "build_pages_editor": {
       "status": "ok",
-      "elapsed_s": 0.1
+      "elapsed_s": 0.0
     }
   },
   "note": "全出力を単一モデルから一括再生成した版(全面改修Phase4)。git_dirty=true は未コミット変更がある状態での再生成(=コミット推奨)。",

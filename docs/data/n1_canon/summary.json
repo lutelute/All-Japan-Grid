@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "git_head": "5053ea0e",
+ "git_head": "c3411703",
  "source": "docs/reports/n1_screening_2026-12-26.json",
  "args": {
   "min_kv": 154.0,
@@ -19,10 +19,10 @@
    "min_kv": 154.0,
    "n_monitor_physical": 119,
    "base_n_over_physical": 0,
-   "base_max_loading_physical_pct": 59.3,
+   "base_max_loading_physical_pct": 62.3,
    "n_outage_causing_new_over_physical": 2,
    "n_outage_new_over_120_physical": 0,
-   "max_new_loading_physical_pct": 105.1,
+   "max_new_loading_physical_pct": 110.4,
    "islanding_total_load_mw": 676.1,
    "islanding_n_over_100mw": 0,
    "top": [
@@ -31,9 +31,9 @@
      "kv": 187.0,
      "class_label": "OSM実線",
      "parallel": 2,
-     "cap_mw": 643.9,
-     "base_loading_pct": 52.6,
-     "post_max_new_loading_pct": 105.1,
+     "cap_mw": 612.8,
+     "base_loading_pct": 55.2,
+     "post_max_new_loading_pct": 110.4,
      "post_n_new_over": 1,
      "label": "知内線",
      "worst": {
@@ -47,9 +47,9 @@
      "kv": 187.0,
      "class_label": "OSM実線",
      "parallel": 2,
-     "cap_mw": 643.9,
-     "base_loading_pct": 51.7,
-     "post_max_new_loading_pct": 103.0,
+     "cap_mw": 612.8,
+     "base_loading_pct": 54.3,
+     "post_max_new_loading_pct": 108.3,
      "post_n_new_over": 1,
      "label": "奈井江幹線 (Naie-kansen)",
      "worst": {
@@ -63,9 +63,9 @@
      "kv": 187.0,
      "class_label": "OSM実線",
      "parallel": 2,
-     "cap_mw": 643.9,
-     "base_loading_pct": 59.3,
-     "post_max_new_loading_pct": 94.7,
+     "cap_mw": 612.8,
+     "base_loading_pct": 62.3,
+     "post_max_new_loading_pct": 99.5,
      "post_n_new_over": 0,
      "label": "室蘭西幹線",
      "worst": {
@@ -79,9 +79,9 @@
      "kv": 187.0,
      "class_label": "OSM実線",
      "parallel": 2,
-     "cap_mw": 643.9,
-     "base_loading_pct": 54.7,
-     "post_max_new_loading_pct": 82.0,
+     "cap_mw": 612.8,
+     "base_loading_pct": 57.5,
+     "post_max_new_loading_pct": 86.2,
      "post_n_new_over": 0,
      "label": "北江別線",
      "worst": {
@@ -95,9 +95,9 @@
      "kv": 187.0,
      "class_label": "OSM実線",
      "parallel": 2,
-     "cap_mw": 643.9,
-     "base_loading_pct": 51.6,
-     "post_max_new_loading_pct": 79.1,
+     "cap_mw": 612.8,
+     "base_loading_pct": 54.2,
+     "post_max_new_loading_pct": 83.1,
      "post_n_new_over": 0,
      "label": "追分線",
      "worst": {
@@ -111,9 +111,9 @@
      "kv": 187.0,
      "class_label": "OSM実線",
      "parallel": 2,
-     "cap_mw": 568.1,
-     "base_loading_pct": 36.9,
-     "post_max_new_loading_pct": 73.6,
+     "cap_mw": 554.5,
+     "base_loading_pct": 37.8,
+     "post_max_new_loading_pct": 75.4,
      "post_n_new_over": 0,
      "label": "狩勝幹線",
      "worst": {
@@ -127,9 +127,9 @@
      "kv": 187.0,
      "class_label": "OSM実線",
      "parallel": 2,
-     "cap_mw": 643.9,
-     "base_loading_pct": 42.4,
-     "post_max_new_loading_pct": 71.7,
+     "cap_mw": 612.8,
+     "base_loading_pct": 44.6,
+     "post_max_new_loading_pct": 75.3,
      "post_n_new_over": 0,
      "label": "十勝幹線",
      "worst": {
@@ -145,7 +145,7 @@
      "parallel": 2,
      "cap_mw": 1494.4,
      "base_loading_pct": 11.1,
-     "post_max_new_loading_pct": 71.1,
+     "post_max_new_loading_pct": 74.7,
      "post_n_new_over": 0,
      "label": "道東幹線",
      "worst": {
@@ -161,7 +161,7 @@
      "parallel": 3,
      "cap_mw": 1800.0,
      "base_loading_pct": 45.6,
-     "post_max_new_loading_pct": 67.6,
+     "post_max_new_loading_pct": 71.0,
      "post_n_new_over": 0,
      "label": "西当別変電所の変圧器 275/187 kV",
      "worst": {
@@ -175,9 +175,9 @@
      "kv": 187.0,
      "class_label": "OSM実線",
      "parallel": 2,
-     "cap_mw": 643.9,
-     "base_loading_pct": 37.3,
-     "post_max_new_loading_pct": 66.6,
+     "cap_mw": 612.8,
+     "base_loading_pct": 39.2,
+     "post_max_new_loading_pct": 70.0,
      "post_n_new_over": 0,
      "label": "滝川幹線 (Takikawa-kansen)",
      "worst": {
@@ -192,8 +192,8 @@
      "name": "知内線",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 105.1,
-     "ac_post_max_new_loading_pct": 105.2,
+     "dc_post_max_new_loading_pct": 110.4,
+     "ac_post_max_new_loading_pct": 110.5,
      "ac_worst": "知内線",
      "ac_n_new_over": 1,
      "label": "知内線"
@@ -202,8 +202,8 @@
      "name": "奈井江幹線 (Naie-kansen)",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 103.0,
-     "ac_post_max_new_loading_pct": 107.0,
+     "dc_post_max_new_loading_pct": 108.3,
+     "ac_post_max_new_loading_pct": 112.4,
      "ac_worst": "奈井江幹線 (Naie-kansen)",
      "ac_n_new_over": 1,
      "label": "奈井江幹線 (Naie-kansen)"
@@ -212,18 +212,18 @@
      "name": "室蘭西幹線",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 94.7,
-     "ac_post_max_new_loading_pct": 97.1,
+     "dc_post_max_new_loading_pct": 99.5,
+     "ac_post_max_new_loading_pct": 102.0,
      "ac_worst": "室蘭西幹線",
-     "ac_n_new_over": 0,
+     "ac_n_new_over": 1,
      "label": "室蘭西幹線"
     },
     {
      "name": "北江別線",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 82.0,
-     "ac_post_max_new_loading_pct": 83.7,
+     "dc_post_max_new_loading_pct": 86.2,
+     "ac_post_max_new_loading_pct": 87.9,
      "ac_worst": "北江別線",
      "ac_n_new_over": 0,
      "label": "北江別線"
@@ -232,8 +232,8 @@
      "name": "追分線",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 79.1,
-     "ac_post_max_new_loading_pct": 80.9,
+     "dc_post_max_new_loading_pct": 83.1,
+     "ac_post_max_new_loading_pct": 85.0,
      "ac_worst": "追分線",
      "ac_n_new_over": 0,
      "label": "追分線"
@@ -575,13 +575,29 @@
    "min_kv": 154.0,
    "n_monitor_physical": 1503,
    "base_n_over_physical": 21,
-   "base_max_loading_physical_pct": 260.4,
+   "base_max_loading_physical_pct": 263.3,
    "n_outage_causing_new_over_physical": 143,
    "n_outage_new_over_120_physical": 13,
-   "max_new_loading_physical_pct": 172.4,
+   "max_new_loading_physical_pct": 174.3,
    "islanding_total_load_mw": 6294.2,
    "islanding_n_over_100mw": 5,
    "top": [
+    {
+     "name": "trafo_275/154kV@units@pub",
+     "kv": 275.0,
+     "class_label": "変圧器(推定容量)",
+     "parallel": 2,
+     "cap_mw": 676.0,
+     "base_loading_pct": 63.3,
+     "post_max_new_loading_pct": 110.1,
+     "post_n_new_over": 3,
+     "label": "東海変電所の変圧器 275/154 kV",
+     "worst": {
+      "name": "知多火力東海-2",
+      "kv": 154.0,
+      "class_label": "OSM実線"
+     }
+    },
     {
      "name": "金田線",
      "kv": 154.0,
@@ -651,9 +667,9 @@
      "kv": 275.0,
      "class_label": "OSM実線",
      "parallel": 2,
-     "cap_mw": 772.6,
-     "base_loading_pct": 144.2,
-     "post_max_new_loading_pct": 114.5,
+     "cap_mw": 764.0,
+     "base_loading_pct": 145.8,
+     "post_max_new_loading_pct": 115.8,
      "post_n_new_over": 2,
      "label": "梅森金山線",
      "worst": {
@@ -667,9 +683,9 @@
      "kv": 275.0,
      "class_label": "OSM実線",
      "parallel": 2,
-     "cap_mw": 772.6,
-     "base_loading_pct": 91.0,
-     "post_max_new_loading_pct": 172.4,
+     "cap_mw": 764.0,
+     "base_loading_pct": 92.0,
+     "post_max_new_loading_pct": 174.3,
      "post_n_new_over": 1,
      "label": "海部牛島町線",
      "worst": {
@@ -683,9 +699,9 @@
      "kv": 275.0,
      "class_label": "OSM実線",
      "parallel": 2,
-     "cap_mw": 772.6,
-     "base_loading_pct": 91.0,
-     "post_max_new_loading_pct": 171.9,
+     "cap_mw": 764.0,
+     "base_loading_pct": 92.0,
+     "post_max_new_loading_pct": 173.9,
      "post_n_new_over": 1,
      "label": "海部牛島町線",
      "worst": {
@@ -715,9 +731,9 @@
      "kv": 275.0,
      "class_label": "OSM実線",
      "parallel": 2,
-     "cap_mw": 772.6,
-     "base_loading_pct": 87.1,
-     "post_max_new_loading_pct": 156.3,
+     "cap_mw": 764.0,
+     "base_loading_pct": 88.1,
+     "post_max_new_loading_pct": 158.1,
      "post_n_new_over": 1,
      "label": "下広井南武平町線",
      "worst": {
@@ -725,25 +741,19 @@
       "kv": 275.0,
       "class_label": "OSM実線"
      }
-    },
-    {
-     "name": "新生駒野江線",
-     "kv": 154.0,
-     "class_label": "OSM実線",
-     "parallel": 2,
-     "cap_mw": 387.8,
-     "base_loading_pct": 83.7,
-     "post_max_new_loading_pct": 152.4,
-     "post_n_new_over": 1,
-     "label": "新生駒野江線",
-     "worst": {
-      "name": "新生駒野江線",
-      "kv": 154.0,
-      "class_label": "OSM実線"
-     }
     }
    ],
    "ac_verify": [
+    {
+     "name": "trafo_275/154kV@units@pub",
+     "ac_converged": true,
+     "ac_served_frac": 1.0,
+     "dc_post_max_new_loading_pct": 110.1,
+     "ac_post_max_new_loading_pct": 110.4,
+     "ac_worst": "知多火力東海-2",
+     "ac_n_new_over": 4,
+     "label": "東海変電所の変圧器 275/154 kV"
+    },
     {
      "name": "金田線",
      "ac_converged": true,
@@ -783,16 +793,6 @@
      "ac_worst": "上本町本町線",
      "ac_n_new_over": 2,
      "label": "新生駒野江線"
-    },
-    {
-     "name": "梅森金山線",
-     "ac_converged": true,
-     "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 114.5,
-     "ac_post_max_new_loading_pct": 117.3,
-     "ac_worst": "海部牛島町線",
-     "ac_n_new_over": 3,
-     "label": "梅森金山線"
     }
    ],
    "islanding_top": [
@@ -853,10 +853,10 @@
    "min_kv": 132.0,
    "n_monitor_physical": 17,
    "base_n_over_physical": 0,
-   "base_max_loading_physical_pct": 72.5,
+   "base_max_loading_physical_pct": 74.3,
    "n_outage_causing_new_over_physical": 2,
    "n_outage_new_over_120_physical": 1,
-   "max_new_loading_physical_pct": 137.5,
+   "max_new_loading_physical_pct": 140.9,
    "islanding_total_load_mw": 213.3,
    "islanding_n_over_100mw": 0,
    "top": [
@@ -865,9 +865,9 @@
      "kv": 132.0,
      "class_label": "OSM実線",
      "parallel": 2,
-     "cap_mw": 401.0,
-     "base_loading_pct": 72.5,
-     "post_max_new_loading_pct": 137.5,
+     "cap_mw": 391.4,
+     "base_loading_pct": 74.3,
+     "post_max_new_loading_pct": 140.9,
      "post_n_new_over": 1,
      "label": "新栄野比幹線1号/2号",
      "worst": {
@@ -915,7 +915,7 @@
      "parallel": 1,
      "cap_mw": 381.0,
      "base_loading_pct": 43.0,
-     "post_max_new_loading_pct": 78.5,
+     "post_max_new_loading_pct": 80.4,
      "post_n_new_over": 0,
      "label": "渡口変電所の変圧器 132/66 kV",
      "worst": {
@@ -931,7 +931,7 @@
      "parallel": 2,
      "cap_mw": 463.7,
      "base_loading_pct": 13.6,
-     "post_max_new_loading_pct": 77.9,
+     "post_max_new_loading_pct": 79.8,
      "post_n_new_over": 0,
      "label": "具志川幹線1号/2号",
      "worst": {
@@ -947,7 +947,7 @@
      "parallel": 2,
      "cap_mw": 463.7,
      "base_loading_pct": 20.0,
-     "post_max_new_loading_pct": 75.5,
+     "post_max_new_loading_pct": 77.3,
      "post_n_new_over": 0,
      "label": "具志川火力線1号/2号",
      "worst": {
@@ -963,7 +963,7 @@
      "parallel": 2,
      "cap_mw": 463.7,
      "base_loading_pct": 31.4,
-     "post_max_new_loading_pct": 74.7,
+     "post_max_new_loading_pct": 76.6,
      "post_n_new_over": 0,
      "label": "中頭幹線1号",
      "worst": {
@@ -977,9 +977,9 @@
      "kv": 132.0,
      "class_label": "OSM実線",
      "parallel": 2,
-     "cap_mw": 401.0,
-     "base_loading_pct": 40.0,
-     "post_max_new_loading_pct": 74.6,
+     "cap_mw": 391.4,
+     "base_loading_pct": 40.9,
+     "post_max_new_loading_pct": 76.4,
      "post_n_new_over": 0,
      "label": "那覇幹線1号/2号",
      "worst": {
@@ -995,7 +995,7 @@
      "parallel": 1,
      "cap_mw": 381.0,
      "base_loading_pct": 33.3,
-     "post_max_new_loading_pct": 74.0,
+     "post_max_new_loading_pct": 75.8,
      "post_n_new_over": 0,
      "label": "石川火力変電所の変圧器 132/66 kV",
      "worst": {
@@ -1011,7 +1011,7 @@
      "parallel": 1,
      "cap_mw": 47.3,
      "base_loading_pct": 92.7,
-     "post_max_new_loading_pct": 73.7,
+     "post_max_new_loading_pct": 75.5,
      "post_n_new_over": 0,
      "label": "2号",
      "worst": {
@@ -1026,8 +1026,8 @@
      "name": "新栄野比幹線1号/2号",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 137.5,
-     "ac_post_max_new_loading_pct": 138.6,
+     "dc_post_max_new_loading_pct": 140.9,
+     "ac_post_max_new_loading_pct": 142.0,
      "ac_worst": "新栄野比幹線1号/2号",
      "ac_n_new_over": 1,
      "label": "新栄野比幹線1号/2号"
@@ -1056,8 +1056,8 @@
      "name": "trafo_132/66kV@pairnear",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 78.5,
-     "ac_post_max_new_loading_pct": 79.2,
+     "dc_post_max_new_loading_pct": 80.4,
+     "ac_post_max_new_loading_pct": 81.1,
      "ac_worst": "新栄野比幹線1号/2号",
      "ac_n_new_over": 0,
      "label": "渡口変電所の変圧器 132/66 kV"
@@ -1066,8 +1066,8 @@
      "name": "具志川幹線1号/2号",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 77.9,
-     "ac_post_max_new_loading_pct": 78.4,
+     "dc_post_max_new_loading_pct": 79.8,
+     "ac_post_max_new_loading_pct": 80.4,
      "ac_worst": "新栄野比幹線1号/2号",
      "ac_n_new_over": 0,
      "label": "具志川幹線1号/2号"

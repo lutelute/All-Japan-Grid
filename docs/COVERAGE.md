@@ -13,10 +13,10 @@
 Raw features: 72,698  (substations 7,750 / lines 41,660 / plants 23,288)
 
 Backed by the tables the transmission operators publish (一般送配電 10 社の公表資料):
-  lines       : 19,814  (47.6%)   the rest (52.4%) rests on OSM tags or on rules
-   ├ line name                             : 15,149
+  lines       : 19,871  (47.7%)   the rest (52.3%) rests on OSM tags or on rules
+   ├ line name                             : 15,157
    ├ frequency                             : 7,545
-   ├ number of circuits                    : 5,022
+   ├ number of circuits                    : 5,024
    └ voltage                               : 3,780
   substations : 4,853  (62.6%)   the rest (37.4%) rests on OSM tags or on rules
    └ voltage classes in the published list : 4,821
@@ -29,9 +29,9 @@ Backed by the tables the transmission operators publish (一般送配電 10 社�
 | 対象 | 状態 | 根拠 |
 |---|---|---|
 | 変電所どうしの接続 | 公表の 9,212 組のうち **9,200 組**が、モデルで同じ電圧の線だけを通ってつながる | 各社の公表の区間([報告](reports/network_completion_2026-12-24.md)、`scripts/check_disclosed_connections.py`) |
-| 線の回線数 | 公表と比べられる 61,782 km の **97.2%** が一致。正典の延長 83,603 km の 95.7% に根拠がある(OSM のタグ 60.4%・公表 32.4%・電線の本数 2.5% ほか) | 枝の `par_src`、介入 #85 |
+| 線の回線数 | 公表と比べられる 61,849 km の **97.2%** が一致。正典の延長 83,707 km の 95.7% に根拠がある(OSM のタグ 60.3%・公表 32.7%・電線の本数 2.5% ほか) | 枝の `par_src`、介入 #85 |
 | 1 相の導体数 | 架空の延長の **67%** に根拠がある(公表のインピーダンスと設備容量 44%・OSM の `wires` 23%)。ほかは電圧の級の普通の数 | 枝の `wires_src`、介入 #90 |
-| 地中か架空か・道筋 | 地中と水底は 4,698 km。道筋が推定(道路に沿わせたか直線)なのは 4,557 km(5.5%) | 枝の `cable_km`・`est_km`、介入 #91 |
+| 地中か架空か・道筋 | 地中と水底は 4,701 km。道筋が推定(道路に沿わせたか直線)なのは 4,552 km(5.4%) | 枝の `cable_km`・`est_km`、介入 #91 |
 | 変電所の電圧の級 | OSM の変電所 7,750 のうち 4,821(62.2%)が公表の一覧に載っている | `listed_voltage`、介入 #73 |
 | 変圧器の台数 | 正典の変電所の敷地 8,289 のうち **5,795**(69.9%)に、公表の台数がある | `data/reference/transformer_bank_counts.jsonl`、介入 #92 |
 | 変圧器の容量 | 電圧の組ごとの、公表の 1 台の容量の中央値 × 台数(変電所ごとの値ではない) | `config/transformer_capacity_by_pair.json`、介入 #50・#92 |

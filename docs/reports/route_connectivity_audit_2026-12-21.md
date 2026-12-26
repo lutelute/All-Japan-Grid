@@ -1,4 +1,4 @@
-# 送電線のつながりの点検（OSM 2026-12-21 取得・正典 9e4d2bf354da）
+# 送電線のつながりの点検（OSM 2026-12-21 取得・正典 805308d52f13）
 
 `scripts/audit_route_connectivity.py` が書いた。**候補の一覧で、誤りの判定ではない。**観測（OSM の線を路線にまとめたもの、docs/OSM_ROUTES.md）と正典（docs/data/built）を分けて数える。直すのは航空写真・OSM・公表値の根拠があるものだけで、直しは介入台帳（docs/MODEL_INTERVENTIONS.md）で行う。地図では map.html の「つながりの点検」で印を出せる。
 

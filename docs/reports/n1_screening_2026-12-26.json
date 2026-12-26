@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "git_head": "5053ea0e",
+ "git_head": "c3411703",
  "args": {
   "islands": [
    "hokkaido",
@@ -37,12 +37,12 @@
    "n_monitor_all": 155,
    "base_n_over_physical": 0,
    "base_n_over_all": 0,
-   "base_max_loading_physical_pct": 59.3,
+   "base_max_loading_physical_pct": 62.3,
    "n_outage_causing_new_over_physical": 2,
    "n_outage_causing_new_over_all": 2,
    "n_outage_new_over_120_physical": 0,
    "n_outage_new_over_120_all": 0,
-   "max_new_loading_physical_pct": 105.1,
+   "max_new_loading_physical_pct": 110.4,
    "elem_class_counts": {
     "leadin": 1,
     "osm_line": 951,
@@ -52,7 +52,7 @@
    "sec_build_ptdf": 0.02,
    "sec_screen_physical": 0.01,
    "sec_screen_all": 0.01,
-   "sec_total": 9.0,
+   "sec_total": 9.5,
    "top_physical": [
     {
      "ppc_idx": 223,
@@ -66,11 +66,11 @@
      "from": "Ōno Substation 187kV",
      "to": "元町変電所",
      "f0_mw": -338.4,
-     "cap_mw": 643.9,
-     "base_loading_pct": 52.6,
-     "post_max_loading_pct": 105.1,
-     "post_max_new_loading_pct": 105.1,
-     "post_max_delta_pt": 52.6,
+     "cap_mw": 612.8,
+     "base_loading_pct": 55.2,
+     "post_max_loading_pct": 110.4,
+     "post_max_new_loading_pct": 110.4,
+     "post_max_delta_pt": 55.2,
      "post_n_over": 1,
      "post_n_new_over": 1,
      "worst": {
@@ -85,8 +85,8 @@
       "from": "Ōno Substation 187kV",
       "to": "元町変電所",
       "f0_mw": -338.4,
-      "cap_mw": 643.9,
-      "base_loading_pct": 52.6
+      "cap_mw": 612.8,
+      "base_loading_pct": 55.2
      },
      "worst_incl_base": {
       "ppc_idx": 223,
@@ -100,8 +100,8 @@
       "from": "Ōno Substation 187kV",
       "to": "元町変電所",
       "f0_mw": -338.4,
-      "cap_mw": 643.9,
-      "base_loading_pct": 52.6
+      "cap_mw": 612.8,
+      "base_loading_pct": 55.2
      }
     },
     {
@@ -116,11 +116,11 @@
      "from": "北江別変電所 187kV",
      "to": "北海道電力　総合研究所 187kV",
      "f0_mw": 332.8,
-     "cap_mw": 643.9,
-     "base_loading_pct": 51.7,
-     "post_max_loading_pct": 103.0,
-     "post_max_new_loading_pct": 103.0,
-     "post_max_delta_pt": 51.4,
+     "cap_mw": 612.8,
+     "base_loading_pct": 54.3,
+     "post_max_loading_pct": 108.3,
+     "post_max_new_loading_pct": 108.3,
+     "post_max_delta_pt": 54.0,
      "post_n_over": 1,
      "post_n_new_over": 1,
      "worst": {
@@ -135,8 +135,8 @@
       "from": "北江別変電所 187kV",
       "to": "北海道電力　総合研究所 187kV",
       "f0_mw": 332.8,
-      "cap_mw": 643.9,
-      "base_loading_pct": 51.7
+      "cap_mw": 612.8,
+      "base_loading_pct": 54.3
      },
      "worst_incl_base": {
       "ppc_idx": 106,
@@ -150,8 +150,8 @@
       "from": "北江別変電所 187kV",
       "to": "北海道電力　総合研究所 187kV",
       "f0_mw": 332.8,
-      "cap_mw": 643.9,
-      "base_loading_pct": 51.7
+      "cap_mw": 612.8,
+      "base_loading_pct": 54.3
      }
     },
     {
@@ -166,11 +166,11 @@
      "from": "西野変電所 187kV",
      "to": "西札幌変電所 187kV",
      "f0_mw": 381.7,
-     "cap_mw": 643.9,
-     "base_loading_pct": 59.3,
-     "post_max_loading_pct": 94.7,
-     "post_max_new_loading_pct": 94.7,
-     "post_max_delta_pt": 35.5,
+     "cap_mw": 612.8,
+     "base_loading_pct": 62.3,
+     "post_max_loading_pct": 99.5,
+     "post_max_new_loading_pct": 99.5,
+     "post_max_delta_pt": 37.3,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -185,8 +185,8 @@
       "from": "西野変電所 187kV",
       "to": "西札幌変電所 187kV",
       "f0_mw": 381.7,
-      "cap_mw": 643.9,
-      "base_loading_pct": 59.3
+      "cap_mw": 612.8,
+      "base_loading_pct": 62.3
      },
      "worst_incl_base": {
       "ppc_idx": 138,
@@ -200,8 +200,8 @@
       "from": "西野変電所 187kV",
       "to": "西札幌変電所 187kV",
       "f0_mw": 381.7,
-      "cap_mw": 643.9,
-      "base_loading_pct": 59.3
+      "cap_mw": 612.8,
+      "base_loading_pct": 62.3
      }
     },
     {
@@ -216,11 +216,11 @@
      "from": "北江別変電所 187kV",
      "to": "西当別変電所 187kV",
      "f0_mw": -352.3,
-     "cap_mw": 643.9,
-     "base_loading_pct": 54.7,
-     "post_max_loading_pct": 82.0,
-     "post_max_new_loading_pct": 82.0,
-     "post_max_delta_pt": 27.3,
+     "cap_mw": 612.8,
+     "base_loading_pct": 57.5,
+     "post_max_loading_pct": 86.2,
+     "post_max_new_loading_pct": 86.2,
+     "post_max_delta_pt": 28.7,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -235,8 +235,8 @@
       "from": "北江別変電所 187kV",
       "to": "西当別変電所 187kV",
       "f0_mw": -352.3,
-      "cap_mw": 643.9,
-      "base_loading_pct": 54.7
+      "cap_mw": 612.8,
+      "base_loading_pct": 57.5
      },
      "worst_incl_base": {
       "ppc_idx": 108,
@@ -250,8 +250,8 @@
       "from": "北江別変電所 187kV",
       "to": "西当別変電所 187kV",
       "f0_mw": -352.3,
-      "cap_mw": 643.9,
-      "base_loading_pct": 54.7
+      "cap_mw": 612.8,
+      "base_loading_pct": 57.5
      }
     },
     {
@@ -266,11 +266,11 @@
      "from": "安平町変電所",
      "to": "南早来変電所 187kV",
      "f0_mw": -332.0,
-     "cap_mw": 643.9,
-     "base_loading_pct": 51.6,
-     "post_max_loading_pct": 79.1,
-     "post_max_new_loading_pct": 79.1,
-     "post_max_delta_pt": 27.5,
+     "cap_mw": 612.8,
+     "base_loading_pct": 54.2,
+     "post_max_loading_pct": 83.1,
+     "post_max_new_loading_pct": 83.1,
+     "post_max_delta_pt": 28.9,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -285,8 +285,8 @@
       "from": "安平町変電所",
       "to": "南早来変電所 187kV",
       "f0_mw": -332.0,
-      "cap_mw": 643.9,
-      "base_loading_pct": 51.6
+      "cap_mw": 612.8,
+      "base_loading_pct": 54.2
      },
      "worst_incl_base": {
       "ppc_idx": 131,
@@ -300,8 +300,8 @@
       "from": "安平町変電所",
       "to": "南早来変電所 187kV",
       "f0_mw": -332.0,
-      "cap_mw": 643.9,
-      "base_loading_pct": 51.6
+      "cap_mw": 612.8,
+      "base_loading_pct": 54.2
      }
     },
     {
@@ -316,11 +316,11 @@
      "from": "北新得変電所",
      "to": "北新得変電所 187kV",
      "f0_mw": -209.4,
-     "cap_mw": 568.1,
-     "base_loading_pct": 36.9,
-     "post_max_loading_pct": 73.6,
-     "post_max_new_loading_pct": 73.6,
-     "post_max_delta_pt": 36.7,
+     "cap_mw": 554.5,
+     "base_loading_pct": 37.8,
+     "post_max_loading_pct": 75.4,
+     "post_max_new_loading_pct": 75.4,
+     "post_max_delta_pt": 37.6,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -335,8 +335,8 @@
       "from": "北新得変電所",
       "to": "北新得変電所 187kV",
       "f0_mw": -209.4,
-      "cap_mw": 568.1,
-      "base_loading_pct": 36.9
+      "cap_mw": 554.5,
+      "base_loading_pct": 37.8
      },
      "worst_incl_base": {
       "ppc_idx": 614,
@@ -350,8 +350,8 @@
       "from": "北新得変電所",
       "to": "北新得変電所 187kV",
       "f0_mw": -209.4,
-      "cap_mw": 568.1,
-      "base_loading_pct": 36.9
+      "cap_mw": 554.5,
+      "base_loading_pct": 37.8
      }
     },
     {
@@ -366,11 +366,11 @@
      "from": "安平町変電所",
      "to": "恵庭変電所 187kV",
      "f0_mw": 273.0,
-     "cap_mw": 643.9,
-     "base_loading_pct": 42.4,
-     "post_max_loading_pct": 71.7,
-     "post_max_new_loading_pct": 71.7,
-     "post_max_delta_pt": 29.3,
+     "cap_mw": 612.8,
+     "base_loading_pct": 44.6,
+     "post_max_loading_pct": 75.3,
+     "post_max_new_loading_pct": 75.3,
+     "post_max_delta_pt": 30.8,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -385,8 +385,8 @@
       "from": "安平町変電所",
       "to": "恵庭変電所 187kV",
       "f0_mw": 273.0,
-      "cap_mw": 643.9,
-      "base_loading_pct": 42.4
+      "cap_mw": 612.8,
+      "base_loading_pct": 44.6
      },
      "worst_incl_base": {
       "ppc_idx": 132,
@@ -400,8 +400,8 @@
       "from": "安平町変電所",
       "to": "恵庭変電所 187kV",
       "f0_mw": 273.0,
-      "cap_mw": 643.9,
-      "base_loading_pct": 42.4
+      "cap_mw": 612.8,
+      "base_loading_pct": 44.6
      }
     },
     {
@@ -418,9 +418,9 @@
      "f0_mw": -166.3,
      "cap_mw": 1494.4,
      "base_loading_pct": 11.1,
-     "post_max_loading_pct": 71.1,
-     "post_max_new_loading_pct": 71.1,
-     "post_max_delta_pt": 12.3,
+     "post_max_loading_pct": 74.7,
+     "post_max_new_loading_pct": 74.7,
+     "post_max_delta_pt": 12.9,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -435,8 +435,8 @@
       "from": "hokkaido junction 43.1687:142.9338:187",
       "to": "hokkaido junction 43.1685:142.9332:187",
       "f0_mw": -189.3,
-      "cap_mw": 322.0,
-      "base_loading_pct": 58.8
+      "cap_mw": 306.4,
+      "base_loading_pct": 61.8
      },
      "worst_incl_base": {
       "ppc_idx": 524,
@@ -450,8 +450,8 @@
       "from": "hokkaido junction 43.1687:142.9338:187",
       "to": "hokkaido junction 43.1685:142.9332:187",
       "f0_mw": -189.3,
-      "cap_mw": 322.0,
-      "base_loading_pct": 58.8
+      "cap_mw": 306.4,
+      "base_loading_pct": 61.8
      }
     },
     {
@@ -468,9 +468,9 @@
      "f0_mw": 821.1,
      "cap_mw": 1800.0,
      "base_loading_pct": 45.6,
-     "post_max_loading_pct": 67.6,
-     "post_max_new_loading_pct": 67.6,
-     "post_max_delta_pt": 8.7,
+     "post_max_loading_pct": 71.0,
+     "post_max_new_loading_pct": 71.0,
+     "post_max_delta_pt": 9.2,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -485,8 +485,8 @@
       "from": "西野変電所 187kV",
       "to": "西札幌変電所 187kV",
       "f0_mw": 381.7,
-      "cap_mw": 643.9,
-      "base_loading_pct": 59.3
+      "cap_mw": 612.8,
+      "base_loading_pct": 62.3
      },
      "worst_incl_base": {
       "ppc_idx": 138,
@@ -500,8 +500,8 @@
       "from": "西野変電所 187kV",
       "to": "西札幌変電所 187kV",
       "f0_mw": 381.7,
-      "cap_mw": 643.9,
-      "base_loading_pct": 59.3
+      "cap_mw": 612.8,
+      "base_loading_pct": 62.3
      }
     },
     {
@@ -516,11 +516,11 @@
      "from": "奈井江町変電所",
      "to": "西滝川変電所 187kV",
      "f0_mw": 239.9,
-     "cap_mw": 643.9,
-     "base_loading_pct": 37.3,
-     "post_max_loading_pct": 66.6,
-     "post_max_new_loading_pct": 66.6,
-     "post_max_delta_pt": 29.4,
+     "cap_mw": 612.8,
+     "base_loading_pct": 39.2,
+     "post_max_loading_pct": 70.0,
+     "post_max_new_loading_pct": 70.0,
+     "post_max_delta_pt": 30.9,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -535,8 +535,8 @@
       "from": "奈井江町変電所",
       "to": "西滝川変電所 187kV",
       "f0_mw": 239.9,
-      "cap_mw": 643.9,
-      "base_loading_pct": 37.3
+      "cap_mw": 612.8,
+      "base_loading_pct": 39.2
      },
      "worst_incl_base": {
       "ppc_idx": 441,
@@ -550,8 +550,8 @@
       "from": "奈井江町変電所",
       "to": "西滝川変電所 187kV",
       "f0_mw": 239.9,
-      "cap_mw": 643.9,
-      "base_loading_pct": 37.3
+      "cap_mw": 612.8,
+      "base_loading_pct": 39.2
      }
     },
     {
@@ -566,11 +566,11 @@
      "from": "旭川嵐山開閉所",
      "to": "西名寄変電所 187kV",
      "f0_mw": 219.5,
-     "cap_mw": 643.9,
-     "base_loading_pct": 34.1,
-     "post_max_loading_pct": 66.0,
-     "post_max_new_loading_pct": 66.0,
-     "post_max_delta_pt": 31.9,
+     "cap_mw": 612.8,
+     "base_loading_pct": 35.8,
+     "post_max_loading_pct": 69.3,
+     "post_max_new_loading_pct": 69.3,
+     "post_max_delta_pt": 33.5,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -585,8 +585,8 @@
       "from": "旭川嵐山開閉所",
       "to": "西名寄変電所 187kV",
       "f0_mw": 219.5,
-      "cap_mw": 643.9,
-      "base_loading_pct": 34.1
+      "cap_mw": 612.8,
+      "base_loading_pct": 35.8
      },
      "worst_incl_base": {
       "ppc_idx": 670,
@@ -600,8 +600,8 @@
       "from": "旭川嵐山開閉所",
       "to": "西名寄変電所 187kV",
       "f0_mw": 219.5,
-      "cap_mw": 643.9,
-      "base_loading_pct": 34.1
+      "cap_mw": 612.8,
+      "base_loading_pct": 35.8
      }
     },
     {
@@ -618,9 +618,9 @@
      "f0_mw": 343.3,
      "cap_mw": 1494.4,
      "base_loading_pct": 23.0,
-     "post_max_loading_pct": 65.4,
-     "post_max_new_loading_pct": 65.4,
-     "post_max_delta_pt": 13.7,
+     "post_max_loading_pct": 68.7,
+     "post_max_new_loading_pct": 68.7,
+     "post_max_delta_pt": 14.4,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -635,8 +635,8 @@
       "from": "北江別変電所 187kV",
       "to": "西当別変電所 187kV",
       "f0_mw": -352.3,
-      "cap_mw": 643.9,
-      "base_loading_pct": 54.7
+      "cap_mw": 612.8,
+      "base_loading_pct": 57.5
      },
      "worst_incl_base": {
       "ppc_idx": 108,
@@ -650,8 +650,8 @@
       "from": "北江別変電所 187kV",
       "to": "西当別変電所 187kV",
       "f0_mw": -352.3,
-      "cap_mw": 643.9,
-      "base_loading_pct": 54.7
+      "cap_mw": 612.8,
+      "base_loading_pct": 57.5
      }
     },
     {
@@ -666,11 +666,11 @@
      "from": "hokkaido junction 43.1687:142.9338:187",
      "to": "hokkaido junction 43.171:142.9322:187",
      "f0_mw": -17.6,
-     "cap_mw": 322.0,
-     "base_loading_pct": 5.5,
-     "post_max_loading_pct": 64.3,
-     "post_max_new_loading_pct": 64.3,
-     "post_max_delta_pt": 5.5,
+     "cap_mw": 306.4,
+     "base_loading_pct": 5.7,
+     "post_max_loading_pct": 67.5,
+     "post_max_new_loading_pct": 67.5,
+     "post_max_delta_pt": 5.7,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -685,8 +685,8 @@
       "from": "hokkaido junction 43.1687:142.9338:187",
       "to": "hokkaido junction 43.1685:142.9332:187",
       "f0_mw": -189.3,
-      "cap_mw": 322.0,
-      "base_loading_pct": 58.8
+      "cap_mw": 306.4,
+      "base_loading_pct": 61.8
      },
      "worst_incl_base": {
       "ppc_idx": 524,
@@ -700,8 +700,8 @@
       "from": "hokkaido junction 43.1687:142.9338:187",
       "to": "hokkaido junction 43.1685:142.9332:187",
       "f0_mw": -189.3,
-      "cap_mw": 322.0,
-      "base_loading_pct": 58.8
+      "cap_mw": 306.4,
+      "base_loading_pct": 61.8
      }
     },
     {
@@ -716,11 +716,11 @@
      "from": "hokkaido junction 43.171:142.9322:187",
      "to": "hokkaido junction 43.1685:142.9332:187",
      "f0_mw": -17.6,
-     "cap_mw": 322.0,
-     "base_loading_pct": 5.5,
-     "post_max_loading_pct": 64.3,
-     "post_max_new_loading_pct": 64.3,
-     "post_max_delta_pt": 5.5,
+     "cap_mw": 306.4,
+     "base_loading_pct": 5.7,
+     "post_max_loading_pct": 67.5,
+     "post_max_new_loading_pct": 67.5,
+     "post_max_delta_pt": 5.7,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -735,8 +735,8 @@
       "from": "hokkaido junction 43.1687:142.9338:187",
       "to": "hokkaido junction 43.1685:142.9332:187",
       "f0_mw": -189.3,
-      "cap_mw": 322.0,
-      "base_loading_pct": 58.8
+      "cap_mw": 306.4,
+      "base_loading_pct": 61.8
      },
      "worst_incl_base": {
       "ppc_idx": 524,
@@ -750,8 +750,8 @@
       "from": "hokkaido junction 43.1687:142.9338:187",
       "to": "hokkaido junction 43.1685:142.9332:187",
       "f0_mw": -189.3,
-      "cap_mw": 322.0,
-      "base_loading_pct": 58.8
+      "cap_mw": 306.4,
+      "base_loading_pct": 61.8
      }
     },
     {
@@ -768,9 +768,9 @@
      "f0_mw": 246.7,
      "cap_mw": 447.0,
      "base_loading_pct": 55.2,
-     "post_max_loading_pct": 64.2,
-     "post_max_new_loading_pct": 64.2,
-     "post_max_delta_pt": 5.0,
+     "post_max_loading_pct": 67.5,
+     "post_max_new_loading_pct": 67.5,
+     "post_max_delta_pt": 5.2,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -785,8 +785,8 @@
       "from": "西野変電所 187kV",
       "to": "西札幌変電所 187kV",
       "f0_mw": 381.7,
-      "cap_mw": 643.9,
-      "base_loading_pct": 59.3
+      "cap_mw": 612.8,
+      "base_loading_pct": 62.3
      },
      "worst_incl_base": {
       "ppc_idx": 138,
@@ -800,8 +800,8 @@
       "from": "西野変電所 187kV",
       "to": "西札幌変電所 187kV",
       "f0_mw": 381.7,
-      "cap_mw": 643.9,
-      "base_loading_pct": 59.3
+      "cap_mw": 612.8,
+      "base_loading_pct": 62.3
      }
     },
     {
@@ -818,8 +818,8 @@
      "f0_mw": -317.4,
      "cap_mw": 1903.4,
      "base_loading_pct": 16.7,
-     "post_max_loading_pct": 64.2,
-     "post_max_new_loading_pct": 64.2,
+     "post_max_loading_pct": 67.5,
+     "post_max_new_loading_pct": 67.5,
      "post_max_delta_pt": 8.9,
      "post_n_over": 0,
      "post_n_new_over": 0,
@@ -835,8 +835,8 @@
       "from": "西野変電所 187kV",
       "to": "西札幌変電所 187kV",
       "f0_mw": 381.7,
-      "cap_mw": 643.9,
-      "base_loading_pct": 59.3
+      "cap_mw": 612.8,
+      "base_loading_pct": 62.3
      },
      "worst_incl_base": {
       "ppc_idx": 138,
@@ -850,8 +850,8 @@
       "from": "西野変電所 187kV",
       "to": "西札幌変電所 187kV",
       "f0_mw": 381.7,
-      "cap_mw": 643.9,
-      "base_loading_pct": 59.3
+      "cap_mw": 612.8,
+      "base_loading_pct": 62.3
      }
     },
     {
@@ -866,11 +866,11 @@
      "from": "hokkaido junction 43.1687:142.9338:187",
      "to": "hokkaido junction 43.1685:142.9332:187",
      "f0_mw": -189.3,
-     "cap_mw": 322.0,
-     "base_loading_pct": 58.8,
-     "post_max_loading_pct": 63.9,
-     "post_max_new_loading_pct": 63.9,
-     "post_max_delta_pt": 58.4,
+     "cap_mw": 306.4,
+     "base_loading_pct": 61.8,
+     "post_max_loading_pct": 67.1,
+     "post_max_new_loading_pct": 67.1,
+     "post_max_delta_pt": 61.4,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -885,8 +885,8 @@
       "from": "hokkaido junction 43.171:142.9322:187",
       "to": "hokkaido junction 43.1685:142.9332:187",
       "f0_mw": -17.6,
-      "cap_mw": 322.0,
-      "base_loading_pct": 5.5
+      "cap_mw": 306.4,
+      "base_loading_pct": 5.7
      },
      "worst_incl_base": {
       "ppc_idx": 612,
@@ -900,8 +900,8 @@
       "from": "hokkaido junction 43.171:142.9322:187",
       "to": "hokkaido junction 43.1685:142.9332:187",
       "f0_mw": -17.6,
-      "cap_mw": 322.0,
-      "base_loading_pct": 5.5
+      "cap_mw": 306.4,
+      "base_loading_pct": 5.7
      }
     },
     {
@@ -916,11 +916,11 @@
      "from": "北新得変電所",
      "to": "hokkaido junction 43.1685:142.9332:187",
      "f0_mw": 206.9,
-     "cap_mw": 643.9,
-     "base_loading_pct": 32.1,
-     "post_max_loading_pct": 63.5,
-     "post_max_new_loading_pct": 63.5,
-     "post_max_delta_pt": 31.3,
+     "cap_mw": 612.8,
+     "base_loading_pct": 33.8,
+     "post_max_loading_pct": 66.7,
+     "post_max_new_loading_pct": 66.7,
+     "post_max_delta_pt": 32.9,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -935,8 +935,8 @@
       "from": "北新得変電所",
       "to": "hokkaido junction 43.1685:142.9332:187",
       "f0_mw": 206.9,
-      "cap_mw": 643.9,
-      "base_loading_pct": 32.1
+      "cap_mw": 612.8,
+      "base_loading_pct": 33.8
      },
      "worst_incl_base": {
       "ppc_idx": 616,
@@ -950,8 +950,8 @@
       "from": "北新得変電所",
       "to": "hokkaido junction 43.1685:142.9332:187",
       "f0_mw": 206.9,
-      "cap_mw": 643.9,
-      "base_loading_pct": 32.1
+      "cap_mw": 612.8,
+      "base_loading_pct": 33.8
      }
     },
     {
@@ -966,11 +966,11 @@
      "from": "北七飯変電所 187kV",
      "to": "Ōno Substation 187kV",
      "f0_mw": -218.7,
-     "cap_mw": 643.9,
-     "base_loading_pct": 34.0,
-     "post_max_loading_pct": 63.4,
-     "post_max_new_loading_pct": 63.4,
-     "post_max_delta_pt": 29.5,
+     "cap_mw": 612.8,
+     "base_loading_pct": 35.7,
+     "post_max_loading_pct": 66.7,
+     "post_max_new_loading_pct": 66.7,
+     "post_max_delta_pt": 31.0,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -985,8 +985,8 @@
       "from": "北七飯変電所 187kV",
       "to": "Ōno Substation 187kV",
       "f0_mw": -218.7,
-      "cap_mw": 643.9,
-      "base_loading_pct": 34.0
+      "cap_mw": 612.8,
+      "base_loading_pct": 35.7
      },
      "worst_incl_base": {
       "ppc_idx": 143,
@@ -1000,8 +1000,8 @@
       "from": "北七飯変電所 187kV",
       "to": "Ōno Substation 187kV",
       "f0_mw": -218.7,
-      "cap_mw": 643.9,
-      "base_loading_pct": 34.0
+      "cap_mw": 612.8,
+      "base_loading_pct": 35.7
      }
     },
     {
@@ -1016,11 +1016,11 @@
      "from": "奈井江町変電所",
      "to": "北海道電力　総合研究所 187kV",
      "f0_mw": -239.9,
-     "cap_mw": 643.9,
-     "base_loading_pct": 37.3,
-     "post_max_loading_pct": 61.0,
-     "post_max_new_loading_pct": 61.0,
-     "post_max_delta_pt": 23.7,
+     "cap_mw": 612.8,
+     "base_loading_pct": 39.2,
+     "post_max_loading_pct": 64.1,
+     "post_max_new_loading_pct": 64.1,
+     "post_max_delta_pt": 24.9,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -1035,8 +1035,8 @@
       "from": "奈井江町変電所",
       "to": "北海道電力　総合研究所 187kV",
       "f0_mw": -239.9,
-      "cap_mw": 643.9,
-      "base_loading_pct": 37.3
+      "cap_mw": 612.8,
+      "base_loading_pct": 39.2
      },
      "worst_incl_base": {
       "ppc_idx": 440,
@@ -1050,8 +1050,8 @@
       "from": "奈井江町変電所",
       "to": "北海道電力　総合研究所 187kV",
       "f0_mw": -239.9,
-      "cap_mw": 643.9,
-      "base_loading_pct": 37.3
+      "cap_mw": 612.8,
+      "base_loading_pct": 39.2
      }
     }
    ],
@@ -1157,56 +1157,6 @@
      }
     },
     {
-     "ppc_idx": 1024,
-     "table": "trafo",
-     "elem": 72,
-     "name": "trafo_187/66kV@units@pub",
-     "elem_class": "trafo_heuristic",
-     "class_label": "変圧器(推定容量)",
-     "kv": 187.0,
-     "parallel": 3,
-     "from": "南九条変電所 187kV",
-     "to": "南九条変電所 66kV",
-     "f0_mw": 246.7,
-     "cap_mw": 447.0,
-     "base_loading_pct": 55.2,
-     "post_max_loading_pct": 64.4,
-     "post_max_new_loading_pct": 64.4,
-     "post_max_delta_pt": 9.2,
-     "post_n_over": 0,
-     "post_n_new_over": 0,
-     "worst": {
-      "ppc_idx": 1024,
-      "table": "trafo",
-      "elem": 72,
-      "name": "trafo_187/66kV@units@pub",
-      "elem_class": "trafo_heuristic",
-      "class_label": "変圧器(推定容量)",
-      "kv": 187.0,
-      "parallel": 3,
-      "from": "南九条変電所 187kV",
-      "to": "南九条変電所 66kV",
-      "f0_mw": 246.7,
-      "cap_mw": 447.0,
-      "base_loading_pct": 55.2
-     },
-     "worst_incl_base": {
-      "ppc_idx": 1024,
-      "table": "trafo",
-      "elem": 72,
-      "name": "trafo_187/66kV@units@pub",
-      "elem_class": "trafo_heuristic",
-      "class_label": "変圧器(推定容量)",
-      "kv": 187.0,
-      "parallel": 3,
-      "from": "南九条変電所 187kV",
-      "to": "南九条変電所 66kV",
-      "f0_mw": 246.7,
-      "cap_mw": 447.0,
-      "base_loading_pct": 55.2
-     }
-    },
-    {
      "ppc_idx": 1004,
      "table": "trafo",
      "elem": 52,
@@ -1288,8 +1238,8 @@
      "from": "雨竜変電所 110kV",
      "to": "hokkaido junction 44.1625:142.3896:110",
      "f0_mw": 16.3,
-     "cap_mw": 46.9,
-     "base_loading_pct": 34.7,
+     "cap_mw": 53.3,
+     "base_loading_pct": 30.5,
      "isolated_n_bus": 7,
      "isolated_load_mw": 22.6,
      "isolated_gen_mw": 6.3
@@ -1306,8 +1256,8 @@
      "from": "hokkaido junction 44.1625:142.3896:110",
      "to": "hokkaido junction 44.1177:142.4789:110",
      "f0_mw": 16.3,
-     "cap_mw": 46.9,
-     "base_loading_pct": 34.7,
+     "cap_mw": 53.3,
+     "base_loading_pct": 30.5,
      "isolated_n_bus": 5,
      "isolated_load_mw": 22.6,
      "isolated_gen_mw": 6.3
@@ -1324,8 +1274,8 @@
      "from": "hokkaido junction 43.3356:142.3706:66",
      "to": "山部変電所",
      "f0_mw": 9.1,
-     "cap_mw": 33.7,
-     "base_loading_pct": 27.1,
+     "cap_mw": 34.8,
+     "base_loading_pct": 26.3,
      "isolated_n_bus": 4,
      "isolated_load_mw": 21.2,
      "isolated_gen_mw": 12.1
@@ -1342,8 +1292,8 @@
      "from": "hokkaido junction 42.7155:142.2996:66",
      "to": "岩知志変電所",
      "f0_mw": -4.7,
-     "cap_mw": 33.7,
-     "base_loading_pct": 13.8,
+     "cap_mw": 34.8,
+     "base_loading_pct": 13.4,
      "isolated_n_bus": 6,
      "isolated_load_mw": 18.8,
      "isolated_gen_mw": 23.4
@@ -1360,8 +1310,8 @@
      "from": "山部変電所",
      "to": "南富良野町変電所_2",
      "f0_mw": 3.9,
-     "cap_mw": 33.7,
-     "base_loading_pct": 11.6,
+     "cap_mw": 34.8,
+     "base_loading_pct": 11.3,
      "isolated_n_bus": 3,
      "isolated_load_mw": 16.0,
      "isolated_gen_mw": 12.1
@@ -1378,8 +1328,8 @@
      "from": "伊達変電所",
      "to": "hokkaido junction 42.5704:140.9126:66",
      "f0_mw": 8.5,
-     "cap_mw": 33.7,
-     "base_loading_pct": 25.2,
+     "cap_mw": 34.8,
+     "base_loading_pct": 24.5,
      "isolated_n_bus": 4,
      "isolated_load_mw": 15.7,
      "isolated_gen_mw": 7.2
@@ -1396,8 +1346,8 @@
      "from": "作開開閉器柱",
      "to": "作開変電所",
      "f0_mw": 14.2,
-     "cap_mw": 33.7,
-     "base_loading_pct": 42.2,
+     "cap_mw": 34.8,
+     "base_loading_pct": 40.9,
      "isolated_n_bus": 1,
      "isolated_load_mw": 14.2,
      "isolated_gen_mw": 0.0
@@ -1414,8 +1364,8 @@
      "from": "hokkaido junction 42.8768:142.4655:66",
      "to": "岩知志変電所",
      "f0_mw": 3.4,
-     "cap_mw": 33.7,
-     "base_loading_pct": 9.9,
+     "cap_mw": 34.8,
+     "base_loading_pct": 9.6,
      "isolated_n_bus": 5,
      "isolated_load_mw": 13.6,
      "isolated_gen_mw": 16.9
@@ -1432,8 +1382,8 @@
      "from": "右左府変電所 66kV",
      "to": "hokkaido junction 42.8768:142.4655:66",
      "f0_mw": -1.5,
-     "cap_mw": 33.7,
-     "base_loading_pct": 4.4,
+     "cap_mw": 34.8,
+     "base_loading_pct": 4.3,
      "isolated_n_bus": 3,
      "isolated_load_mw": 13.6,
      "isolated_gen_mw": 12.1
@@ -1450,8 +1400,8 @@
      "from": "hokkaido junction 44.1177:142.4789:110",
      "to": "hokkaido junction 44.114:142.6948:110",
      "f0_mw": 6.4,
-     "cap_mw": 46.9,
-     "base_loading_pct": 13.6,
+     "cap_mw": 53.3,
+     "base_loading_pct": 11.9,
      "isolated_n_bus": 3,
      "isolated_load_mw": 12.6,
      "isolated_gen_mw": 6.3
@@ -1468,8 +1418,8 @@
      "from": "hokkaido junction 44.114:142.6948:110",
      "to": "士別市変電所_2",
      "f0_mw": 12.6,
-     "cap_mw": 46.9,
-     "base_loading_pct": 27.0,
+     "cap_mw": 53.3,
+     "base_loading_pct": 23.7,
      "isolated_n_bus": 1,
      "isolated_load_mw": 12.6,
      "isolated_gen_mw": 0.0
@@ -1522,8 +1472,8 @@
      "from": "hokkaido junction 43.0255:142.8992:66",
      "to": "清水変電所 66kV",
      "f0_mw": 11.7,
-     "cap_mw": 33.7,
-     "base_loading_pct": 34.7,
+     "cap_mw": 34.8,
+     "base_loading_pct": 33.7,
      "isolated_n_bus": 3,
      "isolated_load_mw": 12.0,
      "isolated_gen_mw": 0.3
@@ -1540,8 +1490,8 @@
      "from": "北村変電所",
      "to": "岩見沢変電所 (Iwamizawa Hendensho)",
      "f0_mw": -10.2,
-     "cap_mw": 33.7,
-     "base_loading_pct": 30.4,
+     "cap_mw": 34.8,
+     "base_loading_pct": 29.5,
      "isolated_n_bus": 1,
      "isolated_load_mw": 10.4,
      "isolated_gen_mw": 0.2
@@ -1558,8 +1508,8 @@
      "from": "hokkaido junction 44.1042:142.3423:66",
      "to": "剣淵変電所",
      "f0_mw": 10.4,
-     "cap_mw": 33.7,
-     "base_loading_pct": 30.9,
+     "cap_mw": 34.8,
+     "base_loading_pct": 30.0,
      "isolated_n_bus": 1,
      "isolated_load_mw": 10.4,
      "isolated_gen_mw": 0.0
@@ -1576,8 +1526,8 @@
      "from": "峰浜変電所",
      "to": "伊茶仁変電所",
      "f0_mw": -10.4,
-     "cap_mw": 33.7,
-     "base_loading_pct": 30.9,
+     "cap_mw": 34.8,
+     "base_loading_pct": 30.0,
      "isolated_n_bus": 2,
      "isolated_load_mw": 10.4,
      "isolated_gen_mw": 0.0
@@ -1594,8 +1544,8 @@
      "from": "hokkaido junction 42.5704:140.9126:66",
      "to": "洞爺変電所",
      "f0_mw": 3.5,
-     "cap_mw": 33.7,
-     "base_loading_pct": 10.4,
+     "cap_mw": 34.8,
+     "base_loading_pct": 10.1,
      "isolated_n_bus": 2,
      "isolated_load_mw": 10.4,
      "isolated_gen_mw": 6.9
@@ -1612,8 +1562,8 @@
      "from": "安足間変電所 110kV",
      "to": "層雲峡変電所",
      "f0_mw": -11.3,
-     "cap_mw": 46.9,
-     "base_loading_pct": 24.0,
+     "cap_mw": 53.3,
+     "base_loading_pct": 21.1,
      "isolated_n_bus": 2,
      "isolated_load_mw": 9.9,
      "isolated_gen_mw": 21.2
@@ -1628,18 +1578,18 @@
      "table": "line",
      "elem": 223,
      "outage": "single_circuit",
-     "dc_post_max_loading_pct": 105.1,
-     "dc_post_max_new_loading_pct": 105.1,
+     "dc_post_max_loading_pct": 110.4,
+     "dc_post_max_new_loading_pct": 110.4,
      "dc_worst": "知内線",
      "dc_n_new_over": 1,
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "ac_sec": 0.1,
-     "ac_post_max_new_loading_pct": 105.2,
+     "ac_sec": 0.2,
+     "ac_post_max_new_loading_pct": 110.5,
      "ac_worst": "知内線",
-     "ac_post_max_loading_pct": 105.2,
-     "ac_loading_on_dc_worst_pct": 105.2,
-     "ac_base_loading_on_dc_worst_pct": 53.5,
+     "ac_post_max_loading_pct": 110.5,
+     "ac_loading_on_dc_worst_pct": 110.5,
+     "ac_base_loading_on_dc_worst_pct": 56.2,
      "ac_n_new_over": 1,
      "ac_n_over_physical": 1
     },
@@ -1649,18 +1599,18 @@
      "table": "line",
      "elem": 106,
      "outage": "single_circuit",
-     "dc_post_max_loading_pct": 103.0,
-     "dc_post_max_new_loading_pct": 103.0,
+     "dc_post_max_loading_pct": 108.3,
+     "dc_post_max_new_loading_pct": 108.3,
      "dc_worst": "奈井江幹線 (Naie-kansen)",
      "dc_n_new_over": 1,
      "ac_converged": true,
      "ac_served_frac": 1.0,
      "ac_sec": 0.1,
-     "ac_post_max_new_loading_pct": 107.0,
+     "ac_post_max_new_loading_pct": 112.4,
      "ac_worst": "奈井江幹線 (Naie-kansen)",
-     "ac_post_max_loading_pct": 107.0,
-     "ac_loading_on_dc_worst_pct": 107.0,
-     "ac_base_loading_on_dc_worst_pct": 53.7,
+     "ac_post_max_loading_pct": 112.4,
+     "ac_loading_on_dc_worst_pct": 112.4,
+     "ac_base_loading_on_dc_worst_pct": 56.4,
      "ac_n_new_over": 1,
      "ac_n_over_physical": 1
     },
@@ -1670,20 +1620,20 @@
      "table": "line",
      "elem": 138,
      "outage": "single_circuit",
-     "dc_post_max_loading_pct": 94.7,
-     "dc_post_max_new_loading_pct": 94.7,
+     "dc_post_max_loading_pct": 99.5,
+     "dc_post_max_new_loading_pct": 99.5,
      "dc_worst": "室蘭西幹線",
      "dc_n_new_over": 0,
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "ac_sec": 0.2,
-     "ac_post_max_new_loading_pct": 97.1,
+     "ac_sec": 0.1,
+     "ac_post_max_new_loading_pct": 102.0,
      "ac_worst": "室蘭西幹線",
-     "ac_post_max_loading_pct": 97.1,
-     "ac_loading_on_dc_worst_pct": 97.1,
-     "ac_base_loading_on_dc_worst_pct": 60.8,
-     "ac_n_new_over": 0,
-     "ac_n_over_physical": 0
+     "ac_post_max_loading_pct": 102.0,
+     "ac_loading_on_dc_worst_pct": 102.0,
+     "ac_base_loading_on_dc_worst_pct": 63.9,
+     "ac_n_new_over": 1,
+     "ac_n_over_physical": 1
     },
     {
      "ppc_idx": 108,
@@ -1691,18 +1641,18 @@
      "table": "line",
      "elem": 108,
      "outage": "single_circuit",
-     "dc_post_max_loading_pct": 82.0,
-     "dc_post_max_new_loading_pct": 82.0,
+     "dc_post_max_loading_pct": 86.2,
+     "dc_post_max_new_loading_pct": 86.2,
      "dc_worst": "北江別線",
      "dc_n_new_over": 0,
      "ac_converged": true,
      "ac_served_frac": 1.0,
      "ac_sec": 0.1,
-     "ac_post_max_new_loading_pct": 83.7,
+     "ac_post_max_new_loading_pct": 87.9,
      "ac_worst": "北江別線",
-     "ac_post_max_loading_pct": 83.7,
-     "ac_loading_on_dc_worst_pct": 83.7,
-     "ac_base_loading_on_dc_worst_pct": 55.9,
+     "ac_post_max_loading_pct": 87.9,
+     "ac_loading_on_dc_worst_pct": 87.9,
+     "ac_base_loading_on_dc_worst_pct": 58.7,
      "ac_n_new_over": 0,
      "ac_n_over_physical": 0
     },
@@ -1712,18 +1662,18 @@
      "table": "line",
      "elem": 131,
      "outage": "single_circuit",
-     "dc_post_max_loading_pct": 79.1,
-     "dc_post_max_new_loading_pct": 79.1,
+     "dc_post_max_loading_pct": 83.1,
+     "dc_post_max_new_loading_pct": 83.1,
      "dc_worst": "追分線",
      "dc_n_new_over": 0,
      "ac_converged": true,
      "ac_served_frac": 1.0,
      "ac_sec": 0.1,
-     "ac_post_max_new_loading_pct": 80.9,
+     "ac_post_max_new_loading_pct": 85.0,
      "ac_worst": "追分線",
-     "ac_post_max_loading_pct": 80.9,
-     "ac_loading_on_dc_worst_pct": 80.9,
-     "ac_base_loading_on_dc_worst_pct": 53.0,
+     "ac_post_max_loading_pct": 85.0,
+     "ac_loading_on_dc_worst_pct": 85.0,
+     "ac_base_loading_on_dc_worst_pct": 55.6,
      "ac_n_new_over": 0,
      "ac_n_over_physical": 0
     }
@@ -1760,10 +1710,10 @@
     "trafo_heuristic": 373,
     "trafo_nameplate": 10
    },
-   "sec_build_ptdf": 4.61,
-   "sec_screen_physical": 4.12,
-   "sec_screen_all": 4.62,
-   "sec_total": 79.4,
+   "sec_build_ptdf": 4.65,
+   "sec_screen_physical": 2.75,
+   "sec_screen_all": 2.86,
+   "sec_total": 75.5,
    "top_physical": [
     {
      "ppc_idx": 6930,
@@ -3395,7 +3345,7 @@
      "dc_n_new_over": 1,
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "ac_sec": 1.0,
+     "ac_sec": 1.1,
      "ac_post_max_new_loading_pct": 184.1,
      "ac_worst": "扇島パワー線",
      "ac_post_max_loading_pct": 268.5,
@@ -3508,12 +3458,12 @@
    "n_monitor_all": 1888,
    "base_n_over_physical": 21,
    "base_n_over_all": 23,
-   "base_max_loading_physical_pct": 260.4,
+   "base_max_loading_physical_pct": 263.3,
    "n_outage_causing_new_over_physical": 143,
    "n_outage_causing_new_over_all": 155,
    "n_outage_new_over_120_physical": 13,
    "n_outage_new_over_120_all": 17,
-   "max_new_loading_physical_pct": 172.4,
+   "max_new_loading_physical_pct": 174.3,
    "elem_class_counts": {
     "leadin": 1,
     "osm_line": 9799,
@@ -3521,11 +3471,61 @@
     "trafo_heuristic": 583,
     "trafo_nameplate": 8
    },
-   "sec_build_ptdf": 9.77,
-   "sec_screen_physical": 1.69,
-   "sec_screen_all": 1.7,
-   "sec_total": 142.8,
+   "sec_build_ptdf": 10.42,
+   "sec_screen_physical": 2.57,
+   "sec_screen_all": 2.26,
+   "sec_total": 147.8,
    "top_physical": [
+    {
+     "ppc_idx": 9866,
+     "table": "trafo",
+     "elem": 62,
+     "name": "trafo_275/154kV@units@pub",
+     "elem_class": "trafo_heuristic",
+     "class_label": "変圧器(推定容量)",
+     "kv": 275.0,
+     "parallel": 2,
+     "from": "東海変電所 275kV",
+     "to": "東海変電所 154kV",
+     "f0_mw": 427.8,
+     "cap_mw": 676.0,
+     "base_loading_pct": 63.3,
+     "post_max_loading_pct": 263.3,
+     "post_max_new_loading_pct": 110.1,
+     "post_max_delta_pt": 27.4,
+     "post_n_over": 24,
+     "post_n_new_over": 3,
+     "worst": {
+      "ppc_idx": 1096,
+      "table": "line",
+      "elem": 1096,
+      "name": "知多火力東海-2",
+      "elem_class": "osm_line",
+      "class_label": "OSM実線",
+      "kv": 154.0,
+      "parallel": 1,
+      "from": "東海変電所 154kV",
+      "to": "chubu junction 34.9858:136.8514:154",
+      "f0_mw": -106.1,
+      "cap_mw": 128.3,
+      "base_loading_pct": 82.7
+     },
+     "worst_incl_base": {
+      "ppc_idx": 4629,
+      "table": "line",
+      "elem": 4640,
+      "name": "送電線",
+      "elem_class": "osm_line",
+      "class_label": "OSM実線",
+      "kv": 275.0,
+      "parallel": 2,
+      "from": "堺港変電所",
+      "to": "泉北変電所 275kV",
+      "f0_mw": 2011.9,
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
+     }
+    },
     {
      "ppc_idx": 4499,
      "table": "line",
@@ -3540,7 +3540,7 @@
      "f0_mw": 330.4,
      "cap_mw": 387.8,
      "base_loading_pct": 85.2,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 137.0,
      "post_max_delta_pt": 51.8,
      "post_n_over": 23,
@@ -3572,8 +3572,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -3590,7 +3590,7 @@
      "f0_mw": 141.0,
      "cap_mw": 193.9,
      "base_loading_pct": 72.7,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 123.1,
      "post_max_delta_pt": 52.3,
      "post_n_over": 23,
@@ -3622,8 +3622,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -3640,7 +3640,7 @@
      "f0_mw": 150.8,
      "cap_mw": 193.9,
      "base_loading_pct": 77.8,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 117.1,
      "post_max_delta_pt": 44.3,
      "post_n_over": 23,
@@ -3672,8 +3672,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -3690,7 +3690,7 @@
      "f0_mw": 581.7,
      "cap_mw": 387.8,
      "base_loading_pct": 150.0,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 116.8,
      "post_max_delta_pt": 65.2,
      "post_n_over": 23,
@@ -3722,8 +3722,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -3738,11 +3738,11 @@
      "from": "北豊田変電所 (Kita Toyota Hendensho) 275kV",
      "to": "金山変電所",
      "f0_mw": -1113.7,
-     "cap_mw": 772.6,
-     "base_loading_pct": 144.2,
-     "post_max_loading_pct": 260.4,
-     "post_max_new_loading_pct": 114.5,
-     "post_max_delta_pt": 80.5,
+     "cap_mw": 764.0,
+     "base_loading_pct": 145.8,
+     "post_max_loading_pct": 263.3,
+     "post_max_new_loading_pct": 115.8,
+     "post_max_delta_pt": 81.4,
      "post_n_over": 23,
      "post_n_new_over": 2,
      "worst": {
@@ -3757,8 +3757,8 @@
       "from": "chubu junction 35.1592:136.818:275",
       "to": "chubu junction 35.1744:136.8828:275",
       "f0_mw": -702.7,
-      "cap_mw": 772.6,
-      "base_loading_pct": 91.0
+      "cap_mw": 764.0,
+      "base_loading_pct": 92.0
      },
      "worst_incl_base": {
       "ppc_idx": 4629,
@@ -3772,8 +3772,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -3788,11 +3788,11 @@
      "from": "chubu junction 35.1592:136.818:275",
      "to": "chubu junction 35.1744:136.8828:275",
      "f0_mw": -702.7,
-     "cap_mw": 772.6,
-     "base_loading_pct": 91.0,
-     "post_max_loading_pct": 260.4,
-     "post_max_new_loading_pct": 172.4,
-     "post_max_delta_pt": 81.4,
+     "cap_mw": 764.0,
+     "base_loading_pct": 92.0,
+     "post_max_loading_pct": 263.3,
+     "post_max_new_loading_pct": 174.3,
+     "post_max_delta_pt": 82.3,
      "post_n_over": 22,
      "post_n_new_over": 1,
      "worst": {
@@ -3807,8 +3807,8 @@
       "from": "chubu junction 35.1592:136.818:275",
       "to": "chubu junction 35.1744:136.8828:275",
       "f0_mw": -702.7,
-      "cap_mw": 772.6,
-      "base_loading_pct": 91.0
+      "cap_mw": 764.0,
+      "base_loading_pct": 92.0
      },
      "worst_incl_base": {
       "ppc_idx": 4629,
@@ -3822,8 +3822,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -3838,11 +3838,11 @@
      "from": "海部開閉所",
      "to": "chubu junction 35.1592:136.818:275",
      "f0_mw": -702.7,
-     "cap_mw": 772.6,
-     "base_loading_pct": 91.0,
-     "post_max_loading_pct": 260.4,
-     "post_max_new_loading_pct": 171.9,
-     "post_max_delta_pt": 81.0,
+     "cap_mw": 764.0,
+     "base_loading_pct": 92.0,
+     "post_max_loading_pct": 263.3,
+     "post_max_new_loading_pct": 173.9,
+     "post_max_delta_pt": 81.9,
      "post_n_over": 22,
      "post_n_new_over": 1,
      "worst": {
@@ -3857,8 +3857,8 @@
       "from": "海部開閉所",
       "to": "chubu junction 35.1592:136.818:275",
       "f0_mw": -702.7,
-      "cap_mw": 772.6,
-      "base_loading_pct": 91.0
+      "cap_mw": 764.0,
+      "base_loading_pct": 92.0
      },
      "worst_incl_base": {
       "ppc_idx": 4629,
@@ -3872,8 +3872,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -3890,7 +3890,7 @@
      "f0_mw": 348.8,
      "cap_mw": 387.8,
      "base_loading_pct": 89.9,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 161.4,
      "post_max_delta_pt": 71.5,
      "post_n_over": 22,
@@ -3922,8 +3922,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -3938,11 +3938,11 @@
      "from": "chubu junction 35.1636:136.898:275",
      "to": "下広井変電所",
      "f0_mw": 673.0,
-     "cap_mw": 772.6,
-     "base_loading_pct": 87.1,
-     "post_max_loading_pct": 260.4,
-     "post_max_new_loading_pct": 156.3,
-     "post_max_delta_pt": 69.2,
+     "cap_mw": 764.0,
+     "base_loading_pct": 88.1,
+     "post_max_loading_pct": 263.3,
+     "post_max_new_loading_pct": 158.1,
+     "post_max_delta_pt": 70.0,
      "post_n_over": 22,
      "post_n_new_over": 1,
      "worst": {
@@ -3957,8 +3957,8 @@
       "from": "chubu junction 35.1636:136.898:275",
       "to": "下広井変電所",
       "f0_mw": 673.0,
-      "cap_mw": 772.6,
-      "base_loading_pct": 87.1
+      "cap_mw": 764.0,
+      "base_loading_pct": 88.1
      },
      "worst_incl_base": {
       "ppc_idx": 4629,
@@ -3972,8 +3972,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -3990,7 +3990,7 @@
      "f0_mw": 324.7,
      "cap_mw": 387.8,
      "base_loading_pct": 83.7,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 152.4,
      "post_max_delta_pt": 68.7,
      "post_n_over": 22,
@@ -4022,8 +4022,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -4040,7 +4040,7 @@
      "f0_mw": 386.8,
      "cap_mw": 514.8,
      "base_loading_pct": 75.1,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 149.7,
      "post_max_delta_pt": 74.6,
      "post_n_over": 22,
@@ -4072,8 +4072,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -4090,7 +4090,7 @@
      "f0_mw": 291.9,
      "cap_mw": 387.8,
      "base_loading_pct": 75.3,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 139.6,
      "post_max_delta_pt": 64.3,
      "post_n_over": 22,
@@ -4122,8 +4122,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -4140,7 +4140,7 @@
      "f0_mw": 386.8,
      "cap_mw": 514.8,
      "base_loading_pct": 75.1,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 139.6,
      "post_max_delta_pt": 64.4,
      "post_n_over": 22,
@@ -4172,8 +4172,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -4190,7 +4190,7 @@
      "f0_mw": 303.1,
      "cap_mw": 387.8,
      "base_loading_pct": 78.2,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 136.8,
      "post_max_delta_pt": 58.6,
      "post_n_over": 22,
@@ -4222,8 +4222,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -4238,11 +4238,11 @@
      "from": "kyushu junction 33.888:130.8439:220",
      "to": "到津変電所 220kV",
      "f0_mw": 382.6,
-     "cap_mw": 618.1,
-     "base_loading_pct": 61.9,
-     "post_max_loading_pct": 260.4,
-     "post_max_new_loading_pct": 133.8,
-     "post_max_delta_pt": 37.7,
+     "cap_mw": 611.2,
+     "base_loading_pct": 62.6,
+     "post_max_loading_pct": 263.3,
+     "post_max_new_loading_pct": 135.3,
+     "post_max_delta_pt": 38.1,
      "post_n_over": 22,
      "post_n_new_over": 1,
      "worst": {
@@ -4257,8 +4257,8 @@
       "from": "kyushu junction 33.888:130.8439:220",
       "to": "到津変電所 220kV",
       "f0_mw": 297.1,
-      "cap_mw": 309.0,
-      "base_loading_pct": 96.1
+      "cap_mw": 305.6,
+      "base_loading_pct": 97.2
      },
      "worst_incl_base": {
       "ppc_idx": 4629,
@@ -4272,8 +4272,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -4290,7 +4290,7 @@
      "f0_mw": -1779.4,
      "cap_mw": 2856.9,
      "base_loading_pct": 62.3,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 124.6,
      "post_max_delta_pt": 62.3,
      "post_n_over": 22,
@@ -4322,8 +4322,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -4340,7 +4340,7 @@
      "f0_mw": 138.0,
      "cap_mw": 475.0,
      "base_loading_pct": 29.1,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 119.8,
      "post_max_delta_pt": 36.5,
      "post_n_over": 22,
@@ -4372,8 +4372,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -4388,11 +4388,11 @@
      "from": "三宮変電所 275kV",
      "to": "kansai junction 34.7032:135.2403:275",
      "f0_mw": -906.0,
-     "cap_mw": 1158.9,
-     "base_loading_pct": 78.2,
-     "post_max_loading_pct": 260.4,
-     "post_max_new_loading_pct": 117.3,
-     "post_max_delta_pt": 39.1,
+     "cap_mw": 1146.0,
+     "base_loading_pct": 79.1,
+     "post_max_loading_pct": 263.3,
+     "post_max_new_loading_pct": 118.6,
+     "post_max_delta_pt": 39.5,
      "post_n_over": 22,
      "post_n_new_over": 1,
      "worst": {
@@ -4407,8 +4407,8 @@
       "from": "三宮変電所 275kV",
       "to": "kansai junction 34.7032:135.2403:275",
       "f0_mw": -906.0,
-      "cap_mw": 1158.9,
-      "base_loading_pct": 78.2
+      "cap_mw": 1146.0,
+      "base_loading_pct": 79.1
      },
      "worst_incl_base": {
       "ppc_idx": 4629,
@@ -4422,108 +4422,58 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
-     "ppc_idx": 999,
+     "ppc_idx": 2837,
      "table": "line",
-     "elem": 999,
-     "name": "飛島七宝線 (Tobishima Shippō Sen)",
+     "elem": 2845,
+     "name": "下広井南武平町線",
      "elem_class": "osm_line",
      "class_label": "OSM実線",
-     "kv": 154.0,
+     "kv": 275.0,
      "parallel": 2,
-     "from": "飛島変電所 154kV",
-     "to": "chubu junction 35.0538:136.8244:154",
-     "f0_mw": 375.6,
-     "cap_mw": 595.9,
-     "base_loading_pct": 63.0,
-     "post_max_loading_pct": 260.4,
-     "post_max_new_loading_pct": 116.9,
-     "post_max_delta_pt": 53.8,
+     "from": "南武平町変電所",
+     "to": "chubu junction 35.1636:136.898:275",
+     "f0_mw": -1672.4,
+     "cap_mw": 764.0,
+     "base_loading_pct": 218.9,
+     "post_max_loading_pct": 377.5,
+     "post_max_new_loading_pct": 117.6,
+     "post_max_delta_pt": 158.6,
      "post_n_over": 22,
      "post_n_new_over": 1,
      "worst": {
-      "ppc_idx": 999,
+      "ppc_idx": 2838,
       "table": "line",
-      "elem": 999,
-      "name": "飛島七宝線 (Tobishima Shippō Sen)",
-      "elem_class": "osm_line",
-      "class_label": "OSM実線",
-      "kv": 154.0,
-      "parallel": 2,
-      "from": "飛島変電所 154kV",
-      "to": "chubu junction 35.0538:136.8244:154",
-      "f0_mw": 375.6,
-      "cap_mw": 595.9,
-      "base_loading_pct": 63.0
-     },
-     "worst_incl_base": {
-      "ppc_idx": 4629,
-      "table": "line",
-      "elem": 4640,
-      "name": "送電線",
+      "elem": 2846,
+      "name": "下広井南武平町線",
       "elem_class": "osm_line",
       "class_label": "OSM実線",
       "kv": 275.0,
       "parallel": 2,
-      "from": "堺港変電所",
-      "to": "泉北変電所 275kV",
-      "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
-     }
-    },
-    {
-     "ppc_idx": 8790,
-     "table": "line",
-     "elem": 8837,
-     "name": "長崎幹線",
-     "elem_class": "osm_line",
-     "class_label": "OSM実線",
-     "kv": 220.0,
-     "parallel": 2,
-     "from": "kyushu junction 32.8838:130.0098:220",
-     "to": "kyushu junction 32.8282:130.0118:220",
-     "f0_mw": 401.0,
-     "cap_mw": 663.0,
-     "base_loading_pct": 60.5,
-     "post_max_loading_pct": 260.4,
-     "post_max_new_loading_pct": 116.5,
-     "post_max_delta_pt": 56.0,
-     "post_n_over": 22,
-     "post_n_new_over": 1,
-     "worst": {
-      "ppc_idx": 8790,
-      "table": "line",
-      "elem": 8837,
-      "name": "長崎幹線",
-      "elem_class": "osm_line",
-      "class_label": "OSM実線",
-      "kv": 220.0,
-      "parallel": 2,
-      "from": "kyushu junction 32.8838:130.0098:220",
-      "to": "kyushu junction 32.8282:130.0118:220",
-      "f0_mw": 401.0,
-      "cap_mw": 663.0,
-      "base_loading_pct": 60.5
+      "from": "chubu junction 35.1636:136.898:275",
+      "to": "下広井変電所",
+      "f0_mw": 673.0,
+      "cap_mw": 764.0,
+      "base_loading_pct": 88.1
      },
      "worst_incl_base": {
-      "ppc_idx": 4629,
+      "ppc_idx": 2837,
       "table": "line",
-      "elem": 4640,
-      "name": "送電線",
+      "elem": 2845,
+      "name": "下広井南武平町線",
       "elem_class": "osm_line",
       "class_label": "OSM実線",
       "kv": 275.0,
       "parallel": 2,
-      "from": "堺港変電所",
-      "to": "泉北変電所 275kV",
-      "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "from": "南武平町変電所",
+      "to": "chubu junction 35.1636:136.898:275",
+      "f0_mw": -1672.4,
+      "cap_mw": 764.0,
+      "base_loading_pct": 218.9
      }
     }
    ],
@@ -4542,7 +4492,7 @@
      "f0_mw": 466.3,
      "cap_mw": 476.0,
      "base_loading_pct": 98.0,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 133.7,
      "post_max_delta_pt": 35.7,
      "post_n_over": 23,
@@ -4574,8 +4524,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -4592,7 +4542,7 @@
      "f0_mw": 617.2,
      "cap_mw": 476.0,
      "base_loading_pct": 129.7,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 101.8,
      "post_max_delta_pt": 38.4,
      "post_n_over": 25,
@@ -4624,8 +4574,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -4642,7 +4592,7 @@
      "f0_mw": 276.6,
      "cap_mw": 476.0,
      "base_loading_pct": 58.1,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 100.4,
      "post_max_delta_pt": 28.0,
      "post_n_over": 25,
@@ -4674,8 +4624,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -4692,7 +4642,7 @@
      "f0_mw": 1639.2,
      "cap_mw": 1900.0,
      "base_loading_pct": 86.3,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 148.0,
      "post_max_delta_pt": 61.7,
      "post_n_over": 24,
@@ -4724,8 +4674,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -4742,7 +4692,7 @@
      "f0_mw": 200.6,
      "cap_mw": 298.0,
      "base_loading_pct": 67.3,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 122.9,
      "post_max_delta_pt": 55.6,
      "post_n_over": 24,
@@ -4774,8 +4724,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -4792,7 +4742,7 @@
      "f0_mw": 398.4,
      "cap_mw": 476.0,
      "base_loading_pct": 83.7,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 120.2,
      "post_max_delta_pt": 36.5,
      "post_n_over": 24,
@@ -4824,8 +4774,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -4842,7 +4792,7 @@
      "f0_mw": 442.6,
      "cap_mw": 570.0,
      "base_loading_pct": 77.7,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 118.0,
      "post_max_delta_pt": 40.4,
      "post_n_over": 24,
@@ -4874,8 +4824,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -4892,7 +4842,7 @@
      "f0_mw": 218.2,
      "cap_mw": 298.0,
      "base_loading_pct": 73.2,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 107.8,
      "post_max_delta_pt": 34.6,
      "post_n_over": 24,
@@ -4924,8 +4874,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -4942,7 +4892,7 @@
      "f0_mw": 182.6,
      "cap_mw": 298.0,
      "base_loading_pct": 61.3,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 103.9,
      "post_max_delta_pt": 42.6,
      "post_n_over": 24,
@@ -4974,8 +4924,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -4992,7 +4942,7 @@
      "f0_mw": 205.3,
      "cap_mw": 298.0,
      "base_loading_pct": 68.9,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 103.0,
      "post_max_delta_pt": 34.1,
      "post_n_over": 24,
@@ -5024,8 +4974,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -5042,7 +4992,7 @@
      "f0_mw": 64.6,
      "cap_mw": 190.0,
      "base_loading_pct": 34.0,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 102.7,
      "post_max_delta_pt": 4.7,
      "post_n_over": 24,
@@ -5074,8 +5024,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -5092,7 +5042,7 @@
      "f0_mw": 215.3,
      "cap_mw": 298.0,
      "base_loading_pct": 72.3,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 102.6,
      "post_max_delta_pt": 30.3,
      "post_n_over": 24,
@@ -5124,8 +5074,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -5142,7 +5092,7 @@
      "f0_mw": -208.0,
      "cap_mw": 1428.5,
      "base_loading_pct": 14.6,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 101.9,
      "post_max_delta_pt": 25.1,
      "post_n_over": 22,
@@ -5174,8 +5124,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -5192,7 +5142,7 @@
      "f0_mw": 357.7,
      "cap_mw": 476.0,
      "base_loading_pct": 75.1,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 100.8,
      "post_max_delta_pt": 25.6,
      "post_n_over": 24,
@@ -5224,8 +5174,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -5242,7 +5192,7 @@
      "f0_mw": 163.0,
      "cap_mw": 380.0,
      "base_loading_pct": 42.9,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 100.6,
      "post_max_delta_pt": 14.6,
      "post_n_over": 24,
@@ -5274,8 +5224,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -5292,7 +5242,7 @@
      "f0_mw": 710.3,
      "cap_mw": 2000.0,
      "base_loading_pct": 35.5,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 98.8,
      "post_max_delta_pt": 9.0,
      "post_n_over": 23,
@@ -5324,8 +5274,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -5342,7 +5292,7 @@
      "f0_mw": 215.3,
      "cap_mw": 257.4,
      "base_loading_pct": 83.7,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 98.2,
      "post_max_delta_pt": 17.7,
      "post_n_over": 23,
@@ -5374,8 +5324,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -5392,7 +5342,7 @@
      "f0_mw": -215.3,
      "cap_mw": 257.4,
      "base_loading_pct": 83.7,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 98.2,
      "post_max_delta_pt": 17.7,
      "post_n_over": 23,
@@ -5424,8 +5374,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -5442,7 +5392,7 @@
      "f0_mw": 193.6,
      "cap_mw": 193.9,
      "base_loading_pct": 99.9,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 98.2,
      "post_max_delta_pt": 15.9,
      "post_n_over": 23,
@@ -5474,8 +5424,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     },
     {
@@ -5492,7 +5442,7 @@
      "f0_mw": 896.3,
      "cap_mw": 3810.5,
      "base_loading_pct": 23.5,
-     "post_max_loading_pct": 260.4,
+     "post_max_loading_pct": 263.3,
      "post_max_new_loading_pct": 98.1,
      "post_max_delta_pt": 15.5,
      "post_n_over": 23,
@@ -5524,8 +5474,8 @@
       "from": "堺港変電所",
       "to": "泉北変電所 275kV",
       "f0_mw": 2011.9,
-      "cap_mw": 772.6,
-      "base_loading_pct": 260.4
+      "cap_mw": 764.0,
+      "base_loading_pct": 263.3
      }
     }
    ],
@@ -5614,8 +5564,8 @@
      "from": "岩塚変電所 154kV",
      "to": "水主町変電所",
      "f0_mw": 166.7,
-     "cap_mw": 233.9,
-     "base_loading_pct": 71.3,
+     "cap_mw": 228.3,
+     "base_loading_pct": 73.0,
      "isolated_n_bus": 1,
      "isolated_load_mw": 166.7,
      "isolated_gen_mw": 0.0
@@ -5632,8 +5582,8 @@
      "from": "kansai junction 34.8579:135.4329:77",
      "to": "kansai junction 34.8491:135.4116:77",
      "f0_mw": -90.6,
-     "cap_mw": 77.9,
-     "base_loading_pct": 116.4,
+     "cap_mw": 75.2,
+     "base_loading_pct": 120.5,
      "isolated_n_bus": 5,
      "isolated_load_mw": 90.6,
      "isolated_gen_mw": 0.0
@@ -5895,21 +5845,42 @@
    "islanding_n_over_100mw": 5,
    "ac_verify": [
     {
+     "ppc_idx": 9866,
+     "name": "trafo_275/154kV@units@pub",
+     "table": "trafo",
+     "elem": 62,
+     "outage": "single_circuit",
+     "dc_post_max_loading_pct": 263.3,
+     "dc_post_max_new_loading_pct": 110.1,
+     "dc_worst": "知多火力東海-2",
+     "dc_n_new_over": 3,
+     "ac_converged": true,
+     "ac_served_frac": 1.0,
+     "ac_sec": 4.6,
+     "ac_post_max_new_loading_pct": 110.4,
+     "ac_worst": "知多火力東海-2",
+     "ac_post_max_loading_pct": 267.4,
+     "ac_loading_on_dc_worst_pct": 110.4,
+     "ac_base_loading_on_dc_worst_pct": 83.0,
+     "ac_n_new_over": 4,
+     "ac_n_over_physical": 25
+    },
+    {
      "ppc_idx": 4499,
      "name": "金田線",
      "table": "line",
      "elem": 4510,
      "outage": "single_circuit",
-     "dc_post_max_loading_pct": 260.4,
+     "dc_post_max_loading_pct": 263.3,
      "dc_post_max_new_loading_pct": 137.0,
      "dc_worst": "金田線",
      "dc_n_new_over": 2,
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "ac_sec": 6.2,
+     "ac_sec": 9.8,
      "ac_post_max_new_loading_pct": 136.9,
      "ac_worst": "金田線",
-     "ac_post_max_loading_pct": 264.5,
+     "ac_post_max_loading_pct": 267.4,
      "ac_loading_on_dc_worst_pct": 136.9,
      "ac_base_loading_on_dc_worst_pct": 85.2,
      "ac_n_new_over": 2,
@@ -5921,16 +5892,16 @@
      "table": "line",
      "elem": 5796,
      "outage": "all_circuits",
-     "dc_post_max_loading_pct": 260.4,
+     "dc_post_max_loading_pct": 263.3,
      "dc_post_max_new_loading_pct": 123.1,
      "dc_worst": "高津線2L",
      "dc_n_new_over": 2,
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "ac_sec": 9.0,
+     "ac_sec": 8.9,
      "ac_post_max_new_loading_pct": 125.3,
      "ac_worst": "高津線2L",
-     "ac_post_max_loading_pct": 264.5,
+     "ac_post_max_loading_pct": 267.4,
      "ac_loading_on_dc_worst_pct": 125.3,
      "ac_base_loading_on_dc_worst_pct": 79.0,
      "ac_n_new_over": 2,
@@ -5942,16 +5913,16 @@
      "table": "line",
      "elem": 5795,
      "outage": "all_circuits",
-     "dc_post_max_loading_pct": 260.4,
+     "dc_post_max_loading_pct": 263.3,
      "dc_post_max_new_loading_pct": 117.1,
      "dc_worst": "高津線1L",
      "dc_n_new_over": 2,
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "ac_sec": 6.5,
+     "ac_sec": 6.0,
      "ac_post_max_new_loading_pct": 119.2,
      "ac_worst": "高津線1L",
-     "ac_post_max_loading_pct": 264.5,
+     "ac_post_max_loading_pct": 267.4,
      "ac_loading_on_dc_worst_pct": 119.2,
      "ac_base_loading_on_dc_worst_pct": 73.9,
      "ac_n_new_over": 2,
@@ -5963,41 +5934,20 @@
      "table": "line",
      "elem": 4806,
      "outage": "single_circuit",
-     "dc_post_max_loading_pct": 260.4,
+     "dc_post_max_loading_pct": 263.3,
      "dc_post_max_new_loading_pct": 116.8,
      "dc_worst": "上本町本町線",
      "dc_n_new_over": 2,
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "ac_sec": 6.2,
+     "ac_sec": 7.9,
      "ac_post_max_new_loading_pct": 118.8,
      "ac_worst": "上本町本町線",
-     "ac_post_max_loading_pct": 264.5,
+     "ac_post_max_loading_pct": 267.4,
      "ac_loading_on_dc_worst_pct": 118.8,
      "ac_base_loading_on_dc_worst_pct": 71.6,
      "ac_n_new_over": 2,
      "ac_n_over_physical": 23
-    },
-    {
-     "ppc_idx": 11,
-     "name": "梅森金山線",
-     "table": "line",
-     "elem": 11,
-     "outage": "single_circuit",
-     "dc_post_max_loading_pct": 260.4,
-     "dc_post_max_new_loading_pct": 114.5,
-     "dc_worst": "海部牛島町線",
-     "dc_n_new_over": 2,
-     "ac_converged": true,
-     "ac_served_frac": 1.0,
-     "ac_sec": 4.7,
-     "ac_post_max_new_loading_pct": 117.3,
-     "ac_worst": "海部牛島町線",
-     "ac_post_max_loading_pct": 264.5,
-     "ac_loading_on_dc_worst_pct": 117.3,
-     "ac_base_loading_on_dc_worst_pct": 93.5,
-     "ac_n_new_over": 3,
-     "ac_n_over_physical": 24
     }
    ]
   },
@@ -6019,12 +5969,12 @@
    "n_monitor_all": 26,
    "base_n_over_physical": 0,
    "base_n_over_all": 0,
-   "base_max_loading_physical_pct": 72.5,
+   "base_max_loading_physical_pct": 74.3,
    "n_outage_causing_new_over_physical": 2,
    "n_outage_causing_new_over_all": 2,
    "n_outage_new_over_120_physical": 1,
    "n_outage_new_over_120_all": 1,
-   "max_new_loading_physical_pct": 137.5,
+   "max_new_loading_physical_pct": 140.9,
    "elem_class_counts": {
     "osm_line": 146,
     "trafo_heuristic": 9
@@ -6032,7 +5982,7 @@
    "sec_build_ptdf": 0.0,
    "sec_screen_physical": 0.0,
    "sec_screen_all": 0.0,
-   "sec_total": 3.0,
+   "sec_total": 2.9,
    "top_physical": [
     {
      "ppc_idx": 69,
@@ -6046,11 +5996,11 @@
      "from": "石川火力変電所 132kV",
      "to": "okinawa junction 26.4065:127.8234:132",
      "f0_mw": 290.6,
-     "cap_mw": 401.0,
-     "base_loading_pct": 72.5,
-     "post_max_loading_pct": 137.5,
-     "post_max_new_loading_pct": 137.5,
-     "post_max_delta_pt": 65.1,
+     "cap_mw": 391.4,
+     "base_loading_pct": 74.3,
+     "post_max_loading_pct": 140.9,
+     "post_max_new_loading_pct": 140.9,
+     "post_max_delta_pt": 66.6,
      "post_n_over": 1,
      "post_n_new_over": 1,
      "worst": {
@@ -6065,8 +6015,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      },
      "worst_incl_base": {
       "ppc_idx": 69,
@@ -6080,8 +6030,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      }
     },
     {
@@ -6198,8 +6148,8 @@
      "f0_mw": 163.8,
      "cap_mw": 381.0,
      "base_loading_pct": 43.0,
-     "post_max_loading_pct": 78.5,
-     "post_max_new_loading_pct": 78.5,
+     "post_max_loading_pct": 80.4,
+     "post_max_new_loading_pct": 80.4,
      "post_max_delta_pt": 20.9,
      "post_n_over": 0,
      "post_n_new_over": 0,
@@ -6215,8 +6165,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      },
      "worst_incl_base": {
       "ppc_idx": 69,
@@ -6230,8 +6180,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      }
     },
     {
@@ -6248,9 +6198,9 @@
      "f0_mw": 63.2,
      "cap_mw": 463.7,
      "base_loading_pct": 13.6,
-     "post_max_loading_pct": 77.9,
-     "post_max_new_loading_pct": 77.9,
-     "post_max_delta_pt": 5.5,
+     "post_max_loading_pct": 79.8,
+     "post_max_new_loading_pct": 79.8,
+     "post_max_delta_pt": 5.6,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -6265,8 +6215,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      },
      "worst_incl_base": {
       "ppc_idx": 69,
@@ -6280,8 +6230,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      }
     },
     {
@@ -6298,8 +6248,8 @@
      "f0_mw": -92.7,
      "cap_mw": 463.7,
      "base_loading_pct": 20.0,
-     "post_max_loading_pct": 75.5,
-     "post_max_new_loading_pct": 75.5,
+     "post_max_loading_pct": 77.3,
+     "post_max_new_loading_pct": 77.3,
      "post_max_delta_pt": 11.6,
      "post_n_over": 0,
      "post_n_new_over": 0,
@@ -6315,8 +6265,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      },
      "worst_incl_base": {
       "ppc_idx": 69,
@@ -6330,8 +6280,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      }
     },
     {
@@ -6348,8 +6298,8 @@
      "f0_mw": -145.7,
      "cap_mw": 463.7,
      "base_loading_pct": 31.4,
-     "post_max_loading_pct": 74.7,
-     "post_max_new_loading_pct": 74.7,
+     "post_max_loading_pct": 76.6,
+     "post_max_new_loading_pct": 76.6,
      "post_max_delta_pt": 20.5,
      "post_n_over": 0,
      "post_n_new_over": 0,
@@ -6365,8 +6315,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      },
      "worst_incl_base": {
       "ppc_idx": 69,
@@ -6380,8 +6330,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      }
     },
     {
@@ -6396,11 +6346,11 @@
      "from": "北那覇変電所 132kV",
      "to": "西那覇変電所 132kV",
      "f0_mw": 160.2,
-     "cap_mw": 401.0,
-     "base_loading_pct": 40.0,
-     "post_max_loading_pct": 74.6,
-     "post_max_new_loading_pct": 74.6,
-     "post_max_delta_pt": 34.6,
+     "cap_mw": 391.4,
+     "base_loading_pct": 40.9,
+     "post_max_loading_pct": 76.4,
+     "post_max_new_loading_pct": 76.4,
+     "post_max_delta_pt": 35.4,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -6415,8 +6365,8 @@
       "from": "北那覇変電所 132kV",
       "to": "西那覇変電所 132kV",
       "f0_mw": 160.2,
-      "cap_mw": 401.0,
-      "base_loading_pct": 40.0
+      "cap_mw": 391.4,
+      "base_loading_pct": 40.9
      },
      "worst_incl_base": {
       "ppc_idx": 140,
@@ -6430,8 +6380,8 @@
       "from": "北那覇変電所 132kV",
       "to": "西那覇変電所 132kV",
       "f0_mw": 160.2,
-      "cap_mw": 401.0,
-      "base_loading_pct": 40.0
+      "cap_mw": 391.4,
+      "base_loading_pct": 40.9
      }
     },
     {
@@ -6448,8 +6398,8 @@
      "f0_mw": 126.9,
      "cap_mw": 381.0,
      "base_loading_pct": 33.3,
-     "post_max_loading_pct": 74.0,
-     "post_max_new_loading_pct": 74.0,
+     "post_max_loading_pct": 75.8,
+     "post_max_new_loading_pct": 75.8,
      "post_max_delta_pt": 7.1,
      "post_n_over": 0,
      "post_n_new_over": 0,
@@ -6465,8 +6415,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      },
      "worst_incl_base": {
       "ppc_idx": 69,
@@ -6480,8 +6430,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      }
     },
     {
@@ -6498,8 +6448,8 @@
      "f0_mw": 43.9,
      "cap_mw": 47.3,
      "base_loading_pct": 92.7,
-     "post_max_loading_pct": 73.7,
-     "post_max_new_loading_pct": 73.7,
+     "post_max_loading_pct": 75.5,
+     "post_max_new_loading_pct": 75.5,
      "post_max_delta_pt": 1.9,
      "post_n_over": 0,
      "post_n_new_over": 0,
@@ -6515,8 +6465,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      },
      "worst_incl_base": {
       "ppc_idx": 69,
@@ -6530,8 +6480,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      }
     },
     {
@@ -6548,8 +6498,8 @@
      "f0_mw": 25.6,
      "cap_mw": 47.3,
      "base_loading_pct": 54.0,
-     "post_max_loading_pct": 73.2,
-     "post_max_new_loading_pct": 73.2,
+     "post_max_loading_pct": 75.0,
+     "post_max_new_loading_pct": 75.0,
      "post_max_delta_pt": 1.1,
      "post_n_over": 0,
      "post_n_new_over": 0,
@@ -6565,8 +6515,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      },
      "worst_incl_base": {
       "ppc_idx": 69,
@@ -6580,8 +6530,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      }
     },
     {
@@ -6598,8 +6548,8 @@
      "f0_mw": 124.1,
      "cap_mw": 381.0,
      "base_loading_pct": 32.6,
-     "post_max_loading_pct": 73.0,
-     "post_max_new_loading_pct": 73.0,
+     "post_max_loading_pct": 74.8,
+     "post_max_new_loading_pct": 74.8,
      "post_max_delta_pt": 12.6,
      "post_n_over": 0,
      "post_n_new_over": 0,
@@ -6615,8 +6565,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      },
      "worst_incl_base": {
       "ppc_idx": 69,
@@ -6630,8 +6580,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      }
     },
     {
@@ -6648,8 +6598,8 @@
      "f0_mw": 79.1,
      "cap_mw": 139.0,
      "base_loading_pct": 56.9,
-     "post_max_loading_pct": 72.8,
-     "post_max_new_loading_pct": 72.8,
+     "post_max_loading_pct": 74.6,
+     "post_max_new_loading_pct": 74.6,
      "post_max_delta_pt": 1.2,
      "post_n_over": 0,
      "post_n_new_over": 0,
@@ -6665,8 +6615,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      },
      "worst_incl_base": {
       "ppc_idx": 69,
@@ -6680,8 +6630,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      }
     },
     {
@@ -6698,9 +6648,9 @@
      "f0_mw": -95.3,
      "cap_mw": 463.7,
      "base_loading_pct": 20.6,
-     "post_max_loading_pct": 72.7,
-     "post_max_new_loading_pct": 72.7,
-     "post_max_delta_pt": 7.3,
+     "post_max_loading_pct": 74.5,
+     "post_max_new_loading_pct": 74.5,
+     "post_max_delta_pt": 7.5,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -6715,8 +6665,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      },
      "worst_incl_base": {
       "ppc_idx": 69,
@@ -6730,8 +6680,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      }
     },
     {
@@ -6748,8 +6698,8 @@
      "f0_mw": 45.5,
      "cap_mw": 463.7,
      "base_loading_pct": 9.8,
-     "post_max_loading_pct": 72.7,
-     "post_max_new_loading_pct": 72.7,
+     "post_max_loading_pct": 74.5,
+     "post_max_new_loading_pct": 74.5,
      "post_max_delta_pt": 4.3,
      "post_n_over": 0,
      "post_n_new_over": 0,
@@ -6765,8 +6715,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      },
      "worst_incl_base": {
       "ppc_idx": 69,
@@ -6780,8 +6730,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      }
     },
     {
@@ -6798,8 +6748,8 @@
      "f0_mw": 7.3,
      "cap_mw": 47.3,
      "base_loading_pct": 15.4,
-     "post_max_loading_pct": 72.7,
-     "post_max_new_loading_pct": 72.7,
+     "post_max_loading_pct": 74.5,
+     "post_max_new_loading_pct": 74.5,
      "post_max_delta_pt": 0.3,
      "post_n_over": 0,
      "post_n_new_over": 0,
@@ -6815,8 +6765,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      },
      "worst_incl_base": {
       "ppc_idx": 69,
@@ -6830,8 +6780,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      }
     },
     {
@@ -6848,8 +6798,8 @@
      "f0_mw": 36.0,
      "cap_mw": 47.3,
      "base_loading_pct": 76.0,
-     "post_max_loading_pct": 72.6,
-     "post_max_new_loading_pct": 72.6,
+     "post_max_loading_pct": 74.4,
+     "post_max_new_loading_pct": 74.4,
      "post_max_delta_pt": 2.7,
      "post_n_over": 0,
      "post_n_new_over": 0,
@@ -6865,8 +6815,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      },
      "worst_incl_base": {
       "ppc_idx": 69,
@@ -6880,8 +6830,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      }
     },
     {
@@ -6898,9 +6848,9 @@
      "f0_mw": 40.6,
      "cap_mw": 47.3,
      "base_loading_pct": 85.8,
-     "post_max_loading_pct": 72.6,
-     "post_max_new_loading_pct": 72.6,
-     "post_max_delta_pt": 2.7,
+     "post_max_loading_pct": 74.4,
+     "post_max_new_loading_pct": 74.4,
+     "post_max_delta_pt": 2.8,
      "post_n_over": 0,
      "post_n_new_over": 0,
      "worst": {
@@ -6915,8 +6865,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      },
      "worst_incl_base": {
       "ppc_idx": 69,
@@ -6930,8 +6880,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      }
     },
     {
@@ -6948,8 +6898,8 @@
      "f0_mw": -31.5,
      "cap_mw": 47.3,
      "base_loading_pct": 66.5,
-     "post_max_loading_pct": 72.6,
-     "post_max_new_loading_pct": 72.6,
+     "post_max_loading_pct": 74.3,
+     "post_max_new_loading_pct": 74.3,
      "post_max_delta_pt": 2.1,
      "post_n_over": 0,
      "post_n_new_over": 0,
@@ -6965,8 +6915,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      },
      "worst_incl_base": {
       "ppc_idx": 69,
@@ -6980,8 +6930,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      }
     },
     {
@@ -6998,8 +6948,8 @@
      "f0_mw": -56.8,
      "cap_mw": 139.0,
      "base_loading_pct": 40.9,
-     "post_max_loading_pct": 72.5,
-     "post_max_new_loading_pct": 72.5,
+     "post_max_loading_pct": 74.3,
+     "post_max_new_loading_pct": 74.3,
      "post_max_delta_pt": 0.1,
      "post_n_over": 0,
      "post_n_new_over": 0,
@@ -7015,8 +6965,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      },
      "worst_incl_base": {
       "ppc_idx": 69,
@@ -7030,8 +6980,8 @@
       "from": "石川火力変電所 132kV",
       "to": "okinawa junction 26.4065:127.8234:132",
       "f0_mw": 290.6,
-      "cap_mw": 401.0,
-      "base_loading_pct": 72.5
+      "cap_mw": 391.4,
+      "base_loading_pct": 74.3
      }
     }
    ],
@@ -7407,18 +7357,18 @@
      "table": "line",
      "elem": 69,
      "outage": "single_circuit",
-     "dc_post_max_loading_pct": 137.5,
-     "dc_post_max_new_loading_pct": 137.5,
+     "dc_post_max_loading_pct": 140.9,
+     "dc_post_max_new_loading_pct": 140.9,
      "dc_worst": "新栄野比幹線1号/2号",
      "dc_n_new_over": 1,
      "ac_converged": true,
      "ac_served_frac": 1.0,
      "ac_sec": 0.0,
-     "ac_post_max_new_loading_pct": 138.6,
+     "ac_post_max_new_loading_pct": 142.0,
      "ac_worst": "新栄野比幹線1号/2号",
-     "ac_post_max_loading_pct": 138.6,
-     "ac_loading_on_dc_worst_pct": 138.6,
-     "ac_base_loading_on_dc_worst_pct": 73.0,
+     "ac_post_max_loading_pct": 142.0,
+     "ac_loading_on_dc_worst_pct": 142.0,
+     "ac_base_loading_on_dc_worst_pct": 74.8,
      "ac_n_new_over": 1,
      "ac_n_over_physical": 1
     },
@@ -7470,18 +7420,18 @@
      "table": "trafo",
      "elem": 2,
      "outage": "all_circuits",
-     "dc_post_max_loading_pct": 78.5,
-     "dc_post_max_new_loading_pct": 78.5,
+     "dc_post_max_loading_pct": 80.4,
+     "dc_post_max_new_loading_pct": 80.4,
      "dc_worst": "新栄野比幹線1号/2号",
      "dc_n_new_over": 0,
      "ac_converged": true,
      "ac_served_frac": 1.0,
      "ac_sec": 0.0,
-     "ac_post_max_new_loading_pct": 79.2,
+     "ac_post_max_new_loading_pct": 81.1,
      "ac_worst": "新栄野比幹線1号/2号",
-     "ac_post_max_loading_pct": 79.2,
-     "ac_loading_on_dc_worst_pct": 79.2,
-     "ac_base_loading_on_dc_worst_pct": 73.0,
+     "ac_post_max_loading_pct": 81.1,
+     "ac_loading_on_dc_worst_pct": 81.1,
+     "ac_base_loading_on_dc_worst_pct": 74.8,
      "ac_n_new_over": 0,
      "ac_n_over_physical": 0
     },
@@ -7491,18 +7441,18 @@
      "table": "line",
      "elem": 61,
      "outage": "single_circuit",
-     "dc_post_max_loading_pct": 77.9,
-     "dc_post_max_new_loading_pct": 77.9,
+     "dc_post_max_loading_pct": 79.8,
+     "dc_post_max_new_loading_pct": 79.8,
      "dc_worst": "新栄野比幹線1号/2号",
      "dc_n_new_over": 0,
      "ac_converged": true,
      "ac_served_frac": 1.0,
      "ac_sec": 0.0,
-     "ac_post_max_new_loading_pct": 78.4,
+     "ac_post_max_new_loading_pct": 80.4,
      "ac_worst": "新栄野比幹線1号/2号",
-     "ac_post_max_loading_pct": 78.4,
-     "ac_loading_on_dc_worst_pct": 78.4,
-     "ac_base_loading_on_dc_worst_pct": 73.0,
+     "ac_post_max_loading_pct": 80.4,
+     "ac_loading_on_dc_worst_pct": 80.4,
+     "ac_base_loading_on_dc_worst_pct": 74.8,
      "ac_n_new_over": 0,
      "ac_n_over_physical": 0
     }

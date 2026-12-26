@@ -75,6 +75,7 @@ from src.model.site_transformers import (BANKS_PATH, UNLISTED_PAIRS_PATH, banks_
 from src.powerflow.connectivity import pick_class
 from src.powerflow.junction_cuts import (  # 介入#57・#87
     JUNCTION_CUTS_DEFAULT, apply_junction_cuts, crossing_points, load_cut_points, no_transformer)
+from src.powerflow.line_names import line_name_list, own_line_name
 from src.powerflow.load_estimator import load_demand_config
 from src.powerflow.batch_solve import run_powerflow
 from src.powerflow.plant_terminals import (  # 介入#83・#84
@@ -84,7 +85,6 @@ from src.powerflow.plant_terminals import home_enabled as plant_home_enabled
 from src.powerflow.site_kind import NO_LOAD_KINDS  # 介入#82
 from src.powerflow.site_kind import enabled as no_load_kinds_enabled
 from src.powerflow.site_kind import merge_kind
-from src.powerflow.snapped_topology import _line_name_list, _own_line_name
 from src.powerflow import substation_demand  # 介入#93
 from src.powerflow import island_demand  # 介入#88
 from src.topology.region_dedup import live_synthetic_ties
@@ -572,7 +572,7 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
                     min(psig, tuple(reversed(psig))))
             # 同じ鉄塔に載る別の線(介入#94)は両端も道筋も同じになるので、線名で見分ける。電圧の分からない枝
             # (並びの最後に来る)は、どの線の写しとも言えるので名前を数えない
-            names = {_own_line_name(n) for n in _line_name_list(e.get("name"))} if ekv else set()
+            names = {own_line_name(n) for n in line_name_list(e.get("name"))} if ekv else set()
             kept = next((k for k, own in seen_edges.get(esig, ()) if not own or not names or own & names), None)
             if kept is not None:
                 # 二重抽出: 既存線を残し、回線数(par)は大きい方を採用(過少計上防止)

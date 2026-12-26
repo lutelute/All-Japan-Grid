@@ -77,13 +77,13 @@
     "cond_max": 9525041.830509905,
     "n_islands": 12
    },
-   "elapsed_s": 3.9
+   "elapsed_s": 3.4
   },
   "east": {
    "island": "east",
    "f_hz": 50.0,
    "ybus_version": "5.0.1",
-   "fingerprint": "7de50c209ffc3833",
+   "fingerprint": "6b2c826e18dde67a",
    "n_bus": 7225,
    "nnz": 22165,
    "density": 0.0004246117742843117,
@@ -126,7 +126,7 @@
     "nnz": 46353,
     "fill_density": 0.035,
     "n_dropped_buses": 558,
-    "fingerprint": "c102511af0bbb8d7"
+    "fingerprint": "b3fde56ec219890b"
    },
    "checks": {
     "symmetry_max_abs_err": 0.0,
@@ -141,16 +141,16 @@
    },
    "gate": {
     "pass": true,
-    "cond_max": 1312772371.6794066,
+    "cond_max": 1312772839.9036891,
     "n_islands": 63
    },
-   "elapsed_s": 21.7
+   "elapsed_s": 20.7
   },
   "west": {
    "island": "west",
    "f_hz": 60.0,
    "ybus_version": "5.0.1",
-   "fingerprint": "cbeff10ce6b70d89",
+   "fingerprint": "29aa8a1bcd65b064",
    "n_bus": 9914,
    "nnz": 31002,
    "density": 0.0003154219285654897,
@@ -193,25 +193,25 @@
     "nnz": 16398,
     "fill_density": 0.0093,
     "n_dropped_buses": 732,
-    "fingerprint": "e78b7b69e7b693f3"
+    "fingerprint": "7dfa1d9be51d8cc8"
    },
    "checks": {
     "symmetry_max_abs_err": 0.0,
     "symmetry_rel_err": 0.0,
     "offdiag_checked": 10648,
     "offdiag_rel_err_median": 0.0,
-    "offdiag_rel_err_p99": 1.0290723780004487e-16,
+    "offdiag_rel_err_p99": 1.0441616985041684e-16,
     "branch_order_mismatches": 0,
     "reconstruction_rel_err": 0.0,
     "dc_bus_order_aligned": true,
-    "backbone_symmetry_max_abs_err": 7.275957614183426e-12
+    "backbone_symmetry_max_abs_err": 3.637978807091713e-12
    },
    "gate": {
     "pass": true,
-    "cond_max": 3663619676.026938,
+    "cond_max": 3663619632.134413,
     "n_islands": 221
    },
-   "elapsed_s": 29.5
+   "elapsed_s": 30.9
   },
   "okinawa": {
    "island": "okinawa",
