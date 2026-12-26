@@ -52,6 +52,13 @@ FIXES = os.path.join(ROOT, "data", "reference", "plant_layer_fixes.jsonl")
 SAME_KM = 0.05
 #: OSM で消えた発電所が、同じ種類の新しい地物に席を譲る距離
 REPLACE_KM = 0.15
+#: 名前を決めた台帳の出どころ。DB の書き出しは、住所から作った名前にも出どころの印(_src:name)を付けるので、値で見分ける
+NAME_FIXED = ("audit_fix", "manual", "osm_generator")
+#: 根拠の文に出てくる燃料の語 → 層の燃料。「石油化学」のような会社の名前は燃料とみない
+QUOTED = (("coal", r"石炭"), ("gas", r"天然ガス|都市ガス|LNG|副生ガス|高炉ガス|転炉ガス|コークス炉ガス"),
+          ("oil", r"重油|原油|軽油|残渣油|石油(?!化学|精製|製品|資源|株|会社|コンビナート)"), ("biomass", r"バイオマス|木質"),
+          ("nuclear", r"原子力"), ("hydro", r"水力|揚水"), ("geothermal", r"地熱"), ("solar", r"太陽光"), ("wind", r"風力"),
+          ("waste", r"廃棄物|ごみ"))
 #: 台帳から層に入れる項目
 FIELDS = ("name", "fuel_type", "operator", "capacity_mw", "service_state", "plant_site", "grid_area")
 #: OSM の寿命のタグ(運転していないかどうかは src/powerflow/service_state.py が見る)と、運転の始まり・終わり
@@ -230,7 +237,7 @@ class Near:
 def old_name(props: dict):
     """いまの名前の出どころ。(出どころ, 名前)。P03 の写しかもしれない名前は使わない。"""
     name = props.get("name") or ""
-    if not name or "_src:name" in props:
+    if not name or props.get("_src:name") in NAME_FIXED:
         return None, ""
     by = props.get("_enriched_by")
     if props.get("_name_source"):
@@ -291,6 +298,12 @@ def check_fixes(fixes: list):
                 raise SystemExit(f"値が 2 通りある: {r['plant']} {k} = {seen[r['plant'], k]} / {r[k]}")
 
 
+def quoted_fuels(*texts) -> set:
+    """根拠の文に書いてある燃料。1 つも書いていなければ空。"""
+    text = unicodedata.normalize("NFKC", " ".join(str(t or "") for t in texts))
+    return {fuel for fuel, words in QUOTED if re.search(words, text)}
+
+
 def put_fix(props: dict, field: str, value, row: dict):
     if field == "name" and props.get("name") and props["name"] != value and not props.get("_name_source"):
         props.setdefault("_prev_name", props["name"])
@@ -318,13 +331,14 @@ def home_region(props: dict, at) -> str:
 
 
 def sourced_capacity(files: dict, records=None) -> dict:
-    """出典つきの出力の台帳(generator_capacity_sources.jsonl)を、公開ページと同じ当て方で当てる。{(地域, 番号): 値}。
+    """出典つきの出力の台帳(generator_capacity_sources.jsonl)を、公開ページと同じ当て方で当てる。{(地域, 番号): 台帳の行}。
 
     台帳の行は 1 つの地域のファイルの座標を指す。同じ地物がほかの地域のファイルにも入っているときは、そちらにも
     同じ値を入れる(どの写しを使っても同じ発電所になるように)。
     """
     import apply_capacity_sources as acs
 
+    records = acs.load_records() if records is None else records
     feats, at = [], []
     for r in REGIONS:
         for i, f in enumerate(files[r]["features"]):
@@ -339,10 +353,11 @@ def sourced_capacity(files: dict, records=None) -> dict:
         with open(path, "w", encoding="utf-8") as fh:
             json.dump({"type": "FeatureCollection", "features": feats}, fh, ensure_ascii=False)
         with contextlib.redirect_stdout(io.StringIO()):
-            acs.main(tmp, records)
+            acs.main(tmp, [{**r, "note": f"{r.get('note') or ''}\n{n}"} for n, r in enumerate(records)])  # 当たった行の番号
         with open(path, encoding="utf-8") as fh:
             got = json.load(fh)["features"]
-    out = {k: f["properties"] for k, f in zip(at, got) if "capacity_mw_sourced" in f["properties"]}
+    out = {k: records[int(f["properties"]["capacity_source_note"].rsplit("\n", 1)[1])]
+           for k, f in zip(at, got) if "capacity_mw_sourced" in f["properties"]}
     key = {k: key_of(files[k[0]]["features"][k[1]]["properties"]) for k in at}
     by_key = {key[k]: v for k, v in out.items() if key[k]}
     return {**{k: by_key[key[k]] for k in at if key[k] in by_key}, **out}
@@ -442,13 +457,14 @@ def apply(osm: dict, files: dict, fixes: list, mark: str, records=None) -> dict:
         raise SystemExit(f"台帳の発電所が層にも OSM にも無い: {lost[:20]}")
 
     # 4. 出典つきの出力の台帳。直しの台帳と食い違ったら止める
-    clash = []
+    clash, said = [], [(region, i, row) for region, i, field, _value, row in rows if field == "capacity_mw"]
     for (region, i), src in sourced_capacity(files, records).items():
-        p, mw = files[region]["features"][i]["properties"], float(src["capacity_mw_sourced"])
+        said.append((region, i, src))
+        p, mw = files[region]["features"][i]["properties"], float(src["value"])
         if "_src:capacity_mw" in p and abs(float(p["capacity_mw"]) - mw) > max(0.01 * mw, 0.05):
             clash.append((region, p["name"], p["capacity_mw"], mw))
             continue
-        row = {"source": "audit_fix", "source_url": src["capacity_source_url"], "retrieved_at": None,
+        row = {"source": "audit_fix", "source_url": src["source_url"], "retrieved_at": None,
                "quote": f"data/generator_capacity_sources.jsonl の「{p['name']}」の行"}
         for field, value in (("capacity_mw", mw),) + ((("service_state", "out_of_service"),) if mw == 0 else ()):
             if f"_src:{field}" not in p:
@@ -457,6 +473,18 @@ def apply(osm: dict, files: dict, fixes: list, mark: str, records=None) -> dict:
                 count[f"出典つきの出力の台帳: {field}"] += 1
     if clash:
         raise SystemExit("出力が、直しの台帳と出典の台帳で違う: " + "; ".join(map(str, clash)))
+
+    # 5. 出力の根拠に書いてある燃料が、層の燃料と違えば止める。建て替えのあとの出力だけを入れて、燃料が前のまま残ると、
+    #    燃料別の実績の配り先が違ってくる(広野・鹿島・武豊の 3,530 MW が、石油のまま残っていた)
+    wrong = {}
+    for region, i, row in said:
+        p = files[region]["features"][i]["properties"]
+        fuels = quoted_fuels(row["quote"]) or quoted_fuels(row.get("note"))
+        if fuels and "_src:fuel_type" not in p and p.get("fuel_type") not in fuels | {"unknown"}:
+            wrong[key_of(p) or f"{region}{i}"] = f"{p.get('name')}: 層は {p.get('fuel_type')}、根拠は {'・'.join(sorted(fuels))}"
+    if wrong:
+        raise SystemExit("出力の根拠と燃料が違う。台帳に fuel_type の行を足す:\n  "
+                         + "\n  ".join(f"{k} {v}" for k, v in sorted(wrong.items())))
 
     for region in REGIONS:
         for i, f in enumerate(files[region]["features"]):

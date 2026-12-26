@@ -70,19 +70,21 @@ import pandapower as pp
 
 from src.converter import line_constants  # 介入#89
 from src.converter.line_parameters import get_line_parameters_safe
-from src.model.site_transformers import BANKS_PATH, banks_enabled, load_banks, resolve_banks  # 介入#92
+from src.model.site_transformers import (BANKS_PATH, UNLISTED_PAIRS_PATH, banks_enabled, load_banks,  # 介入#92
+                                         load_unlisted_pairs, resolve_banks)
 from src.powerflow.connectivity import pick_class
 from src.powerflow.junction_cuts import (  # 介入#57・#87
     JUNCTION_CUTS_DEFAULT, apply_junction_cuts, crossing_points, load_cut_points, no_transformer)
 from src.powerflow.load_estimator import load_demand_config
 from src.powerflow.batch_solve import run_powerflow
 from src.powerflow.plant_terminals import (  # 介入#83・#84
-    SMALL_PLANT_MW, TERMINAL_OVER, TerminalPicker, once_per_plant, plant_site)
+    SMALL_PLANT_MW, TERMINAL_OVER, TerminalPicker, once_per_plant, plant_site, split_idle)
 from src.powerflow.plant_terminals import enabled as terminals_enabled
 from src.powerflow.plant_terminals import home_enabled as plant_home_enabled
 from src.powerflow.site_kind import NO_LOAD_KINDS  # 介入#82
 from src.powerflow.site_kind import enabled as no_load_kinds_enabled
 from src.powerflow.site_kind import merge_kind
+from src.powerflow.snapped_topology import _line_name_list, _own_line_name
 from src.powerflow import substation_demand  # 介入#93
 from src.powerflow import island_demand  # 介入#88
 from src.topology.region_dedup import live_synthetic_ties
@@ -239,6 +241,9 @@ def _get_nameplates():
     global _NAMEPLATES_CACHE
     if _NAMEPLATES_CACHE is None:
         _NAMEPLATES_CACHE = load_nameplates()
+        if not _NAMEPLATES_CACHE:       # 構造 DB は git の外。無いまま組むと容量が黙って変わるので、1 行出す
+            print("  [注意] 構造 DB(data/structures/<地域>.json)に銘板が無いので、銘板のある変圧器の容量も"
+                  "電圧の組の中央値にする(作り方: python scripts/build_structures_batch.py --all)")
     return _NAMEPLATES_CACHE
 
 
@@ -406,6 +411,7 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
         _pair_cap = {k: v["median_mva"] for k, v in _pairs.items()}
         _unit_cap = {k: v["unit_median_mva"] for k, v in _pairs.items() if v.get("unit_median_mva")}
     _banks = load_banks() if _pair_cap and pair_scope_all and banks_enabled() else {}      # 介入#92
+    _unlisted = load_unlisted_pairs() if _banks else {}
 
     def _units_at(idxs, levels):
         """同じ変電所のバス群 → 公表の台数 {(上位, 下位): 台数}(級は kV の切り捨て整数)。"""
@@ -535,7 +541,7 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
     n_deenergized = 0
     n_tie_nis = 0
     nis_rules = _load_not_in_service() if deenergize_unbuilt else []
-    seen_edges = {}         # (min bus, max bus, kv, path署名) -> line idx(B案 エッジ側)
+    seen_edges = {}         # (min bus, max bus, kv, path署名) -> [(line idx, 線名の集合)](B案 エッジ側)
     line_ends = {}          # 線 -> (from 側の座標, to 側の座標, 枝の kV, 名前)。介入#57 が使う
     line_canon = {}         # 線 -> 正典の枝の id(issue #188)
     line_media = {}         # 線 -> (1 相の導体数〔0 = 不明〕, その根拠, 地中の延長 km)。介入#89・#90
@@ -543,7 +549,7 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
     pair_circuits = Counter()   # (両端, kV) -> 同じ 2 点を結ぶ回線の数。1 回線だけの線は許容電流が低い(介入#89)
     for e in edges:
         pair_circuits[_pair_key(e)] += max(int(e.get("par") or 1), 1) * (not (e.get("tie") or e.get("dc_tie")))
-    for e in edges:
+    for e in sorted(edges, key=lambda e: not e.get("kv")):      # 電圧の分からない枝は、級の分かる線の写しかを見るので後
         ka, kb = _k5(*e["a"]), _k5(*e["b"])
         ca, cb = coord_nodes.get(ka), coord_nodes.get(kb)
         if not ca or not cb:
@@ -564,9 +570,12 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
             psig = tuple((round(p[0], 5), round(p[1], 5)) for p in ppath)
             esig = (min(fa, ta), max(fa, ta), _nearest_kv(kv) or round(kv, 0),
                     min(psig, tuple(reversed(psig))))
-            if esig in seen_edges:
+            # 同じ鉄塔に載る別の線(介入#94)は両端も道筋も同じになるので、線名で見分ける。電圧の分からない枝
+            # (並びの最後に来る)は、どの線の写しとも言えるので名前を数えない
+            names = {_own_line_name(n) for n in _line_name_list(e.get("name"))} if ekv else set()
+            kept = next((k for k, own in seen_edges.get(esig, ()) if not own or not names or own & names), None)
+            if kept is not None:
                 # 二重抽出: 既存線を残し、回線数(par)は大きい方を採用(過少計上防止)
-                kept = seen_edges[esig]
                 net.line.at[kept, "parallel"] = max(
                     int(net.line.at[kept, "parallel"]),
                     max(int(e.get("par") or 1), 1))
@@ -612,7 +621,7 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
         if synthetic and not (keep_live or synthetic_ties_live):
             n_tie_nis += 1
         if dedup_nodes:
-            seen_edges[esig] = li
+            seen_edges.setdefault(esig, []).append((li, names))
         line_ends[int(li)] = (ka, kb, ekv, str(e.get("name") or ""))
         line_canon[int(li)] = str(e.get("id") or "")
         line_media[int(li)] = (int(e.get("wires") or 0), str(e.get("wires_src") or ""), float(e.get("cable_km") or 0.0))
@@ -667,9 +676,10 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
             continue
         if coord in jc_applied or coord in bare_yards:
             continue        # 介入#57: 変電所でない点、#87: 変圧器が無いと分かっている敷地
-        # distinct voltage levels at this site -> representative bus each
+        # distinct voltage levels at this site -> representative bus each。変電所の点と、上を通り過ぎるだけの線の
+        # 分岐点が同じ座標に重なることがある(安八の 154 kV)。変電所の級は、変電所の点だけで数える
         by_kv = {}
-        for j in idxs:
+        for j in [j for j in idxs if nodes[j].get("sub")] or idxs:
             vn = float(net.bus.at[bus_of[j], "vn_kv"])
             by_kv.setdefault(round(vn, 1), bus_of[j])
         kvs = sorted(by_kv.keys(), reverse=True)
@@ -687,12 +697,16 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
                 if key not in seen_site:
                     seen_site.add(key)
                     plates.extend(nameplates.get(key, ()))
+        # 会社の一覧に載る変電所は、一覧の組(と、一覧に行が欠けていると分かる組)だけ。梯子で足さない(介入#92 の追補)
+        uids = {nodes[j].get("uid") for j in idxs}
+        listed = published_trafos and not _banks.keys().isdisjoint(uids)
+        unlisted = [p for u in uids & _unlisted.keys() for p in _unlisted[u]] if listed else []
         links = [(h, l, "ladder") for h, l in zip(kvs, kvs[1:])]
         site_rec = None
         units = _units_at(idxs, kvs)
         pub, pub_name = _observed_for(idxs, _pub_index) if _pub_index else ((), None)
-        if not pub and units:
-            pub, pub_name = list(units), nodes[idxs[0]].get("name")
+        if units:       # #49 の表に古い級(下川の 100 kV)が残っていても、台数の一覧(#92)の組で張る
+            pub, pub_name = [*pub, *units], pub_name or nodes[idxs[0]].get("name")
         obs, obs_name = _observed_for(idxs) if _obs_index else ((), None)
         # 優先: 公表(#49) > 観測(#48) > 梯子。切っている介入は「候補」として帳簿にだけ残す
         if pub and published_trafos:
@@ -701,11 +715,13 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
             chosen = ("osm", obs, obs_name, bool(observed_trafos))
         elif pub:
             chosen = ("published", pub, pub_name, False)
+        elif listed:
+            chosen = ("published", (), nodes[idxs[0]].get("name"), True)
         else:
             chosen = None
         if chosen:
             by, pairs_, nm_, on = chosen
-            new = _link_levels(kvs, pairs_, by)
+            new = _link_levels(kvs, groups=[(pairs_, by), (unlisted, "inferred")], ladder=not listed)
             if {(h, l) for h, l, _ in new} != {(h, l) for h, l, _ in links}:
                 site_rec = {"site": nm_, "kv": kvs, "by": by, "applied": on,
                             "ladder": [[h, l] for h, l, _ in links],
@@ -1107,7 +1123,7 @@ def model_recipe_tag() -> str:
     h.update(line_constants.CONFIG.read_bytes())
     h.update(f"{PAIR_CAPACITY_DEFAULT}|{os.environ.get('AGJ_PAIR_CAPACITY', '')}".encode())               # 介入#50
     h.update(f"{banks_enabled()}|{substation_demand.enabled()}".encode())                                 # 介入#92・#93
-    for path in (PAIR_CAPACITY_PATH, BANKS_PATH):
+    for path in (PAIR_CAPACITY_PATH, BANKS_PATH, UNLISTED_PAIRS_PATH):
         if os.path.exists(path):
             with open(path, "rb") as f:
                 h.update(f.read())
@@ -1236,9 +1252,7 @@ def attach_generators(net, bus_of, nodes, island, territory=True,
     if not sub_bus:
         return 0
     regions = [r for r, (isl, _f) in ISLAND_OF.items() if isl == island or plant_home]
-    from src.powerflow.service_state import idle_plant
     feats = []          # (region, feat) 収集
-    idle = []           # 介入#80: 廃止・休止・建設中の発電所と、OSM から消えた地物
     # どのファイルの何番目の地物か（UC の発電機 id `{地域}_g{番号}` と同じ番号）。
     # 網の発電機と UC の発電機を 1 対 1 で結ぶため net.gen["src_feature"] に残す。
     src_of = {}
@@ -1249,12 +1263,9 @@ def attach_generators(net, bus_of, nodes, island, territory=True,
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
         for idx, feat in enumerate(data.get("features", [])):
-            why = idle_plant(feat.get("properties") or {})
-            if why:
-                idle.append((why, region, str((feat.get("properties") or {}).get("name") or "")))
-                continue
             feats.append((region, feat))
             src_of[id(feat)] = f"{region}_g{idx}"
+    feats, idle = split_idle(feats)      # 介入#80: 廃止・休止・建設中の発電所と、OSM から消えた地物
     if idle:
         n_removed = sum(1 for why, _, _ in idle if why == "osm_removed")
         print(f"  介入#80 service-state: 発電所の層のうち {len(idle):,} 件は発電機にしない"
@@ -1307,6 +1318,7 @@ def attach_generators(net, bus_of, nodes, island, territory=True,
     kv_hist = defaultdict(float)
     zone_src: dict[int, str] = {}
     src_feature: dict[int, str] = {}
+    plant_id: dict[int, str] = {}        # 発電所の固有番号(敷地の番号)。公表のユニット別の実績と結ぶ(介入#63)
     n_sourced = 0
     sourced_mw = 0.0
     ledger_hit, ledger_changed, ledger_unresolved = [], [], []
@@ -1445,6 +1457,7 @@ def attach_generators(net, bus_of, nodes, island, territory=True,
                                max_q_mvar=0.5 * cap, min_q_mvar=-0.3 * cap)
             n_gen += 1
             src_feature[gi] = src_of.get(id(feat))
+            plant_id[gi] = plant_site(props, lat, lon)
             # 介入#26 の材料: operator タグから管内を引いて持たせる（使うかは別判断）。
             # 嶺南原発群(大飯/高浜)は立地=福井(hokuriku)だが関西電力の電源。
             # 表は src/uc/scenario.OPERATOR_REGION（既存の単一出典）。
@@ -1472,6 +1485,7 @@ def attach_generators(net, bus_of, nodes, island, territory=True,
         net.gen["zone_src"] = net.gen.index.map(lambda i: zone_src.get(int(i)))
     if src_feature:
         net.gen["src_feature"] = net.gen.index.map(lambda i: src_feature.get(int(i)))
+        net.gen["plant_id"] = net.gen.index.map(lambda i: plant_id.get(int(i)))
     if not stats:
         return n_gen
     tot = sum(kv_hist.values()) or 1.0

@@ -195,7 +195,7 @@ class TransformerSpec:
     tap_min: Optional[float] = None
     tap_max: Optional[float] = None
     tap_step_percent: Optional[float] = None
-    source: str = "structural"        # structural | nameplate(+url in note)
+    source: str = "structural"        # structural(梯子) | osm-observed | published | inferred(一覧の行の欠け) | nameplate(+url in note)
     note: Optional[str] = None
 
 

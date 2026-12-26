@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import hashlib
+import json
 import os
 import re
 import unicodedata
@@ -24,27 +26,36 @@ from pathlib import Path
 # 2026-11-09・11-13 の 2 日で確かめて既定 ON にした(docs/reports/sync_scoreboard_2026-11-10.md §12)。
 # 無効化: --no-unit-actuals / 環境変数 AJG_UNIT_ACTUALS=0
 UNIT_ACTUALS_DEFAULT = os.environ.get("AJG_UNIT_ACTUALS", "1") != "0"
+TABLE_PATH = Path(__file__).resolve().parents[2] / "config" / "hks_plant_aliases.yaml"
 
 AREA_ZONE = {"北海道": "hokkaido", "東北": "tohoku", "東京": "tokyo", "中部": "chubu", "北陸": "hokuriku",
              "関西": "kansai", "中国": "chugoku", "四国": "shikoku", "九州": "kyushu", "沖縄": "okinawa"}
-# 公表の「発電方式・燃種」→ モデルの燃料の組(scripts/export_day_flows.py の _GEN_FUEL_MAP の鍵)
-FUEL_GROUP = {"原子力": "nuclear", "火力(ガス)": "gas", "火力(石炭)": "coal", "火力(石油)": "oil", "水力": "hydro"}
+# 公表の「発電方式・燃種」→ モデルの燃料の組(scripts/export_day_flows.py の _GEN_FUEL_MAP の鍵)。空欄は None(相手の種別に従う)
+FUEL_GROUP = {"原子力": "nuclear", "火力(ガス)": "gas", "火力(石炭)": "coal", "火力(石油)": "oil", "水力": "hydro", "その他": "other"}
 _OWNERS = ("株式会社", "(株)", "電源開発", "東京電力", "JERA", "関西電力", "中部電力", "東北電力", "九州電力", "中国電力",
            "四国電力", "北陸電力", "北海道電力", "沖縄電力", "相馬共同火力発電", "常磐共同火力", "共同火力発電", "共同火力")
 _TAILS = ("原子力発電所", "火力発電所", "水力発電所", "発電所", "パワーステーション", "原子力", "火力")
 
 
-def norm_name(s: str) -> str:
-    """発電所の名前を、比べるための形にそろえる(全角半角・空白・会社名・「発電所」などの語尾・号機)。"""
-    s = unicodedata.normalize("NFKC", str(s or ""))
-    s = re.sub(r"\s+", "", s)
-    s = s.replace("ヶ", "ケ").replace("ｹ", "ケ")           # 袖ケ浦 と 袖ヶ浦
+def plain(s: str) -> str:
+    """全角半角と空白だけをそろえた名前。対応表を引く鍵。"""
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", str(s or "")))
+
+
+def full_name(s: str) -> str:
+    """会社名と号機だけを落とした名前。「火力」「水力」は残すので、鹿島火力発電所と鹿島発電所を分けられる。"""
+    s = plain(s).replace("ヶ", "ケ").replace("ｹ", "ケ")           # 袖ケ浦 と 袖ヶ浦
     s = re.sub(r"\((東北|東京|中部|北陸|関西|中国|四国|九州|北海道|沖縄)\)$", "", s)   # 「田子倉発電所(東北)」
     for w in _OWNERS:
         s = s.replace(w, "")
     # 号機・系列・軸の印を落とす: 「新1号機」「第2号機」「4号系列」「1号」「GT2号」「3G」「第1号1軸」
     s = re.sub(r"(新|第|GT)?[0-9]+号((機|系列)|[0-9]*軸)?.*$", "", s)
-    s = re.sub(r"[0-9]+G$", "", s)
+    return re.sub(r"[0-9]+G$", "", s)
+
+
+def norm_name(s: str) -> str:
+    """発電所の名前を、比べるための形にそろえる(全角半角・空白・会社名・「発電所」などの語尾・号機)。"""
+    s = full_name(s)
     changed = True
     while changed:
         changed = False
@@ -56,10 +67,11 @@ def norm_name(s: str) -> str:
 
 
 def load_day(paths: list[Path], day: dt.date) -> dict:
-    """その日の発電所ごとの 1 時間値。{(区域, 発電所名): {"fuel": 燃料の組か None, "mw": [24 個], "n_units": 数}}。
+    """その日の発電所ごとの 1 時間値。{(区域, 発電所名): {"mw": [24 個], "units": {号機: (燃料の組か None, [24 個])}}}。
 
     CSV の列は「00:30[kWh]」〜「24:00[kWh]」(コマの終わりの時刻、30 分の発電量)。h 時台 = h:30 と (h+1):00 のコマ。
     同じ日が複数のファイルにあれば、あとのファイル(名前の順)の値を採る(速報値の差し替え)。
+    燃料は号機ごとに持つ。富山新港のように、石炭・ガス・石油の号機が 1 つの発電所名で並ぶことがある。
     """
     tgt = day.strftime("%Y/%m/%d")
     units: dict = {}
@@ -86,9 +98,9 @@ def load_day(paths: list[Path], day: dt.date) -> dict:
                         mw.append(None)
                 units[(zone, r[i_plant], r[i_unit])] = (unicodedata.normalize("NFKC", r[i_fuel]), mw)
     plants: dict = {}
-    for (zone, plant, _unit), (fuel, mw) in units.items():
-        rec = plants.setdefault((zone, plant), {"fuel": FUEL_GROUP.get(fuel), "mw": [None] * 24, "n_units": 0})
-        rec["n_units"] += 1
+    for (zone, plant, unit), (fuel, mw) in units.items():
+        rec = plants.setdefault((zone, plant), {"mw": [None] * 24, "units": {}})
+        rec["units"][unit] = (FUEL_GROUP.get(fuel), mw)
         for h, v in enumerate(mw):
             if v is not None:
                 rec["mw"][h] = (rec["mw"][h] or 0.0) + v
@@ -104,89 +116,167 @@ def find_files(root: Path) -> list[Path]:
     return sorted(hks_dir(root).glob("hks_*.csv"))
 
 
-def load_aliases(path: Path) -> dict:
-    """名前で結べない発電所の台帳 {(区域, 公表の発電所名): モデルの発電機の名前}。無ければ空。"""
-    if not path.exists():
-        return {}
+def load_table(path: Path = TABLE_PATH) -> list[dict]:
+    """公表の発電所 → 発電所の層の対応表(config/hks_plant_aliases.yaml)の行。無ければ空。"""
+    if not Path(path).exists():
+        return []
     import yaml
-    out = {}
-    for row in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("aliases") or []:
-        out[(row["zone"], row["hks"])] = row["model"]
-    return out
+    return (yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}).get("aliases") or []
 
 
-# 「含む・含まれる」で結ぶときに、燃料が食い違う相手を外すための組(公表の燃料の組 → モデルの種別)
-_COMPAT = {"nuclear": {"nuclear"}, "hydro": {"hydro"},
-           "gas": {"gas", "coal", "oil", "biomass", "unknown"}, "coal": {"gas", "coal", "oil", "biomass", "unknown"},
-           "oil": {"gas", "coal", "oil", "biomass", "unknown"}}
+def table_tag(path: Path = TABLE_PATH) -> str:
+    """対応表の中身の印(説明の書き直しでは変わらない)。日別断面を使い回してよいかの判定に使う。"""
+    rows = [{k: v for k, v in row.items() if k in ("zone", "plant", "units", "hks", "island")} for row in load_table(path)]
+    return hashlib.sha1(json.dumps(rows, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:8]
+
+
+def published_names(row: dict) -> list[str]:
+    """対応表の 1 行に入っている公表の発電所名。1 つなら文字列でもよい。"""
+    return [row["hks"]] if isinstance(row["hks"], str) else list(row["hks"])
+
+
+def load_aliases(path: Path) -> dict:
+    """対応表の、名前だけの形 {(区域, 公表の発電所名): モデルの発電機の名前}。網の番号を持たない読み手(ajg-lfc)が使う。"""
+    return {(row["zone"], name): row["model"] for row in load_table(path) if row.get("model") for name in published_names(row)}
+
+
+_THERMAL = {"gas", "coal", "oil", "biomass", "waste", "geothermal", "unknown"}
+# 公表の燃料の組 → 結んでよいモデルの種別。火力どうしは、混焼や転換で書き方が揺れるので分けない
+_COMPAT = {"nuclear": {"nuclear"}, "hydro": {"hydro"}, "gas": _THERMAL, "coal": _THERMAL, "oil": _THERMAL,
+           "other": _THERMAL, None: _THERMAL}
 CONTAINS_MIN_LEN = 3       # 短い名前の「含む」は取り違えやすい(船町 → 山川入船町指宿市発電所)
-CONTAINS_CAP_RATIO = 3.0   # 観測の最大が相手の容量のこの倍を超えたら結ばない(奥美濃 → 奥美濃所内水力)
+CAP_RATIO = 1.25           # 観測の最大の合計が、相手の容量のこの倍を超えたら結ばない(奥美濃 → 奥美濃所内水力)
 
 
-def match_plants(net, plants: dict, island: str, aliases: dict | None = None) -> tuple[dict, list]:
-    """公表の発電所を、この島の網の発電機に名前で結ぶ。
+def _gen_zone(net) -> dict:
+    """発電機の番号 → 区域。会社や公表のエリアで決めたもの(zone_src)があればそれ、無ければ母線の区域。"""
+    z = net.gen["bus"].map(net.bus["zone"])
+    if "zone_src" in net.gen.columns:
+        src = net.gen["zone_src"]
+        z = z.where(~(src.notna() & (src != "")), src)
+    return z.to_dict()
 
-    返り値 (pins, ledger)。pins = {(区域, 発電所名): [発電機の番号, …]}。ledger は発電所ごとの結び方
-    (alias = 台帳 / exact = そろえた名前が同じ / contains = 片方がもう片方を含み、相手が 1 つだけ)。
-    区域の本籍の島がこの島でない発電所は結ばない。そろえた名前が同じ発電機が複数あれば、全部に容量の比で配る。
-    contains は、名前が 3 字以上・燃料が食い違わない・観測の最大が相手の容量の 3 倍以内のときだけ。
+
+def match_plants(net, plants: dict, island: str, table: list[dict] | None = None) -> tuple[dict, list]:
+    """公表の発電所を、この島の網の発電機に結ぶ。
+
+    返り値 (pins, ledger)。pins = {(区域, 発電所名) か (区域, 発電所名, 号機): [発電機の番号, …]}。
+    ledger は発電所ごとの結び方 {"zone", "hks", "how", "model", "why"}。
+
+    1. table = 対応表(load_table)にある発電所は、書いてある発電所の番号(net.gen の plant_id)の発電機に結ぶ。
+       番号の無い行は「層に無い」と確かめたもので、結ばない。番号の発電機がこの網に無ければ、同じ名前・同じ区域のものを探す。
+    2. 対応表に無い発電所(新しく公表に出たもの)は、名前で探す。full = 会社名と号機を落とした名前が同じ → exact = 「火力」
+       「発電所」などの語尾も落として同じ → contains = 片方がもう片方を含む(3 字以上)、の順。どの段でも、区域が同じで、
+       燃料が食い違わず、観測の最大(その発電機に先に結んだ分との合計)が容量の CAP_RATIO 倍以内の相手だけを見る。
+       違う発電所が 2 つ以上残れば結ばない。
+    結べない発電所の分は、これまでどおり燃料別の実績の残りとして容量の比で配られる。名前だけで結んでいたときは、姉崎火力の
+    ような同じ名前の別の発電所や、語尾だけが違う発電所に、火力の値を載せていた(2026-12-26)。
     """
     from src.powerflow.full_from_built import ISLAND_OF
-    aliases = aliases or {}
-    g = net.gen[net.gen.in_service]
-    by_norm: dict = {}
-    for gi, nm in zip(g.index, g["name"].astype(str)):
-        by_norm.setdefault(norm_name(nm), []).append(int(gi))
-    by_raw = {}
-    for gi, nm in zip(g.index, g["name"].astype(str)):
-        by_raw.setdefault(nm, []).append(int(gi))
-    mine = {k: v for k, v in plants.items() if ISLAND_OF.get(k[0], (None,))[0] == island}
-    exact_keys = {norm_name(k[1]) for k in mine}
-    pins, ledger = {}, []
-    for key in sorted(mine):
-        zone, plant = key
-        n = norm_name(plant)
-        how, gis = None, []
-        if key in aliases:
-            gis, how = by_raw.get(aliases[key]) or by_norm.get(norm_name(aliases[key])) or [], "alias"
-        elif n and n in by_norm:
-            gis, how = by_norm[n], "exact"
-        elif len(n) >= CONTAINS_MIN_LEN:
-            # 片方がもう片方を含む相手。ほかの公表の発電所とそろえた名前が同じ相手は除く(新潟 と 東新潟 の取り違えを避ける)
-            cand = [m for m in by_norm if len(m) >= CONTAINS_MIN_LEN and (n in m or m in n) and m not in exact_keys]
-            ok_types = _COMPAT.get(mine[key]["fuel"])
-            peak = max((v for v in mine[key]["mw"] if v is not None), default=0.0)
+    rows = {(r["zone"], plain(name)): r for r in table or [] for name in published_names(r)}
+    g, zone_of = net.gen[net.gen.in_service], _gen_zone(net)
+    ids = g["plant_id"] if "plant_id" in g.columns else g["name"]
+    sites: dict = {}                     # 発電所の番号 → {gens, names, type, zone, cap, room}
+    for gi, pid, nm, typ, cap in zip(g.index, ids, g["name"].astype(str), g["type"].astype(str), g["max_p_mw"]):
+        st = sites.setdefault(str(pid), {"gens": [], "names": set(), "types": set(), "zones": set(), "cap": 0.0})
+        st["gens"].append(int(gi))
+        st["names"].add(nm)
+        st["types"].add(typ)
+        st["zones"].add(zone_of[gi])
+        st["cap"] += max(float(cap or 0.0), 0.0)
+    room = {pid: CAP_RATIO * st["cap"] for pid, st in sites.items()}
 
-            def fits(m):
-                idx = by_norm[m]
-                if ok_types and not any(str(net.gen.at[gi, "type"]) in ok_types for gi in idx):
-                    return False
-                cap = sum(max(float(net.gen.at[gi, "max_p_mw"] or 0.0), 0.0) for gi in idx)
-                return peak <= CONTAINS_CAP_RATIO * cap
-            cand = [m for m in cand if fits(m)]
+    def peak(units):
+        return max((sum(v[h] or 0.0 for _f, v in units) for h in range(24)), default=0.0)
+
+    def named(name, zone):
+        return [pid for pid, st in sites.items() if name in st["names"] and zone in st["zones"]]
+
+    mine = {}
+    for key in sorted(plants):
+        row = rows.get((key[0], plain(key[1])))
+        if ((row or {}).get("island") or ISLAND_OF.get(key[0], (None,))[0]) == island:
+            mine[key] = row
+    pins, found = {}, {}
+
+    def put(key, pids, how, units):
+        pins[key] = [gi for pid in pids for gi in sites[pid]["gens"]]
+        tot = sum(sites[pid]["cap"] for pid in pids) or 1.0
+        for pid in pids:
+            room[pid] -= peak(units) * sites[pid]["cap"] / tot
+        rec = found.setdefault(key[:2], {"how": how, "model": set()})
+        rec["model"] |= {n for pid in pids for n in sites[pid]["names"]}
+
+    for key, row in mine.items():                       # 1. 対応表
+        if row is None:
+            continue
+        units = plants[key]["units"]
+        want = {plain(u): p for u, p in (row.get("units") or {}).items()}
+        for name in (units if want else [None]):
+            pids = want.get(plain(name)) if want else row.get("plant")
+            pids = [pids] if isinstance(pids, str) else pids or []
+            got = [p for p in pids if p in sites] or (named(row.get("model"), key[0]) if pids else [])
+            if got:
+                put(key if name is None else (*key, name), got, "table",
+                    list(units.values()) if name is None else [units[name]])
+    left = [k for k, row in mine.items() if row is None]
+    taken = {f(k[1]) for k in mine for f in (full_name, norm_name)}
+    for how in ("full", "exact", "contains"):            # 2. 名前
+        f = full_name if how == "full" else norm_name
+        by: dict = {}
+        for pid, st in sites.items():
+            for nm in st["names"]:
+                by.setdefault(f(nm), set()).add(pid)
+        for key in [k for k in left if k not in found]:
+            n, units = f(key[1]), list(plants[key]["units"].values())
+            if how != "contains":
+                cand = by.get(n, set()) if n else set()
+            elif len(n) < CONTAINS_MIN_LEN:
+                continue
+            else:                        # ほかの公表の発電所とそろえた名前が同じ相手は除く(新潟 と 東新潟 の取り違えを避ける)
+                cand = {p for m, ps in by.items() if len(m) >= CONTAINS_MIN_LEN and (n in m or m in n) and m not in taken for p in ps}
+            cand = [p for p in sorted(cand) if key[0] in sites[p]["zones"] and peak(units) <= room[p]
+                    and any(sites[p]["types"] & _COMPAT[grp] for grp, _v in units)]
             if len(cand) == 1:
-                gis, how = by_norm[cand[0]], "contains"
-        if gis:
-            pins[key] = gis
-        ledger.append({"zone": zone, "hks": plant, "how": how,
-                       "model": sorted({str(net.gen.at[gi, "name"]) for gi in gis}) if gis else None})
+                put(key, cand, how, units)
+            elif cand:
+                found[key] = {"how": None, "model": set(), "why": "同じ名前の発電所が 2 つ以上"}
+    ledger = []
+    for key, row in mine.items():
+        rec = found.get(key) or {"how": None, "model": set()}
+        why = rec.get("why") or (None if rec["how"] else "対応表で、層に無いと確かめた" if row is not None and not _ids(row)
+                                 else "対応表の発電所が、この網に無い" if row is not None else "名前の合う発電所が無い")
+        ledger.append({"zone": key[0], "hks": key[1], "how": rec["how"], "model": sorted(rec["model"]) or None, "why": why})
     return pins, ledger
 
 
+def _ids(row: dict) -> list[str]:
+    """対応表の 1 行が指す発電所の番号。"""
+    got = [*(row.get("units") or {}).values(), row.get("plant") or []]
+    return sorted({p for x in got for p in ([x] if isinstance(x, str) else x)})
+
+
 def pinned_at(net, pins: dict, plants: dict, h: int) -> dict:
-    """h 時の {発電機の番号: (MW, 燃料の組か None)}。発電所に発電機が複数結ばれていれば、容量の比で配る。"""
-    out = {}
+    """h 時の {発電機の番号: (MW, {燃料の組: MW})}。発電所に発電機が複数結ばれていれば、容量の比で配る。
+
+    燃料の組は公表の号機のもの。「その他」は、公表のエリアの実績では「火力(その他)」に入るので、ガスの組
+    (LNG + その他)から引く。相手がバイオマスならバイオマス。公表が空欄なら、モデルの種別。
+    """
+    out: dict = {}
     for key, gis in pins.items():
-        mw = plants[key]["mw"][h]
-        if mw is None:
-            continue
+        units = plants[key[:2]]["units"]
         caps = [max(float(net.gen.at[gi, "max_p_mw"] or 0.0), 0.0) for gi in gis]
         tot = sum(caps)
-        for gi, c in zip(gis, caps):
-            share = (c / tot) if tot > 0 else 1.0 / len(gis)
-            prev = out.get(gi, (0.0, None))[0]
-            out[gi] = (prev + max(mw, 0.0) * share, plants[key]["fuel"])
-    return out
+        for group, mw in ([units[key[2]]] if len(key) == 3 else units.values()):
+            if mw[h] is None:
+                continue
+            for gi, c in zip(gis, caps):
+                typ = str(net.gen.at[gi, "type"])
+                fuel = group if group not in (None, "other") else typ if group is None or typ == "biomass" else "gas"
+                part = max(mw[h], 0.0) * ((c / tot) if tot > 0 else 1.0 / len(gis))
+                by = out.setdefault(gi, {})
+                by[fuel] = by.get(fuel, 0.0) + part
+    return {gi: (sum(by.values()), by) for gi, by in out.items()}
 
 
 def apply_pins(net, pinned: dict) -> dict:
@@ -201,11 +291,15 @@ def apply_pins(net, pinned: dict) -> dict:
     return {"n": len(pinned), "mw": round(sum(v[0] for v in pinned.values()), 1), "raised_cap_mw": round(raised, 1)}
 
 
-def rebalance_unpinned(net, zone: str, pinned: dict) -> dict:
-    """燃料別の実績が無い区域で、観測の無い発電機の出力を「区域の需要 − 観測のある発電機の合計」に合わせ直す。
+def rebalance_unpinned(net, zone: str, pinned: dict, export_mw: float = 0.0, off: tuple = ()) -> dict:
+    """燃料別の実績が無い区域で、観測の無い発電機の出力を「需要 + 域外へ出す量 − 観測のある発電機の合計」に合わせ直す。
 
     容量比例の配分は区域の中で需要と釣り合わせる(balance_by_zone)。そこへ観測の出力を置くと二重になるので、
-    残りの発電機を容量の比で配り直す。観測の合計が需要を超える区域(送電している区域)では、残りは 0 になる。
+    残りの発電機を容量の比で配り直す。観測の合計がそれを超える区域では、残りは 0 になる。
+
+    export_mw = 公表されている連系線の潮流から出した、域外へ出す量(出す向きが正。zone_closure.targets_at)。2026-12-26 まで
+    これを見ていなかったので、東京へ送る東北では残りが 0 になり、足りない分(平均 3 GW)を、あとの収支合わせ(#62)が、
+    観測を載せた発電機に載せ直していた。off = この時刻には出力の無い種別(夜の太陽光)。
     """
     gz = net.gen["bus"].map(net.bus["zone"])
     if "zone_src" in net.gen.columns:
@@ -215,9 +309,9 @@ def rebalance_unpinned(net, zone: str, pinned: dict) -> dict:
     pin_sum = sum(mw for gi, (mw, _f) in pinned.items() if bool(zm.get(gi, False)))
     free = zm & ~net.gen.index.isin(list(pinned))
     load = float(net.load.loc[(net.load.bus.map(net.bus["zone"]) == zone) & net.load.in_service, "p_mw"].sum())
-    caps = net.gen.loc[free, "max_p_mw"].astype(float).clip(lower=0.0)
-    rest = max(load - pin_sum, 0.0)
+    caps = net.gen.loc[free, "max_p_mw"].astype(float).clip(lower=0.0).where(~net.gen.loc[free, "type"].isin(off), 0.0)
+    rest = max(load + export_mw - pin_sum, 0.0)
     cap_sum = float(caps.sum())
     if cap_sum > 0:
         net.gen.loc[free, "p_mw"] = caps * min(rest / cap_sum, 1.0)
-    return {"load_mw": round(load, 1), "pinned_mw": round(pin_sum, 1), "rest_mw": round(rest, 1)}
+    return {"load_mw": round(load, 1), "export_mw": round(export_mw, 1), "pinned_mw": round(pin_sum, 1), "rest_mw": round(rest, 1)}

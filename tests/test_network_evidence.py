@@ -702,6 +702,14 @@ def test_unknown_line_at_the_end_of_a_copy(other_class, dropped):
     assert led["n_edges"] == dropped
 
 
+def test_unknown_line_on_its_own_point_does_not_continue_a_copy():
+    """電圧の分からない枝は、同じ座標にある電圧の分からない点に着く(介入#86)。写しの続きではないので、写しは消せる。"""
+    col = _copy_net(_edge(A36, C36, "w1"), _edge(A36, B36, "w1"), ("tohoku", dict(_edge(B36, (36.1, 140.1), "w8"), kv=0.0)))
+    col["tohoku"]["nodes"].append(dict(_node(*B36, "tohoku"), id="unknown", kv=0.0))
+    out, led = drop_covered_copies(col)
+    assert led["n_edges"] == 1 and [e["kv"] for e in out["tohoku"]["edges"]] == [0.0]
+
+
 def test_main_system_is_judged_per_island():
     """東西の境では同じ座標に両方の島の点がある。東で本系統でも、西で本系統とは限らない。"""
     seam = (35.2, 138.6)

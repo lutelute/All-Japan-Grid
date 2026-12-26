@@ -162,6 +162,28 @@ def test_two_ledgers_must_agree_on_the_output():
         _apply(osm, files, [_fix("w1", capacity_mw=120.0)], src)
 
 
+@pytest.mark.parametrize("text, fuels", [
+    ("石炭 65万kW×2基", {"coal"}), ("LNGコンバインドサイクル", {"gas"}), ("ＬＮＧ・重原油", {"gas", "oil"}),
+    ("鹿島石油化学コンビナートの共同火力", set()), ("最大出力 1,000 kW", set()), ("石油火力(重油・原油)", {"oil"})])
+def test_fuel_words_in_a_quote(text, fuels):
+    assert rpl.quoted_fuels(text) == fuels
+
+
+def test_output_after_a_rebuild_needs_the_new_fuel():
+    """石油火力を石炭に建て替えた所で、出力だけを台帳に入れると止まる。燃料の行を足せば通る。OSM の燃料が不明なら止めない。"""
+    osm = _osm({"w1": (AICHI, {"power": "plant", "plant:source": "oil", "name": "甲火力発電所"})})
+    new = dict(_fix("w1", capacity_mw=1070.0), quote="5号機 石炭 107万kW")
+    src = [_record(f"plant:甲火力発電所:{AICHI[0]},{AICHI[1]}", "甲火力発電所", 1070.0, quote="107万kW", note="石炭")]
+    files = lambda fuel: _files(chubu=[_feat(AICHI, osm_id=1, osm_type="way", name="甲火力発電所", fuel_type=fuel)])    # noqa: E731
+    for fixes, records in (([new], []), ([], src)):
+        with pytest.raises(SystemExit, match="層は oil、根拠は coal"):
+            _apply(osm, files("oil"), fixes, records)
+    done = files("oil")
+    _apply(osm, done, [new, _fix("w1", fuel_type="coal")])
+    assert (_props(done, "chubu")["fuel_type"], _props(done, "chubu")["capacity_mw"]) == ("coal", 1070.0)
+    _apply(_osm({"w1": (AICHI, {"power": "plant", "name": "甲"})}), files("unknown"), [new])
+
+
 def test_sourced_output_reaches_every_copy_and_zero_means_closed():
     """同じ地物が 2 つの地域のファイルにあるときは同じ値。出典の 0 は「運転していない」。"""
     a, b = (35.35, 138.95), (35.0, 137.1)

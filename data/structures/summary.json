@@ -29,8 +29,8 @@
     "busbar:outside": 27,
     "busbar:partly_covered": 1
    },
-   "n_transformers": 441,
-   "n_trafo_osm_observed": 21,
+   "n_transformers": 424,
+   "n_trafo_osm_observed": 17,
    "n_trafo_published": 375,
    "n_vl_published": 296,
    "n_trafo_nameplate": 1,
@@ -63,8 +63,8 @@
     "bay:partly_covered": 333,
     "busbar:covered": 660
    },
-   "n_transformers": 878,
-   "n_trafo_osm_observed": 26,
+   "n_transformers": 842,
+   "n_trafo_osm_observed": 24,
    "n_trafo_published": 685,
    "n_vl_published": 342,
    "n_trafo_nameplate": 3,
@@ -98,7 +98,7 @@
     "busbar:crossing_sites": 3,
     "busbar:outside": 22
    },
-   "n_transformers": 1565,
+   "n_transformers": 1445,
    "n_trafo_osm_observed": 3,
    "n_trafo_published": 1202,
    "n_vl_published": 962,
@@ -136,7 +136,7 @@
     "busbar:outside": 10,
     "busbar:partly_covered": 14
    },
-   "n_transformers": 1050,
+   "n_transformers": 979,
    "n_trafo_osm_observed": 0,
    "n_trafo_published": 885,
    "n_vl_published": 741,
@@ -170,7 +170,7 @@
     "busbar:covered": 147,
     "busbar:outside": 6
    },
-   "n_transformers": 230,
+   "n_transformers": 216,
    "n_trafo_osm_observed": 0,
    "n_trafo_published": 189,
    "n_vl_published": 119,
@@ -205,8 +205,8 @@
     "busbar:outside": 90,
     "busbar:partly_covered": 6
    },
-   "n_transformers": 1008,
-   "n_trafo_osm_observed": 2,
+   "n_transformers": 961,
+   "n_trafo_osm_observed": 0,
    "n_trafo_published": 875,
    "n_vl_published": 783,
    "n_trafo_nameplate": 5,
@@ -241,8 +241,8 @@
     "busbar:outside": 11,
     "busbar:partly_covered": 3
    },
-   "n_transformers": 714,
-   "n_trafo_osm_observed": 5,
+   "n_transformers": 678,
+   "n_trafo_osm_observed": 4,
    "n_trafo_published": 638,
    "n_vl_published": 512,
    "n_trafo_nameplate": 1,
@@ -273,7 +273,7 @@
     "busbar:covered": 71,
     "busbar:outside": 1
    },
-   "n_transformers": 308,
+   "n_transformers": 300,
    "n_trafo_osm_observed": 3,
    "n_trafo_published": 287,
    "n_vl_published": 255,
@@ -309,8 +309,8 @@
     "busbar:outside": 9,
     "busbar:partly_covered": 1
    },
-   "n_transformers": 760,
-   "n_trafo_osm_observed": 3,
+   "n_transformers": 733,
+   "n_trafo_osm_observed": 1,
    "n_trafo_published": 684,
    "n_vl_published": 407,
    "n_trafo_nameplate": 0,
@@ -340,8 +340,8 @@
     "busbar:buffer": 2,
     "busbar:covered": 4
    },
-   "n_transformers": 82,
-   "n_trafo_osm_observed": 1,
+   "n_transformers": 72,
+   "n_trafo_osm_observed": 0,
    "n_trafo_published": 62,
    "n_vl_published": 65,
    "n_trafo_nameplate": 0,
@@ -355,7 +355,7 @@
   "terminals": 49540,
   "busbars": 4608,
   "bays": 6418,
-  "transformers": 7036,
+  "transformers": 6650,
   "connections": 11096,
   "cross_region_alias_pairs": 1285
  }

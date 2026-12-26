@@ -205,14 +205,41 @@ def home_island(copies: Sequence[dict], lat: float, lon: float,
     return out
 
 
+def split_idle(rows: Sequence[tuple]) -> Tuple[list, list]:
+    """発電所の層 [(…, 地物)] を、動いているものと、動いていないもの [(理由, …, 地物)] に分ける(介入#80)。
+
+    本体が休止・廃止の敷地は、同じ敷地の 2 つ目の地物(属性 ``plant_site``)も動いていないとみる(理由 idle_site)。
+    本体だけを外すと、長期停止中の大崎(259 MW)が、同じ構内の別の地物で動いていることになっていた。
+    OSM から消えた地物(osm_removed)は、別の番号で描き直されていることが多いので、敷地が休止した根拠にはしない。
+    """
+    from src.powerflow.service_state import idle_plant
+
+    running, idle, stopped = [], [], set()
+    for row in rows:
+        props, g = row[-1].get("properties") or {}, row[-1].get("geometry") or {}
+        why = idle_plant(props)
+        if why is None:
+            running.append(row)
+            continue
+        idle.append((why, *row))
+        if why != "osm_removed" and g.get("type") == "Point":
+            stopped.add(plant_key(props, g["coordinates"][1], g["coordinates"][0]))
+    second = [r for r in running if (r[-1].get("properties") or {}).get(PLANT_KEY) in stopped]
+    if second:
+        ids = {id(r) for r in second}
+        running = [r for r in running if id(r) not in ids]
+    return running, idle + [("idle_site", *r) for r in second]
+
+
 def once_per_plant(feats: Sequence[Tuple[str, dict]], island: str,
                    terminal_islands: Callable[[str], Iterable[str]] = lambda site: (),
                    has_source: Callable[[str, float, float], bool] = lambda region, lon, lat: False,
                    owner_of: Optional[Callable[[float, float], str]] = None):
     """全地域の発電所の層 [(地域, 地物)] から、``island`` につながる発電所を 1 か所 1 回だけ選ぶ(介入#84)。
 
-    同じ発電所: OSM の番号が同じ写しと、層の ``plant_site`` が同じ地物。残すのは、出典つきの容量がある写し →
-    容量の書いてある写し → 領土の地域のファイルの写し、の順。Returns: (選んだ [(地域, 地物)], 帳簿)
+    同じ発電所: OSM の番号が同じ写しと、層の ``plant_site`` が同じ地物。残すのは、容量の分かる地物のうち、敷地の本体
+    (``plant_site`` の無いもの。2 つ目の地物の容量は、発電所の一部のことがある)→ 出典つきの容量がある写し →
+    領土の地域のファイルの写し、の順。Returns: (選んだ [(地域, 地物)], 帳簿)
     """
     if owner_of is None:
         from src.powerflow.region_attribution import area_of_coord as owner_of
@@ -227,11 +254,13 @@ def once_per_plant(feats: Sequence[Tuple[str, dict]], island: str,
     def rank(item):
         k, region, feat = item
         lon, lat = feat["geometry"]["coordinates"][:2]
+        props = feat.get("properties") or {}
         try:
-            known = float((feat.get("properties") or {}).get("capacity_mw")) > 0
+            known = float(props.get("capacity_mw")) > 0
         except (TypeError, ValueError):
             known = False
-        return (not has_source(region, lon, lat), not known, owner_of(lat, lon) != region, k)
+        sourced = has_source(region, lon, lat)
+        return (not (known or sourced), bool(props.get(PLANT_KEY)), not sourced, not known, owner_of(lat, lon) != region, k)
 
     keep, n_copies, came, left = [], 0, 0, 0
     here = {r for r, i in _sync_islands().items() if i == island}

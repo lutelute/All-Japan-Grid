@@ -1,36 +1,36 @@
 {
   "hokkaido": {
     "name_ja": "北海道",
-    "n_buses": 979,
+    "n_buses": 969,
     "n_sub": 597,
-    "nnz": 1067,
-    "density_pct": 0.1113,
+    "nnz": 1057,
+    "density_pct": 0.1126,
     "degree_max": 7,
     "degree_avg": 2.18
   },
   "tohoku": {
     "name_ja": "東北",
-    "n_buses": 2751,
+    "n_buses": 2750,
     "n_sub": 1421,
-    "nnz": 2991,
+    "nnz": 2990,
     "density_pct": 0.0395,
     "degree_max": 9,
     "degree_avg": 2.18
   },
   "tokyo": {
     "name_ja": "東京",
-    "n_buses": 4936,
+    "n_buses": 4934,
     "n_sub": 2546,
     "nnz": 5150,
-    "density_pct": 0.0211,
+    "density_pct": 0.0212,
     "degree_max": 13,
     "degree_avg": 2.19
   },
   "chubu": {
     "name_ja": "中部",
-    "n_buses": 4111,
-    "n_sub": 1706,
-    "nnz": 4451,
+    "n_buses": 4110,
+    "n_sub": 1705,
+    "nnz": 4449,
     "density_pct": 0.0263,
     "degree_max": 9,
     "degree_avg": 2.15
@@ -46,37 +46,37 @@
   },
   "kansai": {
     "name_ja": "関西",
-    "n_buses": 3169,
-    "n_sub": 1683,
-    "nnz": 3491,
-    "density_pct": 0.0348,
+    "n_buses": 3168,
+    "n_sub": 1682,
+    "nnz": 3487,
+    "density_pct": 0.0347,
     "degree_max": 12,
     "degree_avg": 2.22
   },
   "chugoku": {
     "name_ja": "中国",
-    "n_buses": 1965,
+    "n_buses": 1961,
     "n_sub": 965,
-    "nnz": 2145,
-    "density_pct": 0.0556,
+    "nnz": 2141,
+    "density_pct": 0.0557,
     "degree_max": 10,
     "degree_avg": 2.12
   },
   "shikoku": {
     "name_ja": "四国",
-    "n_buses": 940,
-    "n_sub": 456,
-    "nnz": 1005,
-    "density_pct": 0.1137,
+    "n_buses": 939,
+    "n_sub": 455,
+    "nnz": 1002,
+    "density_pct": 0.1136,
     "degree_max": 8,
     "degree_avg": 2.06
   },
   "kyushu": {
     "name_ja": "九州",
-    "n_buses": 2067,
+    "n_buses": 2033,
     "n_sub": 1085,
-    "nnz": 2247,
-    "density_pct": 0.0526,
+    "nnz": 2210,
+    "density_pct": 0.0535,
     "degree_max": 8,
     "degree_avg": 2.15
   },
@@ -90,10 +90,10 @@
     "degree_avg": 2.2
   },
   "_national": {
-    "n_nodes": 18340,
-    "n_sub": 9447,
-    "n_intra": 19779,
-    "n_inter": 101,
-    "n_edges_model": 19839
+    "n_nodes": 18290,
+    "n_sub": 9445,
+    "n_intra": 19726,
+    "n_inter": 99,
+    "n_edges_model": 19785
   }
 }

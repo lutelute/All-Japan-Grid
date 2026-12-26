@@ -66,6 +66,8 @@ _LAT0 = 110.95
 #: 名前の比較で落とす語(「○○火力発電所」と「○○発電所」を同じとみなす)
 _NAME_TAIL = re.compile(r"(株式会社|\(株\)|発電所|発電設備|power ?(plant|station)|火力|水力|原子力|地熱|風力|太陽光"
                         r"|バイオマス|揚水|共同|[\s・,\.\-])", re.I)
+#: 発電所の名前の頭に付く会社の名前(「電源開発(株)西吉野第一発電所」と「西吉野第一発電所」は同じ)
+_OWNER_HEAD = re.compile(r"(電力|電源開発|jera|jpower|企業局|パワー|エナジー|製鉄|製鋼)$")
 
 
 def _plane(geom):
@@ -119,11 +121,12 @@ class Sites:
         self.tree = STRtree([r["geom"] for r in self.rows])
 
     def near(self, geom, km):
-        """km 以内の敷地 [(距離, 敷地)]。太陽光・風力は後ろ、あとは近い順。"""
+        """km 以内の敷地 [(距離, 敷地)]。太陽光・風力は後ろ、あとは近い順。入れ子の中(どれも 0)は、名前のある敷地、
+        小さい敷地の順(勿来発電所の中の勿来 IGCC は IGCC。名前の無い内側の面は、外の発電所の一部とみる)。"""
         out = [(self.rows[int(i)]["geom"].distance(geom), self.rows[int(i)])
                for i in self.tree.query(geom.buffer(km))]
         out = [(d, r) for d, r in out if d <= km]
-        return sorted(out, key=lambda t: (t[1]["source"] in WIDE, t[0], t[1]["site"]))
+        return sorted(out, key=lambda t: (t[1]["source"] in WIDE, t[0], not t[1]["name"], t[1]["geom"].area, t[1]["site"]))
 
 
 def _reach(source):
@@ -243,12 +246,13 @@ def mark_substations(features, sites):
 def same_sites(sites):
     """同じ発電所をもう一度描いた敷地。番号 → 残すほうの番号。
 
-    種類が同じで、小さいほうの面の 6 割以上が重なり、名前も同じ(片方に名前が無い・片方が片方を含むのも同じとみる)
-    もの。勿来発電所と勿来 IGCC のように、敷地の中の別の発電所は一緒にしない。残すのは名前のあるほう、面の大きいほう。
+    種類が同じで、小さいほうの面の 6 割以上が重なり、名前も同じ(片方に名前が無いか、頭に会社の名前が付いただけの
+    ものも同じとみる)もの。勿来発電所と勿来 IGCC のように、敷地の中の別の発電所は一緒にしない。片方が片方を含むだけで
+    同じとみると、勿来発電所の 1,450 MW が消えた。残すのは名前のあるほう、面の大きいほう。
     """
     def same_name(a, b):
-        a, b = name_core(a), name_core(b)
-        return not a or not b or a in b or b in a
+        a, b = sorted((name_core(a), name_core(b)), key=len)
+        return not a or a == b or (b.endswith(a) and bool(_OWNER_HEAD.search(b[: -len(a)])))
 
     rows = [r for r in sites.rows if r["source"] not in WIDE and r["geom"].area > 0]
     keep = {}
@@ -289,6 +293,13 @@ def point_sites(layers, known):
             out[key] = {"site": key, "name": p.get("name") or "", "source": str(p.get("fuel_type") or ""),
                         "geom": Point(lon * _LON0, lat * _LAT0), "at": [round(lat, 5), round(lon, 5)]}
     return out
+
+
+def drop_reversed(twins, layers):
+    """台帳が逆向きに決めている対応を除く。両方を使うと、2 つの地物が互いを指して、同じ発電所が 2 回数えられる。"""
+    ledger = {_uid(f["properties"]): str(f["properties"][PLANT_KEY]) for feats in layers for f in feats
+              if _from_ledger(f.get("properties") or {})}
+    return {k: v for k, v in twins.items() if ledger.get(v) != k}
 
 
 def site_alias(layers, twins):
@@ -413,8 +424,8 @@ def run(data_dir, sites, manual, write=False):
     """全地域に印を付ける。DB に入れる行(基底の地物の分)と、件数を返す。"""
     from src.db.geojson_sync import feature_key_for
 
-    twins = same_sites(sites)
     layers = [(_read(os.path.join(data_dir, f"{r}_plants.geojson")) or {}).get("features") or [] for r in REGIONS]
+    twins = drop_reversed(same_sites(sites), layers)
     alias = site_alias(layers, twins)
     sites = Sites({**sites.by_id, **point_sites(layers, sites.by_id)})
     rows, count = [], Counter()

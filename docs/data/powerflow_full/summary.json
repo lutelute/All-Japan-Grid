@@ -1,25 +1,42 @@
 {
   "_meta": {
     "source": "docs/data/built/all.json",
-    "n_nodes": 18340,
-    "n_edges": 19839,
-    "generated": "2026-12-26 00:23:36",
+    "n_nodes": 18290,
+    "n_edges": 19785,
+    "generated": "2026-12-26 08:25:13",
     "scale": "full (no voltage-class reduction)"
   },
   "islands": {
     "hokkaido": {
       "frequency_hz": 50,
-      "n_bus": 976,
-      "n_line": 975,
+      "n_bus": 966,
+      "n_line": 965,
       "bus_canon_ids": {
-        "793": [
+        "783": [
           "hokkaido_sub_382@187",
           "hokkaido_sub_382@u"
         ]
       },
-      "n_trafo": 76,
+      "n_trafo": 75,
       "n_trafo_nameplate": 1,
       "observed_trafos": [
+        {
+          "site": "美深変電所 110kV",
+          "kv": [
+            110.0,
+            22.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              110.0,
+              22.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
         {
           "site": "旭川変電所 (Asahikawa Hendensho) 187kV",
           "kv": [
@@ -54,18 +71,18 @@
           "result": [
             {
               "name": "trafo_187/66kV@units@pub",
-              "p_hv_mw": 109.3,
-              "loading_pct": 37.8
+              "p_hv_mw": 109.7,
+              "loading_pct": 37.9
             },
             {
               "name": "trafo_110/66kV@units@pub",
-              "p_hv_mw": -44.9,
-              "loading_pct": 42.0
+              "p_hv_mw": -44.8,
+              "loading_pct": 41.9
             }
           ]
         }
       ],
-      "n_pair_capacity": 10,
+      "n_pair_capacity": 9,
       "n_bank_counts": 65,
       "n_edge_skipped": 79,
       "n_dedup_merged": 0,
@@ -135,11 +152,11 @@
         }
       ],
       "region_reattribution": {
-        "n_nodes": 18340,
+        "n_nodes": 18290,
         "n_changed": 0,
         "changes": {},
         "skipped_freq": {
-          "tokyo->chubu": 52,
+          "tokyo->chubu": 50,
           "chubu->tokyo": 12,
           "tohoku->chubu": 7,
           "chubu->tohoku": 3,
@@ -505,18 +522,18 @@
       "ac_tolerance_mva": 0.01,
       "ac_q_lims_enforced": true,
       "dc_converged": true,
-      "ac_vm_min": 0.6898988559,
-      "ac_vm_max": 1.01890856,
-      "ac_max_loading_pct": 137.3546418,
+      "ac_vm_min": 0.6897391638,
+      "ac_vm_max": 1.018883123,
+      "ac_max_loading_pct": 137.3885275,
       "ac_n_line_overloaded": 9,
       "ac_n_trafo_overloaded": 0,
-      "ac_max_trafo_loading_pct": 93.29470903,
-      "dc_max_loading_pct": 128.2344119,
-      "ac_total_loss_mw": 137.8634918,
+      "ac_max_trafo_loading_pct": 93.2983272,
+      "dc_max_loading_pct": 128.2920703,
+      "ac_total_loss_mw": 137.9931893,
       "slack_spread": {
         "dc": {
           "applied": true,
-          "slack": "slack_573",
+          "slack": "slack_563",
           "n_gen": 605,
           "slack_before_mw": 0.0,
           "slack_after_mw": 0.0,
@@ -524,46 +541,46 @@
         },
         "ac": {
           "applied": true,
-          "slack": "slack_573",
+          "slack": "slack_563",
           "n_gen": 605,
-          "slack_before_mw": 152.0,
-          "slack_after_mw": -3.0,
-          "spread_mw": 154.9
+          "slack_before_mw": 152.1,
+          "slack_after_mw": -2.9,
+          "spread_mw": 155.0
         }
       },
-      "solve_seconds": 15.7
+      "solve_seconds": 8.5
     },
     "east": {
       "frequency_hz": 50,
-      "n_bus": 7228,
-      "n_line": 7330,
+      "n_bus": 7225,
+      "n_line": 7329,
       "bus_canon_ids": {
-        "2384": [
+        "2383": [
           "tohoku_sub_1014@154",
           "tohoku_sub_1014@u"
         ],
-        "5278": [
+        "5275": [
           "tokyo_sub_462@66",
           "tokyo_sub_462@u"
         ],
-        "6189": [
+        "6186": [
           "tokyo_sub_1320@154",
           "tokyo_sub_1320@u"
         ],
-        "6728": [
+        "6725": [
           "tokyo_sub_1938@66",
           "tokyo_sub_1938@u"
         ],
-        "6756": [
+        "6753": [
           "tokyo_sub_1967@154",
           "tokyo_sub_1967@u"
         ],
-        "7094": [
+        "7091": [
           "tokyo_sub_2297",
           "tokyo_sub_2298"
         ]
       },
-      "n_trafo": 392,
+      "n_trafo": 383,
       "n_trafo_nameplate": 10,
       "observed_trafos": [
         {
@@ -600,13 +617,13 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 204.0,
-              "loading_pct": 30.2
+              "p_hv_mw": 205.1,
+              "loading_pct": 30.3
             },
             {
               "name": "trafo_275/66kV@units@pub",
-              "p_hv_mw": 183.7,
-              "loading_pct": 20.4
+              "p_hv_mw": 181.6,
+              "loading_pct": 20.2
             }
           ]
         },
@@ -654,18 +671,18 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 151.4,
-              "loading_pct": 44.9
+              "p_hv_mw": 142.4,
+              "loading_pct": 42.2
             },
             {
               "name": "trafo_154/66kV@units@pub",
-              "p_hv_mw": 113.9,
+              "p_hv_mw": 114.1,
               "loading_pct": 26.8
             },
             {
               "name": "trafo_154/33kV@units@pub",
-              "p_hv_mw": -5.6,
-              "loading_pct": 13.9
+              "p_hv_mw": -6.0,
+              "loading_pct": 15.1
             }
           ]
         },
@@ -703,8 +720,8 @@
           "result": [
             {
               "name": "trafo_154/66kV@units@pub",
-              "p_hv_mw": 266.2,
-              "loading_pct": 46.7
+              "p_hv_mw": 267.3,
+              "loading_pct": 46.9
             },
             {
               "name": "trafo_154/33kV@units@pub",
@@ -747,13 +764,13 @@
           "result": [
             {
               "name": "trafo_500/275kV@nameplate@pub",
-              "p_hv_mw": 39.0,
-              "loading_pct": 2.5
+              "p_hv_mw": -133.0,
+              "loading_pct": 5.1
             },
             {
               "name": "trafo_500/66kV@units@pub",
-              "p_hv_mw": 100.3,
-              "loading_pct": 16.6
+              "p_hv_mw": 71.6,
+              "loading_pct": 12.0
             }
           ]
         },
@@ -791,13 +808,13 @@
           "result": [
             {
               "name": "trafo_154/66kV@units@pub",
-              "p_hv_mw": 151.2,
-              "loading_pct": 35.8
+              "p_hv_mw": 150.0,
+              "loading_pct": 35.5
             },
             {
               "name": "trafo_154/33kV@units@pub",
-              "p_hv_mw": 1.2,
-              "loading_pct": 2.7
+              "p_hv_mw": 1.1,
+              "loading_pct": 2.6
             }
           ]
         },
@@ -835,7 +852,7 @@
           "result": [
             {
               "name": "trafo_154/66kV@units@pub",
-              "p_hv_mw": 89.6,
+              "p_hv_mw": 89.3,
               "loading_pct": 31.3
             },
             {
@@ -879,13 +896,13 @@
           "result": [
             {
               "name": "trafo_154/66kV@units@pub",
-              "p_hv_mw": 91.7,
-              "loading_pct": 21.5
+              "p_hv_mw": 90.9,
+              "loading_pct": 21.4
             },
             {
               "name": "trafo_154/33kV@units@pub",
-              "p_hv_mw": -4.5,
-              "loading_pct": 6.2
+              "p_hv_mw": -4.9,
+              "loading_pct": 6.8
             }
           ]
         },
@@ -923,13 +940,13 @@
           "result": [
             {
               "name": "trafo_154/66kV@units@pub",
-              "p_hv_mw": 123.2,
-              "loading_pct": 28.8
+              "p_hv_mw": 122.0,
+              "loading_pct": 28.5
             },
             {
               "name": "trafo_154/33kV@units@pub",
-              "p_hv_mw": -2.1,
-              "loading_pct": 5.4
+              "p_hv_mw": -2.3,
+              "loading_pct": 6.1
             }
           ]
         },
@@ -967,8 +984,8 @@
           "result": [
             {
               "name": "trafo_154/66kV@units@pub",
-              "p_hv_mw": 88.8,
-              "loading_pct": 31.1
+              "p_hv_mw": 88.5,
+              "loading_pct": 31.0
             },
             {
               "name": "trafo_154/33kV@units@pub",
@@ -976,6 +993,23 @@
               "loading_pct": 0.2
             }
           ]
+        },
+        {
+          "site": "子安変電所 154kV",
+          "kv": [
+            154.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              154.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
         },
         {
           "site": "新秦野変電所 500kV",
@@ -1011,13 +1045,13 @@
           "result": [
             {
               "name": "trafo_500/275kV@units@pub",
-              "p_hv_mw": 126.6,
-              "loading_pct": 6.4
+              "p_hv_mw": 181.8,
+              "loading_pct": 9.2
             },
             {
               "name": "trafo_500/154kV@units@pub",
-              "p_hv_mw": 801.9,
-              "loading_pct": 37.1
+              "p_hv_mw": 827.9,
+              "loading_pct": 38.4
             }
           ]
         },
@@ -1070,23 +1104,23 @@
           "result": [
             {
               "name": "trafo_500/275kV@units@pub",
-              "p_hv_mw": 492.0,
-              "loading_pct": 24.7
+              "p_hv_mw": 509.2,
+              "loading_pct": 25.6
             },
             {
               "name": "trafo_500/154kV@units@pub",
-              "p_hv_mw": 811.4,
-              "loading_pct": 56.3
+              "p_hv_mw": 825.7,
+              "loading_pct": 57.4
             },
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 524.3,
-              "loading_pct": 31.8
+              "p_hv_mw": 526.6,
+              "loading_pct": 32.1
             },
             {
               "name": "trafo_154/66kV@units@pub",
-              "p_hv_mw": 172.8,
-              "loading_pct": 62.1
+              "p_hv_mw": 175.0,
+              "loading_pct": 63.0
             }
           ]
         },
@@ -1114,23 +1148,113 @@
               275.0,
               66.0,
               "published"
-            ],
-            [
-              275.0,
-              154.0,
-              "ladder"
             ]
           ],
           "result": [
             {
               "name": "trafo_275/66kV@units@pub",
-              "p_hv_mw": 485.5,
-              "loading_pct": 40.5
+              "p_hv_mw": 523.5,
+              "loading_pct": 43.7
+            }
+          ]
+        },
+        {
+          "site": "富岡変電所 154kV",
+          "kv": [
+            154.0,
+            66.0,
+            22.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              154.0,
+              66.0
+            ],
+            [
+              66.0,
+              22.0
+            ]
+          ],
+          "linked": [
+            [
+              66.0,
+              22.0,
+              "published"
+            ]
+          ],
+          "result": [
+            {
+              "name": "trafo_66/22kV@units@pub",
+              "p_hv_mw": 11.6,
+              "loading_pct": 92.6
+            }
+          ]
+        },
+        {
+          "site": "松郷変電所 154kV",
+          "kv": [
+            154.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              154.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "房総変電所 500kV",
+          "kv": [
+            500.0,
+            275.0,
+            154.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              500.0,
+              275.0
+            ],
+            [
+              275.0,
+              154.0
+            ],
+            [
+              154.0,
+              66.0
+            ]
+          ],
+          "linked": [
+            [
+              500.0,
+              275.0,
+              "published"
+            ],
+            [
+              275.0,
+              154.0,
+              "published"
+            ]
+          ],
+          "result": [
+            {
+              "name": "trafo_500/275kV@units@pub",
+              "p_hv_mw": -1022.8,
+              "loading_pct": 26.8
             },
             {
-              "name": "trafo_275/154kV@pairmed",
-              "p_hv_mw": 96.7,
-              "loading_pct": 10.7
+              "name": "trafo_275/154kV@nameplate@pub",
+              "p_hv_mw": 563.8,
+              "loading_pct": 70.6
             }
           ]
         },
@@ -1178,18 +1302,18 @@
           "result": [
             {
               "name": "trafo_500/275kV@units@pub",
-              "p_hv_mw": 1085.3,
-              "loading_pct": 36.1
+              "p_hv_mw": 1125.2,
+              "loading_pct": 37.4
             },
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 477.0,
-              "loading_pct": 35.3
+              "p_hv_mw": 479.5,
+              "loading_pct": 35.5
             },
             {
               "name": "trafo_275/66kV@units@pub",
-              "p_hv_mw": 538.5,
-              "loading_pct": 45.2
+              "p_hv_mw": 539.6,
+              "loading_pct": 45.3
             }
           ]
         },
@@ -1227,13 +1351,13 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 184.0,
-              "loading_pct": 18.3
+              "p_hv_mw": 189.3,
+              "loading_pct": 18.8
             },
             {
               "name": "trafo_275/66kV@units@pub",
-              "p_hv_mw": 246.6,
-              "loading_pct": 27.1
+              "p_hv_mw": 250.0,
+              "loading_pct": 27.5
             }
           ]
         },
@@ -1276,8 +1400,8 @@
             },
             {
               "name": "trafo_275/66kV@nameplate@pub",
-              "p_hv_mw": 421.1,
-              "loading_pct": 53.4
+              "p_hv_mw": 431.4,
+              "loading_pct": 54.7
             }
           ]
         },
@@ -1320,18 +1444,18 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 209.7,
-              "loading_pct": 20.8
+              "p_hv_mw": 211.9,
+              "loading_pct": 21.1
             },
             {
               "name": "trafo_275/66kV@units@pub",
-              "p_hv_mw": 487.1,
-              "loading_pct": 54.4
+              "p_hv_mw": 483.4,
+              "loading_pct": 54.0
             },
             {
               "name": "trafo_154/66kV@units@pub",
-              "p_hv_mw": 95.5,
-              "loading_pct": 33.5
+              "p_hv_mw": 93.7,
+              "loading_pct": 32.9
             }
           ]
         },
@@ -1369,13 +1493,13 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 207.6,
-              "loading_pct": 20.4
+              "p_hv_mw": 216.3,
+              "loading_pct": 21.2
             },
             {
               "name": "trafo_275/66kV@units@pub",
-              "p_hv_mw": 326.9,
-              "loading_pct": 36.0
+              "p_hv_mw": 329.1,
+              "loading_pct": 36.2
             }
           ]
         },
@@ -1413,13 +1537,13 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 150.3,
-              "loading_pct": 15.2
+              "p_hv_mw": 159.1,
+              "loading_pct": 16.0
             },
             {
               "name": "trafo_275/66kV@units@pub",
-              "p_hv_mw": 232.4,
-              "loading_pct": 25.6
+              "p_hv_mw": 237.2,
+              "loading_pct": 26.2
             }
           ]
         },
@@ -1457,13 +1581,13 @@
           "result": [
             {
               "name": "trafo_275/66kV@units@pub",
-              "p_hv_mw": 366.0,
+              "p_hv_mw": 366.3,
               "loading_pct": 40.3
             },
             {
               "name": "trafo_154/66kV@units@pub",
-              "p_hv_mw": 61.8,
-              "loading_pct": 14.5
+              "p_hv_mw": 59.0,
+              "loading_pct": 13.9
             }
           ]
         },
@@ -1501,13 +1625,13 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 302.4,
-              "loading_pct": 22.3
+              "p_hv_mw": 293.8,
+              "loading_pct": 21.7
             },
             {
               "name": "trafo_275/66kV@units@pub",
-              "p_hv_mw": 284.0,
-              "loading_pct": 31.5
+              "p_hv_mw": 293.2,
+              "loading_pct": 32.6
             }
           ]
         },
@@ -1545,15 +1669,32 @@
           "result": [
             {
               "name": "trafo_500/275kV@units@pub",
-              "p_hv_mw": 923.7,
-              "loading_pct": 46.3
+              "p_hv_mw": 965.0,
+              "loading_pct": 48.4
             },
             {
               "name": "trafo_500/154kV@units@pub",
-              "p_hv_mw": 1037.4,
-              "loading_pct": 47.2
+              "p_hv_mw": 1076.3,
+              "loading_pct": 49.0
             }
           ]
+        },
+        {
+          "site": "総社変電所 154kV",
+          "kv": [
+            154.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              154.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
         },
         {
           "site": "新栃木変電所 500kV",
@@ -1594,18 +1735,18 @@
           "result": [
             {
               "name": "trafo_500/275kV@units@pub",
-              "p_hv_mw": -84.1,
-              "loading_pct": 9.4
+              "p_hv_mw": -70.5,
+              "loading_pct": 8.0
             },
             {
               "name": "trafo_500/154kV@units@pub",
-              "p_hv_mw": 948.3,
-              "loading_pct": 32.5
+              "p_hv_mw": 968.7,
+              "loading_pct": 33.2
             },
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 274.8,
-              "loading_pct": 40.6
+              "p_hv_mw": 270.5,
+              "loading_pct": 40.0
             }
           ]
         },
@@ -1643,18 +1784,69 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 487.9,
-              "loading_pct": 24.3
+              "p_hv_mw": 472.8,
+              "loading_pct": 23.6
             },
             {
               "name": "trafo_275/66kV@units@pub",
-              "p_hv_mw": 214.1,
-              "loading_pct": 71.8
+              "p_hv_mw": 214.3,
+              "loading_pct": 71.9
             }
           ]
+        },
+        {
+          "site": "横浜大黒変電所 275kV",
+          "kv": [
+            275.0,
+            154.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              275.0,
+              154.0
+            ],
+            [
+              154.0,
+              66.0
+            ]
+          ],
+          "linked": [
+            [
+              154.0,
+              66.0,
+              "published"
+            ]
+          ],
+          "result": [
+            {
+              "name": "trafo_154/66kV@units@pub",
+              "p_hv_mw": 109.0,
+              "loading_pct": 25.4
+            }
+          ]
+        },
+        {
+          "site": "早川第一変電所 154kV",
+          "kv": [
+            154.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              154.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
         }
       ],
-      "n_pair_capacity": 42,
+      "n_pair_capacity": 33,
       "n_bank_counts": 340,
       "n_edge_skipped": 404,
       "n_dedup_merged": 1,
@@ -1920,11 +2112,11 @@
         }
       ],
       "region_reattribution": {
-        "n_nodes": 18340,
+        "n_nodes": 18290,
         "n_changed": 0,
         "changes": {},
         "skipped_freq": {
-          "tokyo->chubu": 52,
+          "tokyo->chubu": 50,
           "chubu->tokyo": 12,
           "tohoku->chubu": 7,
           "chubu->tohoku": 3,
@@ -1937,7 +2129,7 @@
       },
       "n_gen": 9320,
       "plant_connections": {
-        "applied": 4,
+        "applied": 5,
         "changed": [
           {
             "name": "真岡発電所",
@@ -1951,10 +2143,10 @@
         "unresolved": []
       },
       "plant_terminals": {
-        "buses": 487,
-        "mw": 83078.7,
-        "changed": 270,
-        "changed_mw": 40221.7,
+        "buses": 488,
+        "mw": 85128.7,
+        "changed": 271,
+        "changed_mw": 41746.7,
         "over": [
           {
             "name": "真岡発電所",
@@ -2097,6 +2289,13 @@
             "by": "sub"
           },
           {
+            "name": "勿来発電所",
+            "mw": 1450.0,
+            "rule": "平変電所 154kV 154kV",
+            "terminal": "tohoku junction 36.9168:140.8141:275 275kV",
+            "by": "line"
+          },
+          {
             "name": "新高瀬川水力発電所",
             "mw": 1280.0,
             "rule": "松川村変電所 154kV",
@@ -2125,7 +2324,7 @@
             "by": "line"
           },
           {
-            "name": "東海発電所",
+            "name": "東海第二発電所",
             "mw": 1100.0,
             "rule": "茨城変電所 154kV 154kV",
             "terminal": "tokyo junction 36.4675:140.6051:275 275kV",
@@ -2195,6 +2394,13 @@
             "by": "line"
           },
           {
+            "name": "奥清津第二発電所",
+            "mw": 600.0,
+            "rule": "清津川変電所 154kV 154kV",
+            "terminal": "tohoku junction 36.8459:138.7668:500 500kV",
+            "by": "line"
+          },
+          {
             "name": "東北電力 上越火力発電所",
             "mw": 572.0,
             "rule": "上越変電所 154kV 154kV",
@@ -2206,13 +2412,6 @@
             "mw": 566.0,
             "rule": "魚沼市変電所 275kV",
             "terminal": "tohoku junction 37.1549:139.2485:275 275kV",
-            "by": "line"
-          },
-          {
-            "name": "勿来IGCC発電所",
-            "mw": 525.0,
-            "rule": "佐糠町変電所 154kV",
-            "terminal": "tohoku junction 36.9168:140.8141:275 275kV",
             "by": "line"
           },
           {
@@ -2459,13 +2658,6 @@
             "rule": "佐貫変電所 66kV",
             "terminal": "tokyo junction 35.2486:139.8938:66 66kV",
             "by": "line"
-          },
-          {
-            "name": "中の沢発電所",
-            "mw": 42.0,
-            "rule": "tokyo_sub_1949 154kV",
-            "terminal": "tokyo junction 36.5:137.7593:154 154kV",
-            "by": "line"
           }
         ]
       },
@@ -2504,27 +2696,27 @@
       "implicit_stepdown": [],
       "lv_aggregate": null,
       "total_load_mw": 55250.0,
-      "n_components": 407,
-      "n_slack": 407,
-      "n_synthetic_slack": 404,
+      "n_components": 406,
+      "n_slack": 406,
+      "n_synthetic_slack": 403,
       "ac_converged": true,
       "ac_solver": "nr",
       "ac_error": null,
       "ac_tolerance_mva": 0.01,
       "ac_q_lims_enforced": true,
       "dc_converged": true,
-      "ac_vm_min": 0.8896419253,
-      "ac_vm_max": 1.023900539,
-      "ac_max_loading_pct": 297.0021558,
-      "ac_n_line_overloaded": 35,
+      "ac_vm_min": 0.8862970325,
+      "ac_vm_max": 1.024793296,
+      "ac_max_loading_pct": 280.1856199,
+      "ac_n_line_overloaded": 30,
       "ac_n_trafo_overloaded": 2,
-      "ac_max_trafo_loading_pct": 163.914324,
-      "dc_max_loading_pct": 284.0121154,
-      "ac_total_loss_mw": 601.0168216,
+      "ac_max_trafo_loading_pct": 163.8960062,
+      "dc_max_loading_pct": 266.78139,
+      "ac_total_loss_mw": 592.3555608,
       "slack_spread": {
         "dc": {
           "applied": true,
-          "slack": "slack_2353",
+          "slack": "slack_2352",
           "n_gen": 9314,
           "slack_before_mw": 0.0,
           "slack_after_mw": 0.0,
@@ -2532,19 +2724,19 @@
         },
         "ac": {
           "applied": true,
-          "slack": "slack_2353",
+          "slack": "slack_2352",
           "n_gen": 9314,
-          "slack_before_mw": 771.5,
+          "slack_before_mw": 765.3,
           "slack_after_mw": 0.1,
-          "spread_mw": 771.4
+          "spread_mw": 765.2
         }
       },
-      "solve_seconds": 143.5
+      "solve_seconds": 62.1
     },
     "west": {
       "frequency_hz": 60,
-      "n_bus": 9951,
-      "n_line": 10186,
+      "n_bus": 9914,
+      "n_line": 10150,
       "bus_canon_ids": {
         "2182": [
           "chubu_jct_35.3944:136.5875:0",
@@ -2554,23 +2746,23 @@
           "chubu_jct_35.0082:136.5578:0",
           "chubu_sub_345"
         ],
-        "2254": [
+        "2253": [
           "chubu_sub_411@77",
           "chubu_sub_411@u"
         ],
-        "2392": [
+        "2391": [
           "chubu_sub_603@77",
           "chubu_sub_603@u"
         ],
-        "2395": [
+        "2394": [
           "chubu_sub_614@77",
           "chubu_sub_614@u"
         ],
-        "2444": [
+        "2443": [
           "chubu_sub_700@77",
           "chubu_sub_700@u"
         ],
-        "4917": [
+        "4916": [
           "kansai_sub_61@154",
           "kansai_sub_61@u"
         ],
@@ -2602,78 +2794,112 @@
           "kansai_sub_589@77",
           "kansai_sub_589@u"
         ],
-        "6939": [
+        "6937": [
           "chugoku_sub_107@110",
           "chugoku_sub_107@u"
         ],
-        "7091": [
+        "7089": [
           "chugoku_sub_215@110",
           "chugoku_sub_215@u"
         ],
-        "7093": [
+        "7091": [
           "chugoku_sub_217@110",
           "chugoku_sub_217@u"
         ],
-        "7145": [
+        "7143": [
           "chugoku_sub_282@110",
           "chugoku_sub_282@u"
         ],
-        "7245": [
+        "7243": [
           "chugoku_sub_447@66",
           "chugoku_sub_447@u"
         ],
-        "7316": [
+        "7314": [
           "chugoku_sub_567@110",
           "chugoku_sub_567@u"
         ],
-        "7880": [
+        "7878": [
           "shikoku_sub_49@66",
           "shikoku_sub_49@u"
         ],
-        "7924": [
+        "7922": [
           "shikoku_sub_98@66",
           "shikoku_sub_98@u"
         ],
-        "7955": [
+        "7953": [
           "shikoku_sub_134@110",
           "shikoku_sub_134@u"
         ],
-        "9080": [
+        "9043": [
           "kyushu_sub_79@66",
           "kyushu_sub_79@u"
         ],
-        "9118": [
+        "9081": [
           "kyushu_sub_114@500",
           "kyushu_sub_114@u"
         ],
-        "9169": [
+        "9132": [
           "kyushu_sub_154@66",
           "kyushu_sub_154@u"
         ],
-        "9171": [
+        "9134": [
           "kyushu_sub_156@66",
           "kyushu_sub_156@u"
         ],
-        "9191": [
+        "9154": [
           "kyushu_sub_175@66",
           "kyushu_sub_175@u"
         ],
-        "9354": [
+        "9317": [
           "kyushu_sub_306@66",
           "kyushu_sub_306@u"
         ],
-        "9500": [
+        "9463": [
           "kyushu_sub_444@110",
           "kyushu_sub_444@u"
         ],
-        "9830": [
+        "9793": [
           "kyushu_sub_814@66",
           "kyushu_sub_814@u"
         ]
       },
-      "n_trafo": 630,
+      "n_trafo": 591,
       "n_trafo_nameplate": 8,
       "observed_trafos": [
+        {
+          "site": "中電猪高変電所 154kV",
+          "kv": [
+            154.0,
+            77.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              154.0,
+              77.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "南岐阜変電所 154kV",
+          "kv": [
+            154.0,
+            77.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              154.0,
+              77.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
         {
           "site": "西濃変電所 275kV",
           "kv": [
@@ -2708,13 +2934,13 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 380.7,
-              "loading_pct": 28.2
+              "p_hv_mw": 356.1,
+              "loading_pct": 26.3
             },
             {
               "name": "trafo_275/77kV@units@pub",
-              "p_hv_mw": 304.8,
-              "loading_pct": 42.7
+              "p_hv_mw": 328.6,
+              "loading_pct": 46.0
             }
           ]
         },
@@ -2746,21 +2972,72 @@
             [
               275.0,
               154.0,
-              "ladder"
+              "inferred"
             ]
           ],
           "result": [
             {
               "name": "trafo_275/77kV@units@pub",
-              "p_hv_mw": 269.4,
-              "loading_pct": 56.7
+              "p_hv_mw": 289.4,
+              "loading_pct": 60.9
             },
             {
               "name": "trafo_275/154kV@pairmed",
-              "p_hv_mw": 274.2,
-              "loading_pct": 30.5
+              "p_hv_mw": 243.1,
+              "loading_pct": 27.1
             }
           ]
+        },
+        {
+          "site": "北豊田変電所 (Kita Toyota Hendensho) 275kV",
+          "kv": [
+            275.0,
+            154.0,
+            77.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              275.0,
+              154.0
+            ],
+            [
+              154.0,
+              77.0
+            ]
+          ],
+          "linked": [
+            [
+              275.0,
+              154.0,
+              "published"
+            ]
+          ],
+          "result": [
+            {
+              "name": "trafo_275/154kV@units@pub",
+              "p_hv_mw": 218.8,
+              "loading_pct": 32.4
+            }
+          ]
+        },
+        {
+          "site": "名南変電所 154kV",
+          "kv": [
+            154.0,
+            77.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              154.0,
+              77.0
+            ]
+          ],
+          "linked": [],
+          "result": []
         },
         {
           "site": "三河変電所 275kV",
@@ -2796,13 +3073,13 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 314.7,
-              "loading_pct": 31.1
+              "p_hv_mw": 310.4,
+              "loading_pct": 30.6
             },
             {
               "name": "trafo_275/77kV@units@pub",
-              "p_hv_mw": 231.3,
-              "loading_pct": 48.6
+              "p_hv_mw": 232.2,
+              "loading_pct": 48.8
             }
           ]
         },
@@ -2840,15 +3117,32 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 575.4,
-              "loading_pct": 56.8
+              "p_hv_mw": 546.3,
+              "loading_pct": 53.9
             },
             {
               "name": "trafo_275/77kV@units@pub",
-              "p_hv_mw": 397.4,
-              "loading_pct": 55.7
+              "p_hv_mw": 410.0,
+              "loading_pct": 57.4
             }
           ]
+        },
+        {
+          "site": "築港変電所 154kV",
+          "kv": [
+            154.0,
+            77.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              154.0,
+              77.0
+            ]
+          ],
+          "linked": [],
+          "result": []
         },
         {
           "site": "犬山変電所 275kV",
@@ -2884,13 +3178,47 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 173.7,
-              "loading_pct": 17.1
+              "p_hv_mw": 168.0,
+              "loading_pct": 16.6
             },
             {
               "name": "trafo_275/77kV@units@pub",
-              "p_hv_mw": 366.1,
-              "loading_pct": 51.3
+              "p_hv_mw": 378.7,
+              "loading_pct": 53.0
+            }
+          ]
+        },
+        {
+          "site": "依佐美変電所 154kV",
+          "kv": [
+            154.0,
+            77.0,
+            33.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              154.0,
+              77.0
+            ],
+            [
+              77.0,
+              33.0
+            ]
+          ],
+          "linked": [
+            [
+              77.0,
+              33.0,
+              "published"
+            ]
+          ],
+          "result": [
+            {
+              "name": "trafo_77/33kV@units@pub",
+              "p_hv_mw": 0.5,
+              "loading_pct": 1.8
             }
           ]
         },
@@ -2928,13 +3256,13 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 384.0,
-              "loading_pct": 37.9
+              "p_hv_mw": 307.1,
+              "loading_pct": 30.3
             },
             {
               "name": "trafo_275/77kV@units@pub",
-              "p_hv_mw": 257.8,
-              "loading_pct": 54.2
+              "p_hv_mw": 328.4,
+              "loading_pct": 69.0
             }
           ]
         },
@@ -2972,15 +3300,49 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 345.3,
-              "loading_pct": 34.1
+              "p_hv_mw": 349.2,
+              "loading_pct": 34.5
             },
             {
               "name": "trafo_275/77kV@units@pub",
-              "p_hv_mw": 385.9,
-              "loading_pct": 54.1
+              "p_hv_mw": 396.3,
+              "loading_pct": 55.5
             }
           ]
+        },
+        {
+          "site": "白昭変電所 154kV",
+          "kv": [
+            154.0,
+            77.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              154.0,
+              77.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "中部電力パワーグリッド株式会社 高塚変電所 154kV",
+          "kv": [
+            154.0,
+            77.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              154.0,
+              77.0
+            ]
+          ],
+          "linked": [],
+          "result": []
         },
         {
           "site": "中信変電所 275kV",
@@ -3016,12 +3378,12 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 136.4,
-              "loading_pct": 13.5
+              "p_hv_mw": 134.9,
+              "loading_pct": 13.3
             },
             {
               "name": "trafo_275/77kV@units@pub",
-              "p_hv_mw": 242.0,
+              "p_hv_mw": 241.5,
               "loading_pct": 33.9
             }
           ]
@@ -3060,13 +3422,13 @@
           "result": [
             {
               "name": "trafo_275/77kV@units@pub",
-              "p_hv_mw": 574.9,
-              "loading_pct": 60.4
+              "p_hv_mw": 571.9,
+              "loading_pct": 60.1
             },
             {
               "name": "trafo_154/77kV@units@pub",
-              "p_hv_mw": 137.7,
-              "loading_pct": 36.3
+              "p_hv_mw": 139.5,
+              "loading_pct": 36.8
             }
           ]
         },
@@ -3104,15 +3466,32 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 27.5,
-              "loading_pct": 2.1
+              "p_hv_mw": 3.4,
+              "loading_pct": 1.1
             },
             {
               "name": "trafo_275/77kV@units@pub",
-              "p_hv_mw": 180.7,
-              "loading_pct": 38.0
+              "p_hv_mw": 217.5,
+              "loading_pct": 45.7
             }
           ]
+        },
+        {
+          "site": "成出発電所 275kV",
+          "kv": [
+            275.0,
+            154.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              275.0,
+              154.0
+            ]
+          ],
+          "linked": [],
+          "result": []
         },
         {
           "site": "伊丹変電所 275kV",
@@ -3148,13 +3527,13 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 319.7,
-              "loading_pct": 31.7
+              "p_hv_mw": 305.6,
+              "loading_pct": 30.3
             },
             {
               "name": "trafo_275/77kV@units@pub",
-              "p_hv_mw": 580.0,
-              "loading_pct": 81.5
+              "p_hv_mw": 567.3,
+              "loading_pct": 79.7
             }
           ]
         },
@@ -3192,13 +3571,13 @@
           "result": [
             {
               "name": "trafo_500/275kV@units@pub",
-              "p_hv_mw": 566.2,
-              "loading_pct": 18.9
+              "p_hv_mw": 556.0,
+              "loading_pct": 18.5
             },
             {
               "name": "trafo_500/154kV@units@pub",
-              "p_hv_mw": 525.4,
-              "loading_pct": 36.0
+              "p_hv_mw": 512.4,
+              "loading_pct": 35.2
             }
           ]
         },
@@ -3236,13 +3615,13 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 214.7,
-              "loading_pct": 21.2
+              "p_hv_mw": 358.6,
+              "loading_pct": 35.4
             },
             {
               "name": "trafo_275/77kV@units@pub",
-              "p_hv_mw": 469.2,
-              "loading_pct": 65.7
+              "p_hv_mw": 457.4,
+              "loading_pct": 64.1
             }
           ]
         },
@@ -3272,21 +3651,21 @@
               "published"
             ],
             [
-              275.0,
               154.0,
-              "ladder"
+              77.0,
+              "inferred"
             ]
           ],
           "result": [
             {
               "name": "trafo_275/77kV@units@pub",
-              "p_hv_mw": 367.6,
-              "loading_pct": 77.4
+              "p_hv_mw": 358.8,
+              "loading_pct": 75.6
             },
             {
-              "name": "trafo_275/154kV@pairmed",
-              "p_hv_mw": 54.8,
-              "loading_pct": 6.2
+              "name": "trafo_154/77kV@pairmed",
+              "p_hv_mw": 137.0,
+              "loading_pct": 29.0
             }
           ]
         },
@@ -3324,13 +3703,13 @@
           "result": [
             {
               "name": "trafo_275/154kV@nameplate@pub",
-              "p_hv_mw": 193.9,
-              "loading_pct": 32.4
+              "p_hv_mw": 188.7,
+              "loading_pct": 31.5
             },
             {
               "name": "trafo_275/77kV@units@pub",
-              "p_hv_mw": 370.7,
-              "loading_pct": 52.0
+              "p_hv_mw": 369.2,
+              "loading_pct": 51.8
             }
           ]
         },
@@ -3378,18 +3757,18 @@
           "result": [
             {
               "name": "trafo_500/275kV@units@pub",
-              "p_hv_mw": 698.7,
-              "loading_pct": 34.9
+              "p_hv_mw": 719.8,
+              "loading_pct": 36.0
             },
             {
               "name": "trafo_500/154kV@units@pub",
-              "p_hv_mw": 1415.2,
-              "loading_pct": 48.4
+              "p_hv_mw": 1405.9,
+              "loading_pct": 48.1
             },
             {
               "name": "trafo_275/77kV@units@pub",
-              "p_hv_mw": 282.3,
-              "loading_pct": 59.4
+              "p_hv_mw": 279.1,
+              "loading_pct": 58.7
             }
           ]
         },
@@ -3427,13 +3806,13 @@
           "result": [
             {
               "name": "trafo_500/275kV@units@pub",
-              "p_hv_mw": 1092.9,
-              "loading_pct": 36.3
+              "p_hv_mw": 1073.8,
+              "loading_pct": 35.7
             },
             {
               "name": "trafo_500/154kV@units@pub",
-              "p_hv_mw": 826.4,
-              "loading_pct": 37.6
+              "p_hv_mw": 811.0,
+              "loading_pct": 36.9
             }
           ]
         },
@@ -3481,18 +3860,18 @@
           "result": [
             {
               "name": "trafo_500/275kV@units@pub",
-              "p_hv_mw": 859.6,
-              "loading_pct": 28.6
+              "p_hv_mw": 871.0,
+              "loading_pct": 29.0
             },
             {
               "name": "trafo_500/154kV@units@pub",
-              "p_hv_mw": 645.7,
-              "loading_pct": 44.2
+              "p_hv_mw": 635.0,
+              "loading_pct": 43.4
             },
             {
               "name": "trafo_275/77kV@units@pub",
-              "p_hv_mw": 294.1,
-              "loading_pct": 61.8
+              "p_hv_mw": 293.7,
+              "loading_pct": 61.7
             }
           ]
         },
@@ -3530,15 +3909,246 @@
           "result": [
             {
               "name": "trafo_275/154kV@units@pub",
-              "p_hv_mw": 321.3,
-              "loading_pct": 31.7
+              "p_hv_mw": 313.3,
+              "loading_pct": 30.9
             },
             {
               "name": "trafo_275/77kV@units@pub",
-              "p_hv_mw": 375.9,
-              "loading_pct": 79.1
+              "p_hv_mw": 367.5,
+              "loading_pct": 77.3
             }
           ]
+        },
+        {
+          "site": "曽根崎 変電所 154kV",
+          "kv": [
+            154.0,
+            77.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              154.0,
+              77.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "鵤変電所 77kV",
+          "kv": [
+            77.0,
+            33.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              77.0,
+              33.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "関西電力 島変電所 77kV",
+          "kv": [
+            77.0,
+            33.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              77.0,
+              33.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "荒井変電所 77kV",
+          "kv": [
+            77.0,
+            22.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              77.0,
+              22.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "大浜変電所 77kV",
+          "kv": [
+            77.0,
+            22.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              77.0,
+              22.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "有馬変電所 154kV",
+          "kv": [
+            154.0,
+            77.0,
+            22.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              154.0,
+              77.0
+            ],
+            [
+              77.0,
+              22.0
+            ]
+          ],
+          "linked": [
+            [
+              77.0,
+              22.0,
+              "published"
+            ],
+            [
+              154.0,
+              22.0,
+              "inferred"
+            ]
+          ],
+          "result": [
+            {
+              "name": "trafo_77/22kV@units@pub",
+              "p_hv_mw": -1.7,
+              "loading_pct": 3.2
+            },
+            {
+              "name": "trafo_154/22kV@pairmed",
+              "p_hv_mw": 13.1,
+              "loading_pct": 13.9
+            }
+          ]
+        },
+        {
+          "site": "深草変電所 77kV",
+          "kv": [
+            77.0,
+            22.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              77.0,
+              22.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "山口変電所 77kV",
+          "kv": [
+            77.0,
+            22.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              77.0,
+              22.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "山科変電所 77kV",
+          "kv": [
+            77.0,
+            22.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              77.0,
+              22.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "葺合変電所 77kV",
+          "kv": [
+            77.0,
+            33.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              77.0,
+              33.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "太秦変電所 77kV",
+          "kv": [
+            77.0,
+            22.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              77.0,
+              22.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "有馬道変電所 77kV",
+          "kv": [
+            77.0,
+            33.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              77.0,
+              33.0
+            ]
+          ],
+          "linked": [],
+          "result": []
         },
         {
           "site": "東岡山変電所 500kV",
@@ -3574,13 +4184,13 @@
           "result": [
             {
               "name": "trafo_500/220kV@units@pub",
-              "p_hv_mw": 268.7,
-              "loading_pct": 28.3
+              "p_hv_mw": 267.5,
+              "loading_pct": 28.2
             },
             {
               "name": "trafo_500/110kV@units@pub",
-              "p_hv_mw": 452.7,
-              "loading_pct": 79.4
+              "p_hv_mw": 452.2,
+              "loading_pct": 79.3
             }
           ]
         },
@@ -3629,6 +4239,227 @@
           ]
         },
         {
+          "site": "七日市変電所 110kV",
+          "kv": [
+            110.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              110.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "打吹変電所 110kV",
+          "kv": [
+            110.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              110.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "川崎変電所 110kV",
+          "kv": [
+            110.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              110.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "南陽変電所 110kV",
+          "kv": [
+            110.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              110.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "中国電力彦島変電所 110kV",
+          "kv": [
+            110.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              110.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "三成変電所 110kV",
+          "kv": [
+            110.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              110.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "厚狭変電所 110kV",
+          "kv": [
+            110.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              110.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "長府変電所 110kV",
+          "kv": [
+            110.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              110.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "大坪変電所 110kV",
+          "kv": [
+            110.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              110.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "大嶺変電所 110kV",
+          "kv": [
+            110.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              110.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "国泰寺変電所 110kV",
+          "kv": [
+            110.0,
+            22.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              110.0,
+              22.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "寺町変電所 110kV",
+          "kv": [
+            110.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              110.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "佐川変電所 110kV",
+          "kv": [
+            110.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              110.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
           "site": "高知変電所 187kV",
           "kv": [
             187.0,
@@ -3656,19 +4487,19 @@
             [
               187.0,
               110.0,
-              "ladder"
+              "inferred"
             ]
           ],
           "result": [
             {
               "name": "trafo_187/66kV@units@pub",
-              "p_hv_mw": 140.8,
-              "loading_pct": 47.3
+              "p_hv_mw": 149.2,
+              "loading_pct": 50.1
             },
             {
               "name": "trafo_187/110kV@pairnear",
-              "p_hv_mw": 51.0,
-              "loading_pct": 10.8
+              "p_hv_mw": 40.9,
+              "loading_pct": 8.7
             }
           ]
         },
@@ -3706,12 +4537,12 @@
           "result": [
             {
               "name": "trafo_220/110kV@units@pub",
-              "p_hv_mw": 14.6,
-              "loading_pct": 2.6
+              "p_hv_mw": 13.2,
+              "loading_pct": 2.3
             },
             {
               "name": "trafo_220/66kV@units@pub",
-              "p_hv_mw": 74.0,
+              "p_hv_mw": 73.5,
               "loading_pct": 10.4
             }
           ]
@@ -3755,8 +4586,8 @@
             },
             {
               "name": "trafo_220/66kV@units@pub",
-              "p_hv_mw": 153.1,
-              "loading_pct": 32.5
+              "p_hv_mw": 152.8,
+              "loading_pct": 32.4
             }
           ]
         },
@@ -3794,13 +4625,13 @@
           "result": [
             {
               "name": "trafo_220/110kV@units@pub",
-              "p_hv_mw": -8.8,
-              "loading_pct": 3.3
+              "p_hv_mw": -9.3,
+              "loading_pct": 3.4
             },
             {
               "name": "trafo_220/66kV@units@pub",
-              "p_hv_mw": 128.9,
-              "loading_pct": 18.3
+              "p_hv_mw": 128.1,
+              "loading_pct": 18.1
             }
           ]
         },
@@ -3838,12 +4669,12 @@
           "result": [
             {
               "name": "trafo_220/110kV@units@pub",
-              "p_hv_mw": -13.3,
-              "loading_pct": 2.3
+              "p_hv_mw": -14.5,
+              "loading_pct": 2.6
             },
             {
               "name": "trafo_220/66kV@units@pub",
-              "p_hv_mw": 174.7,
+              "p_hv_mw": 174.3,
               "loading_pct": 37.0
             }
           ]
@@ -3887,18 +4718,18 @@
           "result": [
             {
               "name": "trafo_220/110kV@units@pub",
-              "p_hv_mw": -3.8,
-              "loading_pct": 1.4
+              "p_hv_mw": -4.1,
+              "loading_pct": 1.5
             },
             {
               "name": "trafo_220/66kV@units@pub",
-              "p_hv_mw": 194.2,
-              "loading_pct": 27.5
+              "p_hv_mw": 193.8,
+              "loading_pct": 27.4
             },
             {
               "name": "trafo_110/66kV@units@pub",
               "p_hv_mw": 16.4,
-              "loading_pct": 28.8
+              "loading_pct": 28.9
             }
           ]
         },
@@ -3941,8 +4772,8 @@
             },
             {
               "name": "trafo_220/66kV@units@pub",
-              "p_hv_mw": 295.6,
-              "loading_pct": 41.8
+              "p_hv_mw": 294.1,
+              "loading_pct": 41.6
             }
           ]
         },
@@ -3980,13 +4811,13 @@
           "result": [
             {
               "name": "trafo_220/110kV@units@pub",
-              "p_hv_mw": 46.7,
-              "loading_pct": 5.5
+              "p_hv_mw": 41.1,
+              "loading_pct": 4.8
             },
             {
               "name": "trafo_220/66kV@units@pub",
-              "p_hv_mw": 118.9,
-              "loading_pct": 16.8
+              "p_hv_mw": 117.8,
+              "loading_pct": 16.7
             }
           ]
         },
@@ -4024,12 +4855,12 @@
           "result": [
             {
               "name": "trafo_220/110kV@units@pub",
-              "p_hv_mw": 152.9,
-              "loading_pct": 17.9
+              "p_hv_mw": 155.9,
+              "loading_pct": 18.3
             },
             {
               "name": "trafo_220/66kV@units@pub",
-              "p_hv_mw": 106.1,
+              "p_hv_mw": 105.8,
               "loading_pct": 15.0
             }
           ]
@@ -4068,12 +4899,12 @@
           "result": [
             {
               "name": "trafo_220/110kV@units@pub",
-              "p_hv_mw": 100.7,
-              "loading_pct": 17.7
+              "p_hv_mw": 101.7,
+              "loading_pct": 17.9
             },
             {
               "name": "trafo_220/66kV@units@pub",
-              "p_hv_mw": 197.2,
+              "p_hv_mw": 197.3,
               "loading_pct": 41.8
             }
           ]
@@ -4117,18 +4948,18 @@
           "result": [
             {
               "name": "trafo_220/110kV@units@pub",
-              "p_hv_mw": 117.2,
-              "loading_pct": 20.6
+              "p_hv_mw": 103.5,
+              "loading_pct": 18.2
             },
             {
               "name": "trafo_220/66kV@units@pub",
-              "p_hv_mw": 213.2,
-              "loading_pct": 45.2
+              "p_hv_mw": 221.9,
+              "loading_pct": 47.0
             },
             {
               "name": "trafo_110/66kV@units@pub",
-              "p_hv_mw": 14.0,
-              "loading_pct": 24.6
+              "p_hv_mw": 16.5,
+              "loading_pct": 28.8
             }
           ]
         },
@@ -4171,10 +5002,44 @@
             },
             {
               "name": "trafo_220/66kV@units@pub",
-              "p_hv_mw": 162.5,
+              "p_hv_mw": 162.3,
               "loading_pct": 34.4
             }
           ]
+        },
+        {
+          "site": "牛津変電所 110kV",
+          "kv": [
+            110.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              110.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
+        },
+        {
+          "site": "大町変電所 110kV",
+          "kv": [
+            110.0,
+            66.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              110.0,
+              66.0
+            ]
+          ],
+          "linked": [],
+          "result": []
         },
         {
           "site": "日田変電所 220kV",
@@ -4210,13 +5075,13 @@
           "result": [
             {
               "name": "trafo_220/110kV@units@pub",
-              "p_hv_mw": -119.5,
-              "loading_pct": 21.1
+              "p_hv_mw": -121.6,
+              "loading_pct": 21.4
             },
             {
               "name": "trafo_220/66kV@units@pub",
-              "p_hv_mw": 101.0,
-              "loading_pct": 21.4
+              "p_hv_mw": 101.9,
+              "loading_pct": 21.6
             }
           ]
         },
@@ -4259,8 +5124,8 @@
             },
             {
               "name": "trafo_220/66kV@units@pub",
-              "p_hv_mw": 244.2,
-              "loading_pct": 51.8
+              "p_hv_mw": 246.8,
+              "loading_pct": 52.3
             }
           ]
         },
@@ -4298,22 +5163,39 @@
           "result": [
             {
               "name": "trafo_220/110kV@units@pub",
-              "p_hv_mw": 50.0,
-              "loading_pct": 17.6
+              "p_hv_mw": 47.0,
+              "loading_pct": 16.5
             },
             {
               "name": "trafo_220/66kV@units@pub",
-              "p_hv_mw": 226.2,
-              "loading_pct": 48.0
+              "p_hv_mw": 229.8,
+              "loading_pct": 48.7
             }
           ]
+        },
+        {
+          "site": "阿瀬津変電所 66kV",
+          "kv": [
+            66.0,
+            22.0
+          ],
+          "by": "published",
+          "applied": true,
+          "ladder": [
+            [
+              66.0,
+              22.0
+            ]
+          ],
+          "linked": [],
+          "result": []
         }
       ],
-      "n_pair_capacity": 63,
-      "n_bank_counts": 559,
-      "n_edge_skipped": 702,
+      "n_pair_capacity": 23,
+      "n_bank_counts": 560,
+      "n_edge_skipped": 700,
       "n_dedup_merged": 0,
-      "n_edge_dup_removed": 7,
+      "n_edge_dup_removed": 2,
       "n_site_trafo": 0,
       "n_deenergized": 0,
       "n_tie_nis": 7,
@@ -4323,7 +5205,7 @@
       "n_implicit_stepdown": 0,
       "implicit_stepdown_ledger": [],
       "unknown_kv_reclass_ledger": [],
-      "n_junction_cuts": 44,
+      "n_junction_cuts": 43,
       "junction_cuts_ledger": [
         {
           "no": null,
@@ -4612,18 +5494,6 @@
         {
           "no": null,
           "auto": true,
-          "lat": 34.79319,
-          "lon": 134.51407,
-          "kvs": [
-            77.0
-          ],
-          "n_line_ends": 1,
-          "moved": [],
-          "created": []
-        },
-        {
-          "no": null,
-          "auto": true,
           "lat": 34.812,
           "lon": 137.74154,
           "kvs": [
@@ -4888,11 +5758,11 @@
         }
       ],
       "region_reattribution": {
-        "n_nodes": 18340,
+        "n_nodes": 18290,
         "n_changed": 0,
         "changes": {},
         "skipped_freq": {
-          "tokyo->chubu": 52,
+          "tokyo->chubu": 50,
           "chubu->tokyo": 12,
           "tohoku->chubu": 7,
           "chubu->tohoku": 3,
@@ -4903,7 +5773,7 @@
         "mixed_pref_vetoed": {},
         "mixed_pref_note": null
       },
-      "n_gen": 10676,
+      "n_gen": 10672,
       "plant_connections": {
         "applied": 18,
         "changed": [
@@ -4927,10 +5797,10 @@
         "unresolved": []
       },
       "plant_terminals": {
-        "buses": 569,
-        "mw": 102336.9,
-        "changed": 307,
-        "changed_mw": 65279.1,
+        "buses": 566,
+        "mw": 100967.9,
+        "changed": 306,
+        "changed_mw": 64529.1,
         "over": [
           {
             "name": "川越火力発電所",
@@ -5127,7 +5997,7 @@
           {
             "name": "橘湾火力発電所",
             "mw": 2100.0,
-            "rule": "阿南発電所 (Anan Power Station) 500kV 500kV",
+            "rule": "阿南周波数変換所 500kV",
             "terminal": "shikoku junction 33.8607:134.6504:500 500kV",
             "by": "line"
           },
@@ -5300,13 +6170,6 @@
             "by": "line"
           },
           {
-            "name": "宮津エネルギー研究所",
-            "mw": 750.0,
-            "rule": "田ノ浦変電所 500kV 500kV",
-            "terminal": "kansai junction 35.559:135.2538:275 275kV",
-            "by": "line"
-          },
-          {
             "name": "西条発電所",
             "mw": 750.0,
             "rule": "東予変電所 500kV 500kV",
@@ -5316,7 +6179,7 @@
           {
             "name": "橘湾発電所",
             "mw": 700.0,
-            "rule": "阿南発電所 (Anan Power Station) 500kV 500kV",
+            "rule": "阿南周波数変換所 500kV",
             "terminal": "shikoku junction 33.8607:134.6504:500 500kV",
             "by": "line"
           },
@@ -5508,12 +6371,19 @@
             "rule": "中国電力 西下関開閉所 110kV 110kV",
             "terminal": "kyushu junction 33.9405:130.8263:66 66kV",
             "by": "line"
+          },
+          {
+            "name": "新黒部第三発電所",
+            "mw": 110.0,
+            "rule": "新柳河原発電所 154kV",
+            "terminal": "hokuriku junction 36.692:137.6589:275 275kV",
+            "by": "line"
           }
         ]
       },
       "plant_home": {
-        "plants": 10705,
-        "copies_dropped": 1477,
+        "plants": 10701,
+        "copies_dropped": 1476,
         "to_other_island": 795,
         "from_other_island": 1
       },
@@ -5595,7 +6465,7 @@
       ],
       "substation_demand": {
         "n_feeder_bus": 2890,
-        "n_customer_bus": 1495,
+        "n_customer_bus": 1494,
         "feeder_mw": 53696.5,
         "customer_mw": 19988.8,
         "by_voltage_weight": [
@@ -5620,33 +6490,33 @@
       "ac_tolerance_mva": 0.01,
       "ac_q_lims_enforced": false,
       "dc_converged": true,
-      "ac_vm_min": 0.8976186082,
-      "ac_vm_max": 1.039577017,
-      "ac_max_loading_pct": 372.4003032,
-      "ac_n_line_overloaded": 151,
+      "ac_vm_min": 0.8976182543,
+      "ac_vm_max": 1.03948686,
+      "ac_max_loading_pct": 426.9371991,
+      "ac_n_line_overloaded": 144,
       "ac_n_trafo_overloaded": 3,
-      "ac_max_trafo_loading_pct": 131.8722014,
-      "dc_max_loading_pct": 372.7965177,
-      "ac_total_loss_mw": 858.89545,
+      "ac_max_trafo_loading_pct": 131.003469,
+      "dc_max_loading_pct": 427.3046371,
+      "ac_total_loss_mw": 872.5576055,
       "slack_spread": {
         "dc": {
           "applied": true,
-          "slack": "slack_3102",
-          "n_gen": 10635,
+          "slack": "slack_3101",
+          "n_gen": 10631,
           "slack_before_mw": 0.0,
           "slack_after_mw": 0.0,
           "spread_mw": 0.0
         },
         "ac": {
           "applied": true,
-          "slack": "slack_3102",
-          "n_gen": 10635,
-          "slack_before_mw": 1098.5,
+          "slack": "slack_3101",
+          "n_gen": 10631,
+          "slack_before_mw": 1118.5,
           "slack_after_mw": 0.0,
-          "spread_mw": 1098.5
+          "spread_mw": 1118.5
         }
       },
-      "solve_seconds": 258.8
+      "solve_seconds": 96.5
     },
     "okinawa": {
       "frequency_hz": 60,
@@ -5673,11 +6543,11 @@
       "n_junction_cuts": 0,
       "junction_cuts_ledger": [],
       "region_reattribution": {
-        "n_nodes": 18340,
+        "n_nodes": 18290,
         "n_changed": 0,
         "changes": {},
         "skipped_freq": {
-          "tokyo->chubu": 52,
+          "tokyo->chubu": 50,
           "chubu->tokyo": 12,
           "tohoku->chubu": 7,
           "chubu->tohoku": 3,
@@ -5764,7 +6634,7 @@
           "spread_mw": 12.7
         }
       },
-      "solve_seconds": 5.1
+      "solve_seconds": 4.1
     }
   },
   "regions": {
@@ -5773,32 +6643,32 @@
       "solved_mode": "ac",
       "ac_converged": true,
       "dc_converged": true,
-      "vm_min": 0.6899,
+      "vm_min": 0.6897,
       "vm_max": 1.0189,
-      "n_buses": 976,
-      "n_buses_exported": 976,
-      "n_lines_exported": 975
+      "n_buses": 966,
+      "n_buses_exported": 966,
+      "n_lines_exported": 965
     },
     "tohoku": {
       "island": "east",
       "solved_mode": "ac",
       "ac_converged": true,
       "dc_converged": true,
-      "vm_min": 0.9143,
-      "vm_max": 1.0239,
-      "n_buses": 2607,
-      "n_buses_exported": 2607,
-      "n_lines_exported": 2656
+      "vm_min": 0.9146,
+      "vm_max": 1.0248,
+      "n_buses": 2606,
+      "n_buses_exported": 2606,
+      "n_lines_exported": 2655
     },
     "tokyo": {
       "island": "east",
       "solved_mode": "ac",
       "ac_converged": true,
       "dc_converged": true,
-      "vm_min": 0.8896,
+      "vm_min": 0.8863,
       "vm_max": 1.0174,
-      "n_buses": 4621,
-      "n_buses_exported": 4621,
+      "n_buses": 4619,
+      "n_buses_exported": 4619,
       "n_lines_exported": 4689
     },
     "chubu": {
@@ -5808,9 +6678,9 @@
       "dc_converged": true,
       "vm_min": 0.8976,
       "vm_max": 1.0196,
-      "n_buses": 3152,
-      "n_buses_exported": 3151,
-      "n_lines_exported": 3284
+      "n_buses": 3151,
+      "n_buses_exported": 3150,
+      "n_lines_exported": 3286
     },
     "chugoku": {
       "island": "west",
@@ -5829,10 +6699,10 @@
       "ac_converged": true,
       "dc_converged": true,
       "vm_min": 0.9783,
-      "vm_max": 1.0145,
+      "vm_max": 1.0144,
       "n_buses": 737,
       "n_buses_exported": 737,
-      "n_lines_exported": 788
+      "n_lines_exported": 789
     },
     "kansai": {
       "island": "west",
@@ -5840,21 +6710,21 @@
       "ac_converged": true,
       "dc_converged": true,
       "vm_min": 0.9379,
-      "vm_max": 1.0396,
-      "n_buses": 2309,
-      "n_buses_exported": 2309,
-      "n_lines_exported": 2390
+      "vm_max": 1.0395,
+      "n_buses": 2308,
+      "n_buses_exported": 2308,
+      "n_lines_exported": 2389
     },
     "kyushu": {
       "island": "west",
       "solved_mode": "ac",
       "ac_converged": true,
       "dc_converged": true,
-      "vm_min": 0.969,
+      "vm_min": 0.9694,
       "vm_max": 1.0184,
-      "n_buses": 1814,
-      "n_buses_exported": 1814,
-      "n_lines_exported": 1817
+      "n_buses": 1780,
+      "n_buses_exported": 1780,
+      "n_lines_exported": 1780
     },
     "shikoku": {
       "island": "west",
@@ -5862,10 +6732,10 @@
       "ac_converged": true,
       "dc_converged": true,
       "vm_min": 0.9809,
-      "vm_max": 1.0045,
-      "n_buses": 599,
-      "n_buses_exported": 599,
-      "n_lines_exported": 613
+      "vm_max": 1.0044,
+      "n_buses": 598,
+      "n_buses_exported": 598,
+      "n_lines_exported": 612
     },
     "okinawa": {
       "island": "okinawa",

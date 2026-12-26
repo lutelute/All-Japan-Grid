@@ -9,6 +9,7 @@ import pytest
 
 from scripts import regenerate_derived as rd
 from scripts.regenerate_all import _share, dependencies, expand, stale_reads, step_tasks
+from src.powerflow import day_state
 
 NAMES = [t.name for t in rd.DERIVED]
 
@@ -174,12 +175,13 @@ def days(tmp_path, monkeypatch):
     monkeypatch.setattr(rd, "ROOT", tmp_path)
     for d in (rd.DAYS, rd.DAYS_TMP):
         (tmp_path / d).mkdir(parents=True)
-    (tmp_path / rd.FLOW / "meta.json").write_text(json.dumps({i: {"sig": "new"} for i in rd.ISLANDS}))
+    (tmp_path / rd.FLOW / "meta.json").write_text(json.dumps({i: {"sig": "new", "model_sig": "m"} for i in rd.ISLANDS}))
     dates = [f"{rd.today() - dt.timedelta(days=k):%Y%m%d}" for k in range(5, -1, -1)]
     (tmp_path / rd.DAYS / "manifest.json").write_text(json.dumps({"dates": dates}))
 
-    def write(folder, day, sig):
-        (tmp_path / folder / f"{day}.json").write_text(json.dumps({"islands": {i: {"base_sig": sig} for i in rd.ISLANDS}}))
+    def write(folder, day, sig, model="m", hour=f"手法:{day_state.METHOD}"):
+        (tmp_path / folder / f"{day}.json").write_text(json.dumps(
+            {"islands": {i: {"base_sig": sig, "model_sig": model} for i in rd.ISLANDS}, "hour_inputs": {"0": hour}}))
     for d in dates:
         write(rd.DAYS, d, "old")
     return tmp_path, dates, write
@@ -216,13 +218,29 @@ def test_days_are_installed_only_when_all_are_computed(days):
     assert json.loads((root / rd.DAYS / "manifest.json").read_text())["dates"] == dates
 
 
+def test_day_is_old_when_the_plants_or_the_method_changed(days):
+    """線の並びが同じでも、発電所のつなぎ先・発電の置き方・公表の発電所の対応表が変われば、計算し直す"""
+    _root, _dates, write = days
+    day, now = rd.recent_days()[-1], day_state.marks()
+    good = f"組:a|手法:{now['手法']}|需要:tokyo|収支:実績|機:264|表:{now['表']}"
+    write(rd.DAYS, day, "new", hour=good)
+    assert rd.old_days([day]) == []
+    write(rd.DAYS, day, "new", hour=good.rsplit("|", 1)[0])          # ユニット別の実績が無い時刻に「表」は付かない
+    assert rd.old_days([day]) == []
+    for change in ({"model": "前の発電所"}, {"model": None}, {"hour": good.replace(now["手法"], "a4")},
+                   {"hour": good.replace(now["表"], "00000000")}, {"hour": "組:a|需要:tokyo"}):
+        write(rd.DAYS, day, "new", **{"hour": good, **change})
+        assert rd.old_days([day]) == [day], change
+
+
 def test_day_that_lost_published_actuals_is_not_installed(days):
     """公表の取得に失敗しても計算は通る。使えた実績が前より減った断面で、公開中の断面を置き換えない"""
     root, dates, _write = days
     day = rd.recent_days()[-1]
 
     def put(folder, sig, **hours):
-        doc = {"islands": {i: {"base_sig": sig} for i in rd.ISLANDS}, "hour_inputs": {h[1:]: x for h, x in hours.items()}}
+        doc = {"islands": {i: {"base_sig": sig, "model_sig": "m"} for i in rd.ISLANDS},
+               "hour_inputs": {h[1:]: f"手法:{day_state.METHOD}|{x}" for h, x in hours.items()}}
         (root / folder / f"{day}.json").write_text(json.dumps(doc))
     put(rd.DAYS, "old", h22="組:a|需要:okinawa,tokyo|燃料:tokyo|収支:計画|機:264")
     put(rd.DAYS_TMP, "new", h22="組:b|需要:tokyo|燃料:tokyo|収支:実績|機:260", h23="組:b|需要:tokyo|燃料:")
@@ -244,10 +262,11 @@ print("ran", a.date)
 pathlib.Path(f"data/realtime/denkiyoho_{a.date}.json").read_text()
 pathlib.Path("data/external/occto/hks/units.csv").read_text()
 assert zones and not (pathlib.Path(a.out_dir) / f"{a.date}.json").exists()
-sig = json.loads(pathlib.Path("docs/data/flow_map/meta.json").read_text())["east"]["sig"]
-islands = {i: {"base_sig": sig} for i in ("hokkaido", "east", "west", "okinawa")}
-(pathlib.Path(a.out_dir) / f"{a.date}.json").write_text(json.dumps({"islands": islands, "hour_inputs": {"0": "需要:" + zones}}))
-"""
+meta = json.loads(pathlib.Path("docs/data/flow_map/meta.json").read_text())["east"]
+islands = {i: {"base_sig": meta["sig"], "model_sig": meta["model_sig"]} for i in ("hokkaido", "east", "west", "okinawa")}
+hours = {"0": "手法:%s|需要:" + zones}
+(pathlib.Path(a.out_dir) / f"{a.date}.json").write_text(json.dumps({"islands": islands, "hour_inputs": hours}))
+""" % day_state.METHOD
 
 
 def test_days_option_resumes_and_installs_all_at_once(days, monkeypatch, capsys):
@@ -259,6 +278,8 @@ def test_days_option_resumes_and_installs_all_at_once(days, monkeypatch, capsys)
     (root / "data/realtime").mkdir(parents=True)
     for f in ("regenerate_all.py", "regenerate_derived.py"):        # 入れ替える段が、別のプロセスで呼ぶ
         (root / "scripts" / f).write_text((here / f).read_text(encoding="utf-8"), encoding="utf-8")
+    (root / "src/powerflow").mkdir(parents=True)                    # 断面が古いかの判定
+    (root / "src/powerflow/day_state.py").write_text(Path(day_state.__file__).read_text(encoding="utf-8"), encoding="utf-8")
     (root / "scripts/export_day_flows.py").write_text(DAY)
     for f in ("slim", "compare"):
         (root / f"scripts/{f}.py").write_text(f"print('ran {f}')")

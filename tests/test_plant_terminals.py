@@ -113,6 +113,29 @@ def _run(tmp_path, monkeypatch, sites, plants=(), lines=(), subs=(), subs_supple
     return rows, out
 
 
+@pytest.mark.parametrize("outer, inner, same", [
+    ("勿来発電所", "勿来IGCCパワー", False),                     # 敷地の中の別の発電所。前は勿来の 1,450 MW が消えていた
+    ("西吉野第一発電所", "電源開発(株)西吉野第一発電所", True),  # 頭に会社の名前が付いただけ
+    ("甲火力発電所", "", True), ("甲火力発電所", "甲発電所", True), ("第二甲発電所", "甲発電所", False)])
+def test_two_drawings_are_one_plant_only_when_the_name_agrees(tmp_path, outer, inner, same):
+    sites = _sites(tmp_path, (1, 0, 0, "gas", outer, 0.3), (2, 0.1, 0, "gas", inner, 0.1))
+    assert mark.same_sites(sites) == ({"w2": "w1"} if same else {})
+
+
+def test_inside_two_yards_the_smaller_named_one_is_meant(tmp_path):
+    """勿来発電所の中の勿来 IGCC に立つ点は IGCC のもの。名前の無い内側の面は、外の発電所の一部。"""
+    named = _sites(tmp_path, (1, 0, 0, "coal", "甲発電所", 0.3), (2, 0.1, 0, "coal", "乙発電所", 0.05))
+    blank = _sites(tmp_path, (1, 0, 0, "coal", "甲発電所", 0.3), (2, 0.1, 0, "coal", "", 0.05))
+    line = [_line([_xy(0.1, 0), _xy(0.1, 9)], 11)]
+    assert [_marked(mark.mark_lines(line, s)) for s in (named, blank)] == [{0: ["w2"]}, {0: ["w1"]}]
+
+
+def test_pair_decided_the_other_way_by_the_ledger_is_not_reversed():
+    """台帳が w1 → w2 と決めた組を、形からの判定で w2 → w1 とすると、2 つが互いを指して 2 回数えられる。"""
+    layer = [_point(135, 35, 1, plant_site="w2", **{"_src:plant_site": "manual"}), _point(135, 35, 2)]
+    assert mark.drop_reversed({"w2": "w1", "w4": "w3"}, [layer]) == {"w4": "w3"}
+
+
 def test_plant_added_by_the_ledger_is_a_site_at_its_point(tmp_path, monkeypatch):
     """OSM に敷地の形が無い発電所は、点を敷地とみて出口を付ける。廃止・非常用には付けない。"""
     sites = _sites(tmp_path)
@@ -291,6 +314,17 @@ def test_idle_plants_are_not_generators(monkeypatch, props):
     assert idle_plant(props) and _attach(monkeypatch, 100.0, **props)[0]["n_gen"] == 0
 
 
+def test_second_feature_of_a_stopped_plant_is_stopped_too():
+    """長期停止中の発電所の構内にある別の地物を、動いている発電所にしない。OSM で描き直されただけの敷地は止まっていない。"""
+    second = _point(139.7, 35.7, 2, name="甲の別棟", plant_site="w1")
+    stopped = _point(139.7, 35.7, 1, name="甲", service_state="out_of_service")
+    redrawn = _point(139.7, 35.7, 1, name="甲", _osm_removed="2026-12-21")
+    running, idle = pt.split_idle([("tokyo", stopped), ("tokyo", second)])
+    assert running == [] and [r[0] for r in idle] == ["service_state", "idle_site"]
+    running, idle = pt.split_idle([("tokyo", redrawn), ("tokyo", second)])
+    assert running == [("tokyo", second)] and [r[0] for r in idle] == ["osm_removed"]
+
+
 def test_area_decided_with_evidence_wins_over_the_operator(monkeypatch):
     net, nodes, bus_of = _grid()
     seen = {}
@@ -334,6 +368,10 @@ def test_second_feature_of_the_same_yard_is_counted_once_and_the_known_capacity_
     assert _once("east", feats)[0] == [("tokyo", "甲の別棟")]
     both = [feats[0], ("tokyo", _point(139.75, 35.6, 2, name="隣の発電所"))]
     assert len(_once("east", both)[0]) == 2
+    # 本体の出力も分かっていれば本体を残す(2 つ目の地物の出力は、発電所の一部のことがある)。出典の台帳に載るのが 2 つ目でも同じ
+    feats[0][1]["properties"]["capacity_mw"] = 1450
+    assert _once("east", feats)[0] == [("tokyo", "甲")]
+    assert _once("east", feats[::-1], has_source=lambda region, lon, lat: False)[0] == [("tokyo", "甲")]
 
 
 # ── 手の表とデータ ─────────────────────────────────────────────────────────

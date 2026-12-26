@@ -71,9 +71,11 @@ TYPICAL_UTILISATION = {
 # by the yaml capacities and signed along the yaml from->to convention.
 # Cross-checks where the planning guesses were independent: FC -0.325
 # vs -0.3, 関門 -0.49 vs -0.5, 相馬双葉 +0.74 vs +0.6 — same structure,
-# better magnitudes. ic_006 clamps at -1.0: the measured westbound
-# Kansai import (関西-中国 東+西, median ~5.0 GW) exceeds the single
-# yaml capacity figure (4,090 MW), disclosed here rather than hidden.
+# better magnitudes. ic_006 uses only the (東) row: OCCTO publishes
+# 関西-中国 as two rows, (東) and (西), but each is the whole tie, not a
+# half (against the measured 西播東岡山線・山崎智頭線 flow, 552 hours of
+# 2026-12: 東 1.04x, 西 0.90x, sum 1.94x). Until 2026-12-26 the two were
+# summed (~5.0 GW) and clamped at -1.0.
 # 2026-08-19 介入#33: yaml本体を正本化(ic_005=南福光BTB 300MW・ic_010=
 # 越前嶺南線を追加)。ic_005の旧ハードコード(-0.15=北陸フェンス基準/1,900)は
 # 意味が変わったため削除 — util.get の既定0.0(注入なし)にフォールバックし、
@@ -86,7 +88,7 @@ MEASURED_UTILISATION = {
     "ic_002": +0.74,   # 相馬双葉幹線 median +4,098 MW / 5,550(現6,400なら+0.64)
     "ic_003": -0.33,   # 周波数変換設備 median 683 MW Chubu->Tokyo / 2,100
     "ic_004": +0.80,   # 三重東近江線 median 2,000 MW Chubu->Kansai / 2,500
-    "ic_006": -1.0,    # 関西-中国(東+西) median ~5.0 GW Chugoku->Kansai (clamped)
+    "ic_006": -0.57,   # 関西-中国(東) median 2,760 MW Chugoku->Kansai / 4,850
     "ic_007": -0.10,   # 阿南紀北直流幹線 median 70 MW Shikoku->Kansai / 700
     "ic_008": -0.94,   # 本四連系線 median 1,130 MW Shikoku->Chugoku / 1,200
     "ic_009": -0.48,   # 関門連系線 median 1,373 MW Kyushu->Chugoku / 2,850
@@ -107,7 +109,7 @@ _OCCTO_IC = {
     "ic_003": (["周波数変換設備"], +1),
     "ic_004": (["三重東近江線"], -1),
     "ic_005": (["南福光連系所・南福光変電所の連系設備"], +1),
-    "ic_006": (["関西-中国（東）", "関西-中国（西）"], +1),
+    "ic_006": (["関西-中国（東）"], +1),       # (西)も同じ断面の値。足すと二重になる
     "ic_007": (["阿南紀北直流幹線"], +1),
     "ic_008": (["本四連系線"], +1),
     "ic_009": (["関門連系線"], +1),

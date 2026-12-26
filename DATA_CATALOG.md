@@ -4,7 +4,7 @@
 (`python -m cogapp -I . -r DATA_CATALOG.md`。古くなっていれば CI の `--check` が落ちる)。
 
 <!-- [[[cog import cog, scripts.readme_numbers as n; cog.out(n.catalog_model()) ]]] -->
-**正典モデル** `docs/data/built/all.json`: 18,340 点・19,839 枝。本系統につながらない塊 870(1 件ずつの理由は `docs/data/fragments/reasons.json`)。潮流の結果は `docs/data/powerflow_full/`、N-1 は `docs/data/n1_canon/`。
+**正典モデル** `docs/data/built/all.json`: 18,290 点・19,785 枝。本系統につながらない塊 869(1 件ずつの理由は `docs/data/fragments/reasons.json`)。潮流の結果は `docs/data/powerflow_full/`、N-1 は `docs/data/n1_canon/`。
 <!-- [[[end]]] -->
 
 ---
@@ -20,15 +20,15 @@ OSM の日本全体の抜き出し(Geofabrik、2026-12-21T21:22:51Z)に、DB の
 |---|---:|---:|---:|---:|---:|---:|
 | 北海道 / hokkaido | 50 Hz | 488 | 4,614 | 631 | 56 | 141 |
 | 東北 / tohoku | 50 Hz | 1,080 | 7,263 | 1,681 | 148 | 413 |
-| 東京 / tokyo | 50 Hz | 1,970 | 8,743 | 7,918 | 458 | 647 |
-| 中部 / chubu | 60 Hz | 1,225 | 6,414 | 4,456 | 583 | 1,261 |
+| 東京 / tokyo | 50 Hz | 1,970 | 8,743 | 7,918 | 458 | 645 |
+| 中部 / chubu | 60 Hz | 1,225 | 6,414 | 4,456 | 583 | 1,260 |
 | 北陸 / hokuriku | 60 Hz | 284 | 2,235 | 535 | 79 | 176 |
-| 関西 / kansai | 60 Hz | 959 | 4,134 | 1,804 | 494 | 1,119 |
+| 関西 / kansai | 60 Hz | 959 | 4,134 | 1,804 | 494 | 1,117 |
 | 中国 / chugoku | 60 Hz | 571 | 3,136 | 1,300 | 233 | 335 |
-| 四国 / shikoku | 60 Hz | 265 | 1,457 | 739 | 122 | 226 |
+| 四国 / shikoku | 60 Hz | 265 | 1,457 | 739 | 122 | 225 |
 | 九州 / kyushu | 60 Hz | 848 | 3,547 | 4,188 | 99 | 174 |
 | 沖縄 / okinawa | 60 Hz | 60 | 117 | 36 | 36 | 44 |
-| **合計 / Total** | — | **7,750** | **41,660** | **23,288** | **2,308** | **4,536** |
+| **合計 / Total** | — | **7,750** | **41,660** | **23,288** | **2,308** | **4,530** |
 <!-- [[[end]]] -->
 
 地域の抜き出しは四角いので、境の設備は隣の地域のファイルにも入っている(合計はのべの数)。
@@ -53,12 +53,12 @@ OSM の日本全体の抜き出し(Geofabrik、2026-12-21T21:22:51Z)に、DB の
 <!-- [[[cog cog.out(n.catalog_layers()) ]]] -->
 | ファイル(`docs/data/`) | 地物の数 | 役割 |
 |---|---:|---|
-| `map/subs_all.geojson` | 9,447 | **正典**の変電所(電圧ごとに 1 点)。地図が描く。事業者・電圧の出どころ・足した変電所の印つき |
-| `map/subs_275kv.geojson` | 429 | 同、275 kV 以上 |
-| `map/subs_154kv.geojson` | 1,336 | 同、154 kV 以上 |
-| `map/lines_all.geojson` | 19,839 | **正典**の枝。地図が描く。OSM の回線数・導体数のタグと、形の質の印つき |
-| `map/lines_275kv.geojson` | 1,161 | 同、275 kV 以上 |
-| `map/lines_154kv.geojson` | 3,646 | 同、154 kV 以上 |
+| `map/subs_all.geojson` | 9,445 | **正典**の変電所(電圧ごとに 1 点)。地図が描く。事業者・電圧の出どころ・足した変電所の印つき |
+| `map/subs_275kv.geojson` | 428 | 同、275 kV 以上 |
+| `map/subs_154kv.geojson` | 1,334 | 同、154 kV 以上 |
+| `map/lines_all.geojson` | 19,785 | **正典**の枝。地図が描く。OSM の回線数・導体数のタグと、形の質の印つき |
+| `map/lines_275kv.geojson` | 1,159 | 同、275 kV 以上 |
+| `map/lines_154kv.geojson` | 3,636 | 同、154 kV 以上 |
 | `subs_all.geojson` | 7,750 | 基底 OSM の変電所を全地域まとめたもの(`_region`/`_display_name`/`_voltage_kv`) |
 | `subs_275kv.geojson` | 379 | 同、275 kV 以上 |
 | `subs_154kv.geojson` | 1,019 | 同、154 kV 以上 |
@@ -68,8 +68,8 @@ OSM の日本全体の抜き出し(Geofabrik、2026-12-21T21:22:51Z)に、DB の
 | `lines_154kv.geojson` | 12,720 | 同、154 kV 以上 |
 | `plants_all.geojson` | 23,288 | 基底の発電所を全地域まとめたもの(出典つきの容量 `capacity_mw_sourced` を含む) |
 | `plants_utility.geojson` | 1,079 | 同、電力会社の発電所 |
-| `plants_ipp.geojson` | 949 | 同、電力会社でない発電所(太陽光は 10 MW 以上だけ) |
-| `generators.geojson` | 880 | 10 MW 以上の発電機と、燃料ごとの標準の値(起動停止・ランプ・費用など) |
+| `plants_ipp.geojson` | 953 | 同、電力会社でない発電所(太陽光は 10 MW 以上だけ) |
+| `generators.geojson` | 878 | 10 MW 以上の発電機と、燃料ごとの標準の値(起動停止・ランプ・費用など) |
 <!-- [[[end]]] -->
 
 ### 2.2 潮流計算結果 — `docs/data/powerflow/`（地域別・スナップ済みトポロジ）

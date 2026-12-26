@@ -82,6 +82,8 @@ def export_island(island: str, freq: int, nodes, edges, cfg, pref_gwh,
     # 発電機の付け方・需給の合わせ方は正典と同じ既定(#24・#41・#55・#26・#54)。2026-11-12 まで "cap" 固定で
     # 台帳を渡さず、需給も旧挙動だった(docs/reports/sync_scoreboard_2026-11-10.md §11)
     attach_generators(net, bus_of, nodes, island, stats=True, **model_attach_kwargs(island))
+    from src.powerflow.line_keys import keys_signature, line_keys, model_signature
+    model_sig = model_signature(net)
     pinned, _ = pdm.match_buses(net, demand)
     allocate_loads(net, cfg, pref_gwh=pref_gwh, point_demand=pinned)
     from src.powerflow.compensation import add_reactive_compensation
@@ -106,7 +108,6 @@ def export_island(island: str, freq: int, nodes, edges, cfg, pref_gwh,
 
     # --- 線: 方向つき潮流 ---
     # k = 線の鍵(両端座標・電圧・向き)。日別断面・UC 24h はこの鍵で結合する(並び順に頼らない)
-    from src.powerflow.line_keys import line_keys
     keys = line_keys(net_u)
     feats = []
     n_obs_match = n_obs_mismatch = 0
@@ -205,11 +206,12 @@ def export_island(island: str, freq: int, nodes, edges, cfg, pref_gwh,
     print(f"[{island}] AC={'OK' if conv else 'DC'} lines={len(feats)} "
           f"(観測方向 一致{n_obs_match}/不一致{n_obs_mismatch}) genバス={len(gfeats)}",
           flush=True)
-    from src.powerflow.line_keys import keys_signature
     return {"ac": conv, "n_lines": len(feats), "n_genbus": len(gfeats),
             "obs_dir_match": n_obs_match, "obs_dir_mismatch": n_obs_mismatch,
             # 線構成の署名。日別断面の base_sig と照合する(違えば古い線構成で計算した断面)
-            "sig": keys_signature([f["properties"]["k"] for f in feats])}
+            "sig": keys_signature([f["properties"]["k"] for f in feats]),
+            # 線の定数・変圧器・発電所の署名。日別断面の model_sig と照合する(線構成が同じでも、発電所を直せば違う)
+            "model_sig": model_sig}
 
 
 def export_uc_utilization() -> None:

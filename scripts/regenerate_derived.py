@@ -18,7 +18,8 @@
   regenerate_all.py)は数えない。このファイルの中に処理がある段は、その関数だけを比べる
 - git の外の入力(公表の表・鉄塔つきの OSM の抽出)は、手元にあるときだけ比べる。無い環境ではその段を流せないので、
   「手元だけ」と理由を付けて飛ばす。追跡している入力は比べるので、流せない環境(CI)の --check でも作り直し忘れが分かる
-- 日別断面は、計算に使った網の署名(base_sig)が、いまの基準(docs/data/flow_map/meta.json)と同じかを見る。
+- 日別断面は、計算に使った網の署名(base_sig・model_sig)が、いまの基準(docs/data/flow_map/meta.json)と同じか、発電の置き方の版と
+  公表の発電所の対応表が、いまと同じかを見る。
   --days は仮の置き場(logs/regenerate/days/)で計算し、全部の日ができてから入れ替える。途中で失敗しても、もう一度流せば
   済んだ日は計算し直さない。使えた公表の実績が、いまの断面より少ない日があれば入れ替えない
 - ライブラリや道具(pandapower・tippecanoe など)の版が変わったことは見ない。流し直すときは --all を付ける
@@ -47,6 +48,7 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.regenerate_all import (  # noqa: E402
     ISLANDS, Task, default_jobs, expand, matches, print_times, run_tasks, traced_io, undeclared_io)
+from src.powerflow.day_state import is_current  # noqa: E402
 
 RECORD = "docs/data/derived_fingerprints.json"
 THIS = "scripts/regenerate_derived.py"
@@ -260,15 +262,10 @@ def recent_days(n: int = KEEP_DAYS) -> list[str]:
 
 
 def old_days(dates, folder: str = DAYS) -> list[str]:
-    """前の網で計算した島が残っている日(ファイルが無い日も入れる)"""
+    """前の網か、前の発電の置き方で計算した時刻が残っている日(ファイルが無い日も入れる)"""
     meta = json.loads((ROOT / FLOW / "meta.json").read_text(encoding="utf-8"))
-    out = []
-    for d in dates:
-        path = ROOT / folder / f"{d}.json"
-        islands = json.loads(path.read_text(encoding="utf-8"))["islands"] if path.exists() else {}
-        if any((islands.get(i) or {}).get("base_sig") != meta[i]["sig"] for i in ISLANDS):
-            out.append(d)
-    return out
+    paths = {d: ROOT / folder / f"{d}.json" for d in dates}
+    return [d for d, p in paths.items() if not (p.exists() and is_current(json.loads(p.read_text(encoding="utf-8")), meta, ISLANDS))]
 
 
 def lost_actuals(day: str) -> list[str]:

@@ -29,8 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from src.capacity_sources import geo_key, sourced_capacity_index  # noqa: E402
-from src.powerflow.plant_terminals import once_per_plant, plant_key  # noqa: E402
-from src.powerflow.service_state import idle_plant  # noqa: E402
+from src.powerflow.plant_terminals import once_per_plant, plant_key, split_idle  # noqa: E402
 from src.regions import REGION_FREQUENCY_HZ  # noqa: E402
 
 DEFAULTS_PATH = os.path.join(ROOT, "data", "reference", "generator_defaults.yaml")
@@ -53,9 +52,9 @@ def load_plants(data_dir: str) -> list:
             continue
         with open(path, encoding="utf-8") as f:
             for i, feat in enumerate(json.load(f).get("features", [])):
-                if (feat.get("geometry") or {}).get("type") == "Point" and not idle_plant(feat.get("properties") or {}):
+                if (feat.get("geometry") or {}).get("type") == "Point":
                     out.append((region, i, feat))
-    return out
+    return split_idle(out)[0]
 
 
 def is_pumped(name: str, mw: float, table) -> bool:

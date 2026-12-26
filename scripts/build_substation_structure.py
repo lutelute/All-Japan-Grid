@@ -228,7 +228,7 @@ def build_structure(region, name, data_dir="data"):
 
 
 def extract_structure(region, ft, pways, owned=None, observed_by_site=None, published_by_site=None,
-                      missing_levels_by_site=None, banks_by_uid=None):
+                      missing_levels_by_site=None, banks_by_uid=None, unlisted_by_uid=None):
     """変電所 feature 1件から node-breaker 構造を抽出する(一括生成の実体)。
 
     Args:
@@ -246,6 +246,8 @@ def extract_structure(region, ft, pways, owned=None, observed_by_site=None, publ
         banks_by_uid: 変電所の uid → (会社, [(上位, 下位, 台数)])。公表一覧の変圧器の台数(介入 #92、
             ``src.model.site_transformers.load_banks``)。組を先に張り、台数を書く。下位の級(6 kV など)が
             構造 DB に無ければ足す。上位の級が無い組は、同名の別の変電所の値かもしれないので使わない。
+            一覧に載る変電所では、梯子と(一覧の組があるときは)観測の組を張らない。
+        unlisted_by_uid: 変電所の uid → 一覧に行が無くても張る組(``src.model.site_transformers.load_unlisted_pairs``)。
     """
     from shapely.geometry import Point, shape
 
@@ -436,13 +438,18 @@ def extract_structure(region, ft, pways, owned=None, observed_by_site=None, publ
     ladder = sorted((kv for kv in vls if kv > 0), reverse=True)
     published = list(units) + list((published_by_site or {}).get(site_id) or []) + list(missing)
     observed = (observed_by_site or {}).get(site_id)
-    if published or observed:
+    # 会社の一覧に載る変電所は、一覧の組と、一覧に行が欠けていると分かる組だけ。梯子で足さない(介入 #92 の追補。潮流の網と同じ)
+    listed = bool(banks_by_uid) and site.uid in banks_by_uid
+    if listed and published:
+        observed = None
+    unlisted = (unlisted_by_uid or {}).get(site.uid, []) if listed else []
+    if published or observed or listed:
         from src.model.site_transformers import link_levels
-        groups = [(g, src) for g, src in ((published, "published"), (observed or [], "osm")) if g]
-        links = [(int(h), int(l), src) for h, l, src in link_levels(ladder, groups=groups)]
+        groups = [(g, src) for g, src in ((published, "published"), (observed or [], "osm"), (unlisted, "inferred")) if g]
+        links = [(int(h), int(l), src) for h, l, src in link_levels(ladder, groups=groups, ladder=not listed)]
     else:
         links = [(hv, lv, "ladder") for hv, lv in zip(ladder, ladder[1:])]
-    spec_source = {"osm": "osm-observed", "published": "published", "ladder": "structural"}
+    spec_source = {"osm": "osm-observed", "published": "published", "inferred": "inferred", "ladder": "structural"}
     for i, (hv, lv, src) in enumerate(links, 1):
         structure.transformers.append(TransformerSpec(
             trafo_id=f"{site_id}/tr{i}", site_id=site_id,

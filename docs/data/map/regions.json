@@ -5,7 +5,7 @@
     "name_ja": "北海道",
     "frequency_hz": 50,
     "substations": 595,
-    "lines": 1054,
+    "lines": 1044,
     "plants": 631,
     "bounding_box": {
       "lat_min": 41.426,
@@ -20,7 +20,7 @@
     "name_ja": "東北",
     "frequency_hz": 50,
     "substations": 1378,
-    "lines": 2850,
+    "lines": 2849,
     "plants": 1681,
     "bounding_box": {
       "lat_min": 36.521,
@@ -49,8 +49,8 @@
     "name_en": "Chubu",
     "name_ja": "中部",
     "frequency_hz": 60,
-    "substations": 1310,
-    "lines": 3415,
+    "substations": 1309,
+    "lines": 3412,
     "plants": 4456,
     "bounding_box": {
       "lat_min": 33.975,
@@ -95,13 +95,13 @@
     "name_ja": "中国",
     "frequency_hz": 60,
     "substations": 670,
-    "lines": 1458,
+    "lines": 1457,
     "plants": 1300,
     "bounding_box": {
       "lat_min": 33.789,
       "lat_max": 36.23,
       "lon_min": 130.804,
-      "lon_max": 134.514
+      "lon_max": 134.424
     }
   },
   {
@@ -109,8 +109,8 @@
     "name_en": "Shikoku",
     "name_ja": "四国",
     "frequency_hz": 60,
-    "substations": 306,
-    "lines": 655,
+    "substations": 305,
+    "lines": 653,
     "plants": 739,
     "bounding_box": {
       "lat_min": 32.784,
@@ -125,7 +125,7 @@
     "name_ja": "九州",
     "frequency_hz": 60,
     "substations": 960,
-    "lines": 1935,
+    "lines": 1898,
     "plants": 4188,
     "bounding_box": {
       "lat_min": 28.277,

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-26",
  "default_cap": {
   "nuclear": 1000.0,
   "coal": 110.0,
@@ -13,11 +13,11 @@
   "solar": 0.1
  },
  "cap_fallback": 0.1,
- "total_real_mw": 233547.7,
+ "total_real_mw": 233620.4,
  "total_synth_mw": 2926.7,
  "synth_share": 0.0124,
- "n_plants": 20675,
- "n_sourced": 276,
+ "n_plants": 20671,
+ "n_sourced": 275,
  "n_negative_sentinel": 0,
  "regions": [
   {
@@ -35,9 +35,9 @@
   },
   {
    "region": "chugoku",
-   "real_mw": 14875.4,
+   "real_mw": 14988.4,
    "synth_mw": 266.4,
-   "synth_share": 0.0176,
+   "synth_share": 0.0175,
    "n_real": 128,
    "n_synth": 698,
    "n_negative_sentinel": 0,
@@ -74,10 +74,10 @@
   },
   {
    "region": "kansai",
-   "real_mw": 29860.3,
+   "real_mw": 29102.5,
    "synth_mw": 319.1,
-   "synth_share": 0.0106,
-   "n_real": 107,
+   "synth_share": 0.0108,
+   "n_real": 105,
    "n_synth": 1402,
    "n_negative_sentinel": 0,
    "model_solar_mw": 387.0,
@@ -87,10 +87,10 @@
   },
   {
    "region": "kyushu",
-   "real_mw": 24574.0,
+   "real_mw": 23842.0,
    "synth_mw": 489.6,
-   "synth_share": 0.0195,
-   "n_real": 316,
+   "synth_share": 0.0201,
+   "n_real": 314,
    "n_synth": 3750,
    "n_negative_sentinel": 0,
    "model_solar_mw": 1429.7,
@@ -126,10 +126,10 @@
   },
   {
    "region": "tohoku",
-   "real_mw": 41976.5,
+   "real_mw": 43426.5,
    "synth_mw": 326.3,
-   "synth_share": 0.0077,
-   "n_real": 317,
+   "synth_share": 0.0075,
+   "n_real": 318,
    "n_synth": 1092,
    "n_negative_sentinel": 0,
    "model_solar_mw": 1081.3,
@@ -139,10 +139,10 @@
   },
   {
    "region": "tokyo",
-   "real_mw": 57371.5,
+   "real_mw": 57371.1,
    "synth_mw": 854.8,
    "synth_share": 0.0147,
-   "n_real": 309,
+   "n_real": 308,
    "n_synth": 7534,
    "n_negative_sentinel": 0,
    "model_solar_mw": 1869.9,
@@ -294,20 +294,20 @@
   },
   "hydro": {
    "n_synth": 83,
-   "n_total": 1136,
-   "share": 0.0731,
+   "n_total": 1134,
+   "share": 0.0732,
    "synth_mw": 249.0
   },
   "gas": {
    "n_synth": 2,
-   "n_total": 76,
-   "share": 0.0263,
+   "n_total": 77,
+   "share": 0.026,
    "synth_mw": 300.0
   },
   "coal": {
    "n_synth": 2,
-   "n_total": 74,
-   "share": 0.027,
+   "n_total": 75,
+   "share": 0.0267,
    "synth_mw": 220.0
   },
   "unknown": {
@@ -316,17 +316,17 @@
    "share": 0.9818,
    "synth_mw": 5.4
   },
-  "oil": {
-   "n_synth": 1,
-   "n_total": 49,
-   "share": 0.0204,
-   "synth_mw": 13.0
-  },
   "biomass": {
    "n_synth": 1,
    "n_total": 47,
    "share": 0.0213,
    "synth_mw": 20.0
+  },
+  "oil": {
+   "n_synth": 1,
+   "n_total": 45,
+   "share": 0.0222,
+   "synth_mw": 13.0
   },
   "wind": {
    "n_synth": 8,
@@ -361,9 +361,9 @@
  },
  "known_by_fuel": {
   "hydro": {
-   "n": 1053,
+   "n": 1051,
    "lower_quartile_mw": 2.8,
-   "median_mw": 8.5
+   "median_mw": 8.51
   },
   "solar": {
    "n": 657,
@@ -371,24 +371,24 @@
    "median_mw": 1.0
   },
   "gas": {
-   "n": 74,
-   "lower_quartile_mw": 149.75,
-   "median_mw": 602.5
+   "n": 75,
+   "lower_quartile_mw": 225.8,
+   "median_mw": 625.0
   },
   "coal": {
-   "n": 72,
-   "lower_quartile_mw": 112.75,
+   "n": 73,
+   "lower_quartile_mw": 113.5,
    "median_mw": 312.0
-  },
-  "oil": {
-   "n": 48,
-   "lower_quartile_mw": 8.94,
-   "median_mw": 26.41
   },
   "biomass": {
    "n": 46,
    "lower_quartile_mw": 19.88,
    "median_mw": 61.25
+  },
+  "oil": {
+   "n": 44,
+   "lower_quartile_mw": 7.54,
+   "median_mw": 24.0
   },
   "wind": {
    "n": 22,

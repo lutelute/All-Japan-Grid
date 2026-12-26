@@ -1,4 +1,4 @@
-"""区域の収支を連系線の公表値に合わせる直し(介入 #62 の案)の試験。"""
+"""区域の収支を連系線の公表値に合わせる直し(介入 #62)の試験。"""
 from __future__ import annotations
 
 import datetime as dt
@@ -40,10 +40,21 @@ def test_zone_net_export_needs_every_tie():
     assert zc.zone_net_export(part) is None
 
 
-def test_kohyo04_two_kansai_chugoku_rows_are_summed():
-    ic = {k: v for k, v in IC.items() if k != "kansai_chugoku"}
-    ic.update(kansai_chugoku_w=-1000.0, kansai_chugoku_e=-890.0)
-    assert zc.zone_net_export(ic)["chugoku"] == pytest.approx(zc.zone_net_export(IC)["chugoku"])
+def _kohyo04(path, rows, day="2026/11/01"):
+    """公表 04 の CSV(順方向計画潮流)を書く。rows = [(時刻, 連系線名, MW)]"""
+    lines = ['"2026/11/01 22:58 UPDATE"',
+             '"対象年月日","時刻","連系線名","順方向運用容量(MW)","逆方向運用容量(MW)","順方向マージン(MW)","逆方向マージン(MW)","順方向計画潮流(MW)","逆方向計画潮流(MW)"']
+    lines += [f'"{day}","{stamp}","{tie}","900","900","0","0","{v}","{-v}"' for stamp, tie, v in rows]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8-sig")
+    return path
+
+
+def test_kohyo04_counts_the_kansai_chugoku_tie_once(tmp_path):
+    """公表 04 は関西と中国の連系線を (東) と (西) の 2 行で出すが、どちらも全体の値。足すと約 2 倍になる。"""
+    p = _kohyo04(tmp_path / "kohyo_04_202611.csv",
+                 [(t, tie, v) for t in ("00:30", "01:00") for tie, v in (("関西-中国（東）", -2000.0), ("関西-中国（西）", -1750.0))])
+    got = zc.load_ic_from_kohyo04(p, dt.date(2026, 11, 1))["hourly"]
+    assert got["kansai_chugoku"][0] == pytest.approx(-2000.0) and set(got) == {"kansai_chugoku"}
 
 
 def test_hourly_instant_is_trapezoid():
@@ -74,6 +85,13 @@ def test_spread_down_is_proportional_and_keeps_stopped_units_stopped():
     add, over = zc._spread(np.array([0.0, 100.0, 300.0]), np.array([500.0, 500.0, 500.0]), -100.0)
     assert list(add) == pytest.approx([0.0, -25.0, -75.0])
     assert over == 0.0
+
+
+def test_spread_down_stops_at_zero():
+    """下げる量が発電機の計を超えても、出力はマイナス(電力を吸い込む向き)にならない。"""
+    import numpy as np
+    add, over = zc._spread(np.array([0.0, 100.0, 300.0]), np.array([500.0, 500.0, 500.0]), -1000.0)
+    assert list(add) == pytest.approx([0.0, -100.0, -300.0]) and over == 0.0
 
 
 def _two_zone_net():
@@ -124,6 +142,17 @@ def test_close_zone_balance_records_overflow_beyond_capacity():
     assert net.gen.at[g["th_a"], "p_mw"] == pytest.approx(1200.0)
 
 
+def test_close_zone_balance_leaves_what_it_cannot_lower():
+    """東北を −700 まで下げたいが、下げられる火力は 300 しか無い。出力は 0 で止め、残りを帳簿に書く。"""
+    net, g = _two_zone_net()
+    led = zc.close_zone_balance(net, {"tohoku": -700.0}, island="east")
+    assert net.gen.at[g["th_a"], "p_mw"] == pytest.approx(0.0)
+    assert (net.gen["p_mw"] >= 0.0).all()
+    assert led["tohoku"]["moved_mw"] == pytest.approx(-300.0) and led["tohoku"]["left_mw"] == pytest.approx(-400.0)
+    net, g = _two_zone_net()
+    assert zc.close_zone_balance(net, {"tohoku": 500.0}, island="east")["tohoku"]["left_mw"] == 0.0
+
+
 def test_boundary_series_matches_day_boundary_signs():
     ic = {"kind": "実績", "source": "x", "hourly": {"fc": [100.0] * 24, "hokuhon": [-50.0] * 24}}
     assert zc.boundary_series(ic, "west")[("chubu", "tokyo")][0] == 100.0     # FC の順方向は東京→中部
@@ -134,12 +163,8 @@ def test_boundary_series_matches_day_boundary_signs():
 
 
 def test_load_ic_from_kohyo04(tmp_path):
-    rows = ['"2026/11/01 22:58 UPDATE"',
-            '"対象年月日","時刻","連系線名","順方向運用容量(MW)","逆方向運用容量(MW)","順方向マージン(MW)","逆方向マージン(MW)","順方向計画潮流(MW)","逆方向計画潮流(MW)"']
-    for stamp, v in (("00:30", 100.0), ("01:00", 300.0), ("01:30", 500.0)):
-        rows.append(f'"2026/11/01","{stamp}","周波数変換設備","900","900","0","0","{v}","{-v}"')
-    p = tmp_path / "kohyo_04_202611.csv"
-    p.write_text("\n".join(rows) + "\n", encoding="utf-8-sig")
+    p = _kohyo04(tmp_path / "kohyo_04_202611.csv",
+                 [(t, "周波数変換設備", v) for t, v in (("00:30", 100.0), ("01:00", 300.0), ("01:30", 500.0))])
     got = zc.load_ic_from_kohyo04(p, dt.date(2026, 11, 1))
     assert got["kind"] == "計画"
     assert got["hourly"]["fc"][0] == pytest.approx(200.0)     # 00:30 と 01:00 のコマ = 0 時台
@@ -157,11 +182,11 @@ def test_past_actuals_come_from_the_git_history(tmp_path):
     """過ぎた日の連系線の実績は、いまの occto_today.json(当日と前日だけ)ではなく、履歴に残る版から読む。"""
     rel = "docs/data/flow_map/occto_today.json"
 
-    def commit(days, value, when):
+    def commit(days, value, when, ties=tuple(zc.TIE_KEYS)):
         times = [f"{d} {h:02d}:{m:02d}" for d in days for h in range(24) for m in (0, 30)]
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / rel).write_text(json.dumps({"days": days, "times": times,
-                                               "ic": {name: [[value]] * len(times) for name in zc.TIE_KEYS}}),
+                                               "ic": {name: [[value]] * len(times) for name in ties}}),
                                     encoding="utf-8")
         env = {**os.environ, "GIT_AUTHOR_DATE": when, "GIT_COMMITTER_DATE": when}
         for cmd in (["add", "."], ["-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", when]):
@@ -169,6 +194,7 @@ def test_past_actuals_come_from_the_git_history(tmp_path):
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     commit(["2026-12-01"], 100.0, "2026-12-01T20:00:00+09:00")                  # その日のうちの版
     commit(["2026-12-01", "2026-12-02"], 200.0, "2026-12-02T09:00:00+09:00")    # 翌日の版(こちらを使う)
+    commit(["2026-12-01", "2026-12-02"], 0.0, "2026-12-02T23:00:00+09:00", ties=())    # 日の欄だけで連系線が無い版(12-17 にあった)
     commit(["2026-12-02", "2026-12-03"], 300.0, "2026-12-03T09:00:00+09:00")
 
     got = zc.load_ic(tmp_path, dt.date(2026, 12, 1), history=True)

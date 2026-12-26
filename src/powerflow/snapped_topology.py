@@ -384,15 +384,27 @@ def _voltage_class_list(voltage_raw):
             for kv in _voltage_values_kv(voltage_raw)]
 
 
+#: ``第一福島線・第二福島線`` のように中黒やカンマで並べた線名の区切り。どの片も自分の名前を持つ線のときだけ割る。
+#: 読点は割らない。関西電力送配電の一覧は、続けて通る 1 本の線を ``新生駒本町線、本町南線、本町北線`` と書く
+_NAME_JOINT = re.compile(r"[・,，]")
+_WHOLE_LINE_NAME = re.compile(r"\D.*線(-\d+)?")
+
+
 def _line_name_list(name_raw):
-    """``香取線 / 湖南線`` や ``秦浜線;湘南線`` を線路名の列にする。"""
+    """``香取線 / 湖南線`` や ``秦浜線;湘南線`` を線路名の列にする。
+
+    ``第一福島線・第二福島線`` も 2 本の線の名前。``仙台A,B線``・``宗谷1号線・2号線`` のように、片が線の名前に
+    なっていないものは 1 本の線(回線の番号を並べたもの)なので割らない。
+    """
     raw = str(name_raw or "")
     if not raw:
         return []
     sep = ";" if ";" in raw else ("/" if "/" in raw else None)
-    if sep is None:
-        return [raw.strip()]
-    return [p.strip() for p in raw.split(sep) if p.strip()]
+    out = []
+    for name in raw.split(sep) if sep else [raw]:
+        parts = [p.strip() for p in _NAME_JOINT.split(name)]
+        out += parts if len(parts) > 1 and all(_WHOLE_LINE_NAME.fullmatch(p) for p in parts) else [name.strip()]
+    return [p for p in out if p]
 
 
 class _MadeName(str):

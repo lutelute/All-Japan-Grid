@@ -52,9 +52,9 @@ def _get(url: str) -> str | None:
         return None
 
 
-# 手法(a)の実装版。a2=太陽光不足分の需要側控除 / a3=島外zoneの帳簿除外 /
-# a4=島間連系(FC・北本)のOCCTO計画潮流注入(いずれも2026-08-19)
-FUEL_ACTUALS_METHOD = "a4"
+# 手法(a)の実装版(版ごとの中身は src/powerflow/day_state.py)
+from src.powerflow.day_state import METHOD as FUEL_ACTUALS_METHOD  # noqa: E402
+from src.powerflow.day_state import same_net  # noqa: E402
 
 
 def setup_day_boundary(net, island: str) -> list:
@@ -133,8 +133,8 @@ def apply_fuel_actuals(net, fm_zones: dict, h: int, island: str = None,
     unknown_zeroed_mw, charge_mw}}。実績が無いzone・この島に居ないzoneは
     触らない(=容量比例のまま)。
 
-    pinned(介入#63): {発電機の番号: (MW, 燃料の組か None)}。ユニット別の発電実績で出力が分かっている
-    発電機。燃料別の実績からその合計を引いた残りを、ほかの発電機へ容量比例で配る。出力そのものは
+    pinned(介入#63): {発電機の番号: (MW, {燃料の組: MW})}。ユニット別の発電実績で出力が分かっている
+    発電機。燃料別の実績から、その合計を号機の燃料ごとに引いた残りを、ほかの発電機へ容量比例で配る。出力そのものは
     呼び出し側(src/powerflow/unit_actuals.apply_pins)が置く。ユニット別の合計が燃料別の実績を超えた分は
     帳簿の unit_over_fuel_mw に書く(どちらも速報値で、少し食い違う)。
     """
@@ -187,9 +187,8 @@ def apply_fuel_actuals(net, fm_zones: dict, h: int, island: str = None,
             rep["unit_pinned_mw"] = 0.0
             rep["unit_over_fuel_mw"] = 0.0
         for gfuel, tgt in targets.items():
-            # ユニット別の実績で置く発電機(燃料の組は公表のもの。無ければモデルの種別)の分を先に引く
-            pin_sum = sum(mw for gi, (mw, f) in pins_z.items()
-                          if (f or net.gen.at[gi, "type"]) == gfuel)
+            # ユニット別の実績で置く発電機の分を、号機の燃料ごとに先に引く
+            pin_sum = sum(by.get(gfuel, 0.0) for _mw, by in pins_z.values())
             if pins_z:
                 rep["unit_pinned_mw"] += pin_sum
                 rep["unit_over_fuel_mw"] += max(pin_sum - tgt, 0.0)
@@ -240,27 +239,35 @@ def hour_inputs(dem: dict, fm: dict | None, ic: dict | None, hours: list,
     当日の断面は 1 時間ごとに継ぎ足すが、燃料別の実績は需要より遅れて出る。先に計算した時刻を、
     あとから実績が出ても再利用していたので、公開中の断面は実績が当たらない時刻が混ざっていた
     (2026-11-09 は 24 時刻のうち 13〜20 時刻だけ。docs/reports/sync_scoreboard_2026-11-10.md)。
-    署名(モデルの組み方の印・需要のある区域・燃料別実績のある区域・収支の直しの出どころ・ユニット別の実績の
-    ある発電所の数)が前回と同じ時刻だけ再利用する。組み方の印は台帳(#55)などを変えると変わる。
+    署名(モデルの組み方の印・発電の置き方の版・需要のある区域・燃料別実績のある区域・収支の直しの出どころ・ユニット別の
+    実績のある発電所の数と、その対応表の印)が前回と同じ時刻だけ再利用する。組み方の印は台帳(#55)などを変えると変わる。
     """
+    from src.powerflow.unit_actuals import table_tag
     zc = None
     if ic:
         from src.powerflow import zone_closure as zc
     from scripts.run_full_powerflow_from_db import model_recipe_tag
-    recipe = model_recipe_tag()
+    recipe, tag = model_recipe_tag(), table_tag() if plants else ""
     out = {}
     for h in hours:
         dz = sorted(z for z, hh in dem.items() if h in hh)
         fz = sorted(z for z, zd in ((fm or {}).get("zones") or {}).items()
                     if h < len((zd.get("fuels") or {}).get("demand") or [])
                     and zd["fuels"]["demand"][h] is not None)
-        sig = f"組:{recipe}|需要:" + ",".join(dz) + "|燃料:" + ",".join(fz)
+        sig = f"組:{recipe}|手法:{FUEL_ACTUALS_METHOD}|需要:" + ",".join(dz) + "|燃料:" + ",".join(fz)
         if ic and zc.targets_at(ic, h):
             sig += "|収支:" + ic["kind"]
         if plants:
-            sig += f"|機:{sum(1 for v in plants.values() if v['mw'][h] is not None)}"
+            sig += f"|機:{sum(1 for v in plants.values() if v['mw'][h] is not None)}|表:{tag}"
         out[str(h)] = sig
     return out
+
+
+def no_sun(fm: dict | None, h: int) -> bool:
+    """h 時に、燃料別の実績のあるどの区域でも太陽光が出ていないか(全国の計が、その日の最大の 1% 未満)。実績が無ければ False。"""
+    rows = [(zd.get("fuels") or {}).get("solar") or [] for zd in ((fm or {}).get("zones") or {}).values()]
+    tot = [sum(r[t] or 0.0 for r in rows if t < len(r)) for t in range(24)]
+    return any(h < len(r) and r[h] is not None for r in rows) and max(tot) > 0 and tot[h] < 0.01 * max(tot)
 
 
 def reusable_hours(prev: dict | None, sigs: dict) -> set:
@@ -357,12 +364,11 @@ def day_demand(date: dt.date) -> dict[str, dict[int, float]]:
             if hh:
                 out["tokyo"] = hh
 
-    # shikoku: 年次CSV(前日まで)
-    txt = _get("https://www.yonden.co.jp/nw/denkiyoho/csv/juyo_shikoku_2026.csv")
-    if txt:
+    # shikoku: 年ごとの CSV(前日まで)。その年の名前のファイルに無ければ、1 つ前の年のもの(年度で分かれているとき)も見る
+    for year in (date.year, date.year - 1):
         hh = {}
         tgt = f"{date.year}/{date.month:02d}/{date.day:02d}"
-        for ln in txt.splitlines():
+        for ln in (_get(f"https://www.yonden.co.jp/nw/denkiyoho/csv/juyo_shikoku_{year}.csv") or "").splitlines():
             ps = ln.split(",")
             if len(ps) >= 3 and ps[0] == tgt:
                 try:
@@ -371,6 +377,7 @@ def day_demand(date: dt.date) -> dict[str, dict[int, float]]:
                     pass
         if hh:
             out["shikoku"] = hh
+            break
 
     # chubu: keito_jisseki(当日のみ・30分kWh→時間平均MW)
     if date == dt.date.today():
@@ -461,11 +468,11 @@ def main() -> int:
         ic = zc.load_ic(ROOT, date, history=args.from_store)
         print(f"区域の収支(#62): 連系線の{ic['kind']}潮流に合わせる" if ic
               else "区域の収支(#62): この日の連系線の潮流が手元に無い → 当てない")
-    plants, aliases, ua = None, {}, None
+    plants, table, ua = None, [], None
     if args.unit_actuals:
         from src.powerflow import unit_actuals as ua
         plants = ua.load_day(ua.find_files(ROOT), date) or None
-        aliases = ua.load_aliases(ROOT / "config" / "hks_plant_aliases.yaml")
+        table = ua.load_table()
         print(f"ユニット別の発電実績(#63): {len(plants)} 発電所" if plants
               else "ユニット別の発電実績(#63): この日の公表が手元に無い → 当てない")
     fm = None
@@ -513,7 +520,7 @@ def main() -> int:
         attach_generators, balance_by_zone, build_island_net, load_demand_config,
         model_attach_kwargs, solve_island)
     from src.powerflow.pref_demand import pref_zone_gwh
-    from src.powerflow.line_keys import keys_signature, line_keys
+    from src.powerflow.line_keys import keys_signature, line_keys, model_signature
     built = json.loads((ROOT / "docs/data/built/all.json").read_text())
     nodes, edges = built["nodes"], built["edges"]
     cfg = load_demand_config()
@@ -544,15 +551,9 @@ def main() -> int:
     prev_ok = reusable_hours(prev, sigs)
     # 変わりなし(線構成も入力も前回と同じ)なら、網を組む前に終える。前日分を毎時呼んでも重くならない
     if prev and set(avail) <= prev_ok:
-        from src.powerflow.line_keys import keys_signature
-        same = True
-        for island in args.islands:
-            gj = json.loads((ROOT / f"docs/data/flow_map/flows_{island}.geojson").read_text())
-            sig0 = keys_signature([f["properties"].get("k", "") for f in gj["features"]])
-            if ((prev.get("islands") or {}).get(island) or {}).get("base_sig") != sig0:
-                same = False
-        if same:
-            print(f"{args.date}: 入力も線構成も前回と同じ → 作り直さない")
+        meta = json.loads((ROOT / "docs/data/flow_map/meta.json").read_text())
+        if all(same_net((prev.get("islands") or {}).get(i), meta.get(i)) for i in args.islands):
+            print(f"{args.date}: 入力も網も前回と同じ → 作り直さない")
             return 0
     fa_zones = sorted(fm["zones"].keys()) if fm else []
     result = {"date": args.date, "hours": list(range(24)), "islands": {},
@@ -594,6 +595,7 @@ def main() -> int:
         # 付け方・需給の合わせ方は正典と同じ既定(#24・#41・#55・#26・#54)。2026-11-12 まで "cap" 固定で台帳なし
         attach_generators(net, bus_of, nodes, island, stats=True,
                           **model_attach_kwargs(island))
+        model_sig = model_signature(net)
         pinned, _ = pdm.match_buses(net, demand_pd)
         allocate_loads(net, cfg, pref_gwh=pref_gwh, point_demand=pinned)
         from src.powerflow.compensation import add_reactive_compensation
@@ -602,9 +604,9 @@ def main() -> int:
         add_per_component_slacks(net)
         pins: dict = {}
         if plants:
-            pins, led = ua.match_plants(net, plants, island, aliases)
+            pins, led = ua.match_plants(net, plants, island, table)
             ua_match.extend(led)
-            print(f"  ユニット別の実績: {len(led)} 発電所のうち {len(pins)} を発電機に結んだ")
+            print(f"  ユニット別の実績: {len(led)} 発電所のうち {sum(1 for m in led if m['how'])} を発電機に結んだ")
         bnd_pts = setup_day_boundary(net, island) if (fm or ic) else []
         bnd_series = day_boundary_series(fm, island) if fm else {}
         if ic:   # 島の境の注入も、収支を合わせる連系線と同じ出どころの値にする
@@ -625,7 +627,7 @@ def main() -> int:
         n_ok = 0
         ac_hours: list = []          # 交流で解けた時刻(残りは直流の解)
         prev_isl = (prev or {}).get("islands", {}).get(island)
-        reuse = bool(prev_isl and prev_isl.get("base_sig") == sig)
+        reuse = same_net(prev_isl, {"sig": sig, "model_sig": model_sig})
         # 前回分を再利用する時刻が交流で解けていたかは、前回の記録があるときだけ分かる
         prev_ac = set(prev_isl.get("ac_hours") or []) if reuse and "ac_hours" in prev_isl else None
         ac_known = True
@@ -633,7 +635,7 @@ def main() -> int:
             if h not in avail:
                 continue
             if reuse and h in prev_ok:
-                # 既計算時刻は再利用(増分更新)。同じ基準(base_sig)で計算した断面に限る
+                # 既計算時刻は再利用(増分更新)。同じ網(base_sig・model_sig)で計算した断面に限る
                 for k, pp, ll in zip(gk, prev_isl["p"], prev_isl["ld"]):
                     if k and pp is not None:
                         slot = got.setdefault(k, ([None] * 24, [None] * 24))
@@ -658,6 +660,7 @@ def main() -> int:
             balance_by_zone(nt, cfg, use_zone_src=GEN_ZONE_BY_OPERATOR,
                             connected=CONNECTED_DISPATCH)
             pinned = ua.pinned_at(nt, pins, plants, h) if pins else {}
+            tg = zc.targets_at(ic, h) if ic else None
             fa_led = {}
             if fm:
                 fa_led = apply_fuel_actuals(nt, fm["zones"], h, island=island, pinned=pinned)
@@ -675,19 +678,18 @@ def main() -> int:
                 for z, pz in by_zone.items():
                     rec = ua.apply_pins(nt, pz)
                     if z not in fa_led:
-                        rec.update(ua.rebalance_unpinned(nt, z, pz))
+                        rec.update(ua.rebalance_unpinned(nt, z, pz, export_mw=(tg or {}).get(z, 0.0),
+                                                         off=("solar",) if no_sun(fm, h) else ()))
                     ua_hourly.setdefault(h, {})[z] = rec
             for pt in bnd_pts:
                 series = bnd_series.get(tuple(pt["pair"]))
                 if series and h < len(series) and series[h] is not None:
                     nt.sgen.at[pt["sgen"], "p_mw"] = \
                         float(series[h]) * pt["share"]
-            if ic:
-                tg = zc.targets_at(ic, h)
-                if tg:
-                    led = zc.close_zone_balance(nt, tg, island=island, exclude=set(pinned))
-                    if led:
-                        zc_hourly.setdefault(h, {}).update(led)
+            if tg:
+                led = zc.close_zone_balance(nt, tg, island=island, exclude=set(pinned))
+                if led:
+                    zc_hourly.setdefault(h, {}).update(led)
             net_dc, dc, net_ac, ac = solve_island(nt, max_ac_buses=99999,
                                                   spread=CONNECTED_DISPATCH)
             conv = bool(ac.get("converged"))
@@ -712,7 +714,7 @@ def main() -> int:
             continue
         P = [got[k][0] if k in got else None for k in gk]
         LD = [got[k][1] if k in got else None for k in gk]
-        result["islands"][island] = {"p": P, "ld": LD, "base_sig": sig,
+        result["islands"][island] = {"p": P, "ld": LD, "base_sig": sig, "model_sig": model_sig,
                                      "coverage": round(cover, 4)}
         if ac_known:
             result["islands"][island]["ac_hours"] = sorted(ac_hours)
@@ -770,9 +772,14 @@ def main() -> int:
         for z, c in prev_match.items():      # 計算しなかった島の区域は前回の数を残す
             if keep(z, -1):
                 how.setdefault(z, c)
+        # 対応表に無い公表の名前(新しく公表に出た発電所)。あれば config/hks_plant_aliases.yaml に足す
+        listed = {(r["zone"], ua.plain(n)) for r in table for n in ua.published_names(r)}
+        unlisted = sorted(f"{z} {n}" for z, n in plants if (z, ua.plain(n)) not in listed)
+        if unlisted:
+            print(f"  対応表に無い公表の発電所 {len(unlisted)}: {'、'.join(unlisted)}")
         result["unit_actuals"] = {
             "source": "電力広域的運営推進機関 ユニット別発電実績公開システム(速報値)",
-            "match": how,
+            "match": how, "unlisted": unlisted,
             "zones": {z: {"hours": len(hh), "pinned_mwh": round(sum(r["mw"] for r in hh.values()), 1),
                           "raised_cap_mwh": round(sum(r["raised_cap_mw"] for r in hh.values()), 1)}
                       for z, hh in sorted(ua_store.items())},

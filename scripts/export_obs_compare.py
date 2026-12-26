@@ -352,12 +352,13 @@ def model_series(island: str) -> tuple[dict, dict]:
     base = json.loads((FM / f"flows_{island}.geojson").read_text())
     gk = [f["properties"].get("k", "") for f in base["features"]]
     uc = {f["properties"].get("k"): f["properties"].get("p24") for f in base["features"]}
-    sig = json.loads((FM / "meta.json").read_text()).get(island, {}).get("sig")
+    from src.powerflow.day_state import same_net
+    meta = json.loads((FM / "meta.json").read_text()).get(island)
     act: dict[str, list] = defaultdict(list)
     for p in sorted((FM / "days").glob("2*.json")):
         d = json.loads(p.read_text())
         D = (d.get("islands") or {}).get(island)
-        if not D or D.get("base_sig") != sig:
+        if not same_net(D, meta):
             continue
         # 空欄(None)も残して全線の長さを揃える(平行線を時刻ごとに合算するため)
         for k, row in zip(gk, D["p"]):

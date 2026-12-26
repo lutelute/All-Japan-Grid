@@ -312,6 +312,25 @@ def test_branch_of_a_shared_tower_carries_only_the_names_of_its_class():
     assert st._name_of_class("甲線", [275.0, 66.0], ["甲線"], 66.0) == "甲線"                      # 数が合わなければ、そのまま
 
 
+# ── 潮流の網に移すとき ───────────────────────────────────────────────────────
+@pytest.mark.parametrize("lines,left", [
+    ([("甲線", 154.0, 1), ("乙線", 154.0, 2)], [1, 2]),                            # 同じ鉄塔の別の線
+    ([("甲線", 154.0, 1), ("甲線-2", 154.0, 2)], [2]),                             # 隣の区域のデータにもある同じ線
+    ([("甲線", 154.0, 1), ("", 154.0, 2)], [2]),                                   # 名前の無い写し
+    ([("", 0.0, 2), ("甲線", 154.0, 1), ("乙線", 154.0, 1)], [1, 2]),              # 電圧の分からない写し(先に並んでいても)
+    ([("丙線", 0.0, 1), ("甲線", 154.0, 1)], [1]),                                 # 同じ。書いてある名前が違っても写し
+    ([("甲線", 154.0, 1), ("乙線", 66.0, 1)], [1, 1])])                             # 級の違う線
+def test_net_keeps_two_lines_of_a_tower_and_drops_copies(lines, left):
+    """両端も道筋も同じ枝は、同じ線を 2 つの区域から取り出した写しなら 1 本にし、同じ鉄塔の別の線なら残す(線名で見分ける)。"""
+    F = pytest.importorskip("src.powerflow.full_from_built")
+    a, b = [26.33, 127.80], [26.35, 127.80]
+    nodes = [{"id": f"{n}@{kv}", "uid": n, "lat": at[0], "lon": at[1], "kv": kv, "main": True, "deg": 1, "sub": 1, "name": n,
+              "region": "okinawa"} for n, at in (("x", a), ("y", b)) for kv in (154.0, 66.0)]
+    edges = [{"a": a, "b": b, "kv": kv, "par": par, "main": True, "name": name, "path": [a, b]} for name, kv, par in lines]
+    net, _, _ = F.build_island_net("okinawa", nodes, edges, 60.0, {}, nameplates=None)
+    assert sorted(net.line["parallel"]) == left
+
+
 # ── 実データ ─────────────────────────────────────────────────────────────
 def _towers():
     """実データの線を、区間・線ごとに分けて、{鉄塔(4 桁): {線の番号: 線名の集合}} と、印の一覧にする。"""
@@ -349,15 +368,17 @@ def test_every_mark_names_lines_that_pass_its_tower():
 
 
 def test_circuits_of_each_line_add_up_to_the_way():
-    """data/ の line_circuits の合計は、その way(区間)の回線数と同じ。線名の数とも合う。"""
+    """data/ の line_circuits の合計は、その way(区間)の回線数と同じ。線名の数とも合う。区間に書いていない欄は way の値。"""
     n = 0
     for path in sorted((ROOT / "data").glob("*_lines*.geojson")):
         for f in json.loads(path.read_text(encoding="utf-8"))["features"]:
-            for p in [f["properties"], *way_sections.parse(f["properties"].get(way_sections.KEY))]:
-                if p.get("line_circuits"):
+            for own in [{}, *way_sections.parse(f["properties"].get(way_sections.KEY))]:
+                p = {**f["properties"], **own}
+                if (own or p).get("line_circuits"):
                     each = [int(x) for x in p["line_circuits"].split(";")]
                     lines = {st._own_line_name(x) for x in st._line_name_list(p["name"])}
-                    assert sum(each) == int(p["circuits"]) and len(each) == len(lines) >= 2, (p.get("osm_id"), p["name"])
+                    total = int(p.get("circuits") or int(p["cables"]) // 3)       # circuits の無い way は電線の本数 ÷ 3(網と同じ読み方)
+                    assert sum(each) == total and len(each) == len(lines) >= 2, (p.get("osm_id"), p["name"])
                     n += 1
     assert n > 900
 

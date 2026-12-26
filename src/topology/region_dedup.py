@@ -860,10 +860,11 @@ def drop_covered_copies(collected: Dict[str, dict]) -> Tuple[Dict[str, dict], di
     alive: Dict[tuple, tuple] = {}
     by_way = collections.defaultdict(set)
     deg = collections.defaultdict(collections.Counter)        # (島, 点) → 電圧 → 枝の端の数
-    subs = set()
+    subs, unknown = set(), set()                              # 変電所のある所と、電圧の分からない点のある所
     for reg, v in collected.items():
         isl = ISLANDS.get(reg, reg)
         subs |= {(isl, _k5(n["lat"], n["lon"])) for n in v["nodes"] if n.get("sub")}
+        unknown |= {(isl, _k5(n["lat"], n["lon"])) for n in v["nodes"] if not n.get("kv")}
         for i, e in enumerate(v["edges"]):
             if e.get("tie") or not e.get("a") or not e.get("b"):
                 continue
@@ -884,9 +885,10 @@ def drop_covered_copies(collected: Dict[str, dict]) -> Tuple[Dict[str, dict], di
         """この枝のほかに、同じ電圧の枝が着いていない、変電所でない点か。
 
         電圧の分からない枝は、そこに別の電圧の枝も着いていれば数えない(どちらの続きか決まらない。例: 下関小月線の端の鉄塔)。
+        電圧の分からない点が同じ座標にあれば、枝はそちらに着いていて(介入#86)、この枝の続きではない(例: 相生線の東の端)。
         """
         here = deg[(isl, p)]
-        other = any(c for k, c in here.items() if k not in (kv, 0.0))
+        other = (isl, p) in unknown or any(c for k, c in here.items() if k not in (kv, 0.0))
         n = sum(c for k, c in here.items() if kv == 0 or k == kv or (k == 0 and not other))
         return n <= 1 and (isl, p) not in subs
     gone = collections.defaultdict(set)

@@ -4389,15 +4389,18 @@
 {"feature_key":"w1212642806","field":"_name_carried","layer":"lines","region":"chubu","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w1212642806","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"regional_fallback"}
 {"feature_key":"w1212642806","field":"name","layer":"lines","region":"chubu","source":"endpoint_matching","value":"中部送電線_890"}
+{"feature_key":"w1212642806","field":"plant_sites","layer":"lines","region":"chubu","source":"osm_plant_site","value":"[{\"at\": [137.2377257, 35.075035], \"site\": \"agj:p:白瀬発電所\"}]"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1212642806","field":"service_state","layer":"lines","quote":"会社の公表の線の一覧(60 kV 以上の使っている線を載せる)と公表の線の地図のどちらにも無く、OSM に電圧の記載も無い。網に入れると、白瀬水力変電所と足助水力変電所を並べて結ぶだけの線になる","region":"chubu","retrieved_at":"2026-10-24","source":"manual","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"unverified"}
 {"feature_key":"w1212642807","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1212642807","field":"circuits","layer":"lines","quote":"公表の白瀬分岐線(77 kV、2 回線)の道筋。OSM に電圧のタグなし","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1212642807","field":"name","layer":"lines","quote":"公表の白瀬分岐線(77 kV、2 回線)の道筋。OSM に電圧のタグなし","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"白瀬分岐線"}
+{"feature_key":"w1212642807","field":"plant_sites","layer":"lines","region":"chubu","source":"osm_plant_site","value":"[{\"at\": [137.2377066, 35.0750149], \"site\": \"agj:p:白瀬発電所\"}]"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1212642807","field":"voltage","layer":"lines","quote":"公表の白瀬分岐線(77 kV、2 回線)の道筋。OSM に電圧のタグなし","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"77000"}
 {"feature_key":"w1212642808","field":"_enriched_by","layer":"lines","region":"chubu","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w1212642808","field":"_name_carried","layer":"lines","region":"chubu","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w1212642808","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"endpoints"}
 {"feature_key":"w1212642808","field":"name","layer":"lines","region":"chubu","source":"endpoint_matching","value":"東部変電所~東豊田変電所線"}
+{"feature_key":"w1212642808","field":"plant_sites","layer":"lines","region":"chubu","source":"osm_plant_site","value":"[{\"at\": [137.2377361, 35.0749848], \"site\": \"agj:p:白瀬発電所\"}]"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1212642808","field":"service_state","layer":"lines","quote":"会社の公表の線の一覧(60 kV 以上の使っている線を載せる)と公表の線の地図のどちらにも無く、OSM に電圧の記載も無い。網に入れると、下村挙母線-5の鉄塔と白瀬水力変電所を並べて結ぶだけの線になる","region":"chubu","retrieved_at":"2026-10-24","source":"manual","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"unverified"}
 {"feature_key":"w1212642809","field":"_enriched_by","layer":"lines","region":"chubu","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w1212642809","field":"_name_carried","layer":"lines","region":"chubu","source":"legacy_marker","value":"osm_refresh_2026-08"}
@@ -8328,6 +8331,7 @@
 {"collected_by":"claude-opus-5-6","feature_key":"w133346758","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.44・ずれ 3 m)","region":"chubu","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"東信線;南佐久線"}
 {"collected_by":"claude-opus-5-6","feature_key":"w133346758","field":"operator","layer":"lines","quote":"東京電力パワーグリッドの公表の線(東信線 66 kV)の道筋(重なり 0.44・ずれ 3 m)。周波数も、着く先の変電所も、この会社のもの。OSM のタグは 中部電力","region":"chubu","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"東京電力パワーグリッド"}
 {"collected_by":"claude-opus-5-6","feature_key":"w133346758","field":"voltage","layer":"lines","quote":"公表の東信線(66 kV)の道筋(重なり 0.44・ずれ 3 m)。OSM のタグは 77000","region":"chubu","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"66000"}
+{"collected_by":"claude-opus-5-6","feature_key":"w133346758","field":"voltage_sections","layer":"lines","quote":"公表の接続では、北佐久線(66 kV、1 回線)は島川原と軽井沢を結ぶ。この way の北の端は北佐久線(w638325579 の手前)へ続き、途中の 36.29061,138.49770 で北佐久線と南佐久線の併架(w1085227951)が着く","region":"chubu","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"[{\"from\": [138.4865728, 36.1537418], \"to\": [138.4977044, 36.2906132], \"voltage\": \"66000\", \"name\": \"東信線;南佐久線\", \"circuits\": \"1\"}, {\"from\": [138.4977044, 36.2906132], \"to\": [138.5117387, 36.3041104], \"voltage\": \"66000\", \"name\": \"北佐久線\", \"circuits\": \"1\"}]"}
 {"feature_key":"w133435637","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w133435637","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.28・ずれ 1 m)","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"川中島大豆島-3;若穂分岐-2;川中島大豆島-4;下八町分岐"}
 {"feature_key":"w133437488","field":"_enriched_by","layer":"lines","region":"chubu","source":"legacy_marker","value":"endpoint_matching"}
@@ -9395,7 +9399,7 @@
 {"collected_by":"claude-opus-5-6","feature_key":"w161947558","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.90・ずれ 3 m)","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"西濃北岐阜線-1"}
 {"feature_key":"w161958475","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w161958475","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 1 m)","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"美濃幹線"}
-{"collected_by":"claude-opus-5-6","feature_key":"w161958479","field":"voltage_sections","layer":"lines","quote":"坂田線(77 kV)が合わさる鉄塔から先は、東海幹線(154 kV)と坂田線の併架","region":"chubu","retrieved_at":"2026-12-23","source":"manual","value":"[{\"from\": [136.6941482, 35.4353399], \"to\": [136.3424056, 35.3230596], \"voltage\": \"154000\", \"name\": \"東海幹線\"}, {\"from\": [136.3424056, 35.3230596], \"to\": [136.3171603, 35.3097318], \"voltage\": \"154000;77000\", \"name\": \"東海幹線、坂田線\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w161958479","field":"voltage_sections","layer":"lines","quote":"公表の線の一覧の東海幹線(154 kV)2・高月町線 2・坂田線 2 回線(77 kV、どちらも湖東変電所から)が同じ鉄塔に載る区間。OSM の回線数(2)は東海幹線の分","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"[{\"from\": [136.6941482, 35.4353399], \"to\": [136.3424056, 35.3230596], \"voltage\": \"154000\", \"name\": \"東海幹線\"}, {\"from\": [136.3424056, 35.3230596], \"to\": [136.3171603, 35.3097318], \"voltage\": \"154000;77000\", \"name\": \"東海幹線;高月町線、坂田線\", \"circuits\": \"2;4\"}]"}
 {"feature_key":"w161958481","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w161958481","field":"circuits","layer":"lines","quote":"公表の回線数: 加納北町線-1 2","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w161958481","field":"frequency","layer":"lines","quote":"中部電力パワーグリッドの公表の線(加納北町線-1 77 kV)の道筋(重なり 1.00・ずれ 2 m)","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"60"}
@@ -10113,7 +10117,7 @@
 {"feature_key":"w190600393","field":"_name_carried","layer":"lines","region":"chubu","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w190600393","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"endpoints"}
 {"feature_key":"w190600393","field":"name","layer":"lines","region":"chubu","source":"endpoint_matching","value":"新長浜変電所~湖東変電所線"}
-{"collected_by":"claude-opus-5-6","feature_key":"w190600393","field":"voltage_sections","layer":"lines","quote":"4 回線。北の端から伊吹への分かれ目までは 77 kV と 22 kV の伊吹新長浜線、その先は 77 kV が 4 回線。この区間に 154 kV の線の公表は無い","region":"chubu","retrieved_at":"2026-12-23","source":"manual","value":"[{\"from\": [136.3593124, 35.3989941], \"to\": [136.3626527, 35.3905313], \"voltage\": \"77000;22000\", \"name\": \"高月町線、伊吹新長浜線\"}, {\"from\": [136.3626527, 35.3905313], \"to\": [136.3424056, 35.3230596], \"voltage\": \"77000\", \"name\": \"高月町線、坂田線\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w190600393","field":"voltage_sections","layer":"lines","quote":"公表の線の一覧の高月町線(77 kV)と伊吹新長浜線(22 kV)(2 回線ずつ)が同じ鉄塔に載る区間。線名を線ごとに区切った","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"[{\"from\": [136.3593124, 35.3989941], \"to\": [136.3626527, 35.3905313], \"voltage\": \"77000;22000\", \"name\": \"高月町線;伊吹新長浜線\", \"circuits\": \"2;2\"}, {\"from\": [136.3626527, 35.3905313], \"to\": [136.3424056, 35.3230596], \"voltage\": \"77000\", \"name\": \"高月町線、坂田線\"}]"}
 {"feature_key":"w190600394","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w190600394","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.99・ずれ 5 m)","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"湖東線"}
 {"feature_key":"w190631091","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"utility_disclosure"}
@@ -10218,6 +10222,7 @@
 {"feature_key":"w190769058","field":"_name_carried","layer":"lines","region":"chubu","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w190769058","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"operator_voltage"}
 {"feature_key":"w190769058","field":"name","layer":"lines","region":"chubu","source":"endpoint_matching","value":"中部電力パワーグリッド 500.0kV線"}
+{"feature_key":"w190769058","field":"plant_sites","layer":"lines","region":"chubu","source":"osm_plant_site","value":"[{\"at\": [136.6619575, 35.7347927], \"site\": \"w832823488\"}]"}
 {"collected_by":"claude-opus-5-6","feature_key":"w190859358","field":"circuits","layer":"lines","quote":"公表の回線数: 神野分岐線 2","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w190859358","field":"frequency","layer":"lines","quote":"中部電力パワーグリッドの公表の線(神野分岐線 77 kV)の道筋(重なり 1.00・ずれ 3 m)","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"60"}
 {"collected_by":"claude-opus-5-6","feature_key":"w190859358","field":"voltage","layer":"lines","quote":"公表の神野分岐線(77 kV)の道筋(重なり 1.00・ずれ 3 m)。OSM に電圧のタグなし","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"77000"}
@@ -12535,7 +12540,7 @@
 {"feature_key":"w315497701","field":"_name_carried","layer":"lines","region":"chubu","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w315497701","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"operator_voltage"}
 {"feature_key":"w315497701","field":"name","layer":"lines","region":"chubu","source":"endpoint_matching","value":"中部電力パワーグリッド 500.0kV線"}
-{"feature_key":"w315497701","field":"plant_sites","layer":"lines","region":"chubu","source":"osm_plant_site","value":"[{\"at\": [138.7668437, 36.8458972], \"site\": \"r13413356\"}]"}
+{"feature_key":"w315497701","field":"plant_sites","layer":"lines","quote":"奥清津第二発電所。奥清津発電所と同じ構内で(OSM では奥清津の敷地に含まれる)、上の行と同じ線の端。 書かないと、4 km 離れた 154kV の変電所に付く","region":"chubu","source":"manual","value":"[{\"at\": [138.7668437, 36.8458972], \"site\": \"r13413356\"}, {\"at\": [138.7668437, 36.8458972], \"site\": \"agj:p:奥清津第二発電所\"}]"}
 {"feature_key":"w315497702","field":"_prev_name","layer":"lines","region":"chubu","source":"legacy_marker","value":"中部電力パワーグリッド 154.0kV線"}
 {"feature_key":"w315497702","field":"plant_sites","layer":"lines","region":"chubu","source":"osm_plant_site","value":"[{\"at\": [138.7735969, 36.8874885], \"site\": \"w1028353131\"}]"}
 {"feature_key":"w315608202","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"utility_disclosure"}
@@ -13333,8 +13338,10 @@
 {"feature_key":"w341222387","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"operator_voltage"}
 {"collected_by":"claude-opus-5-6","feature_key":"w341222387","field":"frequency","layer":"lines","quote":"東京電力パワーグリッドの公表の線(谷村線 66 kV)の道筋(重なり 0.67・ずれ 22 m)","region":"chubu","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"50"}
 {"feature_key":"w341222387","field":"name","layer":"lines","region":"chubu","source":"endpoint_matching","value":"東京電力パワーグリッド 66.0kV線"}
+{"feature_key":"w341222389","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"utility_disclosure"}
 {"feature_key":"w341222389","field":"_osm:circuits","layer":"lines","region":"chubu","source":"legacy_marker","value":"4"}
 {"collected_by":"claude-opus-5-6","feature_key":"w341222389","field":"circuits","layer":"lines","quote":"公表の回線数: 谷村線 2、タグの合計 4 の残り 2。OSM のタグは 4","region":"chubu","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"2;2"}
+{"collected_by":"claude-opus-5-6","feature_key":"w341222389","field":"name","layer":"lines","quote":"154 kV の東海小形山線と 66 kV の谷村線が同じ鉄塔に載る(両隣の way は別々の線名)。OSM の線名は「東海小形山線、谷村線」","region":"chubu","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"東海小形山線;谷村線"}
 {"feature_key":"w341222390","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w341222390","field":"frequency","layer":"lines","quote":"東京電力パワーグリッドの公表の線(谷村線 66 kV)の道筋(重なり 0.67・ずれ 8 m)","region":"chubu","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"50"}
 {"collected_by":"claude-opus-5-6","feature_key":"w341222390","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.67・ずれ 8 m)","region":"chubu","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"谷村線"}
@@ -13344,6 +13351,7 @@
 {"feature_key":"w341222392","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"operator_voltage"}
 {"collected_by":"claude-opus-5-6","feature_key":"w341222392","field":"frequency","layer":"lines","quote":"東京電力パワーグリッドの公表の線(谷村線 66 kV)の道筋(重なり 1.00・ずれ 12 m)","region":"chubu","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"50"}
 {"feature_key":"w341222392","field":"name","layer":"lines","region":"chubu","source":"endpoint_matching","value":"東京電力パワーグリッド 66.0kV線"}
+{"collected_by":"claude-opus-5-6","feature_key":"w341222393","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、河口湖線 2・山中線 2 回線。合計がこの way の回線数と同じ","region":"chubu","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"2;2"}
 {"feature_key":"w341222393","field":"plant_sites","layer":"lines","region":"chubu","source":"osm_plant_site","value":"[{\"at\": [138.9126239, 35.5592683], \"site\": \"w278848766\"}, {\"at\": [138.8688878, 35.5307594], \"site\": \"w277235516\"}]"}
 {"feature_key":"w341222394","field":"_enriched_by","layer":"lines","region":"chubu","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w341222394","field":"_name_carried","layer":"lines","region":"chubu","source":"legacy_marker","value":"osm_refresh_2026-08"}
@@ -13377,6 +13385,7 @@
 {"feature_key":"w341228350","field":"name","layer":"lines","region":"chubu","source":"endpoint_matching","value":"中部送電線_119"}
 {"feature_key":"w341228350","field":"plant_sites","layer":"lines","region":"chubu","source":"osm_plant_site","value":"[{\"at\": [138.9141822, 35.5591527], \"site\": \"w278848766\"}]"}
 {"collected_by":"claude-opus-5-6","feature_key":"w341228350","field":"voltage_sections","layer":"lines","quote":"区間ごとの公表の線: 山中線 66 kV","region":"chubu","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"[{\"from\": [138.9140886, 35.5585634], \"to\": [138.9141822, 35.5591527], \"voltage\": \"66000\", \"name\": \"山中線\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w341229676","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、河口湖線 2・山中線 2 回線。合計がこの way の回線数と同じ","region":"chubu","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"2;2"}
 {"feature_key":"w341229676","field":"plant_sites","layer":"lines","region":"chubu","source":"osm_plant_site","value":"[{\"at\": [138.868818, 35.5295894], \"site\": \"w277235516\"}]"}
 {"feature_key":"w341229679","field":"plant_sites","layer":"lines","region":"chubu","source":"osm_plant_site","value":"[{\"at\": [138.8694993, 35.5301572], \"site\": \"w277235516\"}]"}
 {"feature_key":"w341229681","field":"plant_sites","layer":"lines","region":"chubu","source":"osm_plant_site","value":"[{\"at\": [138.8690335, 35.5297689], \"site\": \"w277235516\"}]"}
@@ -13384,8 +13393,15 @@
 {"feature_key":"w341230820","field":"_name_carried","layer":"lines","region":"chubu","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w341230820","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"operator_voltage"}
 {"feature_key":"w341230820","field":"name","layer":"lines","region":"chubu","source":"endpoint_matching","value":"東京電力パワーグリッド 66.0kV線"}
+{"collected_by":"claude-opus-5-6","feature_key":"w341230822","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、河口湖線 2・山中線 2 回線。合計がこの way の回線数と同じ","region":"chubu","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"2;2"}
 {"feature_key":"w341230825","field":"plant_sites","layer":"lines","region":"chubu","source":"osm_plant_site","value":"[{\"at\": [138.8691613, 35.5297597], \"site\": \"w277235516\"}]"}
 {"feature_key":"w341230829","field":"plant_sites","layer":"lines","region":"chubu","source":"osm_plant_site","value":"[{\"at\": [138.8694269, 35.5300546], \"site\": \"w277235516\"}]"}
+{"feature_key":"w341233672","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"utility_disclosure"}
+{"collected_by":"claude-opus-5-6","feature_key":"w341233672","field":"name","layer":"lines","quote":"公表の接続では、富士吉田・上吉田・山中の変電所は山中線(66 kV、谷村~山中)が結び、河口湖線は谷村から鹿留を経て河口湖へ行く。OSM の線名は「河口湖線」","region":"chubu","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"山中線"}
+{"feature_key":"w341238421","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"utility_disclosure"}
+{"collected_by":"claude-opus-5-6","feature_key":"w341238421","field":"name","layer":"lines","quote":"公表の接続では、富士吉田・上吉田・山中の変電所は山中線(66 kV、谷村~山中)が結び、河口湖線は谷村から鹿留を経て河口湖へ行く。OSM の線名は「河口湖線」","region":"chubu","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"山中線"}
+{"feature_key":"w341238422","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"utility_disclosure"}
+{"collected_by":"claude-opus-5-6","feature_key":"w341238422","field":"name","layer":"lines","quote":"公表の接続では、富士吉田・上吉田・山中の変電所は山中線(66 kV、谷村~山中)が結び、河口湖線は谷村から鹿留を経て河口湖へ行く。OSM の線名は「河口湖線」","region":"chubu","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"山中線"}
 {"feature_key":"w358557230","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w358557230","field":"circuits","layer":"lines","quote":"公表の回線数: 大井川島田線-2 2","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w358557230","field":"frequency","layer":"lines","quote":"中部電力パワーグリッドの公表の線(大井川島田線-2 77 kV)の道筋(重なり 0.60・ずれ 12 m)","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"60"}
@@ -15455,7 +15471,7 @@
 {"feature_key":"w569174599","field":"_name_carried","layer":"lines","region":"chubu","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w569174599","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"endpoints"}
 {"feature_key":"w569174599","field":"name","layer":"lines","region":"chubu","source":"endpoint_matching","value":"新八幡変電所~豊郷変電所線"}
-{"collected_by":"claude-opus-5-6","feature_key":"w569174599","field":"voltage_sections","layer":"lines","quote":"公表の新八幡安土線(22 kV)。新八幡から 1.6 km は 77 kV の八幡線と同じ鉄塔、北の端 1 km は 77 kV の能登川線","region":"chubu","retrieved_at":"2026-12-23","source":"manual","value":"[{\"from\": [136.1042326, 35.1161841], \"to\": [136.0924245, 35.1291538], \"voltage\": \"77000;22000\", \"name\": \"八幡線、新八幡安土線\", \"circuits\": \"2;2\"}, {\"from\": [136.0924245, 35.1291538], \"to\": [136.1632079, 35.1847152], \"voltage\": \"22000\", \"name\": \"新八幡安土線\", \"circuits\": \"2\"}, {\"from\": [136.1632079, 35.1847152], \"to\": [136.1726815, 35.1926461], \"voltage\": \"77000\", \"name\": \"能登川線\", \"circuits\": \"2\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w569174599","field":"voltage_sections","layer":"lines","quote":"公表の線の一覧の八幡線(77 kV)と新八幡安土線(22 kV)(2 回線ずつ)が同じ鉄塔に載る区間。線名を線ごとに区切った","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"[{\"from\": [136.1042326, 35.1161841], \"to\": [136.0924245, 35.1291538], \"voltage\": \"77000;22000\", \"name\": \"八幡線;新八幡安土線\", \"circuits\": \"2;2\"}, {\"from\": [136.0924245, 35.1291538], \"to\": [136.1632079, 35.1847152], \"voltage\": \"22000\", \"name\": \"新八幡安土線\", \"circuits\": \"2\"}, {\"from\": [136.1632079, 35.1847152], \"to\": [136.1726815, 35.1926461], \"voltage\": \"77000\", \"name\": \"能登川線\", \"circuits\": \"2\"}]"}
 {"feature_key":"w569174606","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w569174606","field":"circuits","layer":"lines","quote":"公表の回線数: 東海幹線 2","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w569174606","field":"frequency","layer":"lines","quote":"関西電力送配電の公表の線(東海幹線 154 kV)の道筋(重なり 1.00・ずれ 3 m)","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"60"}
@@ -15546,6 +15562,7 @@
 {"feature_key":"w605966271","field":"_name_source","layer":"lines","region":"chubu","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w605966271","field":"circuits","layer":"lines","quote":"公表の回線数: 直列:畑一川根線-1 None、直列:二軒小屋畑一線-4 None、直列:二軒小屋畑一線-3 None","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"1"}
 {"collected_by":"claude-opus-5-6","feature_key":"w605966271","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.42・ずれ 6 m)","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"畑一川根線-1;二軒小屋畑一線-4;二軒小屋畑一線-3"}
+{"collected_by":"claude-opus-5-6","feature_key":"w605966271","field":"passes_by","layer":"lines","quote":"公表の接続では、赤石水力へは 35.36856,138.19550 で分かれる赤石分岐(w1089967830)が入る。二軒小屋畑一線は、畑薙第一水力と二軒小屋水力を結び、赤石水力のそばを通り過ぎる","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"agj:s:chubu:赤石水力変電所"}
 {"collected_by":"claude-opus-5-6","feature_key":"w605966271","field":"voltage_sections","layer":"lines","quote":"公表の線の一覧の回線数: 二軒小屋畑一線 1・畑一川根線 1・井川分岐線 1(154 kV)。この way を、区間ごとに 1 本か 2 本以上の線が同じ道で通る。OSM に回線数の記載なし","region":"chubu","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"[{\"from\": [138.2078026, 35.3921806], \"to\": [138.1867094, 35.3192], \"voltage\": \"154000\", \"name\": \"二軒小屋畑一線\", \"circuits\": \"1\"}, {\"from\": [138.1867094, 35.3192], \"to\": [138.2243317, 35.2656993], \"voltage\": \"154000\", \"name\": \"畑一川根線\", \"circuits\": \"1\"}, {\"from\": [138.2243317, 35.2656993], \"to\": [138.2265822, 35.2629262], \"voltage\": \"154000\", \"name\": \"畑一川根線;井川分岐線\", \"circuits\": \"2\", \"line_circuits\": \"1;1\"}]"}
 {"feature_key":"w607387296","field":"_prev_name","layer":"lines","region":"chubu","source":"legacy_marker","value":"窪田変電所~五郎八変電所線"}
 {"feature_key":"w608865858","field":"_prev_name","layer":"lines","region":"chubu","source":"legacy_marker","value":"新愛本変電所~黒部市変電所線"}
@@ -24852,6 +24869,7 @@
 {"feature_key":"w151208679","field":"_name_source","layer":"lines","region":"chugoku","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w151208679","field":"circuits","layer":"lines","quote":"公表の回線数: 可部支線 2","region":"chugoku","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.energia.co.jp/nw/service/retailer/keitou/access/","value":"2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w151208679","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 1 m)","region":"chugoku","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.energia.co.jp/nw/service/retailer/keitou/access/","value":"可部支線"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1512308712","field":"circuits","layer":"lines","quote":"公表の線の一覧で、日明西谷線 2・到津日明線 2・到津井堀線 2 回線。両隣の way も 2 回線ずつ。OSM の電線の本数(12)は 2 本ぶん","region":"chugoku","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2;2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1512308909","field":"circuits","layer":"lines","quote":"公表の回線数: 槻田線 2、日明西谷線 2","region":"chugoku","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1512781785","field":"circuits","layer":"lines","quote":"公表の回線数: 西谷門司線 2、タグの合計 4 の残り 2","region":"chugoku","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
 {"feature_key":"w1512783348","field":"plant_sites","layer":"lines","region":"chugoku","source":"osm_plant_site","value":"[{\"at\": [130.8602969, 33.905478], \"site\": \"w605420902\"}, {\"at\": [130.8603889, 33.9055291], \"site\": \"w605420902\"}]"}
@@ -28910,7 +28928,7 @@
 {"feature_key":"w710483853","field":"_name_source","layer":"lines","region":"chugoku","source":"legacy_marker","value":"regional_fallback"}
 {"collected_by":"claude-opus-5-6","feature_key":"w710483853","field":"frequency","layer":"lines","quote":"中国電力ネットワークの公表の線(明木萩線 66 kV)の道筋(重なり 0.74・ずれ 9 m)","region":"chugoku","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.energia.co.jp/nw/service/retailer/keitou/access/","value":"60"}
 {"feature_key":"w710483853","field":"name","layer":"lines","region":"chugoku","source":"endpoint_matching","value":"中国送電線_203"}
-{"collected_by":"claude-opus-5-6","feature_key":"w710483853","field":"voltage_sections","layer":"lines","quote":"萩変電所から 0.5 km は、110 kV の美祢萩線と 66 kV の明木萩線の併架(公表の線が 2 本とも、この way に重なる)。鉄塔(34.38601,131.40372)から 110 kV は西へ、66 kV は南へ分かれる","region":"chugoku","retrieved_at":"2026-12-23","source":"manual","value":"[{\"from\": [131.4049858, 34.39051], \"to\": [131.4037247, 34.3860129], \"voltage\": \"110000;66000\", \"name\": \"美祢萩線、明木萩線\", \"circuits\": \"2;2\"}, {\"from\": [131.4037247, 34.3860129], \"to\": [131.4105713, 34.3391042], \"voltage\": \"66000\", \"name\": \"明木萩線\", \"circuits\": \"2\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w710483853","field":"voltage_sections","layer":"lines","quote":"公表の線の一覧の美祢萩線(110 kV)と明木萩線(66 kV)(2 回線ずつ)が同じ鉄塔に載る区間。線名を線ごとに区切った","region":"chugoku","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.energia.co.jp/nw/service/retailer/keitou/access/","value":"[{\"from\": [131.4049858, 34.39051], \"to\": [131.4037247, 34.3860129], \"voltage\": \"110000;66000\", \"name\": \"美祢萩線;明木萩線\", \"circuits\": \"2;2\"}, {\"from\": [131.4037247, 34.3860129], \"to\": [131.4105713, 34.3391042], \"voltage\": \"66000\", \"name\": \"明木萩線\", \"circuits\": \"2\"}]"}
 {"feature_key":"w710495988","field":"_enriched_by","layer":"lines","region":"chugoku","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w710495988","field":"_name_carried","layer":"lines","region":"chugoku","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w710495988","field":"_name_source","layer":"lines","region":"chugoku","source":"legacy_marker","value":"regional_fallback"}
@@ -33192,6 +33210,7 @@
 {"feature_key":"w1457601061","field":"_name_source","layer":"lines","region":"hokkaido","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1457601061","field":"frequency","layer":"lines","quote":"北海道電力ネットワークの公表の線(宇登呂線 33 kV)の道筋(重なり 1.00・ずれ 8 m)","region":"hokkaido","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.hepco.co.jp/network/con_service/public_document/bid_info.html","value":"50"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1457601061","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 8 m)","region":"hokkaido","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.hepco.co.jp/network/con_service/public_document/bid_info.html","value":"宇登呂線"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1467901493","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、頓別線 1・枝幸線 1 回線。合計がこの way の回線数と同じ","region":"hokkaido","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.hepco.co.jp/network/con_service/public_document/bid_info.html","value":"1;1"}
 {"feature_key":"w1467901511","field":"_enriched_by","layer":"lines","region":"hokkaido","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w1467901511","field":"_name_carried","layer":"lines","region":"hokkaido","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w1467901511","field":"_name_source","layer":"lines","region":"hokkaido","source":"legacy_marker","value":"operator_voltage"}
@@ -38499,6 +38518,11 @@
 {"collected_by":"claude-opus-5-6","feature_key":"w1523965275","field":"frequency","layer":"lines","quote":"北海道電力ネットワークの公表の線(室蘭西幹線 187 kV)の道筋(重なり 1.00・ずれ 16 m)","region":"hokkaido","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.hepco.co.jp/network/con_service/public_document/bid_info.html","value":"50"}
 {"feature_key":"w1523965275","field":"name","layer":"lines","region":"hokkaido","source":"endpoint_matching","value":"北海道送電線_6"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1523965275","field":"voltage","layer":"lines","quote":"公表の室蘭西幹線(187 kV)の道筋(重なり 1.00・ずれ 16 m)。OSM に電圧のタグなし","region":"hokkaido","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.hepco.co.jp/network/con_service/public_document/bid_info.html","value":"187000"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1523976371","field":"line_circuits","layer":"lines","quote":"OSM は 5 回線(電線 15 本)。隣の way の電線は、樽川地中線(w307931395)が 9 本、西部スラッジセンター地中線(w1523976372)が 6 本。公表の一覧の樽川地中線は 2 回線と 1 回線の 2 行","region":"hokkaido","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.hepco.co.jp/network/con_service/public_document/bid_info.html","value":"3;2"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1524537497","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、中の橋地中線 2・東雲西地中線 1 回線。合計がこの way の回線数と同じ","region":"hokkaido","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.hepco.co.jp/network/con_service/public_document/bid_info.html","value":"2;1"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1524541420","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、函館線 2・昭和地中線 2 回線。合計がこの way の回線数と同じ","region":"hokkaido","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.hepco.co.jp/network/con_service/public_document/bid_info.html","value":"2;2"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1524541421","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、昭和地中線 2・石川地中線 2 回線。合計がこの way の回線数と同じ","region":"hokkaido","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.hepco.co.jp/network/con_service/public_document/bid_info.html","value":"2;2"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1524541422","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、函館線 2・石川地中線 2 回線。合計がこの way の回線数と同じ","region":"hokkaido","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.hepco.co.jp/network/con_service/public_document/bid_info.html","value":"2;2"}
 {"feature_key":"w1524995183","field":"_enriched_by","layer":"lines","region":"hokkaido","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w1524995183","field":"_name_carried","layer":"lines","region":"hokkaido","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w1524995183","field":"_name_source","layer":"lines","region":"hokkaido","source":"legacy_marker","value":"operator_voltage"}
@@ -40693,6 +40717,7 @@
 {"feature_key":"w617425235","field":"plant_sites","layer":"lines","region":"hokkaido","source":"osm_plant_site","value":"[{\"at\": [143.1489378, 43.4363391], \"site\": \"w992336757\"}]"}
 {"feature_key":"w617531425","field":"_osm:circuits","layer":"lines","region":"hokkaido","source":"legacy_marker","value":"2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w617531425","field":"circuits","layer":"lines","quote":"公表の線の地図で、この道筋を通る線と回線数: 道東幹線 2、岩松西線 2。OSM は 2 回線。写真の鉄塔も 4 回線","region":"hokkaido","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.hepco.co.jp/network/con_service/public_document/bid_info.html","value":"4"}
+{"collected_by":"claude-opus-5-6","feature_key":"w617531425","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、道東幹線 2・岩松西線 2 回線。合計がこの way の回線数と同じ","region":"hokkaido","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.hepco.co.jp/network/con_service/public_document/bid_info.html","value":"2;2"}
 {"feature_key":"w618474306","field":"_name_source","layer":"lines","region":"hokkaido","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w618474306","field":"line_circuits","layer":"lines","quote":"公表の回線数: 苗穂北線 2、篠路線 2。OSM は合わせて 4 回線","region":"hokkaido","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.hepco.co.jp/network/con_service/public_document/bid_info.html","value":"2;2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w618474306","field":"name","layer":"lines","quote":"公表の線の表にある線名(187 kV)。両端と道筋がこの way と同じ。OSM の名前は「苗穂北線・西札幌線」","region":"hokkaido","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.hepco.co.jp/network/con_service/public_document/bid_info.html","value":"苗穂北線;篠路線"}
@@ -46275,6 +46300,7 @@
 {"feature_key":"w190769058","field":"_name_carried","layer":"lines","region":"hokuriku","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w190769058","field":"_name_source","layer":"lines","region":"hokuriku","source":"legacy_marker","value":"operator_voltage"}
 {"feature_key":"w190769058","field":"name","layer":"lines","region":"hokuriku","source":"endpoint_matching","value":"中部電力パワーグリッド 500.0kV線"}
+{"feature_key":"w190769058","field":"plant_sites","layer":"lines","region":"hokuriku","source":"osm_plant_site","value":"[{\"at\": [136.6619575, 35.7347927], \"site\": \"w832823488\"}]"}
 {"feature_key":"w192508462","field":"_name_source","layer":"lines","region":"hokuriku","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w192508462","field":"circuits","layer":"lines","quote":"公表の回線数: 馬瀬二北岐阜線-1 2","region":"hokuriku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w192508462","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.69・ずれ 4 m)","region":"hokuriku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"馬瀬二北岐阜線-1"}
@@ -48859,7 +48885,7 @@
 {"feature_key":"w1015154248","field":"_name_carried","layer":"lines","region":"kansai","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w1015154248","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"endpoints"}
 {"feature_key":"w1015154248","field":"name","layer":"lines","region":"kansai","source":"endpoint_matching","value":"氷上変電所~柏原変電所線"}
-{"collected_by":"claude-opus-5-6","feature_key":"w1015154248","field":"voltage_sections","layer":"lines","quote":"区間ごとの公表の線: 黒井支線 77 kV","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"[{\"from\": [135.0525498, 35.1638978], \"to\": [135.0668455, 35.1626352], \"voltage\": \"77000\", \"name\": \"黒井支線\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1015154248","field":"voltage_sections","layer":"lines","quote":"公表の線の一覧で、黒井支線(77 kV)2 回線。OSM の 3 回線は、この先の公表に無い線も合わせた way の全体に付けた値","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"[{\"from\": [135.0525498, 35.1638978], \"to\": [135.0668455, 35.1626352], \"voltage\": \"77000\", \"name\": \"黒井支線\", \"circuits\": \"2\"}]"}
 {"feature_key":"w1015154249","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1015154249","field":"frequency","layer":"lines","quote":"関西電力送配電の公表の線(市島支線 77 kV)の道筋(重なり 1.00・ずれ 5 m)","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"60"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1015154249","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 5 m)","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"市島支線"}
@@ -50741,7 +50767,7 @@
 {"feature_key":"w1086454314","field":"_name_carried","layer":"lines","region":"kansai","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w1086454314","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"endpoints"}
 {"feature_key":"w1086454314","field":"name","layer":"lines","region":"kansai","source":"endpoint_matching","value":"明石変電所明石制御所~和坂変電所線"}
-{"collected_by":"claude-opus-5-6","feature_key":"w1086454314","field":"voltage_sections","layer":"lines","quote":"区間ごとの公表の線: 南明石線 77 kV","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"[{\"from\": [134.9792209, 34.6619417], \"to\": [134.9795669, 34.6596362], \"voltage\": \"77000\", \"name\": \"南明石線\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1086454314","field":"voltage_sections","layer":"lines","quote":"公表の線の一覧で、南明石線(77 kV)2 回線。OSM の 4 回線は、この先の公表に無い線も合わせた way の全体に付けた値","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"[{\"from\": [134.9792209, 34.6619417], \"to\": [134.9795669, 34.6596362], \"voltage\": \"77000\", \"name\": \"南明石線\", \"circuits\": \"2\"}]"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1087098918","field":"voltage","layer":"lines","quote":"公表の送電線(77 kV)の道筋(重なり 1.00・ずれ 2 m)。OSM に電圧のタグなし","region":"kansai","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.rikuden.co.jp/nw_notification/U_154seiyaku.html","value":"77000"}
 {"feature_key":"w1087098919","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1087098919","field":"circuits","layer":"lines","quote":"公表の回線数: 西敦賀線 2","region":"kansai","retrieved_at":"2026-09-02","source":"utility_disclosure","source_url":"https://www.rikuden.co.jp/nw_notification/U_154seiyaku.html","value":"2"}
@@ -53660,7 +53686,7 @@
 {"collected_by":"claude-opus-5-6","feature_key":"w161951910","field":"voltage","layer":"lines","quote":"公表の木幡線(77 kV)の道筋(重なり 1.00・ずれ 1 m)。OSM に電圧のタグなし","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"77000"}
 {"feature_key":"w161958475","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w161958475","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 1 m)","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"美濃幹線"}
-{"collected_by":"claude-opus-5-6","feature_key":"w161958479","field":"voltage_sections","layer":"lines","quote":"坂田線(77 kV)が合わさる鉄塔から先は、東海幹線(154 kV)と坂田線の併架","region":"kansai","retrieved_at":"2026-12-23","source":"manual","value":"[{\"from\": [136.6941482, 35.4353399], \"to\": [136.3424056, 35.3230596], \"voltage\": \"154000\", \"name\": \"東海幹線\"}, {\"from\": [136.3424056, 35.3230596], \"to\": [136.3171603, 35.3097318], \"voltage\": \"154000;77000\", \"name\": \"東海幹線、坂田線\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w161958479","field":"voltage_sections","layer":"lines","quote":"公表の線の一覧の東海幹線(154 kV)2・高月町線 2・坂田線 2 回線(77 kV、どちらも湖東変電所から)が同じ鉄塔に載る区間。OSM の回線数(2)は東海幹線の分","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"[{\"from\": [136.6941482, 35.4353399], \"to\": [136.3424056, 35.3230596], \"voltage\": \"154000\", \"name\": \"東海幹線\"}, {\"from\": [136.3424056, 35.3230596], \"to\": [136.3171603, 35.3097318], \"voltage\": \"154000;77000\", \"name\": \"東海幹線;高月町線、坂田線\", \"circuits\": \"2;4\"}]"}
 {"feature_key":"w161958481","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w161958481","field":"circuits","layer":"lines","quote":"公表の回線数: 加納北町線-1 2","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w161958481","field":"frequency","layer":"lines","quote":"中部電力パワーグリッドの公表の線(加納北町線-1 77 kV)の道筋(重なり 1.00・ずれ 2 m)","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"60"}
@@ -54089,7 +54115,7 @@
 {"feature_key":"w190600393","field":"_name_carried","layer":"lines","region":"kansai","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w190600393","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"endpoints"}
 {"feature_key":"w190600393","field":"name","layer":"lines","region":"kansai","source":"endpoint_matching","value":"新長浜変電所~湖東変電所線"}
-{"collected_by":"claude-opus-5-6","feature_key":"w190600393","field":"voltage_sections","layer":"lines","quote":"4 回線。北の端から伊吹への分かれ目までは 77 kV と 22 kV の伊吹新長浜線、その先は 77 kV が 4 回線。この区間に 154 kV の線の公表は無い","region":"kansai","retrieved_at":"2026-12-23","source":"manual","value":"[{\"from\": [136.3593124, 35.3989941], \"to\": [136.3626527, 35.3905313], \"voltage\": \"77000;22000\", \"name\": \"高月町線、伊吹新長浜線\"}, {\"from\": [136.3626527, 35.3905313], \"to\": [136.3424056, 35.3230596], \"voltage\": \"77000\", \"name\": \"高月町線、坂田線\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w190600393","field":"voltage_sections","layer":"lines","quote":"公表の線の一覧の高月町線(77 kV)と伊吹新長浜線(22 kV)(2 回線ずつ)が同じ鉄塔に載る区間。線名を線ごとに区切った","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"[{\"from\": [136.3593124, 35.3989941], \"to\": [136.3626527, 35.3905313], \"voltage\": \"77000;22000\", \"name\": \"高月町線;伊吹新長浜線\", \"circuits\": \"2;2\"}, {\"from\": [136.3626527, 35.3905313], \"to\": [136.3424056, 35.3230596], \"voltage\": \"77000\", \"name\": \"高月町線、坂田線\"}]"}
 {"feature_key":"w190600394","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w190600394","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.99・ずれ 5 m)","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"湖東線"}
 {"feature_key":"w190631091","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"utility_disclosure"}
@@ -54192,6 +54218,7 @@
 {"feature_key":"w190769058","field":"_name_carried","layer":"lines","region":"kansai","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w190769058","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"operator_voltage"}
 {"feature_key":"w190769058","field":"name","layer":"lines","region":"kansai","source":"endpoint_matching","value":"中部電力パワーグリッド 500.0kV線"}
+{"feature_key":"w190769058","field":"plant_sites","layer":"lines","region":"kansai","source":"osm_plant_site","value":"[{\"at\": [136.6619575, 35.7347927], \"site\": \"w832823488\"}]"}
 {"feature_key":"w190984570","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"utility_disclosure"}
 {"feature_key":"w190984570","field":"_osm:voltage","layer":"lines","region":"kansai","source":"legacy_marker","value":"154000"}
 {"collected_by":"claude-opus-5-6","feature_key":"w190984570","field":"circuits","layer":"lines","quote":"公表の回線数: 瀬田線 2","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"2"}
@@ -54211,7 +54238,7 @@
 {"collected_by":"claude-opus-5-6","feature_key":"w190984574","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 12 m)","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"丸山幹線(関~甲賀)"}
 {"collected_by":"claude-opus-5-6","feature_key":"w190984574","field":"passes_by","layer":"lines","quote":"丸山幹線(275 kV)の真下の小さな区画。田の中で、引き下げの設備は無い(写真)","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"w581610479"}
 {"collected_by":"claude-opus-5-6","feature_key":"w190984574","field":"voltage","layer":"lines","quote":"公表の丸山幹線(関~甲賀)(275 kV)の道筋(重なり 1.00・ずれ 12 m)。OSM に電圧のタグなし","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"275000"}
-{"collected_by":"claude-opus-5-6","feature_key":"w190984575","field":"voltage_sections","layer":"lines","quote":"野路の鉄塔(34.99323,135.96287)で 4 本の腕が会う。公表の線と地理院の線は、北の道(ここ)が 77 kV の栗東瀬田線で北へ、南の道(way 192599337)が 154 kV の南京都新八幡線で東へ続く。鉄塔から東の 1.1 km は 2 つの線の併架で、77 kV は東の端の鉄塔から南へ分かれて栗東へ行く(way 932242845)。OSM は 2 本を東西・南北に 1 本ずつ描いてタグを付けている","region":"kansai","retrieved_at":"2026-12-23","source":"manual","value":"[{\"from\": [135.9751358, 34.9923225], \"to\": [135.9628707, 34.9932255], \"voltage\": \"154000;77000\", \"name\": \"南京都新八幡線、栗東瀬田線\", \"circuits\": \"2;2\"}, {\"from\": [135.9628707, 34.9932255], \"to\": [135.9231399, 34.9690498], \"voltage\": \"77000\", \"name\": \"栗東瀬田線\", \"circuits\": \"2\"}, {\"from\": [135.9231399, 34.9690498], \"to\": [135.8908135, 34.9370898], \"voltage\": \"154000\", \"name\": \"南京都新八幡線\", \"circuits\": \"2\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w190984575","field":"voltage_sections","layer":"lines","quote":"公表の線の一覧の南京都新八幡線(154 kV)と栗東瀬田線(77 kV)(2 回線ずつ)が同じ鉄塔に載る区間。線名を線ごとに区切った","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"[{\"from\": [135.9751358, 34.9923225], \"to\": [135.9628707, 34.9932255], \"voltage\": \"154000;77000\", \"name\": \"南京都新八幡線;栗東瀬田線\", \"circuits\": \"2;2\"}, {\"from\": [135.9628707, 34.9932255], \"to\": [135.9231399, 34.9690498], \"voltage\": \"77000\", \"name\": \"栗東瀬田線\", \"circuits\": \"2\"}, {\"from\": [135.9231399, 34.9690498], \"to\": [135.8908135, 34.9370898], \"voltage\": \"154000\", \"name\": \"南京都新八幡線\", \"circuits\": \"2\"}]"}
 {"feature_key":"w190984576","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w190984576","field":"circuits","layer":"lines","quote":"公表の回線数: 甲賀大砂後線 2","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w190984576","field":"frequency","layer":"lines","quote":"関西電力送配電の公表の線(甲賀大砂後線 77 kV)の道筋(重なり 1.00・ずれ 2 m)","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"60"}
@@ -54742,7 +54769,7 @@
 {"collected_by":"claude-opus-5-6","feature_key":"w192599337","field":"frequency","layer":"lines","quote":"関西電力送配電の公表の線(南京都新八幡線 154 kV)の道筋(重なり 0.66・ずれ 2 m)","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"60"}
 {"feature_key":"w192599337","field":"name","layer":"lines","region":"kansai","source":"endpoint_matching","value":"関西電力瀬田変電所~新草津変電所線"}
 {"feature_key":"w192599337","field":"plant_sites","layer":"lines","region":"kansai","source":"osm_plant_site","value":"[{\"at\": [135.9710556, 35.0110415], \"site\": \"w932236046\"}]"}
-{"collected_by":"claude-opus-5-6","feature_key":"w192599337","field":"voltage_sections","layer":"lines","quote":"区間ごとの公表の線: 南京都新八幡線 154・77 kV、南京都新八幡線 154 kV、栗東瀬田線 77 kV","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"[{\"from\": [135.9231399, 34.9690498], \"to\": [135.9302929, 34.9708909], \"voltage\": \"154000;77000\", \"name\": \"南京都新八幡線\"}, {\"from\": [135.9302929, 34.9708909], \"to\": [135.9628707, 34.9932255], \"voltage\": \"154000\", \"name\": \"南京都新八幡線\"}, {\"from\": [135.9628707, 34.9932255], \"to\": [135.9710556, 35.0110415], \"voltage\": \"77000\", \"name\": \"栗東瀬田線\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w192599337","field":"voltage_sections","layer":"lines","quote":"公表の線の一覧で、南京都新八幡線(154 kV)2・栗東瀬田線(77 kV)2 回線。OSM の 3 回線は、区間ごとに違う線の通る way の全体に付けた値","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"[{\"from\": [135.9231399, 34.9690498], \"to\": [135.9302929, 34.9708909], \"voltage\": \"154000;77000\", \"name\": \"南京都新八幡線;栗東瀬田線\", \"circuits\": \"2;2\"}, {\"from\": [135.9302929, 34.9708909], \"to\": [135.9628707, 34.9932255], \"voltage\": \"154000\", \"name\": \"南京都新八幡線\", \"circuits\": \"2\"}, {\"from\": [135.9628707, 34.9932255], \"to\": [135.9710556, 35.0110415], \"voltage\": \"77000\", \"name\": \"栗東瀬田線\", \"circuits\": \"2\"}]"}
 {"feature_key":"w192599339","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w192599339","field":"frequency","layer":"lines","quote":"中部電力パワーグリッドの公表の線(佐屋分岐-1 77 kV)の道筋(重なり 0.55・ずれ 2 m)","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"60"}
 {"collected_by":"claude-opus-5-6","feature_key":"w192599339","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.55・ずれ 2 m)","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://gridmap.powergrid.chuden.co.jp/","value":"佐屋分岐-1;河田分岐"}
@@ -57478,7 +57505,7 @@
 {"feature_key":"w569174599","field":"_name_carried","layer":"lines","region":"kansai","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w569174599","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"endpoints"}
 {"feature_key":"w569174599","field":"name","layer":"lines","region":"kansai","source":"endpoint_matching","value":"新八幡変電所~豊郷変電所線"}
-{"collected_by":"claude-opus-5-6","feature_key":"w569174599","field":"voltage_sections","layer":"lines","quote":"公表の新八幡安土線(22 kV)。新八幡から 1.6 km は 77 kV の八幡線と同じ鉄塔、北の端 1 km は 77 kV の能登川線","region":"kansai","retrieved_at":"2026-12-23","source":"manual","value":"[{\"from\": [136.1042326, 35.1161841], \"to\": [136.0924245, 35.1291538], \"voltage\": \"77000;22000\", \"name\": \"八幡線、新八幡安土線\", \"circuits\": \"2;2\"}, {\"from\": [136.0924245, 35.1291538], \"to\": [136.1632079, 35.1847152], \"voltage\": \"22000\", \"name\": \"新八幡安土線\", \"circuits\": \"2\"}, {\"from\": [136.1632079, 35.1847152], \"to\": [136.1726815, 35.1926461], \"voltage\": \"77000\", \"name\": \"能登川線\", \"circuits\": \"2\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w569174599","field":"voltage_sections","layer":"lines","quote":"公表の線の一覧の八幡線(77 kV)と新八幡安土線(22 kV)(2 回線ずつ)が同じ鉄塔に載る区間。線名を線ごとに区切った","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"[{\"from\": [136.1042326, 35.1161841], \"to\": [136.0924245, 35.1291538], \"voltage\": \"77000;22000\", \"name\": \"八幡線;新八幡安土線\", \"circuits\": \"2;2\"}, {\"from\": [136.0924245, 35.1291538], \"to\": [136.1632079, 35.1847152], \"voltage\": \"22000\", \"name\": \"新八幡安土線\", \"circuits\": \"2\"}, {\"from\": [136.1632079, 35.1847152], \"to\": [136.1726815, 35.1926461], \"voltage\": \"77000\", \"name\": \"能登川線\", \"circuits\": \"2\"}]"}
 {"feature_key":"w569174606","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w569174606","field":"circuits","layer":"lines","quote":"公表の回線数: 東海幹線 2","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w569174606","field":"frequency","layer":"lines","quote":"関西電力送配電の公表の線(東海幹線 154 kV)の道筋(重なり 1.00・ずれ 3 m)","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"60"}
@@ -57505,7 +57532,7 @@
 {"feature_key":"w599982047","field":"_name_carried","layer":"lines","region":"kansai","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w599982047","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"endpoints"}
 {"feature_key":"w599982047","field":"name","layer":"lines","region":"kansai","source":"endpoint_matching","value":"大池変電所~有馬変電所線"}
-{"collected_by":"claude-opus-5-6","feature_key":"w599982047","field":"voltage_sections","layer":"lines","quote":"公表の有馬大池線(22 kV)。東の端は 77 kV の神戸三田線、154 kV の有馬線と同じ鉄塔。公表の回線数: 有馬大池線 2・神戸三田線 2・有馬線 2","region":"kansai","retrieved_at":"2026-12-24","source":"manual","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"[{\"from\": [135.2031263, 34.7827349], \"to\": [135.249938, 34.8221513], \"voltage\": \"22000\", \"name\": \"有馬大池線\", \"circuits\": \"2\"}, {\"from\": [135.249938, 34.8221513], \"to\": [135.2510791, 34.8201165], \"voltage\": \"77000;22000\", \"name\": \"神戸三田線、有馬大池線\", \"circuits\": \"2;2\"}, {\"from\": [135.2510791, 34.8201165], \"to\": [135.2510499, 34.8165513], \"voltage\": \"154000;77000\", \"name\": \"有馬線\", \"circuits\": \"2;2\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w599982047","field":"voltage_sections","layer":"lines","quote":"公表の線の一覧の神戸三田線(77 kV)と有馬大池線(22 kV)(2 回線ずつ)が同じ鉄塔に載る区間。線名を線ごとに区切った","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"[{\"from\": [135.2031263, 34.7827349], \"to\": [135.249938, 34.8221513], \"voltage\": \"22000\", \"name\": \"有馬大池線\", \"circuits\": \"2\"}, {\"from\": [135.249938, 34.8221513], \"to\": [135.2510791, 34.8201165], \"voltage\": \"77000;22000\", \"name\": \"神戸三田線;有馬大池線\", \"circuits\": \"2;2\"}, {\"from\": [135.2510791, 34.8201165], \"to\": [135.2510499, 34.8165513], \"voltage\": \"154000;77000\", \"name\": \"有馬線\", \"circuits\": \"2;2\"}]"}
 {"feature_key":"w599982048","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w599982048","field":"circuits","layer":"lines","quote":"公表の回線数: 神戸三田線 2","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w599982048","field":"frequency","layer":"lines","quote":"関西電力送配電の公表の線(神戸三田線 77 kV)の道筋(重なり 0.98・ずれ 5 m)","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"60"}
@@ -57690,7 +57717,7 @@
 {"feature_key":"w629046370","field":"_name_source","layer":"lines","region":"kansai","source":"legacy_marker","value":"regional_fallback"}
 {"collected_by":"claude-opus-5-6","feature_key":"w629046370","field":"circuits","layer":"lines","quote":"公表の回線数: 西吉野支線 2","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"2"}
 {"feature_key":"w629046370","field":"name","layer":"lines","region":"kansai","source":"endpoint_matching","value":"関西送電線_104"}
-{"feature_key":"w629046370","field":"plant_sites","layer":"lines","region":"kansai","source":"osm_plant_site","value":"[{\"at\": [135.7411104, 34.2878009], \"site\": \"w629212316\"}]"}
+{"feature_key":"w629046370","field":"plant_sites","layer":"lines","region":"kansai","source":"osm_plant_site","value":"[{\"at\": [135.7411104, 34.2878009], \"site\": \"w1384237298\"}]"}
 {"collected_by":"claude-opus-5-6","feature_key":"w629046370","field":"voltage","layer":"lines","quote":"公表の西吉野支線(77 kV)の道筋(重なり 0.93・ずれ 6 m)。OSM に電圧のタグなし","region":"kansai","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://www.kansai-td.co.jp/interchange/takusou/","value":"77000"}
 {"feature_key":"w630117950","field":"_enriched_by","layer":"lines","region":"kansai","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w630117950","field":"_name_carried","layer":"lines","region":"kansai","source":"legacy_marker","value":"osm_refresh_2026-08"}
@@ -63766,6 +63793,7 @@
 {"feature_key":"w1512308188","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1512308188","field":"frequency","layer":"lines","quote":"九州電力送配電の公表の線(上津役黒崎線 66 kV)の道筋(重なり 0.67・ずれ 12 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"60"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1512308188","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.67・ずれ 12 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"上津役黒崎線"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1512308712","field":"circuits","layer":"lines","quote":"公表の線の一覧で、日明西谷線 2・到津日明線 2・到津井堀線 2 回線。両隣の way も 2 回線ずつ。OSM の電線の本数(12)は 2 本ぶん","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2;2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1512308909","field":"circuits","layer":"lines","quote":"公表の回線数: 槻田線 2、日明西谷線 2","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
 {"feature_key":"w1512313226","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1512313226","field":"frequency","layer":"lines","quote":"九州電力送配電の公表の線(穴生分岐線 66 kV)の道筋(重なり 1.00・ずれ 5 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"60"}
@@ -64670,6 +64698,8 @@
 {"collected_by":"claude-opus-5-6","feature_key":"w1517880587","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 10 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"東大分鶴崎線"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1517880589","field":"circuits","layer":"lines","quote":"公表の回線数: 東大分線 2、東大分鶴崎線 2","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1517880590","field":"circuits","layer":"lines","quote":"公表の回線数: 東大分線 1(並ぶ 2 本で分けた)、タグの合計 6 の残り 5","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"1;3;2"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1518597213","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、鹿児島清滝線 2・清滝天文館線 2・名山天文館線 1 回線。合計がこの way の回線数と同じ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2;1"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1518634366","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、鹿児島清滝線 2・清滝天文館線 2 回線。合計がこの way の回線数と同じ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1518634366","field":"passes_by","layer":"lines","quote":"鹿児島市電の変電所。同じ市電の脇田変電所は 6 kV で受けている。66 kV の線は近くを通るだけ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"w485589500"}
 {"feature_key":"w1521084575","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1521084575","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.67・ずれ 10 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"北長崎京泊線"}
@@ -64695,7 +64725,10 @@
 {"feature_key":"w1521965466","field":"_enriched_by","layer":"lines","region":"kyushu","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w1521965466","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"operator_voltage"}
 {"feature_key":"w1521965466","field":"name","layer":"lines","region":"kyushu","source":"endpoint_matching","value":"九州電力送配電 66.0kV線"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1523447219","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、赤坂百道線 2・赤坂荒戸線 2 回線。合計がこの way の回線数と同じ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1523583438","field":"line_circuits","layer":"lines","quote":"公表の線の一覧の回線数と、残りから、今泉分岐線 2・住吉天神線 1 回線(1 本は一覧に無い線)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;1"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1523583439","field":"passes_by","layer":"lines","quote":"公表の住吉須崎線は天神に入っていない(行き先 住吉・千代・須崎)","region":"kyushu","retrieved_at":"2026-12-23","source":"utility_disclosure","value":"w1523583440@66"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1523802912","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、住吉中洲線 2・住吉土居町線 1 回線。合計がこの way の回線数と同じ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;1"}
 {"feature_key":"w1523849860","field":"_enriched_by","layer":"lines","region":"kyushu","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w1523849860","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"endpoints"}
 {"feature_key":"w1523849860","field":"name","layer":"lines","region":"kyushu","source":"endpoint_matching","value":"渡辺通変電所~薬院変電所線"}
@@ -65009,6 +65042,7 @@
 {"feature_key":"w1557542883","field":"_added_by","layer":"lines","region":"kyushu","source":"legacy_marker","value":"osm_refresh_inplace:2026-12-21"}
 {"feature_key":"w1557542884","field":"_added_by","layer":"lines","region":"kyushu","source":"legacy_marker","value":"osm_refresh_inplace:2026-12-21"}
 {"feature_key":"w1557542885","field":"_added_by","layer":"lines","region":"kyushu","source":"legacy_marker","value":"osm_refresh_inplace:2026-12-21"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1557542885","field":"line_circuits","layer":"lines","quote":"公表の線の一覧の回線数と、残りから、小佐井金の手線 2・小佐井TOTO大分線 1 回線(1 本は一覧に無い線)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;1"}
 {"feature_key":"w1557542886","field":"_added_by","layer":"lines","region":"kyushu","source":"legacy_marker","value":"osm_refresh_inplace:2026-12-21"}
 {"feature_key":"w1557542891","field":"_added_by","layer":"lines","region":"kyushu","source":"legacy_marker","value":"osm_refresh_inplace:2026-12-21"}
 {"feature_key":"w1557542892","field":"_added_by","layer":"lines","region":"kyushu","source":"legacy_marker","value":"osm_refresh_inplace:2026-12-21"}
@@ -65878,6 +65912,7 @@
 {"feature_key":"w293012916","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"regional_fallback"}
 {"collected_by":"claude-opus-5-6","feature_key":"w293012916","field":"frequency","layer":"lines","quote":"九州電力送配電の公表の線(筑豊飯塚線 66 kV)の道筋(重なり 1.00・ずれ 14 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"60"}
 {"feature_key":"w293012916","field":"name","layer":"lines","region":"kyushu","source":"endpoint_matching","value":"九州送電線_41"}
+{"collected_by":"claude-opus-5-6","feature_key":"w293116768","field":"line_circuits","layer":"lines","quote":"公表の線の一覧の回線数と、残りから、川崎分岐線 1・川崎香春鉱業線 1 回線(1 本は一覧に無い線)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"1;1"}
 {"feature_key":"w293147741","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w293147741","field":"frequency","layer":"lines","quote":"九州電力送配電の公表の線(吉隈嘉穂線 66 kV)の道筋(重なり 1.00・ずれ 11 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"60"}
 {"collected_by":"claude-opus-5-6","feature_key":"w293147741","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 11 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"吉隈嘉穂線;吉隈上穂波線"}
@@ -66202,6 +66237,8 @@
 {"collected_by":"claude-opus-5-6","feature_key":"w320159063","field":"voltage","layer":"lines","quote":"公表の北佐賀佐賀線(66 kV)の道筋(重なり 0.99・ずれ 2 m)。OSM に電圧のタグなし","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"66000"}
 {"collected_by":"claude-opus-5-6","feature_key":"w320159063","field":"voltage_sections","layer":"lines","quote":"公表の線の一覧で、北佐賀佐賀線 2・北佐賀神野線 2 回線。合計がこの way の回線数と同じ。公表の線の地図で、線の分かれる鉄塔を境に、北佐賀佐賀線 2・北佐賀神野線 2 / 北佐賀佐賀線 2 回線","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"[{\"from\": [130.2603534, 33.3322116], \"to\": [130.2855456, 33.2742963], \"voltage\": \"66000\", \"name\": \"北佐賀佐賀線;北佐賀神野線\", \"circuits\": \"4\", \"line_circuits\": \"2;2\"}, {\"from\": [130.2855456, 33.2742963], \"to\": [130.3052139, 33.2671052], \"voltage\": \"66000\", \"name\": \"北佐賀佐賀線\", \"circuits\": \"2\"}]"}
 {"collected_by":"claude-opus-5-6","feature_key":"w331981743","field":"circuits","layer":"lines","quote":"公表の回線数: 緑川川尻線 2、日吉川尻線 2","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"4"}
+{"collected_by":"claude-opus-5-6","feature_key":"w331981743","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、日吉川尻線 2・緑川川尻線 2 回線。合計がこの way の回線数と同じ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
+{"collected_by":"claude-opus-5-6","feature_key":"w334800464","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、久保宗像線 2・古賀福間線 2 回線。合計がこの way の回線数と同じ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
 {"feature_key":"w335558486","field":"plant_sites","layer":"lines","region":"kyushu","source":"osm_plant_site","value":"[{\"at\": [130.4941276, 31.9877061], \"site\": \"w240809426\"}]"}
 {"feature_key":"w345298502","field":"_enriched_by","layer":"lines","region":"kyushu","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w345298502","field":"_name_carried","layer":"lines","region":"kyushu","source":"legacy_marker","value":"osm_refresh_2026-08"}
@@ -66468,6 +66505,7 @@
 {"feature_key":"w370851760","field":"_osm:circuits","layer":"lines","region":"kyushu","source":"legacy_marker","value":"4"}
 {"collected_by":"claude-opus-5-6","feature_key":"w370851760","field":"circuits","layer":"lines","quote":"公表の回線数: 人吉新水俣新線 2。OSM のタグは 4","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w370851760","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 0 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"人吉新水俣新線"}
+{"collected_by":"claude-opus-5-6","feature_key":"w370851762","field":"line_circuits","layer":"lines","quote":"OSM は 4 回線(電線 12 本)。公表の一覧で人吉大口線は 2 回線なので、残る 2 本(人吉川内川線・大淀人吉線)は 1 回線ずつ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;1;1"}
 {"feature_key":"w370868444","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w370868444","field":"circuits","layer":"lines","quote":"公表の回線数: ひむか一ツ瀬線 2","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w370868444","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 0 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"ひむか一ツ瀬線"}
@@ -67240,8 +67278,10 @@
 {"feature_key":"w405626201","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"operator_voltage"}
 {"feature_key":"w405626201","field":"name","layer":"lines","region":"kyushu","source":"endpoint_matching","value":"九州電力送配電 220.0kV線"}
 {"feature_key":"w405626203","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"utility_disclosure"}
+{"collected_by":"claude-opus-5-6","feature_key":"w405626203","field":"line_circuits","layer":"lines","quote":"熊本南熊本線と熊本三池線が並んで通り、同じ 2 本を書いた way が隣に並ぶ。公表の回線数は 2 ずつで、この way は 1 回線ずつ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"1;1"}
 {"collected_by":"claude-opus-5-6","feature_key":"w405626203","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 0 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"熊本南熊本線;熊本三池線"}
 {"feature_key":"w405626204","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"utility_disclosure"}
+{"collected_by":"claude-opus-5-6","feature_key":"w405626204","field":"line_circuits","layer":"lines","quote":"熊本三池線と熊本南熊本線が並んで通り、同じ 2 本を書いた way が隣に並ぶ。公表の回線数は 2 ずつで、この way は 1 回線ずつ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"1;1"}
 {"collected_by":"claude-opus-5-6","feature_key":"w405626204","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 12 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"熊本三池線;熊本南熊本線"}
 {"feature_key":"w405626206","field":"_enriched_by","layer":"lines","region":"kyushu","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w405626206","field":"_name_carried","layer":"lines","region":"kyushu","source":"legacy_marker","value":"osm_refresh_2026-08"}
@@ -67699,6 +67739,8 @@
 {"feature_key":"w590005557","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"regional_fallback"}
 {"feature_key":"w590005557","field":"name","layer":"lines","region":"kyushu","source":"endpoint_matching","value":"九州送電線_152"}
 {"feature_key":"w591362513","field":"plant_sites","layer":"lines","region":"kyushu","source":"osm_plant_site","value":"[{\"at\": [130.3522351, 31.4124826], \"site\": \"w593035461\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w596541010","field":"line_circuits","layer":"lines","quote":"公表の線の一覧の回線数と、残りから、鹿児島田上線 2・田上JR九州西鹿児島線 1 回線(1 本は一覧に無い線)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;1"}
+{"collected_by":"claude-opus-5-6","feature_key":"w596541016","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、鹿児島田上線 2・鹿児島新鹿児島線 2 回線。合計がこの way の回線数と同じ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
 {"feature_key":"w597730184","field":"_enriched_by","layer":"lines","region":"kyushu","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w597730184","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"endpoints"}
 {"feature_key":"w597730184","field":"name","layer":"lines","region":"kyushu","source":"endpoint_matching","value":"古月変電所~中間変電所線"}
@@ -67721,10 +67763,12 @@
 {"collected_by":"claude-opus-5-6","feature_key":"w608466434","field":"line_circuits","layer":"lines","quote":"公表の線の地図で、この区間は 山川地熱線 1・青戸山川線 2 回線","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"1;2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w608466434","field":"name","layer":"lines","quote":"公表の線の地図で、この区間は 山川地熱線 1・青戸山川線 2 回線","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"山川地熱線;青戸山川線"}
 {"collected_by":"claude-opus-5-6","feature_key":"w608466434","field":"voltage","layer":"lines","quote":"公表の線の地図で、この区間は 山川地熱線 1・青戸山川線 2 回線","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"66000"}
+{"collected_by":"claude-opus-5-6","feature_key":"w608739089","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、新鹿児島永田線 2・新鹿児島谷山線 2 回線。合計がこの way の回線数と同じ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
 {"feature_key":"w608739103","field":"_enriched_by","layer":"lines","region":"kyushu","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w608739103","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"endpoints"}
 {"feature_key":"w608739103","field":"name","layer":"lines","region":"kyushu","source":"endpoint_matching","value":"伊集院変電所~レゾナック・オプトエレクトロニクス鹿児島特高変電所線"}
 {"feature_key":"w608739106","field":"plant_sites","layer":"lines","region":"kyushu","source":"osm_plant_site","value":"[{\"at\": [130.3679124, 31.6327328], \"site\": \"w605974458\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w608740599","field":"line_circuits","layer":"lines","quote":"OSM は 3 回線(電線 9 本)。この先で大田伊作線(w608740600、2 回線)と大田北支線(w605846367、1 回線)の way に分かれる","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;1"}
 {"feature_key":"w608740599","field":"plant_sites","layer":"lines","region":"kyushu","source":"osm_plant_site","value":"[{\"at\": [130.3672325, 31.6324971], \"site\": \"w605974458\"}]"}
 {"feature_key":"w608757499","field":"_osm:circuits","layer":"lines","region":"kyushu","source":"legacy_marker","value":"4"}
 {"collected_by":"claude-opus-5-6","feature_key":"w608757499","field":"circuits","layer":"lines","quote":"公表の回線数: 川内上川内線 2、川内入来線 2。OSM のタグは 4","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
@@ -67733,6 +67777,7 @@
 {"feature_key":"w608947139","field":"_name_carried","layer":"lines","region":"kyushu","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w608947139","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"operator_voltage"}
 {"feature_key":"w608947139","field":"name","layer":"lines","region":"kyushu","source":"endpoint_matching","value":"九州電力送配電 66.0kV線"}
+{"collected_by":"claude-opus-5-6","feature_key":"w608947140","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、霧島国分線 2・霧島隼人線 2 回線。合計がこの way の回線数と同じ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
 {"feature_key":"w608947141","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w608947141","field":"circuits","layer":"lines","quote":"公表の回線数: 霧島妙見線 2","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w608947141","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.99・ずれ 5 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"霧島妙見線"}
@@ -67741,6 +67786,7 @@
 {"feature_key":"w608947146","field":"_name_carried","layer":"lines","region":"kyushu","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w608947146","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"operator_voltage"}
 {"feature_key":"w608947146","field":"name","layer":"lines","region":"kyushu","source":"endpoint_matching","value":"九州電力送配電 66.0kV線"}
+{"collected_by":"claude-opus-5-6","feature_key":"w609212601","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、都城鷹尾線 2・都城川東線 2 回線。合計がこの way の回線数と同じ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
 {"feature_key":"w609212628","field":"_osm:circuits","layer":"lines","region":"kyushu","source":"legacy_marker","value":"3"}
 {"collected_by":"claude-opus-5-6","feature_key":"w609212628","field":"circuits","layer":"lines","quote":"公表の回線数: 都城日南線 2。OSM のタグは 3","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2"}
 {"feature_key":"w609308561","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"utility_disclosure"}
@@ -67748,6 +67794,7 @@
 {"feature_key":"w609308561","field":"plant_sites","layer":"lines","region":"kyushu","source":"osm_plant_site","value":"[{\"at\": [130.469389, 31.9544519], \"site\": \"w843139374\"}]"}
 {"feature_key":"w609317321","field":"_osm:circuits","layer":"lines","region":"kyushu","source":"legacy_marker","value":"3"}
 {"collected_by":"claude-opus-5-6","feature_key":"w609317321","field":"circuits","layer":"lines","quote":"公表の回線数: 川内分岐線 2、川内佐志線 1。OSM のタグは 3","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;1"}
+{"collected_by":"claude-opus-5-6","feature_key":"w612651986","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、都城日南線 2・都城川東線 2 回線。合計がこの way の回線数と同じ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
 {"feature_key":"w614194841","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w614194841","field":"circuits","layer":"lines","quote":"公表の回線数: 都城野方線 2。OSM のタグは 1","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w614194841","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 7 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"都城野方線"}
@@ -67764,6 +67811,7 @@
 {"collected_by":"claude-opus-5-6","feature_key":"w614210244","field":"frequency","layer":"lines","quote":"九州電力送配電の公表の線(都北分岐線 66 kV)の道筋(重なり 0.90・ずれ 6 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"60"}
 {"collected_by":"claude-opus-5-6","feature_key":"w614210244","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.90・ずれ 6 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"都北分岐線"}
 {"collected_by":"claude-opus-5-6","feature_key":"w614210244","field":"voltage","layer":"lines","quote":"公表の都北分岐線(66 kV)の道筋(重なり 0.90・ずれ 6 m)。OSM に電圧のタグなし","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"66000"}
+{"collected_by":"claude-opus-5-6","feature_key":"w614210259","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、都城日南線 2・都北分岐線 2 回線。合計がこの way の回線数と同じ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
 {"feature_key":"w614215622","field":"_enriched_by","layer":"lines","region":"kyushu","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w614215622","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"operator_voltage"}
 {"collected_by":"claude-opus-5-6","feature_key":"w614215622","field":"frequency","layer":"lines","quote":"九州電力送配電の公表の線(鹿児島帖佐線 66 kV)の道筋(重なり 1.00・ずれ 22 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"60"}
@@ -67786,6 +67834,7 @@
 {"feature_key":"w616916054","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"regional_fallback"}
 {"feature_key":"w616916054","field":"name","layer":"lines","region":"kyushu","source":"endpoint_matching","value":"九州送電線_156"}
 {"feature_key":"w616916054","field":"plant_sites","layer":"lines","region":"kyushu","source":"osm_plant_site","value":"[{\"at\": [130.7569018, 31.8129509], \"site\": \"w608947142\"}, {\"at\": [130.7370097, 31.8341192], \"site\": \"w616916055\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w616916056","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、霧島大霧線 2・大霧えびの線 2 回線。合計がこの way の回線数と同じ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
 {"feature_key":"w616916056","field":"plant_sites","layer":"lines","region":"kyushu","source":"osm_plant_site","value":"[{\"at\": [130.7961169, 31.9329987], \"site\": \"w233581412\"}]"}
 {"feature_key":"w616916057","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w616916057","field":"frequency","layer":"lines","quote":"九州電力送配電の公表の線(霧島大霧線 66 kV)の道筋(重なり 1.00・ずれ 4 m)","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"60"}
@@ -68010,6 +68059,7 @@
 {"feature_key":"w621720597","field":"_name_carried","layer":"lines","region":"kyushu","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w621720597","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"endpoints"}
 {"feature_key":"w621720597","field":"name","layer":"lines","region":"kyushu","source":"endpoint_matching","value":"高尾野変電所~長島町変電所線"}
+{"collected_by":"claude-opus-5-6","feature_key":"w629129253","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、福島飫肥線 2・志布志福島線 2 回線。合計がこの way の回線数と同じ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
 {"feature_key":"w629137744","field":"_enriched_by","layer":"lines","region":"kyushu","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w629137744","field":"_name_carried","layer":"lines","region":"kyushu","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w629137744","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"regional_fallback"}
@@ -70082,6 +70132,7 @@
 {"feature_key":"w912253840","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"regional_fallback"}
 {"feature_key":"w912253840","field":"name","layer":"lines","region":"kyushu","source":"endpoint_matching","value":"九州送電線_337"}
 {"feature_key":"w91243765","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"utility_disclosure"}
+{"collected_by":"claude-opus-5-6","feature_key":"w91243765","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、夜明浮羽線 2・日田夜明線 2 回線。合計がこの way の回線数と同じ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w91243765","field":"name","layer":"lines","quote":"公表の夜明浮羽線(66 kV、2 回線、夜明~浮羽)と日田夜明線(66 kV、2 回線、日田~夜明)。前に付けていた多の津箱崎浜線は福岡市内の線で、公表の地図の線名の誤り","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"夜明浮羽線;日田夜明線"}
 {"feature_key":"w91243765","field":"plant_sites","layer":"lines","region":"kyushu","source":"osm_plant_site","value":"[{\"at\": [130.8363327, 33.3444323], \"site\": \"w176458153\"}]"}
 {"feature_key":"w91681056","field":"_prev_name","layer":"lines","region":"kyushu","source":"legacy_marker","value":"大分変電所~西大分変電所線"}
@@ -70158,6 +70209,7 @@
 {"feature_key":"w958435489","field":"_name_carried","layer":"lines","region":"kyushu","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w958435489","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"regional_fallback"}
 {"feature_key":"w958435489","field":"name","layer":"lines","region":"kyushu","source":"endpoint_matching","value":"九州送電線_340"}
+{"collected_by":"claude-opus-5-6","feature_key":"w958566186","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、住吉須崎線 2・赤坂須崎線 2・天神須崎線 1 回線。合計がこの way の回線数と同じ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;2;1"}
 {"feature_key":"w958566187","field":"_enriched_by","layer":"lines","region":"kyushu","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w958566187","field":"_name_carried","layer":"lines","region":"kyushu","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w958566187","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"endpoints"}
@@ -70173,6 +70225,7 @@
 {"feature_key":"w958759522","field":"_name_carried","layer":"lines","region":"kyushu","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w958759522","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"regional_fallback"}
 {"feature_key":"w958759522","field":"name","layer":"lines","region":"kyushu","source":"endpoint_matching","value":"九州送電線_342"}
+{"collected_by":"claude-opus-5-6","feature_key":"w959987536","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、住吉須崎線 2・住吉天神線 1 回線。合計がこの way の回線数と同じ","region":"kyushu","retrieved_at":"2026-08-15","source":"utility_disclosure","source_url":"https://www.kyuden.co.jp/td_service_wheeling_rule-document_disclosure_index.html","value":"2;1"}
 {"feature_key":"w959987537","field":"_enriched_by","layer":"lines","region":"kyushu","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w959987537","field":"_name_carried","layer":"lines","region":"kyushu","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w959987537","field":"_name_source","layer":"lines","region":"kyushu","source":"legacy_marker","value":"endpoints"}
@@ -80569,7 +80622,6 @@
 {"feature_key":"w1115844320","field":"name","layer":"lines","region":"tohoku","source":"endpoint_matching","value":"東北送電線_119"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1115844320","field":"voltage","layer":"lines","quote":"公表の仙台港東線(154 kV)の道筋(重なり 1.00・ずれ 15 m)。OSM に電圧のタグなし","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"154000"}
 {"feature_key":"w111685524","field":"_prev_name","layer":"lines","region":"tohoku","source":"legacy_marker","value":"東北電力ネットワーク 154.0kV線"}
-{"feature_key":"w111685524","field":"plant_sites","layer":"lines","region":"tohoku","source":"osm_plant_site","value":"[{\"at\": [140.8207323, 36.9139365], \"site\": \"r12893891\"}]"}
 {"feature_key":"w1119098410","field":"_enriched_by","layer":"lines","region":"tohoku","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w1119098410","field":"_name_carried","layer":"lines","region":"tohoku","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w1119098410","field":"_name_source","layer":"lines","region":"tohoku","source":"legacy_marker","value":"endpoints"}
@@ -82350,6 +82402,7 @@
 {"feature_key":"w243513840","field":"_name_source","layer":"lines","region":"tohoku","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w243513840","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 6 m)","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"第一,第二福島線"}
 {"feature_key":"w243513841","field":"_prev_name","layer":"lines","region":"tohoku","source":"legacy_marker","value":"字下園変電所~会津変電所線"}
+{"collected_by":"claude-opus-5-6","feature_key":"w243513841","field":"line_circuits","layer":"lines","quote":"公表の一覧の「第一,第二福島線」(154 kV、2 回線)。この way の先で、第一福島線(w257537503・w266237695)と第二福島線(w822805119・w151200306)の 1 回線ずつの way に分かれる","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"1;1"}
 {"feature_key":"w243513842","field":"_name_source","layer":"lines","region":"tohoku","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w243513842","field":"circuits","layer":"lines","quote":"公表の回線数: 岩月支線 2","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w243513842","field":"frequency","layer":"lines","quote":"東北電力ネットワークの公表の線(岩月支線 66 kV)の道筋(重なり 0.91・ずれ 0 m)","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"50"}
@@ -82718,7 +82771,7 @@
 {"feature_key":"w315497701","field":"_name_carried","layer":"lines","region":"tohoku","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w315497701","field":"_name_source","layer":"lines","region":"tohoku","source":"legacy_marker","value":"operator_voltage"}
 {"feature_key":"w315497701","field":"name","layer":"lines","region":"tohoku","source":"endpoint_matching","value":"東京電力パワーグリッド 500.0kV線"}
-{"feature_key":"w315497701","field":"plant_sites","layer":"lines","region":"tohoku","source":"osm_plant_site","value":"[{\"at\": [138.7668437, 36.8458972], \"site\": \"r13413356\"}]"}
+{"feature_key":"w315497701","field":"plant_sites","layer":"lines","quote":"奥清津第二発電所。奥清津発電所と同じ構内で(OSM では奥清津の敷地に含まれる)、上の行と同じ線の端。 書かないと、4 km 離れた 154kV の変電所に付く","region":"tohoku","source":"manual","value":"[{\"at\": [138.7668437, 36.8458972], \"site\": \"r13413356\"}, {\"at\": [138.7668437, 36.8458972], \"site\": \"agj:p:奥清津第二発電所\"}]"}
 {"feature_key":"w315497702","field":"_added_by","layer":"lines","region":"tohoku","source":"legacy_marker","value":"osm_bbox_supplement:2026-11-09"}
 {"feature_key":"w315497702","field":"_prev_name","layer":"lines","region":"tohoku","source":"legacy_marker","value":"東京電力パワーグリッド 154.0kV線"}
 {"feature_key":"w315497702","field":"plant_sites","layer":"lines","region":"tohoku","source":"osm_plant_site","value":"[{\"at\": [138.7735969, 36.8874885], \"site\": \"w1028353131\"}]"}
@@ -83526,7 +83579,7 @@
 {"collected_by":"claude-opus-5-6","feature_key":"w318302336","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.79・ずれ 0 m)","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"頚城線"}
 {"collected_by":"claude-opus-5-6","feature_key":"w318302336","field":"voltage","layer":"lines","quote":"公表の頚城線(154 kV)の道筋(重なり 0.79・ずれ 0 m)。OSM のタグは 66000","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"154000"}
 {"feature_key":"w318302339","field":"_added_by","layer":"lines","region":"tohoku","source":"legacy_marker","value":"osm_bbox_supplement:2026-11-09"}
-{"collected_by":"claude-opus-5-6","feature_key":"w318302339","field":"voltage_sections","layer":"lines","quote":"上越から 7.1 km は 154 kV の西上越線と 66 kV の能生A,B線の併架。66 kV は way 320667012 と 1209940245 へ分かれ、その先は西上越線だけ","region":"tohoku","retrieved_at":"2026-12-23","source":"manual","value":"[{\"from\": [138.2760635, 37.1527951], \"to\": [138.2088451, 37.1251896], \"voltage\": \"154000;66000\", \"name\": \"西上越線、能生A,B線\", \"circuits\": \"2;2\"}, {\"from\": [138.2088451, 37.1251896], \"to\": [137.9846572, 37.0756103], \"voltage\": \"154000\", \"name\": \"西上越線\", \"circuits\": \"2\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w318302339","field":"voltage_sections","layer":"lines","quote":"公表の線の一覧の西上越線(154 kV)と能生A,B線(66 kV)(2 回線ずつ)が同じ鉄塔に載る区間。線名を線ごとに区切った","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"[{\"from\": [138.2760635, 37.1527951], \"to\": [138.2088451, 37.1251896], \"voltage\": \"154000;66000\", \"name\": \"西上越線;能生A,B線\", \"circuits\": \"2;2\"}, {\"from\": [138.2088451, 37.1251896], \"to\": [137.9846572, 37.0756103], \"voltage\": \"154000\", \"name\": \"西上越線\", \"circuits\": \"2\"}]"}
 {"feature_key":"w318302342","field":"_added_by","layer":"lines","region":"tohoku","source":"legacy_marker","value":"osm_bbox_supplement:2026-11-09"}
 {"feature_key":"w318302342","field":"_name_source","layer":"lines","region":"tohoku","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w318302342","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 0 m)","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"越路線"}
@@ -84790,7 +84843,7 @@
 {"feature_key":"w658988163","field":"_osm:circuits","layer":"lines","region":"tohoku","source":"legacy_marker","value":"4"}
 {"feature_key":"w658988163","field":"_prev_name","layer":"lines","region":"tohoku","source":"legacy_marker","value":"平変電所~小浜町変電所線"}
 {"collected_by":"claude-opus-5-6","feature_key":"w658988163","field":"circuits","layer":"lines","quote":"公表の回線数: 0641線 2、植田線 2。OSM のタグは 4","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"2;2"}
-{"feature_key":"w658988163","field":"plant_sites","layer":"lines","region":"tohoku","source":"osm_plant_site","value":"[{\"at\": [140.8210845, 36.9156831], \"site\": \"r12893891\"}]"}
+{"feature_key":"w658988163","field":"plant_sites","layer":"lines","region":"tohoku","source":"osm_plant_site","value":"[{\"at\": [140.8210845, 36.9156831], \"site\": \"w1148368554\"}]"}
 {"feature_key":"w658988166","field":"_name_source","layer":"lines","region":"tohoku","source":"legacy_marker","value":"utility_disclosure"}
 {"feature_key":"w658988166","field":"_prev_name","layer":"lines","region":"tohoku","source":"legacy_marker","value":"6D1C"}
 {"collected_by":"claude-opus-5-6","feature_key":"w658988166","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.99・ずれ 0 m)","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"上遠野線"}
@@ -89366,7 +89419,7 @@
 {"feature_key":"w810237065","field":"_name_source","layer":"lines","region":"tohoku","source":"legacy_marker","value":"operator_voltage"}
 {"feature_key":"w810237065","field":"name","layer":"lines","region":"tohoku","source":"endpoint_matching","value":"東北電力ネットワーク 154.0kV線"}
 {"feature_key":"w810800979","field":"_prev_name","layer":"lines","region":"tohoku","source":"legacy_marker","value":"東北電力ネットワーク 66.0kV線"}
-{"feature_key":"w810800979","field":"plant_sites","layer":"lines","region":"tohoku","source":"osm_plant_site","value":"[{\"at\": [140.8210845, 36.9156831], \"site\": \"r12893891\"}]"}
+{"feature_key":"w810800979","field":"plant_sites","layer":"lines","region":"tohoku","source":"osm_plant_site","value":"[{\"at\": [140.8210845, 36.9156831], \"site\": \"w1148368554\"}]"}
 {"feature_key":"w810800981","field":"_osm:circuits","layer":"lines","region":"tohoku","source":"legacy_marker","value":"4"}
 {"feature_key":"w810800981","field":"_prev_name","layer":"lines","region":"tohoku","source":"legacy_marker","value":"佐糠町変電所~植田変電所線"}
 {"collected_by":"claude-opus-5-6","feature_key":"w810800981","field":"circuits","layer":"lines","quote":"公表の回線数: 勿来幹線 2、植田線 2。OSM のタグは 4","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"2;2"}
@@ -92374,6 +92427,7 @@
 {"feature_key":"w835186102","field":"_name_source","layer":"lines","region":"tohoku","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w835186102","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 1 m)","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"第一,第二福島線"}
 {"feature_key":"w835186103","field":"_prev_name","layer":"lines","region":"tohoku","source":"legacy_marker","value":"東北電力ネットワーク 154.0kV線"}
+{"collected_by":"claude-opus-5-6","feature_key":"w835186103","field":"line_circuits","layer":"lines","quote":"公表の一覧の「第一,第二福島線」(154 kV、2 回線)。この way の先で、第一福島線(w257537503・w266237695)と第二福島線(w822805119・w151200306)の 1 回線ずつの way に分かれる","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"1;1"}
 {"feature_key":"w835186104","field":"_name_source","layer":"lines","region":"tohoku","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w835186104","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 11 m)","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"飯坂南線;蓬福線"}
 {"feature_key":"w835186105","field":"_enriched_by","layer":"lines","region":"tohoku","source":"legacy_marker","value":"endpoint_matching"}
@@ -94427,18 +94481,15 @@
 {"collected_by":"claude-opus-5-6","feature_key":"w899080694","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 5 m)","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"植田線;錦線"}
 {"feature_key":"w899080695","field":"_name_source","layer":"lines","region":"tohoku","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w899080695","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 9 m)","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"0641線"}
-{"feature_key":"w899080695","field":"plant_sites","layer":"lines","region":"tohoku","source":"osm_plant_site","value":"[{\"at\": [140.82125, 36.913938], \"site\": \"r12893891\"}, {\"at\": [140.8212852, 36.9137845], \"site\": \"r12893891\"}]"}
 {"feature_key":"w899080696","field":"_enriched_by","layer":"lines","region":"tohoku","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w899080696","field":"_name_carried","layer":"lines","region":"tohoku","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w899080696","field":"_name_source","layer":"lines","region":"tohoku","source":"legacy_marker","value":"operator_voltage"}
 {"feature_key":"w899080696","field":"name","layer":"lines","region":"tohoku","source":"endpoint_matching","value":"東北電力ネットワーク 154.0kV線"}
-{"feature_key":"w899080696","field":"plant_sites","layer":"lines","region":"tohoku","source":"osm_plant_site","value":"[{\"at\": [140.8214429, 36.9139812], \"site\": \"r12893891\"}, {\"at\": [140.8213379, 36.9138772], \"site\": \"r12893891\"}]"}
+{"feature_key":"w899080696","field":"plant_sites","layer":"lines","region":"tohoku","source":"osm_plant_site","value":"[{\"at\": [140.8214429, 36.9139812], \"site\": \"w1148368554\"}]"}
 {"feature_key":"w899080698","field":"_name_source","layer":"lines","region":"tohoku","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w899080698","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 0 m)","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"0641線"}
-{"feature_key":"w899080698","field":"plant_sites","layer":"lines","region":"tohoku","source":"osm_plant_site","value":"[{\"at\": [140.8212852, 36.9137845], \"site\": \"r12893891\"}, {\"at\": [140.8207323, 36.9139365], \"site\": \"r12893891\"}]"}
 {"feature_key":"w899080699","field":"_name_source","layer":"lines","region":"tohoku","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w899080699","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 8 m)","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"0641線"}
-{"feature_key":"w899080699","field":"plant_sites","layer":"lines","region":"tohoku","source":"osm_plant_site","value":"[{\"at\": [140.8207323, 36.9139365], \"site\": \"r12893891\"}, {\"at\": [140.82125, 36.913938], \"site\": \"r12893891\"}]"}
 {"feature_key":"w899080700","field":"_enriched_by","layer":"lines","region":"tohoku","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w899080700","field":"_name_carried","layer":"lines","region":"tohoku","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w899080700","field":"_name_source","layer":"lines","region":"tohoku","source":"legacy_marker","value":"operator_voltage"}
@@ -97100,6 +97151,11 @@
 {"feature_key":"w1065427281","field":"_name_carried","layer":"lines","region":"tokyo","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w1065427281","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"regional_fallback"}
 {"feature_key":"w1065427281","field":"name","layer":"lines","region":"tokyo","source":"endpoint_matching","value":"東京送電線_395"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1065441203","field":"line_circuits","layer":"lines","quote":"野木線と八千代線が並んで通り、同じ 2 本を書いた way が隣に並ぶ。公表の回線数は 2 ずつで、この way は 1 回線ずつ","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"1;1"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1065441204","field":"line_circuits","layer":"lines","quote":"野木線と八千代線が並んで通り、同じ 2 本を書いた way が隣に並ぶ。公表の回線数は 2 ずつで、この way は 1 回線ずつ","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"1;1"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1065441205","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、野木線 2・八千代線 2 回線。合計がこの way の回線数と同じ","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"2;2"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1065441206","field":"line_circuits","layer":"lines","quote":"野木線と八千代線が並んで通り、同じ 2 本を書いた way が隣に並ぶ。公表の回線数は 2 ずつで、この way は 1 回線ずつ","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"1;1"}
+{"collected_by":"claude-opus-5-6","feature_key":"w1065441207","field":"line_circuits","layer":"lines","quote":"野木線と八千代線が並んで通り、同じ 2 本を書いた way が隣に並ぶ。公表の回線数は 2 ずつで、この way は 1 回線ずつ","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"1;1"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1065441208","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、野木線 2・八千代線 2 回線。合計がこの way の回線数と同じ","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"2;2"}
 {"feature_key":"w1065441209","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w1065441209","field":"frequency","layer":"lines","quote":"東京電力パワーグリッドの公表の線(野木線 154 kV)の道筋(重なり 0.67・ずれ 9 m)","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"50"}
@@ -101343,7 +101399,6 @@
 {"collected_by":"claude-opus-5-6","feature_key":"w111667549","field":"circuits","layer":"lines","quote":"公表の回線数: 横浜火力北線 2、保土ケ谷線 2。OSM のタグは 4","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"2;2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w111673423","field":"frequency","layer":"lines","quote":"東京電力パワーグリッドの公表の線(北島線 154 kV)の道筋(重なり 1.00・ずれ 6 m)","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"50"}
 {"feature_key":"w111685524","field":"_prev_name","layer":"lines","region":"tokyo","source":"legacy_marker","value":"東京電力パワーグリッド 154.0kV線"}
-{"feature_key":"w111685524","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [140.8207323, 36.9139365], \"site\": \"r12893891\"}]"}
 {"feature_key":"w112195298","field":"_osm:circuits","layer":"lines","region":"tokyo","source":"legacy_marker","value":"4"}
 {"collected_by":"claude-opus-5-6","feature_key":"w112195298","field":"circuits","layer":"lines","quote":"公表の回線数: 秦浜線 2、下沖線 2。OSM のタグは 4","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"2;2"}
 {"collected_by":"claude-opus-5-6","feature_key":"w112337524","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、相模川線 2・海老名西線 2 回線。合計がこの way の回線数と同じ","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"2;2"}
@@ -104876,6 +104931,7 @@
 {"collected_by":"claude-opus-5-6","feature_key":"w133346758","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.44・ずれ 3 m)","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"東信線;南佐久線"}
 {"collected_by":"claude-opus-5-6","feature_key":"w133346758","field":"operator","layer":"lines","quote":"東京電力パワーグリッドの公表の線(東信線 66 kV)の道筋(重なり 0.44・ずれ 3 m)。周波数も、着く先の変電所も、この会社のもの。OSM のタグは 中部電力","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"東京電力パワーグリッド"}
 {"collected_by":"claude-opus-5-6","feature_key":"w133346758","field":"voltage","layer":"lines","quote":"公表の東信線(66 kV)の道筋(重なり 0.44・ずれ 3 m)。OSM のタグは 77000","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"66000"}
+{"collected_by":"claude-opus-5-6","feature_key":"w133346758","field":"voltage_sections","layer":"lines","quote":"公表の接続では、北佐久線(66 kV、1 回線)は島川原と軽井沢を結ぶ。この way の北の端は北佐久線(w638325579 の手前)へ続き、途中の 36.29061,138.49770 で北佐久線と南佐久線の併架(w1085227951)が着く","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"[{\"from\": [138.4865728, 36.1537418], \"to\": [138.4977044, 36.2906132], \"voltage\": \"66000\", \"name\": \"東信線;南佐久線\", \"circuits\": \"1\"}, {\"from\": [138.4977044, 36.2906132], \"to\": [138.5117387, 36.3041104], \"voltage\": \"66000\", \"name\": \"北佐久線\", \"circuits\": \"1\"}]"}
 {"feature_key":"w133354822","field":"_osm:circuits","layer":"lines","region":"tokyo","source":"legacy_marker","value":"4"}
 {"collected_by":"claude-opus-5-6","feature_key":"w133354822","field":"circuits","layer":"lines","quote":"公表の回線数: 南葛線 2、武南線 2。OSM のタグは 4","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"2;2"}
 {"feature_key":"w133355427","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"utility_disclosure"}
@@ -108045,7 +108101,7 @@
 {"feature_key":"w315497701","field":"_name_carried","layer":"lines","region":"tokyo","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w315497701","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"operator_voltage"}
 {"feature_key":"w315497701","field":"name","layer":"lines","region":"tokyo","source":"endpoint_matching","value":"東京電力パワーグリッド 500.0kV線"}
-{"feature_key":"w315497701","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [138.7668437, 36.8458972], \"site\": \"r13413356\"}]"}
+{"feature_key":"w315497701","field":"plant_sites","layer":"lines","quote":"奥清津第二発電所。奥清津発電所と同じ構内で(OSM では奥清津の敷地に含まれる)、上の行と同じ線の端。 書かないと、4 km 離れた 154kV の変電所に付く","region":"tokyo","source":"manual","value":"[{\"at\": [138.7668437, 36.8458972], \"site\": \"r13413356\"}, {\"at\": [138.7668437, 36.8458972], \"site\": \"agj:p:奥清津第二発電所\"}]"}
 {"feature_key":"w315497702","field":"_prev_name","layer":"lines","region":"tokyo","source":"legacy_marker","value":"東京電力パワーグリッド 154.0kV線"}
 {"feature_key":"w315497702","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [138.7735969, 36.8874885], \"site\": \"w1028353131\"}]"}
 {"feature_key":"w315662803","field":"_added_by","layer":"lines","region":"tokyo","source":"legacy_marker","value":"osm_refresh_inplace:2026-12-21:border50"}
@@ -108101,7 +108157,7 @@
 {"collected_by":"claude-opus-5-6","feature_key":"w318302336","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.79・ずれ 0 m)","region":"tokyo","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"頚城線"}
 {"collected_by":"claude-opus-5-6","feature_key":"w318302336","field":"voltage","layer":"lines","quote":"公表の頚城線(154 kV)の道筋(重なり 0.79・ずれ 0 m)。OSM のタグは 66000","region":"tokyo","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"154000"}
 {"feature_key":"w318302339","field":"_added_by","layer":"lines","region":"tokyo","source":"legacy_marker","value":"overpass:overpass bulk bbox (I3)"}
-{"collected_by":"claude-opus-5-6","feature_key":"w318302339","field":"voltage_sections","layer":"lines","quote":"上越から 7.1 km は 154 kV の西上越線と 66 kV の能生A,B線の併架。66 kV は way 320667012 と 1209940245 へ分かれ、その先は西上越線だけ","region":"tokyo","retrieved_at":"2026-12-23","source":"manual","value":"[{\"from\": [138.2760635, 37.1527951], \"to\": [138.2088451, 37.1251896], \"voltage\": \"154000;66000\", \"name\": \"西上越線、能生A,B線\", \"circuits\": \"2;2\"}, {\"from\": [138.2088451, 37.1251896], \"to\": [137.9846572, 37.0756103], \"voltage\": \"154000\", \"name\": \"西上越線\", \"circuits\": \"2\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w318302339","field":"voltage_sections","layer":"lines","quote":"公表の線の一覧の西上越線(154 kV)と能生A,B線(66 kV)(2 回線ずつ)が同じ鉄塔に載る区間。線名を線ごとに区切った","region":"tokyo","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"[{\"from\": [138.2760635, 37.1527951], \"to\": [138.2088451, 37.1251896], \"voltage\": \"154000;66000\", \"name\": \"西上越線;能生A,B線\", \"circuits\": \"2;2\"}, {\"from\": [138.2088451, 37.1251896], \"to\": [137.9846572, 37.0756103], \"voltage\": \"154000\", \"name\": \"西上越線\", \"circuits\": \"2\"}]"}
 {"feature_key":"w319098727","field":"_added_by","layer":"lines","region":"tokyo","source":"legacy_marker","value":"overpass:overpass bulk bbox (I3)"}
 {"feature_key":"w319098727","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w319098727","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 0 m)","region":"tokyo","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"上越B線"}
@@ -108859,8 +108915,10 @@
 {"feature_key":"w341222387","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"operator_voltage"}
 {"collected_by":"claude-opus-5-6","feature_key":"w341222387","field":"frequency","layer":"lines","quote":"東京電力パワーグリッドの公表の線(谷村線 66 kV)の道筋(重なり 0.67・ずれ 22 m)","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"50"}
 {"feature_key":"w341222387","field":"name","layer":"lines","region":"tokyo","source":"endpoint_matching","value":"東京電力パワーグリッド 66.0kV線"}
+{"feature_key":"w341222389","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"utility_disclosure"}
 {"feature_key":"w341222389","field":"_osm:circuits","layer":"lines","region":"tokyo","source":"legacy_marker","value":"4"}
 {"collected_by":"claude-opus-5-6","feature_key":"w341222389","field":"circuits","layer":"lines","quote":"公表の回線数: 谷村線 2、タグの合計 4 の残り 2。OSM のタグは 4","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"2;2"}
+{"collected_by":"claude-opus-5-6","feature_key":"w341222389","field":"name","layer":"lines","quote":"154 kV の東海小形山線と 66 kV の谷村線が同じ鉄塔に載る(両隣の way は別々の線名)。OSM の線名は「東海小形山線、谷村線」","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"東海小形山線;谷村線"}
 {"feature_key":"w341222390","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w341222390","field":"frequency","layer":"lines","quote":"東京電力パワーグリッドの公表の線(谷村線 66 kV)の道筋(重なり 0.67・ずれ 8 m)","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"50"}
 {"collected_by":"claude-opus-5-6","feature_key":"w341222390","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 0.67・ずれ 8 m)","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"谷村線"}
@@ -108870,6 +108928,7 @@
 {"feature_key":"w341222392","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"operator_voltage"}
 {"collected_by":"claude-opus-5-6","feature_key":"w341222392","field":"frequency","layer":"lines","quote":"東京電力パワーグリッドの公表の線(谷村線 66 kV)の道筋(重なり 1.00・ずれ 12 m)","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"50"}
 {"feature_key":"w341222392","field":"name","layer":"lines","region":"tokyo","source":"endpoint_matching","value":"東京電力パワーグリッド 66.0kV線"}
+{"collected_by":"claude-opus-5-6","feature_key":"w341222393","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、河口湖線 2・山中線 2 回線。合計がこの way の回線数と同じ","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"2;2"}
 {"feature_key":"w341222393","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [138.9126239, 35.5592683], \"site\": \"w278848766\"}, {\"at\": [138.8688878, 35.5307594], \"site\": \"w277235516\"}]"}
 {"feature_key":"w341222394","field":"_enriched_by","layer":"lines","region":"tokyo","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w341222394","field":"_name_carried","layer":"lines","region":"tokyo","source":"legacy_marker","value":"osm_refresh_2026-08"}
@@ -108903,6 +108962,7 @@
 {"feature_key":"w341228350","field":"name","layer":"lines","region":"tokyo","source":"endpoint_matching","value":"東京送電線_25"}
 {"feature_key":"w341228350","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [138.9141822, 35.5591527], \"site\": \"w278848766\"}]"}
 {"collected_by":"claude-opus-5-6","feature_key":"w341228350","field":"voltage_sections","layer":"lines","quote":"区間ごとの公表の線: 山中線 66 kV","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"[{\"from\": [138.9140886, 35.5585634], \"to\": [138.9141822, 35.5591527], \"voltage\": \"66000\", \"name\": \"山中線\"}]"}
+{"collected_by":"claude-opus-5-6","feature_key":"w341229676","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、河口湖線 2・山中線 2 回線。合計がこの way の回線数と同じ","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"2;2"}
 {"feature_key":"w341229676","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [138.868818, 35.5295894], \"site\": \"w277235516\"}]"}
 {"feature_key":"w341229679","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [138.8694993, 35.5301572], \"site\": \"w277235516\"}]"}
 {"feature_key":"w341229681","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [138.8690335, 35.5297689], \"site\": \"w277235516\"}]"}
@@ -108910,8 +108970,15 @@
 {"feature_key":"w341230820","field":"_name_carried","layer":"lines","region":"tokyo","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w341230820","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"operator_voltage"}
 {"feature_key":"w341230820","field":"name","layer":"lines","region":"tokyo","source":"endpoint_matching","value":"東京電力パワーグリッド 66.0kV線"}
+{"collected_by":"claude-opus-5-6","feature_key":"w341230822","field":"line_circuits","layer":"lines","quote":"公表の線の一覧で、河口湖線 2・山中線 2 回線。合計がこの way の回線数と同じ","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"2;2"}
 {"feature_key":"w341230825","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [138.8691613, 35.5297597], \"site\": \"w277235516\"}]"}
 {"feature_key":"w341230829","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [138.8694269, 35.5300546], \"site\": \"w277235516\"}]"}
+{"feature_key":"w341233672","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"utility_disclosure"}
+{"collected_by":"claude-opus-5-6","feature_key":"w341233672","field":"name","layer":"lines","quote":"公表の接続では、富士吉田・上吉田・山中の変電所は山中線(66 kV、谷村~山中)が結び、河口湖線は谷村から鹿留を経て河口湖へ行く。OSM の線名は「河口湖線」","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"山中線"}
+{"feature_key":"w341238421","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"utility_disclosure"}
+{"collected_by":"claude-opus-5-6","feature_key":"w341238421","field":"name","layer":"lines","quote":"公表の接続では、富士吉田・上吉田・山中の変電所は山中線(66 kV、谷村~山中)が結び、河口湖線は谷村から鹿留を経て河口湖へ行く。OSM の線名は「河口湖線」","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"山中線"}
+{"feature_key":"w341238422","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"utility_disclosure"}
+{"collected_by":"claude-opus-5-6","feature_key":"w341238422","field":"name","layer":"lines","quote":"公表の接続では、富士吉田・上吉田・山中の変電所は山中線(66 kV、谷村~山中)が結び、河口湖線は谷村から鹿留を経て河口湖へ行く。OSM の線名は「河口湖線」","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"山中線"}
 {"collected_by":"claude-opus-5-6","feature_key":"w35262557","field":"frequency","layer":"lines","quote":"東京電力パワーグリッドの公表の線(杉並線 66 kV)の道筋(重なり 1.00・ずれ 0 m)","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"50"}
 {"collected_by":"claude-opus-5-6","feature_key":"w35262557","field":"voltage","layer":"lines","quote":"公表の高井戸線(66 kV)の道筋(重なり 1.00・ずれ 6 m)。OSM に電圧のタグなし","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"66000"}
 {"collected_by":"claude-opus-5-6","feature_key":"w35262624","field":"circuits","layer":"lines","quote":"公表の線の一覧で、高井戸線 2・杉並線 2 回線。合計がこの way の回線数と同じ","region":"tokyo","retrieved_at":"2026-08-12","source":"utility_disclosure","source_url":"https://www.tepco.co.jp/pg/consignment/system/","value":"4"}
@@ -110844,7 +110911,7 @@
 {"feature_key":"w658988163","field":"_osm:circuits","layer":"lines","region":"tokyo","source":"legacy_marker","value":"4"}
 {"feature_key":"w658988163","field":"_prev_name","layer":"lines","region":"tokyo","source":"legacy_marker","value":"平変電所~小浜町変電所線"}
 {"collected_by":"claude-opus-5-6","feature_key":"w658988163","field":"circuits","layer":"lines","quote":"公表の回線数: 0641線 2、植田線 2。OSM のタグは 4","region":"tokyo","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"2;2"}
-{"feature_key":"w658988163","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [140.8210845, 36.9156831], \"site\": \"r12893891\"}]"}
+{"feature_key":"w658988163","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [140.8210845, 36.9156831], \"site\": \"w1148368554\"}]"}
 {"feature_key":"w659266312","field":"_prev_name","layer":"lines","region":"tokyo","source":"legacy_marker","value":"東京送電線_213"}
 {"feature_key":"w659266312","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [138.590236, 36.9930179], \"site\": \"w1594856354\"}]"}
 {"feature_key":"w659266314","field":"_added_by","layer":"lines","region":"tokyo","source":"legacy_marker","value":"overpass:overpass chase r1 (I3)"}
@@ -111584,7 +111651,7 @@
 {"feature_key":"w808956495","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"endpoints"}
 {"feature_key":"w808956495","field":"name","layer":"lines","region":"tokyo","source":"endpoint_matching","value":"飯田町変電所~東京電力パワーグリッド株式会社武田変電所線"}
 {"feature_key":"w810800979","field":"_prev_name","layer":"lines","region":"tokyo","source":"legacy_marker","value":"東京電力パワーグリッド 66.0kV線"}
-{"feature_key":"w810800979","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [140.8210845, 36.9156831], \"site\": \"r12893891\"}]"}
+{"feature_key":"w810800979","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [140.8210845, 36.9156831], \"site\": \"w1148368554\"}]"}
 {"feature_key":"w810800981","field":"_osm:circuits","layer":"lines","region":"tokyo","source":"legacy_marker","value":"4"}
 {"feature_key":"w810800981","field":"_prev_name","layer":"lines","region":"tokyo","source":"legacy_marker","value":"佐糠町変電所~植田変電所線"}
 {"collected_by":"claude-opus-5-6","feature_key":"w810800981","field":"circuits","layer":"lines","quote":"公表の回線数: 勿来幹線 2、植田線 2。OSM のタグは 4","region":"tokyo","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"2;2"}
@@ -113470,18 +113537,15 @@
 {"collected_by":"claude-opus-5-6","feature_key":"w899080694","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 5 m)","region":"tokyo","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"植田線;錦線"}
 {"feature_key":"w899080695","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w899080695","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 9 m)","region":"tokyo","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"0641線"}
-{"feature_key":"w899080695","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [140.82125, 36.913938], \"site\": \"r12893891\"}, {\"at\": [140.8212852, 36.9137845], \"site\": \"r12893891\"}]"}
 {"feature_key":"w899080696","field":"_enriched_by","layer":"lines","region":"tokyo","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w899080696","field":"_name_carried","layer":"lines","region":"tokyo","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w899080696","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"operator_voltage"}
 {"feature_key":"w899080696","field":"name","layer":"lines","region":"tokyo","source":"endpoint_matching","value":"東京電力パワーグリッド 154.0kV線"}
-{"feature_key":"w899080696","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [140.8214429, 36.9139812], \"site\": \"r12893891\"}, {\"at\": [140.8213379, 36.9138772], \"site\": \"r12893891\"}]"}
+{"feature_key":"w899080696","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [140.8214429, 36.9139812], \"site\": \"w1148368554\"}]"}
 {"feature_key":"w899080698","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w899080698","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 0 m)","region":"tokyo","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"0641線"}
-{"feature_key":"w899080698","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [140.8212852, 36.9137845], \"site\": \"r12893891\"}, {\"at\": [140.8207323, 36.9139365], \"site\": \"r12893891\"}]"}
 {"feature_key":"w899080699","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"utility_disclosure"}
 {"collected_by":"claude-opus-5-6","feature_key":"w899080699","field":"name","layer":"lines","quote":"公表の線の表にある線名(重なり 1.00・ずれ 8 m)","region":"tokyo","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"0641線"}
-{"feature_key":"w899080699","field":"plant_sites","layer":"lines","region":"tokyo","source":"osm_plant_site","value":"[{\"at\": [140.8207323, 36.9139365], \"site\": \"r12893891\"}, {\"at\": [140.82125, 36.913938], \"site\": \"r12893891\"}]"}
 {"feature_key":"w899080700","field":"_enriched_by","layer":"lines","region":"tokyo","source":"legacy_marker","value":"endpoint_matching"}
 {"feature_key":"w899080700","field":"_name_carried","layer":"lines","region":"tokyo","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w899080700","field":"_name_source","layer":"lines","region":"tokyo","source":"legacy_marker","value":"operator_voltage"}
@@ -114789,6 +114853,7 @@
 {"feature_key":"r13413356","field":"_fuel_color","layer":"plants","region":"chubu","source":"legacy_marker","value":"#0088ff"}
 {"feature_key":"r13413356","field":"_region","layer":"plants","region":"chubu","source":"legacy_marker","value":"chubu"}
 {"feature_key":"r13413356","field":"capacity_mw","layer":"plants","quote":"国土交通省「発電データベース(1級河川、平成22年3月31日現在)」 / 89 新潟県 信濃川 清津川等 奥清津 揚 使用水量 260.000 m3/s 最大出力 1,000,000 kW 電源開発 / OSM の 1,600 MW は奥清津第二(600 MW)との合計。別の発電所なので分けた","region":"chubu","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://www.mlit.go.jp/river/toukei_chousa/kasen/jiten/suiryoku/hrr.pdf","value":1000.0}
+{"feature_key":"r13413356","field":"grid_area","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 電源開発奥清津発電所 | 1号機 | 水力 / 公表のエリアは東北だが、1 時間ごとの出力の増減(2026 年 11 月 9 日〜12 月 23 日)は、東京のエリア需給実績の水力・揚水の増減にそのまま現れる(ほかの水力と同時に当てはめた係数 1.02±0.03。東北電力の第二沼沢発電所は 0.16±0.05)","region":"chubu","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"tokyo"}
 {"feature_key":"r13428843","field":"_category","layer":"plants","region":"chubu","source":"legacy_marker","value":"utility"}
 {"feature_key":"r13428843","field":"_display_name","layer":"plants","region":"chubu","source":"legacy_marker","value":"徳山水力発電所"}
 {"feature_key":"r13428843","field":"_fuel_color","layer":"plants","region":"chubu","source":"legacy_marker","value":"#0088ff"}
@@ -135919,6 +135984,7 @@
 {"feature_key":"w440218167","field":"_display_name","layer":"plants","region":"chubu","source":"legacy_marker","value":"御母衣水力発電所"}
 {"feature_key":"w440218167","field":"_fuel_color","layer":"plants","region":"chubu","source":"legacy_marker","value":"#0088ff"}
 {"feature_key":"w440218167","field":"_region","layer":"plants","region":"chubu","source":"legacy_marker","value":"chubu"}
+{"feature_key":"w440218167","field":"grid_area","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 電源開発御母衣発電所 | 1号機 | 水力 / 公表のエリアは中部だが、1 時間ごとの出力の増減(2026 年 11 月 9 日〜12 月 23 日)は、関西のエリア需給実績の水力・揚水の増減にそのまま現れる(ほかの水力と同時に当てはめた係数 1.48±0.08。中部の実績には 0.25±0.06)","region":"chubu","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"kansai"}
 {"feature_key":"w440225474","field":"_added_by","layer":"plants","region":"chubu","source":"legacy_marker","value":"refresh_plant_layer:2026-12-21"}
 {"feature_key":"w440225474","field":"_category","layer":"plants","region":"chubu","source":"legacy_marker","value":"utility"}
 {"feature_key":"w440225474","field":"_display_name","layer":"plants","region":"chubu","source":"legacy_marker","value":"新椿原水力発電所"}
@@ -136037,6 +136103,7 @@
 {"feature_key":"w449155824","field":"_fuel_color","layer":"plants","region":"chubu","source":"legacy_marker","value":"#ff0000"}
 {"feature_key":"w449155824","field":"_region","layer":"plants","region":"chubu","source":"legacy_marker","value":"chubu"}
 {"feature_key":"w449155824","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「敦賀原子力発電所」の行","region":"chubu","source":"audit_fix","source_url":"https://www.japc.co.jp/plant/tsuruga/dai2top.html","value":1160.0}
+{"feature_key":"w449155824","field":"grid_area","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 敦賀発電所2号機のエリアは関西 / 福井県にあるが、公表のエリアは関西","region":"chubu","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"kansai"}
 {"feature_key":"w452574946","field":"_category","layer":"plants","region":"chubu","source":"legacy_marker","value":"utility"}
 {"feature_key":"w452574946","field":"_display_name","layer":"plants","region":"chubu","source":"legacy_marker","value":"杉野沢発電所"}
 {"feature_key":"w452574946","field":"_fuel_color","layer":"plants","region":"chubu","source":"legacy_marker","value":"#0088ff"}
@@ -137689,9 +137756,10 @@
 {"feature_key":"w605420895","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「富山新港火力発電所」の行","region":"chubu","source":"audit_fix","source_url":"https://ja.wikipedia.org/wiki/%E5%AF%8C%E5%B1%B1%E6%96%B0%E6%B8%AF%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80","value":1424.7}
 {"feature_key":"w605420897","field":"_category","layer":"plants","region":"chubu","source":"legacy_marker","value":"utility"}
 {"feature_key":"w605420897","field":"_display_name","layer":"plants","region":"chubu","source":"legacy_marker","value":"武豊火力発電所"}
-{"feature_key":"w605420897","field":"_fuel_color","layer":"plants","region":"chubu","source":"legacy_marker","value":"#884400"}
+{"feature_key":"w605420897","field":"_fuel_color","layer":"plants","region":"chubu","source":"legacy_marker","value":"#444444"}
 {"feature_key":"w605420897","field":"_region","layer":"plants","region":"chubu","source":"legacy_marker","value":"chubu"}
 {"feature_key":"w605420897","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「武豊火力発電所」の行","region":"chubu","source":"audit_fix","source_url":"https://ja.wikipedia.org/wiki/%E6%AD%A6%E8%B1%8A%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80","value":1070.0}
+{"feature_key":"w605420897","field":"fuel_type","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 武豊火力発電所 | ５号機 | 火力（石炭） / いま実績のあるのは 5 号機だけ。OSM の oil は、公表に無い古い号機のものとみられる","region":"chubu","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"coal"}
 {"feature_key":"w605420909","field":"_category","layer":"plants","region":"chubu","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w605420909","field":"_display_name","layer":"plants","region":"chubu","source":"legacy_marker","value":"ふげん"}
 {"feature_key":"w605420909","field":"_fuel_color","layer":"plants","region":"chubu","source":"legacy_marker","value":"#ff0000"}
@@ -145612,6 +145680,7 @@
 {"feature_key":"r12343855","field":"_display_name","layer":"plants","region":"chugoku","source":"legacy_marker","value":"苅田火力発電所"}
 {"feature_key":"r12343855","field":"_fuel_color","layer":"plants","region":"chugoku","source":"legacy_marker","value":"#444444"}
 {"feature_key":"r12343855","field":"_region","layer":"plants","region":"chugoku","source":"legacy_marker","value":"chugoku"}
+{"feature_key":"r12343855","field":"service_state","layer":"plants","quote":"ウィキペディア「苅田発電所」 / 2026年6月、残る新1号機が廃止された","region":"chugoku","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://ja.wikipedia.org/wiki/%E8%8B%85%E7%94%B0%E7%99%BA%E9%9B%BB%E6%89%80","value":"out_of_service"}
 {"feature_key":"r12953628","field":"_category","layer":"plants","region":"chugoku","source":"legacy_marker","value":"ipp"}
 {"feature_key":"r12953628","field":"_display_name","layer":"plants","region":"chugoku","source":"legacy_marker","value":"備前メガソーラー発電所"}
 {"feature_key":"r12953628","field":"_fuel_color","layer":"plants","region":"chugoku","source":"legacy_marker","value":"#ffdd00"}
@@ -161526,6 +161595,7 @@
 {"feature_key":"w440218167","field":"_display_name","layer":"plants","region":"hokuriku","source":"legacy_marker","value":"御母衣水力発電所"}
 {"feature_key":"w440218167","field":"_fuel_color","layer":"plants","region":"hokuriku","source":"legacy_marker","value":"#0088ff"}
 {"feature_key":"w440218167","field":"_region","layer":"plants","region":"hokuriku","source":"legacy_marker","value":"hokuriku"}
+{"feature_key":"w440218167","field":"grid_area","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 電源開発御母衣発電所 | 1号機 | 水力 / 公表のエリアは中部だが、1 時間ごとの出力の増減(2026 年 11 月 9 日〜12 月 23 日)は、関西のエリア需給実績の水力・揚水の増減にそのまま現れる(ほかの水力と同時に当てはめた係数 1.48±0.08。中部の実績には 0.25±0.06)","region":"hokuriku","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"kansai"}
 {"feature_key":"w440225776","field":"_category","layer":"plants","region":"hokuriku","source":"legacy_marker","value":"utility"}
 {"feature_key":"w440225776","field":"_display_name","layer":"plants","region":"hokuriku","source":"legacy_marker","value":"新成出水力発電所"}
 {"feature_key":"w440225776","field":"_fuel_color","layer":"plants","region":"hokuriku","source":"legacy_marker","value":"#0088ff"}
@@ -161536,6 +161606,7 @@
 {"feature_key":"w449155824","field":"_fuel_color","layer":"plants","region":"hokuriku","source":"legacy_marker","value":"#ff0000"}
 {"feature_key":"w449155824","field":"_region","layer":"plants","region":"hokuriku","source":"legacy_marker","value":"hokuriku"}
 {"feature_key":"w449155824","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「敦賀原子力発電所」の行","region":"hokuriku","source":"audit_fix","source_url":"https://www.japc.co.jp/plant/tsuruga/dai2top.html","value":1160.0}
+{"feature_key":"w449155824","field":"grid_area","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 敦賀発電所2号機のエリアは関西 / 福井県にあるが、公表のエリアは関西","region":"hokuriku","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"kansai"}
 {"feature_key":"w505835398","field":"_category","layer":"plants","region":"hokuriku","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w505835398","field":"_display_name","layer":"plants","region":"hokuriku","source":"legacy_marker","value":"手取川宮竹用水第2発電所"}
 {"feature_key":"w505835398","field":"_fuel_color","layer":"plants","region":"hokuriku","source":"legacy_marker","value":"#0088ff"}
@@ -162768,6 +162839,7 @@
 {"feature_key":"w1029051469","field":"_display_name","layer":"plants","region":"kansai","source":"legacy_marker","value":"宮津エネルギー研究所"}
 {"feature_key":"w1029051469","field":"_fuel_color","layer":"plants","region":"kansai","source":"legacy_marker","value":"#884400"}
 {"feature_key":"w1029051469","field":"_region","layer":"plants","region":"kansai","source":"legacy_marker","value":"kansai"}
+{"feature_key":"w1029051469","field":"service_state","layer":"plants","quote":"ウィキペディア「宮津エネルギー研究所」 / 2023年（令和5年）5月31日をもって1号機と2号機を廃止した / 関西電力の 2023 年 4 月 11 日の発表も、2023 年 5 月 31 日をもって 1・2 号機を廃止するとしている。同じ記事の発電設備の節には 2025 年 5 月 31 日とある","region":"kansai","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://ja.wikipedia.org/wiki/%E5%AE%AE%E6%B4%A5%E3%82%A8%E3%83%8D%E3%83%AB%E3%82%AE%E3%83%BC%E7%A0%94%E7%A9%B6%E6%89%80","value":"out_of_service"}
 {"feature_key":"w1030818761","field":"_category","layer":"plants","region":"kansai","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w1030818761","field":"_display_name","layer":"plants","region":"kansai","source":"legacy_marker","value":"東神吉町升田加古川市発電所"}
 {"feature_key":"w1030818761","field":"_enriched_by","layer":"plants","region":"kansai","source":"legacy_marker","value":"nominatim"}
@@ -167090,7 +167162,6 @@
 {"feature_key":"w1384237298","field":"_region","layer":"plants","region":"kansai","source":"legacy_marker","value":"kansai"}
 {"feature_key":"w1384237298","field":"capacity_mw","layer":"plants","quote":"国土交通省 近畿地方整備局 猿谷ダムの利水 / 西吉野第一発電所では最大使用水量 16.7m3/s で最大出力 33,000kW","region":"kansai","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://www.kkr.mlit.go.jp/river/follwup/jouhou/siryo/pdf/171218/0503risui.pdf","value":33.0}
 {"feature_key":"w1384237298","field":"operator","layer":"plants","quote":"国土交通省「発電データベース(1級河川、平成22年3月31日現在)」 / 61 奈良県 新宮川 熊野川等 西吉野第一 貯 使用水量 16.700 m3/s 最大出力 33,000 kW 電源開発","region":"kansai","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://www.mlit.go.jp/river/toukei_chousa/kasen/jiten/suiryoku/kkr.pdf","value":"電源開発"}
-{"feature_key":"w1384237298","field":"plant_site","layer":"plants","region":"kansai","source":"osm_plant_site","value":"w629212316"}
 {"feature_key":"w1384833183","field":"_category","layer":"plants","region":"kansai","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w1384833183","field":"_display_name","layer":"plants","region":"kansai","source":"legacy_marker","value":"玉城町発電所"}
 {"feature_key":"w1384833183","field":"_enriched_by","layer":"plants","region":"kansai","source":"legacy_marker","value":"nominatim"}
@@ -172703,6 +172774,7 @@
 {"feature_key":"w449155824","field":"_fuel_color","layer":"plants","region":"kansai","source":"legacy_marker","value":"#ff0000"}
 {"feature_key":"w449155824","field":"_region","layer":"plants","region":"kansai","source":"legacy_marker","value":"kansai"}
 {"feature_key":"w449155824","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「敦賀原子力発電所」の行","region":"kansai","source":"audit_fix","source_url":"https://www.japc.co.jp/plant/tsuruga/dai2top.html","value":1160.0}
+{"feature_key":"w449155824","field":"grid_area","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 敦賀発電所2号機のエリアは関西 / 福井県にあるが、公表のエリアは関西","region":"kansai","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"kansai"}
 {"feature_key":"w456491990","field":"_category","layer":"plants","region":"kansai","source":"legacy_marker","value":"utility"}
 {"feature_key":"w456491990","field":"_display_name","layer":"plants","region":"kansai","source":"legacy_marker","value":"高浜原子力発電所"}
 {"feature_key":"w456491990","field":"_fuel_color","layer":"plants","region":"kansai","source":"legacy_marker","value":"#ff0000"}
@@ -172891,7 +172963,7 @@
 {"feature_key":"w560702820","field":"_fuel_color","layer":"plants","region":"kansai","source":"legacy_marker","value":"#0088ff"}
 {"feature_key":"w560702820","field":"_region","layer":"plants","region":"kansai","source":"legacy_marker","value":"kansai"}
 {"feature_key":"w560702820","field":"capacity_mw","layer":"plants","quote":"ウィキペディア「日本の発電用ダム一覧」 / 奈良 | 新宮川 | 熊野川 | 九尾ダム | 重力 | 26.5 | 1,137 | 和田 | 2,100 | 300 | ダム水路式 | 一般 | 第3類 | 関西電力 | 1937","region":"kansai","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%99%BA%E9%9B%BB%E7%94%A8%E3%83%80%E3%83%A0%E4%B8%80%E8%A6%A7","value":2.1}
-{"feature_key":"w560702820","field":"capacity_mw","layer":"plants","quote":"OSM の出力のタグが「2100kWｋＷ」(kW が二重)","region":"kansai","retrieved_at":"2026-12-23","source":"manual","source_url":"https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%99%BA%E9%9B%BB%E7%94%A8%E3%83%80%E3%83%A0%E4%B8%80%E8%A6%A7","value":2.1}
+{"feature_key":"w560702820","field":"capacity_mw","layer":"plants","quote":"OSM の出力のタグが「2100kWｋＷ」(kW が二重)","region":"kansai","retrieved_at":"2026-12-23","source":"manual","value":2.1}
 {"feature_key":"w561911601","field":"_category","layer":"plants","region":"kansai","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w561911601","field":"_display_name","layer":"plants","region":"kansai","source":"legacy_marker","value":"服部町伊賀市発電所"}
 {"feature_key":"w561911601","field":"_enriched_by","layer":"plants","region":"kansai","source":"legacy_marker","value":"nominatim"}
@@ -174376,9 +174448,10 @@
 {"feature_key":"w933665037","field":"name","layer":"plants","region":"kansai","source":"nominatim","value":"小平井三丁目栗東市発電所"}
 {"feature_key":"w937491676","field":"_category","layer":"plants","region":"kansai","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w937491676","field":"_display_name","layer":"plants","region":"kansai","source":"legacy_marker","value":"NSC Hirohata Works Power Plant"}
-{"feature_key":"w937491676","field":"_fuel_color","layer":"plants","region":"kansai","source":"legacy_marker","value":"#ff8800"}
+{"feature_key":"w937491676","field":"_fuel_color","layer":"plants","region":"kansai","source":"legacy_marker","value":"#444444"}
 {"feature_key":"w937491676","field":"_region","layer":"plants","region":"kansai","source":"legacy_marker","value":"kansai"}
 {"feature_key":"w937491676","field":"capacity_mw","layer":"plants","quote":"ウィキペディア「日本の火力発電所一覧」 / 日本製鉄瀬戸内製鉄所広畑地区 | 石炭 | 13.3万kW | 自家発電・IPP | 兵庫県姫路市 | 日本製鉄","region":"kansai","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7","value":133.0}
+{"feature_key":"w937491676","field":"fuel_type","layer":"plants","quote":"ウィキペディア「日本の火力発電所一覧」 / 日本製鉄瀬戸内製鉄所広畑地区 | 石炭 | 13.3万kW | 自家発電・IPP | 兵庫県姫路市 | 日本製鉄","region":"kansai","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7","value":"coal"}
 {"feature_key":"w937829033","field":"_category","layer":"plants","region":"kansai","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w937829033","field":"_display_name","layer":"plants","region":"kansai","source":"legacy_marker","value":"Wakayama Gas power plant"}
 {"feature_key":"w937829033","field":"_fuel_color","layer":"plants","region":"kansai","source":"legacy_marker","value":"#ff8800"}
@@ -175269,6 +175342,7 @@
 {"feature_key":"r10055705","field":"_name_source","layer":"plants","region":"kyushu","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"r10055705","field":"_region","layer":"plants","region":"kyushu","source":"legacy_marker","value":"kyushu"}
 {"feature_key":"r10055705","field":"_region_ja","layer":"plants","region":"kyushu","source":"legacy_marker","value":"九州"}
+{"feature_key":"r10055705","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「西原村風力発電所」の行","region":"kyushu","source":"audit_fix","source_url":"https://www.gem.wiki/Aso_Nishihara_wind_farm","value":18.0}
 {"feature_key":"r10055705","field":"name","layer":"plants","region":"kyushu","source":"osm_admin","value":"西原村風力発電所"}
 {"feature_key":"r12219557","field":"_category","layer":"plants","region":"kyushu","source":"legacy_marker","value":"utility"}
 {"feature_key":"r12219557","field":"_display_name","layer":"plants","region":"kyushu","source":"legacy_marker","value":"野間岬ウィンドパーク発電所"}
@@ -175280,6 +175354,7 @@
 {"feature_key":"r12343855","field":"_fuel_color","layer":"plants","region":"kyushu","source":"legacy_marker","value":"#444444"}
 {"feature_key":"r12343855","field":"_region","layer":"plants","region":"kyushu","source":"legacy_marker","value":"kyushu"}
 {"feature_key":"r12343855","field":"_region_ja","layer":"plants","region":"kyushu","source":"legacy_marker","value":"九州"}
+{"feature_key":"r12343855","field":"service_state","layer":"plants","quote":"ウィキペディア「苅田発電所」 / 2026年6月、残る新1号機が廃止された","region":"kyushu","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://ja.wikipedia.org/wiki/%E8%8B%85%E7%94%B0%E7%99%BA%E9%9B%BB%E6%89%80","value":"out_of_service"}
 {"feature_key":"r13463676","field":"_added_by","layer":"plants","region":"kyushu","source":"legacy_marker","value":"refresh_plant_layer:2026-12-21"}
 {"feature_key":"r13463676","field":"_category","layer":"plants","region":"kyushu","source":"legacy_marker","value":"ipp"}
 {"feature_key":"r13463676","field":"_display_name","layer":"plants","region":"kyushu","source":"legacy_marker","value":"Goto Tamanoura wind farm"}
@@ -175334,6 +175409,7 @@
 {"feature_key":"r16263834","field":"_name_source","layer":"plants","region":"kyushu","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"r16263834","field":"_region","layer":"plants","region":"kyushu","source":"legacy_marker","value":"kyushu"}
 {"feature_key":"r16263834","field":"_region_ja","layer":"plants","region":"kyushu","source":"legacy_marker","value":"九州"}
+{"feature_key":"r16263834","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「大分市太陽光発電所」の行","region":"kyushu","source":"audit_fix","source_url":"https://www.gem.wiki/Oita_Hiyoshibaru_Solar_Power_Plant","value":45.0}
 {"feature_key":"r16263834","field":"name","layer":"plants","region":"kyushu","source":"osm_admin","value":"大分市太陽光発電所"}
 {"feature_key":"r16418035","field":"_category","layer":"plants","region":"kyushu","source":"legacy_marker","value":"ipp"}
 {"feature_key":"r16418035","field":"_display_name","layer":"plants","region":"kyushu","source":"legacy_marker","value":"宮崎市発電所"}
@@ -176205,6 +176281,7 @@
 {"feature_key":"w1041094874","field":"_name_source","layer":"plants","region":"kyushu","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"w1041094874","field":"_region","layer":"plants","region":"kyushu","source":"legacy_marker","value":"kyushu"}
 {"feature_key":"w1041094874","field":"_region_ja","layer":"plants","region":"kyushu","source":"legacy_marker","value":"九州"}
+{"feature_key":"w1041094874","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「長崎市太陽光発電所」の行","region":"kyushu","source":"audit_fix","source_url":"https://www.gem.wiki/Nagasaki_Prefecture_Nagasaki_City_solar_project_II","value":1.5}
 {"feature_key":"w1041094874","field":"name","layer":"plants","region":"kyushu","source":"osm_admin","value":"長崎市太陽光発電所"}
 {"feature_key":"w1042322782","field":"_category","layer":"plants","region":"kyushu","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w1042322782","field":"_display_name","layer":"plants","region":"kyushu","source":"legacy_marker","value":"長崎市発電所"}
@@ -176442,6 +176519,7 @@
 {"feature_key":"w1052935110","field":"_name_source","layer":"plants","region":"kyushu","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"w1052935110","field":"_region","layer":"plants","region":"kyushu","source":"legacy_marker","value":"kyushu"}
 {"feature_key":"w1052935110","field":"_region_ja","layer":"plants","region":"kyushu","source":"legacy_marker","value":"九州"}
+{"feature_key":"w1052935110","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「長洲町太陽光発電所」の行","region":"kyushu","source":"audit_fix","source_url":"https://www.gem.wiki/Kumamoto_Prefecture_Nagasu_solar_project_I","value":1.9}
 {"feature_key":"w1052935110","field":"name","layer":"plants","region":"kyushu","source":"osm_admin","value":"長洲町太陽光発電所"}
 {"feature_key":"w1053273108","field":"_category","layer":"plants","region":"kyushu","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w1053273108","field":"_display_name","layer":"plants","region":"kyushu","source":"legacy_marker","value":"みやま市発電所"}
@@ -176480,6 +176558,7 @@
 {"feature_key":"w1053277211","field":"_name_source","layer":"plants","region":"kyushu","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"w1053277211","field":"_region","layer":"plants","region":"kyushu","source":"legacy_marker","value":"kyushu"}
 {"feature_key":"w1053277211","field":"_region_ja","layer":"plants","region":"kyushu","source":"legacy_marker","value":"九州"}
+{"feature_key":"w1053277211","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「大牟田市太陽光発電所」の行","region":"kyushu","source":"audit_fix","source_url":"https://www.gem.wiki/Fukuoka_Prefecture_Omuta_solar_project_II","value":2.0}
 {"feature_key":"w1053277211","field":"name","layer":"plants","region":"kyushu","source":"osm_admin","value":"大牟田市太陽光発電所"}
 {"feature_key":"w1053277212","field":"_category","layer":"plants","region":"kyushu","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w1053277212","field":"_display_name","layer":"plants","region":"kyushu","source":"legacy_marker","value":"大牟田市太陽光発電所"}
@@ -178883,6 +178962,7 @@
 {"feature_key":"w1176820411","field":"_name_source","layer":"plants","region":"kyushu","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"w1176820411","field":"_region","layer":"plants","region":"kyushu","source":"legacy_marker","value":"kyushu"}
 {"feature_key":"w1176820411","field":"_region_ja","layer":"plants","region":"kyushu","source":"legacy_marker","value":"九州"}
+{"feature_key":"w1176820411","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「大牟田市太陽光発電所」の行","region":"kyushu","source":"audit_fix","source_url":"https://www.gem.wiki/Fukuoka_Prefecture_Omuta_solar_project_V","value":5.0}
 {"feature_key":"w1176820411","field":"name","layer":"plants","region":"kyushu","source":"osm_admin","value":"大牟田市太陽光発電所"}
 {"feature_key":"w1177988720","field":"_category","layer":"plants","region":"kyushu","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w1177988720","field":"_display_name","layer":"plants","region":"kyushu","source":"legacy_marker","value":"南波多町原屋敷伊万里市発電所"}
@@ -179562,6 +179642,7 @@
 {"feature_key":"w1216570519","field":"_name_source","layer":"plants","region":"kyushu","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"w1216570519","field":"_region","layer":"plants","region":"kyushu","source":"legacy_marker","value":"kyushu"}
 {"feature_key":"w1216570519","field":"_region_ja","layer":"plants","region":"kyushu","source":"legacy_marker","value":"九州"}
+{"feature_key":"w1216570519","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「直方市太陽光発電所」の行","region":"kyushu","source":"audit_fix","source_url":"https://www.gem.wiki/Nogata_Solar_Power_Plant","value":23.0}
 {"feature_key":"w1216570519","field":"name","layer":"plants","region":"kyushu","source":"osm_admin","value":"直方市太陽光発電所"}
 {"feature_key":"w1216575281","field":"_category","layer":"plants","region":"kyushu","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w1216575281","field":"_display_name","layer":"plants","region":"kyushu","source":"legacy_marker","value":"亀浜町下関市発電所"}
@@ -185496,6 +185577,7 @@
 {"feature_key":"w1436316383","field":"_name_source","layer":"plants","region":"kyushu","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"w1436316383","field":"_region","layer":"plants","region":"kyushu","source":"legacy_marker","value":"kyushu"}
 {"feature_key":"w1436316383","field":"_region_ja","layer":"plants","region":"kyushu","source":"legacy_marker","value":"九州"}
+{"feature_key":"w1436316383","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「宇城市太陽光発電所」の行","region":"kyushu","source":"audit_fix","source_url":"https://www.gem.wiki/Kumamoto_Prefecture_Uki_City_solar_project_XII","value":1.0}
 {"feature_key":"w1436316383","field":"name","layer":"plants","region":"kyushu","source":"osm_admin","value":"宇城市太陽光発電所"}
 {"feature_key":"w1436694625","field":"_category","layer":"plants","region":"kyushu","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w1436694625","field":"_display_name","layer":"plants","region":"kyushu","source":"legacy_marker","value":"霧島市発電所"}
@@ -205075,6 +205157,7 @@
 {"feature_key":"w643001956","field":"_name_source","layer":"plants","region":"kyushu","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"w643001956","field":"_region","layer":"plants","region":"kyushu","source":"legacy_marker","value":"kyushu"}
 {"feature_key":"w643001956","field":"_region_ja","layer":"plants","region":"kyushu","source":"legacy_marker","value":"九州"}
+{"feature_key":"w643001956","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「大分市太陽光発電所」の行","region":"kyushu","source":"audit_fix","source_url":"https://www.gem.wiki/Oita_Solar_Power","value":82.0}
 {"feature_key":"w643001956","field":"name","layer":"plants","region":"kyushu","source":"osm_admin","value":"大分市太陽光発電所"}
 {"feature_key":"w643382139","field":"_category","layer":"plants","region":"kyushu","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w643382139","field":"_display_name","layer":"plants","region":"kyushu","source":"legacy_marker","value":"天草市発電所"}
@@ -205115,6 +205198,7 @@
 {"feature_key":"w666026130","field":"_name_source","layer":"plants","region":"kyushu","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"w666026130","field":"_region","layer":"plants","region":"kyushu","source":"legacy_marker","value":"kyushu"}
 {"feature_key":"w666026130","field":"_region_ja","layer":"plants","region":"kyushu","source":"legacy_marker","value":"九州"}
+{"feature_key":"w666026130","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「桂川町発電所」の行","region":"kyushu","source":"audit_fix","source_url":"https://www.gem.wiki/Fukuoka_Prefecture_Keisen_solar_project_I","value":2.0}
 {"feature_key":"w666026130","field":"fuel_type","layer":"plants","quote":"地理院の航空写真で確認(太陽光パネル)","region":"kyushu","retrieved_at":"2026-12-23","source":"manual","value":"solar"}
 {"feature_key":"w666026130","field":"name","layer":"plants","region":"kyushu","source":"osm_admin","value":"桂川町発電所"}
 {"feature_key":"w666262683","field":"_category","layer":"plants","region":"kyushu","source":"legacy_marker","value":"utility"}
@@ -205223,6 +205307,7 @@
 {"feature_key":"w680003660","field":"_name_source","layer":"plants","region":"kyushu","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"w680003660","field":"_region","layer":"plants","region":"kyushu","source":"legacy_marker","value":"kyushu"}
 {"feature_key":"w680003660","field":"_region_ja","layer":"plants","region":"kyushu","source":"legacy_marker","value":"九州"}
+{"feature_key":"w680003660","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「飯塚市発電所」の行","region":"kyushu","source":"audit_fix","source_url":"https://www.gem.wiki/Fukuoka_Prefecture_Iizuka_City_solar_project_LII","value":1.0}
 {"feature_key":"w680003660","field":"fuel_type","layer":"plants","quote":"地理院の航空写真で確認(太陽光パネル)","region":"kyushu","retrieved_at":"2026-12-23","source":"manual","value":"solar"}
 {"feature_key":"w680003660","field":"name","layer":"plants","region":"kyushu","source":"osm_admin","value":"飯塚市発電所"}
 {"feature_key":"w682235079","field":"_category","layer":"plants","region":"kyushu","source":"legacy_marker","value":"ipp"}
@@ -205329,6 +205414,7 @@
 {"feature_key":"w691551981","field":"_name_source","layer":"plants","region":"kyushu","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"w691551981","field":"_region","layer":"plants","region":"kyushu","source":"legacy_marker","value":"kyushu"}
 {"feature_key":"w691551981","field":"_region_ja","layer":"plants","region":"kyushu","source":"legacy_marker","value":"九州"}
+{"feature_key":"w691551981","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「枕崎市太陽光発電所」の行","region":"kyushu","source":"audit_fix","source_url":"https://www.gem.wiki/Kagoshima_Prefecture_Makurazaki_City_solar_project_IV","value":1.2}
 {"feature_key":"w691551981","field":"name","layer":"plants","region":"kyushu","source":"osm_admin","value":"枕崎市太陽光発電所"}
 {"feature_key":"w696304075","field":"_category","layer":"plants","region":"kyushu","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w696304075","field":"_display_name","layer":"plants","region":"kyushu","source":"legacy_marker","value":"日置市発電所"}
@@ -208055,6 +208141,7 @@
 {"feature_key":"w987434459","field":"_name_source","layer":"plants","region":"kyushu","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"w987434459","field":"_region","layer":"plants","region":"kyushu","source":"legacy_marker","value":"kyushu"}
 {"feature_key":"w987434459","field":"_region_ja","layer":"plants","region":"kyushu","source":"legacy_marker","value":"九州"}
+{"feature_key":"w987434459","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「時津町太陽光発電所」の行","region":"kyushu","source":"audit_fix","source_url":"https://www.gem.wiki/Nagasaki_Prefecture_Togitsu_solar_project_I","value":12.0}
 {"feature_key":"w987434459","field":"name","layer":"plants","region":"kyushu","source":"osm_admin","value":"時津町太陽光発電所"}
 {"feature_key":"w987993488","field":"_category","layer":"plants","region":"kyushu","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w987993488","field":"_display_name","layer":"plants","region":"kyushu","source":"legacy_marker","value":"鳴見台一丁目長崎市発電所"}
@@ -208143,6 +208230,7 @@
 {"feature_key":"w998693762","field":"_name_source","layer":"plants","region":"kyushu","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"w998693762","field":"_region","layer":"plants","region":"kyushu","source":"legacy_marker","value":"kyushu"}
 {"feature_key":"w998693762","field":"_region_ja","layer":"plants","region":"kyushu","source":"legacy_marker","value":"九州"}
+{"feature_key":"w998693762","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「佐世保市太陽光発電所」の行","region":"kyushu","source":"audit_fix","source_url":"https://www.gem.wiki/Nagasaki_Prefecture_Sasebo_City_solar_project_XXXV","value":2.0}
 {"feature_key":"w998693762","field":"name","layer":"plants","region":"kyushu","source":"osm_admin","value":"佐世保市太陽光発電所"}
 {"feature_key":"w998693768","field":"_category","layer":"plants","region":"kyushu","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w998693768","field":"_display_name","layer":"plants","region":"kyushu","source":"legacy_marker","value":"小佐々町小坂佐世保市発電所"}
@@ -208360,6 +208448,7 @@
 {"feature_key":"w1230336586","field":"_name_source","layer":"plants","region":"okinawa","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"w1230336586","field":"_region","layer":"plants","region":"okinawa","source":"legacy_marker","value":"okinawa"}
 {"feature_key":"w1230336586","field":"_region_ja","layer":"plants","region":"okinawa","source":"legacy_marker","value":"沖縄"}
+{"feature_key":"w1230336586","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「中城村太陽光発電所」の行","region":"okinawa","source":"audit_fix","source_url":"https://www.gem.wiki/Okinawa_Prefecture_Nakagusuku_solar_project","value":2.0}
 {"feature_key":"w1230336586","field":"name","layer":"plants","region":"okinawa","source":"osm_admin","value":"中城村太陽光発電所"}
 {"feature_key":"w1302616115","field":"_category","layer":"plants","region":"okinawa","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w1302616115","field":"_display_name","layer":"plants","region":"okinawa","source":"legacy_marker","value":"北浜中城村発電所"}
@@ -213704,6 +213793,7 @@
 {"feature_key":"g:28aac79f02bc","field":"_region","layer":"plants","region":"tohoku","source":"legacy_marker","value":"tohoku"}
 {"feature_key":"g:28aac79f02bc","field":"capacity_mw","layer":"plants","quote":"国土交通省「発電データベース(1級河川、平成22年3月31日現在)」 / 90 新潟県 信濃川 清津川等 奥清津第二 揚 使用水量 154.000 m3/s 最大出力 600,000 kW 電源開発 / 奥清津発電所の構内の北側の建物(写真。どちらが第二かは推定)。OSM では奥清津発電所に含まれる","region":"tohoku","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://www.mlit.go.jp/river/toukei_chousa/kasen/jiten/suiryoku/hrr.pdf","value":600.0}
 {"feature_key":"g:28aac79f02bc","field":"fuel_type","layer":"plants","quote":"国土交通省「発電データベース(1級河川、平成22年3月31日現在)」 / 90 新潟県 信濃川 清津川等 奥清津第二 揚 使用水量 154.000 m3/s 最大出力 600,000 kW 電源開発 / 奥清津発電所の構内の北側の建物(写真。どちらが第二かは推定)。OSM では奥清津発電所に含まれる","region":"tohoku","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://www.mlit.go.jp/river/toukei_chousa/kasen/jiten/suiryoku/hrr.pdf","value":"hydro"}
+{"feature_key":"g:28aac79f02bc","field":"grid_area","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 電源開発奥清津第二発電所 | 1号機 | 水力 / 公表のエリアは東北だが、1 時間ごとの出力の増減(2026 年 11 月 9 日〜12 月 23 日)は、東京のエリア需給実績の水力・揚水の増減にそのまま現れる(ほかの水力と同時に当てはめた係数 1.12±0.04。東北電力の第二沼沢発電所は 0.16±0.05)","region":"tohoku","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"tokyo"}
 {"feature_key":"g:28aac79f02bc","field":"name","layer":"plants","quote":"国土交通省「発電データベース(1級河川、平成22年3月31日現在)」 / 90 新潟県 信濃川 清津川等 奥清津第二 揚 使用水量 154.000 m3/s 最大出力 600,000 kW 電源開発 / 奥清津発電所の構内の北側の建物(写真。どちらが第二かは推定)。OSM では奥清津発電所に含まれる","region":"tohoku","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://www.mlit.go.jp/river/toukei_chousa/kasen/jiten/suiryoku/hrr.pdf","value":"奥清津第二発電所"}
 {"feature_key":"g:28aac79f02bc","field":"operator","layer":"plants","quote":"ウィキペディア「日本の発電用ダム一覧」 / 新潟 | 信濃川 | カッサ川 | カッサダム | ロックフィル | 90.0 | 13,500 | 奥清津 / 奥清津第二 | 1,000,000 / 600,000 | 0 / 0 | ダム水路式 / ダム水路式 | 揚水上部 / 揚水上部 | 第4類 | 電源開発 | 1978","region":"tohoku","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%99%BA%E9%9B%BB%E7%94%A8%E3%83%80%E3%83%A0%E4%B8%80%E8%A6%A7","value":"電源開発"}
 {"feature_key":"g:28ca41b4e048","field":"_added_by","layer":"plants","region":"tohoku","source":"legacy_marker","value":"refresh_plant_layer:2026-12-21"}
@@ -214226,6 +214316,7 @@
 {"feature_key":"n1210028143","field":"_region","layer":"plants","region":"tohoku","source":"legacy_marker","value":"tohoku"}
 {"feature_key":"n1210028143","field":"capacity_mw","layer":"plants","quote":"ウィキペディア「電源開発」 / 奥只見発電所 | 阿賀野川 | ダム式 | 56.6万kW | 奥只見ダム | 福島県南会津郡檜枝岐村 | 1960年","region":"tohoku","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://ja.wikipedia.org/wiki/%E9%9B%BB%E6%BA%90%E9%96%8B%E7%99%BA","value":566.0}
 {"feature_key":"n1210028143","field":"fuel_type","layer":"plants","quote":"ウィキペディア「電源開発」 / 奥只見発電所 | 阿賀野川 | ダム式 | 56.6万kW | 奥只見ダム | 福島県南会津郡檜枝岐村 | 1960年","region":"tohoku","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://ja.wikipedia.org/wiki/%E9%9B%BB%E6%BA%90%E9%96%8B%E7%99%BA","value":"hydro"}
+{"feature_key":"n1210028143","field":"grid_area","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 電源開発奥只見発電所 | 1号機 | 水力 / 公表のエリアは東北だが、1 時間ごとの出力の増減(2026 年 11 月 9 日〜12 月 23 日)は、東京のエリア需給実績の水力・揚水の増減にそのまま現れる(ほかの水力と同時に当てはめた係数 1.25±0.04。東北電力の第二沼沢発電所は 0.16±0.05)","region":"tohoku","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"tokyo"}
 {"feature_key":"n1210028180","field":"_added_by","layer":"plants","region":"tohoku","source":"legacy_marker","value":"refresh_plant_layer:2026-12-21"}
 {"feature_key":"n1210028180","field":"_category","layer":"plants","region":"tohoku","source":"legacy_marker","value":"utility"}
 {"feature_key":"n1210028180","field":"_display_name","layer":"plants","region":"tohoku","source":"legacy_marker","value":"宮下水力発電所"}
@@ -214429,6 +214520,7 @@
 {"feature_key":"r13413356","field":"_fuel_color","layer":"plants","region":"tohoku","source":"legacy_marker","value":"#0088ff"}
 {"feature_key":"r13413356","field":"_region","layer":"plants","region":"tohoku","source":"legacy_marker","value":"tohoku"}
 {"feature_key":"r13413356","field":"capacity_mw","layer":"plants","quote":"国土交通省「発電データベース(1級河川、平成22年3月31日現在)」 / 89 新潟県 信濃川 清津川等 奥清津 揚 使用水量 260.000 m3/s 最大出力 1,000,000 kW 電源開発 / OSM の 1,600 MW は奥清津第二(600 MW)との合計。別の発電所なので分けた","region":"tohoku","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://www.mlit.go.jp/river/toukei_chousa/kasen/jiten/suiryoku/hrr.pdf","value":1000.0}
+{"feature_key":"r13413356","field":"grid_area","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 電源開発奥清津発電所 | 1号機 | 水力 / 公表のエリアは東北だが、1 時間ごとの出力の増減(2026 年 11 月 9 日〜12 月 23 日)は、東京のエリア需給実績の水力・揚水の増減にそのまま現れる(ほかの水力と同時に当てはめた係数 1.02±0.03。東北電力の第二沼沢発電所は 0.16±0.05)","region":"tohoku","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"tokyo"}
 {"feature_key":"r14048197","field":"_category","layer":"plants","region":"tohoku","source":"legacy_marker","value":"ipp"}
 {"feature_key":"r14048197","field":"_display_name","layer":"plants","region":"tohoku","source":"legacy_marker","value":"一本木沢二丁目十和田市発電所"}
 {"feature_key":"r14048197","field":"_enriched_by","layer":"plants","region":"tohoku","source":"legacy_marker","value":"nominatim"}
@@ -214698,9 +214790,10 @@
 {"feature_key":"w103783431","field":"service_state","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「旧福島第一原子力発電所」の行","region":"tohoku","source":"audit_fix","source_url":"https://ja.wikipedia.org/wiki/%E7%A6%8F%E5%B3%B6%E7%AC%AC%E4%B8%80%E5%8E%9F%E5%AD%90%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80","value":"out_of_service"}
 {"feature_key":"w103812542","field":"_category","layer":"plants","region":"tohoku","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w103812542","field":"_display_name","layer":"plants","region":"tohoku","source":"legacy_marker","value":"広野火力発電所"}
-{"feature_key":"w103812542","field":"_fuel_color","layer":"plants","region":"tohoku","source":"legacy_marker","value":"#884400"}
+{"feature_key":"w103812542","field":"_fuel_color","layer":"plants","region":"tohoku","source":"legacy_marker","value":"#444444"}
 {"feature_key":"w103812542","field":"_region","layer":"plants","region":"tohoku","source":"legacy_marker","value":"tohoku"}
 {"feature_key":"w103812542","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「広野火力発電所」の行","region":"tohoku","source":"audit_fix","source_url":"https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7","value":1200.0}
+{"feature_key":"w103812542","field":"fuel_type","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 広野火力発電所５号機 | 広野５号 | 火力（石炭） / いま実績のあるのは石炭の 5・6 号機だけ。石油の 2 号機は 2024 年 4 月より後の公表に無い","region":"tohoku","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"coal"}
 {"feature_key":"w103812542","field":"grid_area","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 広野火力発電所のエリアは東京 / 福島県にあるが、発電した分は東京のエリアに計上される(東京電力の 500 kV の系統につながる)","region":"tohoku","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"tokyo"}
 {"feature_key":"w1041596954","field":"_category","layer":"plants","region":"tohoku","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w1041596954","field":"_display_name","layer":"plants","region":"tohoku","source":"legacy_marker","value":"大館市発電所"}
@@ -216310,7 +216403,6 @@
 {"feature_key":"w1148368554","field":"_display_name","layer":"plants","region":"tohoku","source":"legacy_marker","value":"勿来IGCC発電所"}
 {"feature_key":"w1148368554","field":"_fuel_color","layer":"plants","region":"tohoku","source":"legacy_marker","value":"#444444"}
 {"feature_key":"w1148368554","field":"_region","layer":"plants","region":"tohoku","source":"legacy_marker","value":"tohoku"}
-{"feature_key":"w1148368554","field":"plant_site","layer":"plants","region":"tohoku","source":"osm_plant_site","value":"r12893891"}
 {"feature_key":"w1152826498","field":"_category","layer":"plants","region":"tohoku","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w1152826498","field":"_display_name","layer":"plants","region":"tohoku","source":"legacy_marker","value":"天栄村発電所"}
 {"feature_key":"w1152826498","field":"_enriched_by","layer":"plants","region":"tohoku","source":"legacy_marker","value":"nominatim"}
@@ -221648,6 +221740,7 @@
 {"feature_key":"w158064652","field":"_region","layer":"plants","region":"tohoku","source":"legacy_marker","value":"tohoku"}
 {"feature_key":"w158064652","field":"capacity_mw","layer":"plants","quote":"ウィキペディア「電源開発」 / 田子倉発電所 | 阿賀野川 | ダム式 | 38.5万kW | 田子倉ダム | 福島県南会津郡只見町 | 1959年","region":"tohoku","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://ja.wikipedia.org/wiki/%E9%9B%BB%E6%BA%90%E9%96%8B%E7%99%BA","value":385.0}
 {"feature_key":"w158064652","field":"fuel_type","layer":"plants","quote":"ウィキペディア「電源開発」 / 田子倉発電所 | 阿賀野川 | ダム式 | 38.5万kW | 田子倉ダム | 福島県南会津郡只見町 | 1959年","region":"tohoku","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://ja.wikipedia.org/wiki/%E9%9B%BB%E6%BA%90%E9%96%8B%E7%99%BA","value":"hydro"}
+{"feature_key":"w158064652","field":"grid_area","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 電源開発田子倉発電所(東北) | 1号機 | 水力 / 公表のエリアは東北だが、1 時間ごとの出力の増減(2026 年 11 月 9 日〜12 月 23 日)は、東京のエリア需給実績の水力・揚水の増減にそのまま現れる(ほかの水力と同時に当てはめた係数 1.16±0.08。東北電力の第二沼沢発電所は 0.16±0.05)","region":"tohoku","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"tokyo"}
 {"feature_key":"w158064652","field":"operator","layer":"plants","quote":"ウィキペディア「日本の発電用ダム一覧」 / 福島 | 阿賀野川 | 只見川 | 田子倉ダム | 重力 | 145.0 | 494,000 | 田子倉 | 400,000 | 25,500 | ダム式 | 一般 | 第1類 | 電源開発 | 1959 | ダム湖百選","region":"tohoku","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%99%BA%E9%9B%BB%E7%94%A8%E3%83%80%E3%83%A0%E4%B8%80%E8%A6%A7","value":"電源開発"}
 {"feature_key":"w1583896544","field":"_added_by","layer":"plants","region":"tohoku","source":"legacy_marker","value":"refresh_plant_layer:2026-12-21"}
 {"feature_key":"w1583896544","field":"_category","layer":"plants","region":"tohoku","source":"legacy_marker","value":"utility"}
@@ -221979,6 +222072,7 @@
 {"feature_key":"w233220600","field":"_fuel_color","layer":"plants","region":"tohoku","source":"legacy_marker","value":"#0088ff"}
 {"feature_key":"w233220600","field":"_region","layer":"plants","region":"tohoku","source":"legacy_marker","value":"tohoku"}
 {"feature_key":"w233220600","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「下郷水力発電所」の行","region":"tohoku","source":"audit_fix","source_url":"https://www.jpower.co.jp/bs/renewable_energy/hydro/ichiran.html","value":1000.0}
+{"feature_key":"w233220600","field":"grid_area","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 電源開発下郷発電所 | 1号機 | 水力 / 公表のエリアは東北だが、1 時間ごとの出力の増減(2026 年 11 月 9 日〜12 月 23 日)は、東京のエリア需給実績の水力・揚水の増減にそのまま現れる(ほかの水力と同時に当てはめた係数 1.06±0.04。東北電力の第二沼沢発電所は 0.16±0.05)","region":"tohoku","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"tokyo"}
 {"feature_key":"w234300453","field":"_added_by","layer":"plants","region":"tohoku","source":"legacy_marker","value":"refresh_plant_layer:2026-12-21"}
 {"feature_key":"w234300453","field":"_category","layer":"plants","region":"tohoku","source":"legacy_marker","value":"utility"}
 {"feature_key":"w234300453","field":"_display_name","layer":"plants","region":"tohoku","source":"legacy_marker","value":"大川発電所"}
@@ -225522,6 +225616,7 @@
 {"feature_key":"r13413356","field":"_fuel_color","layer":"plants","region":"tokyo","source":"legacy_marker","value":"#0088ff"}
 {"feature_key":"r13413356","field":"_region","layer":"plants","region":"tokyo","source":"legacy_marker","value":"tokyo"}
 {"feature_key":"r13413356","field":"capacity_mw","layer":"plants","quote":"国土交通省「発電データベース(1級河川、平成22年3月31日現在)」 / 89 新潟県 信濃川 清津川等 奥清津 揚 使用水量 260.000 m3/s 最大出力 1,000,000 kW 電源開発 / OSM の 1,600 MW は奥清津第二(600 MW)との合計。別の発電所なので分けた","region":"tokyo","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://www.mlit.go.jp/river/toukei_chousa/kasen/jiten/suiryoku/hrr.pdf","value":1000.0}
+{"feature_key":"r13413356","field":"grid_area","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 電源開発奥清津発電所 | 1号機 | 水力 / 公表のエリアは東北だが、1 時間ごとの出力の増減(2026 年 11 月 9 日〜12 月 23 日)は、東京のエリア需給実績の水力・揚水の増減にそのまま現れる(ほかの水力と同時に当てはめた係数 1.02±0.03。東北電力の第二沼沢発電所は 0.16±0.05)","region":"tokyo","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"tokyo"}
 {"feature_key":"r13435151","field":"_category","layer":"plants","region":"tokyo","source":"legacy_marker","value":"ipp"}
 {"feature_key":"r13435151","field":"_display_name","layer":"plants","region":"tokyo","source":"legacy_marker","value":"米倉山太陽光発電所"}
 {"feature_key":"r13435151","field":"_fuel_color","layer":"plants","region":"tokyo","source":"legacy_marker","value":"#ffdd00"}
@@ -225555,9 +225650,11 @@
 {"feature_key":"r14155725","field":"_region","layer":"plants","region":"tokyo","source":"legacy_marker","value":"tokyo"}
 {"feature_key":"r14155725","field":"name","layer":"plants","region":"tokyo","source":"nominatim","value":"牛尾多古町発電所"}
 {"feature_key":"r1527911","field":"_category","layer":"plants","region":"tokyo","source":"legacy_marker","value":"ipp"}
-{"feature_key":"r1527911","field":"_display_name","layer":"plants","region":"tokyo","source":"legacy_marker","value":"東海発電所"}
+{"feature_key":"r1527911","field":"_display_name","layer":"plants","region":"tokyo","source":"legacy_marker","value":"東海第二発電所"}
 {"feature_key":"r1527911","field":"_fuel_color","layer":"plants","region":"tokyo","source":"legacy_marker","value":"#ff0000"}
+{"feature_key":"r1527911","field":"_prev_name","layer":"plants","region":"tokyo","source":"legacy_marker","value":"東海発電所"}
 {"feature_key":"r1527911","field":"_region","layer":"plants","region":"tokyo","source":"legacy_marker","value":"tokyo"}
+{"feature_key":"r1527911","field":"name","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 東海第二発電所 | 単独 | 原子力 / OSM の名前は廃止した東海発電所のもの。出力 1,100 MW は東海第二","region":"tokyo","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"東海第二発電所"}
 {"feature_key":"r15402384","field":"_category","layer":"plants","region":"tokyo","source":"legacy_marker","value":"utility"}
 {"feature_key":"r15402384","field":"_display_name","layer":"plants","region":"tokyo","source":"legacy_marker","value":"中津川第一水力発電所"}
 {"feature_key":"r15402384","field":"_fuel_color","layer":"plants","region":"tokyo","source":"legacy_marker","value":"#0088ff"}
@@ -228060,7 +228157,6 @@
 {"feature_key":"w1148368554","field":"_display_name","layer":"plants","region":"tokyo","source":"legacy_marker","value":"勿来IGCC発電所"}
 {"feature_key":"w1148368554","field":"_fuel_color","layer":"plants","region":"tokyo","source":"legacy_marker","value":"#444444"}
 {"feature_key":"w1148368554","field":"_region","layer":"plants","region":"tokyo","source":"legacy_marker","value":"tokyo"}
-{"feature_key":"w1148368554","field":"plant_site","layer":"plants","region":"tokyo","source":"osm_plant_site","value":"r12893891"}
 {"feature_key":"w1148574656","field":"_category","layer":"plants","region":"tokyo","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w1148574656","field":"_display_name","layer":"plants","region":"tokyo","source":"legacy_marker","value":"平澤嵐山町発電所"}
 {"feature_key":"w1148574656","field":"_enriched_by","layer":"plants","region":"tokyo","source":"legacy_marker","value":"nominatim"}
@@ -229043,7 +229139,6 @@
 {"feature_key":"w1168452629","field":"capacity_mw","layer":"plants","quote":"東京電力リニューアブルパワー 水力発電所一覧 / 菖蒲ヶ浜 | 地獄川 | 450 | 水路式 | 1916/12 / 場所は OSM の建物、名前は同じ県の一覧の行","region":"tokyo","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://www.tepco.co.jp/rp/business/hydroelectric_power/domestic/list.html","value":0.45}
 {"feature_key":"w1168452629","field":"name","layer":"plants","quote":"東京電力リニューアブルパワー 水力発電所一覧 / 菖蒲ヶ浜 | 地獄川 | 450 | 水路式 | 1916/12 / 場所は OSM の建物、名前は同じ県の一覧の行","region":"tokyo","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://www.tepco.co.jp/rp/business/hydroelectric_power/domestic/list.html","value":"菖蒲ヶ浜発電所"}
 {"feature_key":"w1168452629","field":"operator","layer":"plants","quote":"東京電力リニューアブルパワー 水力発電所一覧 / 菖蒲ヶ浜 | 地獄川 | 450 | 水路式 | 1916/12","region":"tokyo","retrieved_at":"2026-12-23","source":"audit_fix","source_url":"https://www.tepco.co.jp/rp/business/hydroelectric_power/domestic/list.html","value":"東京電力リニューアブルパワー"}
-{"feature_key":"w1168452629","field":"plant_site","layer":"plants","region":"tokyo","source":"osm_plant_site","value":"w917747306"}
 {"feature_key":"w1168838027","field":"_category","layer":"plants","region":"tokyo","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w1168838027","field":"_display_name","layer":"plants","region":"tokyo","source":"legacy_marker","value":"中在家滑川町発電所"}
 {"feature_key":"w1168838027","field":"_enriched_by","layer":"plants","region":"tokyo","source":"legacy_marker","value":"nominatim"}
@@ -274504,9 +274599,10 @@
 {"feature_key":"w296371050","field":"name","layer":"plants","region":"tokyo","source":"nominatim","value":"相生町四丁目桐生市発電所"}
 {"feature_key":"w300345952","field":"_category","layer":"plants","region":"tokyo","source":"legacy_marker","value":"utility"}
 {"feature_key":"w300345952","field":"_display_name","layer":"plants","region":"tokyo","source":"legacy_marker","value":"鹿島火力発電所"}
-{"feature_key":"w300345952","field":"_fuel_color","layer":"plants","region":"tokyo","source":"legacy_marker","value":"#884400"}
+{"feature_key":"w300345952","field":"_fuel_color","layer":"plants","region":"tokyo","source":"legacy_marker","value":"#ff8800"}
 {"feature_key":"w300345952","field":"_region","layer":"plants","region":"tokyo","source":"legacy_marker","value":"tokyo"}
 {"feature_key":"w300345952","field":"capacity_mw","layer":"plants","quote":"data/generator_capacity_sources.jsonl の「鹿島火力発電所」の行","region":"tokyo","source":"audit_fix","source_url":"https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E7%81%AB%E5%8A%9B%E7%99%BA%E9%9B%BB%E6%89%80%E4%B8%80%E8%A6%A7","value":1260.0}
+{"feature_key":"w300345952","field":"fuel_type","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 鹿島火力発電所７号系列１軸 | 鹿島７ー１軸 | 火力（ガス） / いま実績のあるのは 7 号系列だけ。OSM の oil は、公表に無い古い号機のものとみられる","region":"tokyo","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"gas"}
 {"feature_key":"w305353516","field":"_added_by","layer":"plants","region":"tokyo","source":"legacy_marker","value":"refresh_plant_layer:2026-12-21"}
 {"feature_key":"w305353516","field":"_category","layer":"plants","region":"tokyo","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w305353516","field":"_display_name","layer":"plants","region":"tokyo","source":"legacy_marker","value":"柚ノ木発電所"}
@@ -279550,8 +279646,9 @@
 {"feature_key":"w91220073","field":"name","layer":"plants","region":"tokyo","source":"osm_admin","value":"みどり市太陽光発電所"}
 {"feature_key":"w912485878","field":"_category","layer":"plants","region":"tokyo","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w912485878","field":"_display_name","layer":"plants","region":"tokyo","source":"legacy_marker","value":"鹿島共同発電所"}
-{"feature_key":"w912485878","field":"_fuel_color","layer":"plants","region":"tokyo","source":"legacy_marker","value":"#444444"}
+{"feature_key":"w912485878","field":"_fuel_color","layer":"plants","region":"tokyo","source":"legacy_marker","value":"#ff8800"}
 {"feature_key":"w912485878","field":"_region","layer":"plants","region":"tokyo","source":"legacy_marker","value":"tokyo"}
+{"feature_key":"w912485878","field":"fuel_type","layer":"plants","quote":"電力広域的運営推進機関「ユニット別発電実績公開システム」 / 鹿島共同発電所 | ３号機 | 火力（ガス） / 5 号機も火力（ガス）。石油の 4 号機は 2024 年 4 月より後の公表に無い","region":"tokyo","retrieved_at":"2026-12-26","source":"audit_fix","source_url":"https://hatsuden-kokai.occto.or.jp/hks-web-public/","value":"gas"}
 {"feature_key":"w913326323","field":"_category","layer":"plants","region":"tokyo","source":"legacy_marker","value":"ipp"}
 {"feature_key":"w913326323","field":"_display_name","layer":"plants","region":"tokyo","source":"legacy_marker","value":"川越市発電所"}
 {"feature_key":"w913326323","field":"_enriched_by","layer":"plants","region":"tokyo","source":"legacy_marker","value":"nominatim"}
@@ -282528,7 +282625,7 @@
 {"feature_key":"w591381880","field":"_name_carried","layer":"substations","region":"chubu","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w591381880","field":"_name_source","layer":"substations","region":"chubu","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"w591381880","field":"name","layer":"substations","region":"chubu","source":"geocode_promotion","value":"宇奈月町栃屋変電所"}
-{"feature_key":"w591381880","field":"plant_sites","layer":"substations","region":"chubu","source":"osm_plant_site","value":"[\"w591381878\", \"w591381879\"]"}
+{"feature_key":"w591381880","field":"plant_sites","layer":"substations","region":"chubu","source":"osm_plant_site","value":"[\"w591381879\", \"w591381878\"]"}
 {"feature_key":"w591417568","field":"_enriched_by","layer":"substations","region":"chubu","source":"legacy_marker","value":"geocode_promotion"}
 {"feature_key":"w591417568","field":"_name_carried","layer":"substations","region":"chubu","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w591417568","field":"_name_source","layer":"substations","region":"chubu","source":"legacy_marker","value":"geocoded"}
@@ -286706,7 +286803,7 @@
 {"feature_key":"w591381880","field":"_name_carried","layer":"substations","region":"hokuriku","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w591381880","field":"_name_source","layer":"substations","region":"hokuriku","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"w591381880","field":"name","layer":"substations","region":"hokuriku","source":"geocode_promotion","value":"宇奈月町栃屋変電所"}
-{"feature_key":"w591381880","field":"plant_sites","layer":"substations","region":"hokuriku","source":"osm_plant_site","value":"[\"w591381878\", \"w591381879\"]"}
+{"feature_key":"w591381880","field":"plant_sites","layer":"substations","region":"hokuriku","source":"osm_plant_site","value":"[\"w591381879\", \"w591381878\"]"}
 {"feature_key":"w591417568","field":"_enriched_by","layer":"substations","region":"hokuriku","source":"legacy_marker","value":"geocode_promotion"}
 {"feature_key":"w591417568","field":"_name_carried","layer":"substations","region":"hokuriku","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w591417568","field":"_name_source","layer":"substations","region":"hokuriku","source":"legacy_marker","value":"geocoded"}
@@ -293198,7 +293295,7 @@
 {"feature_key":"w658988169","field":"_name_carried","layer":"substations","region":"tohoku","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w658988169","field":"_name_source","layer":"substations","region":"tohoku","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"w658988169","field":"name","layer":"substations","region":"tohoku","source":"geocode_promotion","value":"佐糠町変電所"}
-{"feature_key":"w658988169","field":"plant_sites","layer":"substations","region":"tohoku","source":"osm_plant_site","value":"[\"r12893891\"]"}
+{"feature_key":"w658988169","field":"plant_sites","layer":"substations","region":"tohoku","source":"osm_plant_site","value":"[\"w1148368554\", \"r12893891\"]"}
 {"collected_by":"claude-opus-5-6","feature_key":"w659138214","field":"listed_voltage","layer":"substations","quote":"公表の変電所「西仙台」: 一覧の級 500・275・154 kV、公表の線の端の級 500・275・154 kV","region":"tohoku","retrieved_at":"2026-10-24","source":"utility_disclosure","source_url":"https://nw.tohoku-epco.co.jp/consignment/system/announcement/","value":"500000;275000;154000"}
 {"feature_key":"w659138214","field":"plant_sites","layer":"substations","region":"tohoku","source":"osm_plant_site","value":"[\"w1175336658\"]"}
 {"feature_key":"w659266311","field":"_added_by","layer":"substations","region":"tohoku","source":"legacy_marker","value":"osm_bbox_supplement:2026-11-09"}
@@ -296697,7 +296794,7 @@
 {"feature_key":"w658988169","field":"_name_carried","layer":"substations","region":"tokyo","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w658988169","field":"_name_source","layer":"substations","region":"tokyo","source":"legacy_marker","value":"geocoded"}
 {"feature_key":"w658988169","field":"name","layer":"substations","region":"tokyo","source":"geocode_promotion","value":"佐糠町変電所"}
-{"feature_key":"w658988169","field":"plant_sites","layer":"substations","region":"tokyo","source":"osm_plant_site","value":"[\"r12893891\"]"}
+{"feature_key":"w658988169","field":"plant_sites","layer":"substations","region":"tokyo","source":"osm_plant_site","value":"[\"w1148368554\", \"r12893891\"]"}
 {"feature_key":"w659266311","field":"_enriched_by","layer":"substations","region":"tokyo","source":"legacy_marker","value":"geocode_promotion"}
 {"feature_key":"w659266311","field":"_name_carried","layer":"substations","region":"tokyo","source":"legacy_marker","value":"osm_refresh_2026-08"}
 {"feature_key":"w659266311","field":"_name_source","layer":"substations","region":"tokyo","source":"legacy_marker","value":"geocoded"}

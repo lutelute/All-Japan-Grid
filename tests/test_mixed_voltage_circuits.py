@@ -31,6 +31,15 @@ def test_line_name_list_splits_both_separators():
     assert _line_name_list(None) == []
 
 
+@pytest.mark.parametrize("raw, names", [
+    ("第一福島線・第二福島線", ["第一福島線", "第二福島線"]), ("小川線,小川線-2", ["小川線", "小川線-2"]),
+    ("甲線;乙線・丙線", ["甲線", "乙線", "丙線"]),
+    ("仙台A,B線", None), ("宗谷1号線・2号線", None), ("東名・名神線", None),        # 片が自分の名前になっていない
+    ("新生駒本町線、本町南線、本町北線", None)])                                    # 一覧が、続けて通る 1 本の線をこう書く
+def test_names_joined_with_a_middle_dot_are_split_only_when_each_is_a_line(raw, names):
+    assert _line_name_list(raw) == (names or [raw])
+
+
 def test_evidence_only_from_single_voltage_ways():
     props = [
         {"voltage": "275000", "name": "香取線", "circuits": "2"},

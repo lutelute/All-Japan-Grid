@@ -22,7 +22,13 @@ node-breaker 観測層から書き出す。追跡しているので PBF が無�
 電圧の組だけで、台数・容量は含まない)。優先は 公表 > 観測 > 梯子。
 
 介入 #92(2026-12-24): 同じ公表一覧の、変電所ごとの変圧器の台数(``data/reference/transformer_bank_counts.jsonl``)。
-:func:`load_banks` で読み、:func:`units_between` で 2 つの級の間の台数を引く。組もここから取る(#49 の表より広い)。
+:func:`load_banks` で読み、:func:`resolve_banks` で 2 つの級の間の台数にする。組もここから取る(#49 の表より広い)。
+
+#92 の追補(2026-12-26): 会社の一覧に載っている変電所では、一覧にある組だけを張り、梯子で足さない(``ladder=False``)。
+線が通り抜けるだけの級(名南の 154 kV など)と、変圧器で結ばれた級とを見分けられるのは一覧だけで、梯子は実在しない
+変圧器を 48 台作っていた(110/66 kV が 14、154/77 kV が 11 など)。会社の予想潮流の釣り合いも「無い」のほうに合う。
+一覧の側に行が欠けていると分かる組と、その級の線のただ 1 つの元になっている組は
+``data/reference/transformer_pairs_unlisted.jsonl`` に理由つきで置き、:func:`load_unlisted_pairs` で読む(``inferred``)。
 """
 
 from __future__ import annotations
@@ -40,6 +46,8 @@ MISSING_LEVELS_PATH = os.path.join(_ROOT, "data", "reference", "published_missin
 
 # 変電所ごとの変圧器の台数(介入 #92。scripts/score_transformer_topology.py --export-banks)
 BANKS_PATH = os.path.join(_ROOT, "data", "reference", "transformer_bank_counts.jsonl")
+# 一覧に載る変電所で、一覧に行が無くても張る組(介入 #92 の追補。1 行 = 1 つの組、理由と一覧の URL つき)
+UNLISTED_PAIRS_PATH = os.path.join(_ROOT, "data", "reference", "transformer_pairs_unlisted.jsonl")
 
 
 def kv_class(kv) -> int:
@@ -47,7 +55,7 @@ def kv_class(kv) -> int:
     return int(float(kv) + 1e-9)
 
 
-def link_levels(levels, observed=(), label="osm", groups=None) -> list:
+def link_levels(levels, observed=(), label="osm", groups=None, ladder=True) -> list:
     """変電所の階級 ``levels`` を結ぶ組 ``[(hv, lv, source)]``(source = ``label`` | ``ladder``)。
 
     Args:
@@ -55,6 +63,7 @@ def link_levels(levels, observed=(), label="osm", groups=None) -> list:
         observed: 先に張る組 ``(hv_kv, lv_kv)``(kV。切り捨て整数で ``levels`` と照合する)。
         label: 先に張った組の source(OSM の観測 ``osm``、公表一覧 ``published``)。
         groups: ``[(組, source), ...]`` を優先の高い順に渡すと、``observed``/``label`` の代わりに使う。
+        ladder: 偽なら、渡した組だけを張る(会社の一覧に載っている変電所。つながらない級は通り抜けの線のもの)。
     """
     lv_sorted = sorted({float(v) for v in levels if v and float(v) > 0}, reverse=True)
     by_class = {}
@@ -77,7 +86,7 @@ def link_levels(levels, observed=(), label="osm", groups=None) -> list:
             seen.add((a, b))
             out.append((a, b, src))
             parent[find(a)] = find(b)
-    for a, b in zip(lv_sorted, lv_sorted[1:]):
+    for a, b in zip(lv_sorted, lv_sorted[1:]) if ladder else ():
         if find(a) != find(b):
             out.append((a, b, "ladder"))
             parent[find(a)] = find(b)
@@ -128,6 +137,15 @@ def load_banks(path: str = BANKS_PATH) -> dict:
     東京電力PG の一覧は、配電用変電所と 22 kV の変電所に上位の電圧を書いていない(上位が None)。"""
     with open(path, encoding="utf-8") as f:
         return {r["uid"]: (r["utility"], [tuple(b) for b in r["banks"]]) for r in map(json.loads, f)}
+
+
+def load_unlisted_pairs(path: str = UNLISTED_PAIRS_PATH) -> dict:
+    """正典の点の ``uid`` → ``[(上位の級, 下位の級), ...]``。一覧に載る変電所で、一覧に行の無い組(介入 #92 の追補)。"""
+    out = defaultdict(list)
+    with open(path, encoding="utf-8") as f:
+        for r in map(json.loads, f):
+            out[r["uid"]].append(tuple(r["pair"]))
+    return dict(out)
 
 
 def banks_enabled() -> bool:

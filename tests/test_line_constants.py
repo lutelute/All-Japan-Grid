@@ -96,3 +96,17 @@ def test_config_holds_no_value_of_a_single_line():
         for kv, rows in table.items():
             for kind, row in rows.items():
                 assert set(row) <= {"max_i_ka", "one_circuit_ka", "r_ohm_per_km"}, (area, kv, kind)
+
+
+def test_the_conductor_table_is_rebuilt_without_the_published_originals():
+    """公表の原本が無い環境(clone)でも、線の地物からいまと同じ表になる。OSM のタグを変えたときの作り直し忘れも見つかる。"""
+    from scripts import build_line_constants as B
+    tags, media = B.features()
+    assert B.table_text(B.without_originals(tags, media), media) == B.TABLE.read_text(encoding="utf-8")
+
+
+def test_a_median_needs_ten_lines_of_each_kind():
+    """1 回線と 2 回線以上を分けて書くのは、どちらも 10 線以上あるときだけ(少ない中央値は、線ごとの公表値の写しになる)。"""
+    from scripts.build_line_constants import limits
+    assert limits([(600, 1)] * 10 + [(900, 2)] * 10) == {"max_i_ka": 0.9, "one_circuit_ka": 0.6}
+    assert limits([(600, 1)] * 9 + [(900, 2)] * 12) == {"max_i_ka": 0.9}

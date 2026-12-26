@@ -35,7 +35,7 @@ Backed by the tables the transmission operators publish (一般送配電 10 社�
 | 変電所の電圧の級 | OSM の変電所 7,750 のうち 4,821(62.2%)が公表の一覧に載っている | `listed_voltage`、介入 #73 |
 | 変圧器の台数 | 正典の変電所の敷地 8,289 のうち **5,795**(69.9%)に、公表の台数がある | `data/reference/transformer_bank_counts.jsonl`、介入 #92 |
 | 変圧器の容量 | 電圧の組ごとの、公表の 1 台の容量の中央値 × 台数(変電所ごとの値ではない) | `config/transformer_capacity_by_pair.json`、介入 #50・#92 |
-| 発電所の容量 | 潮流に入る 236,474 MW の **98.8%** が、分かっている値(残りは既定値) | [`reports/generation_fleet_audit_2026-12-24.md`](reports/generation_fleet_audit_2026-12-24.md) |
+| 発電所の容量 | 潮流に入る 236,547 MW の **98.8%** が、分かっている値(残りは既定値) | [`reports/generation_fleet_audit_2026-12-26.md`](reports/generation_fleet_audit_2026-12-26.md) |
 | 公表に載っていない接続・位置 | OSM・国土地理院の地図・航空写真・規則 | 線の `supplement_source`、変電所の `position_source`、[介入台帳](MODEL_INTERVENTIONS.md) |
 | **線路の R・X・B と許容電流** | **全網が計算値と中央値**(1 本ごとの値ではない)。X と B は導体の並び・導体数・地中か架空か・周波数から、抵抗と許容電流は公表値の会社・級・導体数ごとの中央値 | `config/line_constants.yaml`、介入 #89 |
 | **変圧器のインピーダンスとタップ** | **全網 100% が標準値** | 電圧の組ごとの文献の典型値 |

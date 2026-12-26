@@ -16,12 +16,12 @@
    "island": "hokkaido",
    "f_hz": 50.0,
    "ybus_version": "5.0.1",
-   "fingerprint": "b68feee18901ea7f",
-   "n_bus": 976,
-   "nnz": 3045,
-   "density": 0.0031965953372749263,
-   "n_line": 975,
-   "n_trafo": 76,
+   "fingerprint": "0063e76f80f4c1a9",
+   "n_bus": 966,
+   "nnz": 3013,
+   "density": 0.0032288277629892535,
+   "n_line": 965,
+   "n_trafo": 75,
    "trafo_nameplate": {
     "n_applied": 1,
     "source": "transformer_sources.jsonl(existing) → structures/*.json(source=nameplate) → sn_mva/parallel (v4)"
@@ -45,50 +45,50 @@
    "n_components_refs": 31,
    "dc": {
     "included": true,
-    "nnz": 3045,
+    "nnz": 3013,
     "aligned": true
    },
    "branch_matrices": {
     "included": true,
-    "n_branch": 1051,
+    "n_branch": 1040,
     "order": "lines then trafos (lookup-verified)"
    },
    "backbone": {
     "keep_kv_min": 154.0,
-    "n_bus": 110,
-    "nnz": 1206,
-    "fill_density": 0.0997,
+    "n_bus": 108,
+    "nnz": 1200,
+    "fill_density": 0.1029,
     "n_dropped_buses": 41,
-    "fingerprint": "334d9e8cdae235ee"
+    "fingerprint": "79ad7655a92438e8"
    },
    "checks": {
     "symmetry_max_abs_err": 0.0,
     "symmetry_rel_err": 0.0,
-    "offdiag_checked": 1044,
+    "offdiag_checked": 1033,
     "offdiag_rel_err_median": 0.0,
-    "offdiag_rel_err_p99": 1.2336949681688212e-16,
+    "offdiag_rel_err_p99": 1.2357241136813e-16,
     "branch_order_mismatches": 0,
     "reconstruction_rel_err": 0.0,
     "dc_bus_order_aligned": true,
-    "backbone_symmetry_max_abs_err": 9.094947017729282e-13
+    "backbone_symmetry_max_abs_err": 3.637978807091713e-12
    },
    "gate": {
     "pass": true,
-    "cond_max": 4270605.904024992,
+    "cond_max": 9525041.830509905,
     "n_islands": 12
    },
-   "elapsed_s": 9.0
+   "elapsed_s": 3.9
   },
   "east": {
    "island": "east",
    "f_hz": 50.0,
    "ybus_version": "5.0.1",
-   "fingerprint": "8b6de2f2013eff6d",
-   "n_bus": 7228,
-   "nnz": 22188,
-   "density": 0.00042469961708892646,
-   "n_line": 7329,
-   "n_trafo": 392,
+   "fingerprint": "7de50c209ffc3833",
+   "n_bus": 7225,
+   "nnz": 22165,
+   "density": 0.0004246117742843117,
+   "n_line": 7328,
+   "n_trafo": 383,
    "trafo_nameplate": {
     "n_applied": 10,
     "source": "transformer_sources.jsonl(existing) → structures/*.json(source=nameplate) → sn_mva/parallel (v4)"
@@ -109,53 +109,53 @@
     "n_lines": 0,
     "note": "介入#23(既定OFF): 未供用線をin_service=Falseで建てる(out-of-service枝はpandapowerがYbusから自動除外)"
    },
-   "n_components_refs": 406,
+   "n_components_refs": 405,
    "dc": {
     "included": true,
-    "nnz": 22188,
+    "nnz": 22165,
     "aligned": true
    },
    "branch_matrices": {
     "included": true,
-    "n_branch": 7721,
+    "n_branch": 7711,
     "order": "lines then trafos (lookup-verified)"
    },
    "backbone": {
     "keep_kv_min": 154.0,
-    "n_bus": 1152,
-    "nnz": 48448,
-    "fill_density": 0.0365,
-    "n_dropped_buses": 560,
-    "fingerprint": "a0f06f5cb7df3ae3"
+    "n_bus": 1151,
+    "nnz": 46353,
+    "fill_density": 0.035,
+    "n_dropped_buses": 558,
+    "fingerprint": "c102511af0bbb8d7"
    },
    "checks": {
     "symmetry_max_abs_err": 0.0,
     "symmetry_rel_err": 0.0,
-    "offdiag_checked": 7651,
+    "offdiag_checked": 7641,
     "offdiag_rel_err_median": 0.0,
-    "offdiag_rel_err_p99": 1.4614125471670572e-16,
+    "offdiag_rel_err_p99": 1.4771774549476081e-16,
     "branch_order_mismatches": 0,
     "reconstruction_rel_err": 0.0,
     "dc_bus_order_aligned": true,
-    "backbone_symmetry_max_abs_err": 3.637978807091713e-12
+    "backbone_symmetry_max_abs_err": 2.9103830456733704e-11
    },
    "gate": {
     "pass": true,
-    "cond_max": 1306331921.9630165,
-    "n_islands": 64
+    "cond_max": 1312772371.6794066,
+    "n_islands": 63
    },
-   "elapsed_s": 48.4
+   "elapsed_s": 21.7
   },
   "west": {
    "island": "west",
    "f_hz": 60.0,
    "ybus_version": "5.0.1",
-   "fingerprint": "5d929c223fa05044",
-   "n_bus": 9951,
-   "nnz": 31195,
-   "density": 0.0003150297274654045,
-   "n_line": 10179,
-   "n_trafo": 630,
+   "fingerprint": "cbeff10ce6b70d89",
+   "n_bus": 9914,
+   "nnz": 31002,
+   "density": 0.0003154219285654897,
+   "n_line": 10143,
+   "n_trafo": 591,
    "trafo_nameplate": {
     "n_applied": 8,
     "source": "transformer_sources.jsonl(existing) → structures/*.json(source=nameplate) → sn_mva/parallel (v4)"
@@ -163,7 +163,7 @@
    "dedup_nodes": {
     "enabled": true,
     "n_node_merged": 0,
-    "n_edge_dup_removed": 7,
+    "n_edge_dup_removed": 2,
     "note": "介入#21(v5既定ON): bbox二重抽出の除去。--no-dedup-nodes=v4相当"
    },
    "site_trafos": {
@@ -179,39 +179,39 @@
    "n_components_refs": 429,
    "dc": {
     "included": true,
-    "nnz": 31195,
+    "nnz": 31002,
     "aligned": true
    },
    "branch_matrices": {
     "included": true,
-    "n_branch": 10809,
+    "n_branch": 10734,
     "order": "lines then trafos (lookup-verified)"
    },
    "backbone": {
     "keep_kv_min": 154.0,
-    "n_bus": 1335,
-    "nnz": 17462,
-    "fill_density": 0.0098,
+    "n_bus": 1331,
+    "nnz": 16398,
+    "fill_density": 0.0093,
     "n_dropped_buses": 732,
-    "fingerprint": "17e1f4a1c8a3f70e"
+    "fingerprint": "e78b7b69e7b693f3"
    },
    "checks": {
     "symmetry_max_abs_err": 0.0,
     "symmetry_rel_err": 0.0,
-    "offdiag_checked": 10726,
+    "offdiag_checked": 10648,
     "offdiag_rel_err_median": 0.0,
-    "offdiag_rel_err_p99": 1.0457995592526843e-16,
+    "offdiag_rel_err_p99": 1.0290723780004487e-16,
     "branch_order_mismatches": 0,
     "reconstruction_rel_err": 0.0,
     "dc_bus_order_aligned": true,
-    "backbone_symmetry_max_abs_err": 1.4551915228366852e-11
+    "backbone_symmetry_max_abs_err": 7.275957614183426e-12
    },
    "gate": {
     "pass": true,
-    "cond_max": 3664457713.7915516,
+    "cond_max": 3663619676.026938,
     "n_islands": 221
    },
-   "elapsed_s": 74.9
+   "elapsed_s": 29.5
   },
   "okinawa": {
    "island": "okinawa",
@@ -278,7 +278,7 @@
     "cond_max": 76525.51764989844,
     "n_islands": 2
    },
-   "elapsed_s": 3.1
+   "elapsed_s": 1.2
   }
  }
 }

@@ -18,15 +18,15 @@
  "source": "docs/data/built/all.json",
  "totals": {
   "hokkaido": {
-   "trafos": 76,
+   "trafos": 75,
    "junction_trafos": 0
   },
   "east": {
-   "trafos": 392,
+   "trafos": 383,
    "junction_trafos": 0
   },
   "west": {
-   "trafos": 630,
+   "trafos": 591,
    "junction_trafos": 0
   },
   "okinawa": {

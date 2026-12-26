@@ -1,22 +1,22 @@
 {
  "what": "地域をまたぐ写し(頂点まで同じ形の枝が 2 つ以上の地域から出る)を 1 つにまとめた帳簿(介入#58 案)",
- "n_groups": 3455,
+ "n_groups": 3449,
  "kinds": {
-  "same_kv": 3447,
+  "same_kv": 3441,
   "kv_differs": 8
  },
- "n_edges_dropped": 3606,
- "n_nodes_dropped": 3216,
+ "n_edges_dropped": 3599,
+ "n_nodes_dropped": 3209,
  "n_kv_filled": 0,
  "pairs": {
   "chubu|hokuriku": 918,
   "chubu|kansai": 896,
   "chugoku|shikoku": 644,
-  "chugoku|kyushu": 384,
+  "chugoku|kyushu": 379,
   "tohoku|tokyo": 375,
   "chubu|hokuriku|kansai": 65,
-  "kansai|shikoku": 57,
   "chugoku|kansai": 57,
+  "kansai|shikoku": 56,
   "chugoku|kyushu|shikoku": 26,
   "chugoku|kansai|shikoku": 19,
   "chubu|tokyo": 5,
@@ -42,7 +42,7 @@
      0.0
     ]
    },
-   "name": "tohoku_line_2612",
+   "name": "tohoku_line_2611",
    "mid": [
     36.95014,
     137.8919
@@ -64,7 +64,7 @@
      0.0
     ]
    },
-   "name": "tohoku_line_2613",
+   "name": "tohoku_line_2612",
    "mid": [
     36.98736,
     137.89999
@@ -86,7 +86,7 @@
      0.0
     ]
    },
-   "name": "tohoku_line_2621",
+   "name": "tohoku_line_2620",
    "mid": [
     37.00982,
     137.96923
@@ -174,7 +174,7 @@
      0.0
     ]
    },
-   "name": "chugoku_line_1795",
+   "name": "chugoku_line_1791",
    "mid": [
     34.39979,
     133.31747
@@ -414,10 +414,10 @@
      130.69618
     ],
     "to": [
-     33.65655,
-     130.69455
+     33.65656,
+     130.69456
     ],
-    "gap_m": 156.6,
+    "gap_m": 156.0,
     "kind": "dangling",
     "from_regions": [
      "chugoku"
@@ -626,10 +626,10 @@
      130.76493
     ],
     "to": [
-     33.83506,
-     130.76218
+     33.83507,
+     130.76224
     ],
-    "gap_m": 255.0,
+    "gap_m": 249.5,
     "kind": "junction_to_substation",
     "from_regions": [
      "chugoku"
@@ -706,10 +706,10 @@
      134.6503
     ],
     "to": [
-     33.8797,
+     33.87972,
      134.6521
     ],
-    "gap_m": 172.8,
+    "gap_m": 172.2,
     "kind": "junction_to_substation",
     "from_regions": [
      "chugoku"
@@ -721,7 +721,6 @@
     "from_subs": [],
     "to_subs": [
      "阿南発電所 (Anan Power Station) 187kV",
-     "阿南発電所 (Anan Power Station) 500kV",
      "阿南発電所 (Anan Power Station) 66kV"
     ],
     "other_ends_at_from": 1,
@@ -1649,7 +1648,7 @@
     ],
     "other_ends_at_from": 2,
     "lines": [
-     "chugoku_line_1795",
+     "chugoku_line_1791",
      "四国送電線_7"
     ]
    },
@@ -3674,10 +3673,10 @@
      139.90352
     ],
     "to": [
-     36.1676,
-     139.90394
+     36.16771,
+     139.90395
     ],
-    "gap_m": 228.0,
+    "gap_m": 216.1,
     "kind": "dangling",
     "from_regions": [
      "tohoku"
@@ -4199,7 +4198,7 @@
     ],
     "other_ends_at_from": 0,
     "lines": [
-     "tohoku_line_2626",
+     "tohoku_line_2625",
      "中部送電線_855"
     ]
    },
@@ -4227,7 +4226,7 @@
     ],
     "other_ends_at_from": 1,
     "lines": [
-     "tohoku_line_2613",
+     "tohoku_line_2612",
      "tokyo_line_4522"
     ]
    },
@@ -4255,7 +4254,7 @@
     ],
     "other_ends_at_from": 1,
     "lines": [
-     "tohoku_line_2621",
+     "tohoku_line_2620",
      "tokyo_line_4522"
     ]
    },
@@ -5388,7 +5387,7 @@
     ],
     "other_ends_at_from": 0,
     "lines": [
-     "tohoku_line_2423",
+     "tohoku_line_2422",
      "tokyo_line_4489"
     ]
    },
@@ -5415,7 +5414,7 @@
     ],
     "other_ends_at_from": 0,
     "lines": [
-     "tohoku_line_2424",
+     "tohoku_line_2423",
      "tokyo_line_4504"
     ]
    },
@@ -6288,7 +6287,7 @@
     ],
     "other_ends_at_from": 0,
     "lines": [
-     "tohoku_line_2396",
+     "tohoku_line_2395",
      "tokyo_line_4474"
     ]
    },
@@ -6531,16 +6530,16 @@
  "splits": {
   "what": "区切りの違う地域の写しの区切りをそろえた帳簿(介入#60 案、#59・#58 の前。heal は #58 のあと)",
   "n_shared_segments": 58068,
-  "n_candidate_points": 588,
+  "n_candidate_points": 589,
   "n_points_skipped_kv": 174,
-  "n_points_skipped_line": 65,
+  "n_points_skipped_line": 66,
   "n_skipped_island": 1,
   "n_skipped_own_node": 1,
   "n_edges_split": 281,
   "n_pieces": 662,
   "n_nodes_made": 380,
   "why": {
-   "end": 532,
+   "end": 533,
    "diverge": 57
   },
   "skipped_island": [
@@ -6926,7 +6925,7 @@
     "by": [
      "tokyo"
     ],
-    "name": "tohoku_line_2543"
+    "name": "tohoku_line_2542"
    },
    {
     "region": "tohoku",
@@ -6941,7 +6940,7 @@
     "by": [
      "tokyo"
     ],
-    "name": "tohoku_line_2543"
+    "name": "tohoku_line_2542"
    },
    {
     "region": "tohoku",
@@ -6956,7 +6955,7 @@
     "by": [
      "tokyo"
     ],
-    "name": "tohoku_line_2543"
+    "name": "tohoku_line_2542"
    },
    {
     "region": "tohoku",
@@ -7646,7 +7645,7 @@
     "by": [
      "tohoku"
     ],
-    "name": "西上越線、能生A,B線"
+    "name": "能生A,B線"
    },
    {
     "region": "tokyo",
@@ -9045,7 +9044,7 @@
     "by": [
      "hokuriku"
     ],
-    "name": "chubu_line_3075"
+    "name": "chubu_line_3073"
    },
    {
     "region": "chubu",
@@ -12446,7 +12445,7 @@
     3
    ]
   ],
-  "n_dropped": 126,
+  "n_dropped": 127,
   "dropped": [
    [
     "kansai_sub_1301",
@@ -12895,6 +12894,10 @@
    [
     "shikoku_sub_142@110",
     "chugoku_sub_352@110"
+   ],
+   [
+    "chugoku_sub_365",
+    "kansai_sub_951"
    ]
   ]
  },
@@ -12914,7 +12917,7 @@
      137.81558
     ],
     "n_edges": 1,
-    "name": "tohoku_line_2625",
+    "name": "tohoku_line_2624",
     "kv": 0.0
    },
    {
@@ -12976,8 +12979,8 @@
   ]
  },
  "covered": {
-  "n_edges": 201,
-  "km": 993.4,
+  "n_edges": 202,
+  "km": 996.5,
   "rows": [
    {
     "region": "tohoku",
@@ -13645,7 +13648,7 @@
    {
     "region": "chugoku",
     "a": [
-     33.8797,
+     33.87972,
      134.6521
     ],
     "b": [
@@ -13680,8 +13683,8 @@
    {
     "region": "chugoku",
     "a": [
-     33.83506,
-     130.76218
+     33.83507,
+     130.76224
     ],
     "b": [
      33.83512,
@@ -14574,7 +14577,7 @@
      136.18883
     ],
     "km": 0.376,
-    "name": "chubu_line_4169",
+    "name": "chubu_line_4167",
     "kv": 77.0,
     "of": [
      "hokuriku"
@@ -15360,6 +15363,23 @@
     "kv": 154.0,
     "of": [
      "hokuriku"
+    ]
+   },
+   {
+    "region": "chugoku",
+    "a": [
+     34.80727,
+     134.48526
+    ],
+    "b": [
+     34.79319,
+     134.51407
+    ],
+    "km": 3.027,
+    "name": "相生線",
+    "kv": 77.0,
+    "of": [
+     "kansai"
     ]
    },
    {
@@ -16402,18 +16422,19 @@
   ]
  },
  "idle_junctions": {
-  "n_nodes": 6,
+  "n_nodes": 7,
   "nodes": [
    "tokyo_jct_37.3305:140.341:154",
    "tokyo_jct_37.2884:140.6469:66",
    "hokuriku_jct_35.5803:136.8842:154",
+   "chugoku_jct_34.7932:134.5141:77",
    "shikoku_jct_34.3586:132.2941:22",
    "shikoku_jct_34.2253:132.5647:110",
    "kyushu_jct_34.0015:130.9657:66"
   ]
  },
  "same_place": {
-  "n_folded": 219,
+  "n_folded": 220,
   "folded": [
    [
     "hokkaido_sub_95@66",
@@ -17033,10 +17054,6 @@
     "chugoku_sub_66@77"
    ],
    [
-    "kansai_sub_951",
-    "chugoku_sub_365"
-   ],
-   [
     "kansai_sub_956",
     "chugoku_sub_466"
    ],
@@ -17091,6 +17108,14 @@
    [
     "chugoku_jct_34.2792:132.1055:220",
     "kyushu_jct_split_34.27916:132.10547:220"
+   ],
+   [
+    "kyushu_jct_33.7577:130.8595:66",
+    "chugoku_jct_33.7577:130.8595:66"
+   ],
+   [
+    "kyushu_jct_33.664:130.8561:66",
+    "chugoku_jct_33.664:130.8561:66"
    ],
    [
     "chugoku_jct_34.2253:132.5647:0",

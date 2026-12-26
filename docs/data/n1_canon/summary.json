@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "git_head": "4e32f8ab",
+ "git_head": "5053ea0e",
  "source": "docs/reports/n1_screening_2026-12-26.json",
  "args": {
   "min_kv": 154.0,
@@ -11,13 +11,13 @@
  "islands": [
   {
    "island": "hokkaido",
-   "n_bus": 933,
-   "n_bus_full": 976,
-   "n_branch": 1038,
-   "n_outage_evaluated": 847,
-   "n_islanding": 191,
+   "n_bus": 923,
+   "n_bus_full": 966,
+   "n_branch": 1027,
+   "n_outage_evaluated": 834,
+   "n_islanding": 193,
    "min_kv": 154.0,
-   "n_monitor_physical": 121,
+   "n_monitor_physical": 119,
    "base_n_over_physical": 0,
    "base_max_loading_physical_pct": 59.3,
    "n_outage_causing_new_over_physical": 2,
@@ -65,7 +65,7 @@
      "parallel": 2,
      "cap_mw": 643.9,
      "base_loading_pct": 59.3,
-     "post_max_new_loading_pct": 94.6,
+     "post_max_new_loading_pct": 94.7,
      "post_n_new_over": 0,
      "label": "室蘭西幹線",
      "worst": {
@@ -75,17 +75,17 @@
      }
     },
     {
-     "name": "道央東幹線・北江別線",
+     "name": "北江別線",
      "kv": 187.0,
      "class_label": "OSM実線",
      "parallel": 2,
      "cap_mw": 643.9,
-     "base_loading_pct": 54.8,
-     "post_max_new_loading_pct": 82.2,
+     "base_loading_pct": 54.7,
+     "post_max_new_loading_pct": 82.0,
      "post_n_new_over": 0,
-     "label": "道央東幹線・北江別線",
+     "label": "北江別線",
      "worst": {
-      "name": "道央東幹線・北江別線",
+      "name": "北江別線",
       "kv": 187.0,
       "class_label": "OSM実線"
      }
@@ -96,8 +96,8 @@
      "class_label": "OSM実線",
      "parallel": 2,
      "cap_mw": 643.9,
-     "base_loading_pct": 51.4,
-     "post_max_new_loading_pct": 78.8,
+     "base_loading_pct": 51.6,
+     "post_max_new_loading_pct": 79.1,
      "post_n_new_over": 0,
      "label": "追分線",
      "worst": {
@@ -112,8 +112,8 @@
      "class_label": "OSM実線",
      "parallel": 2,
      "cap_mw": 568.1,
-     "base_loading_pct": 36.8,
-     "post_max_new_loading_pct": 73.5,
+     "base_loading_pct": 36.9,
+     "post_max_new_loading_pct": 73.6,
      "post_n_new_over": 0,
      "label": "狩勝幹線",
      "worst": {
@@ -128,8 +128,8 @@
      "class_label": "OSM実線",
      "parallel": 2,
      "cap_mw": 643.9,
-     "base_loading_pct": 42.3,
-     "post_max_new_loading_pct": 71.4,
+     "base_loading_pct": 42.4,
+     "post_max_new_loading_pct": 71.7,
      "post_n_new_over": 0,
      "label": "十勝幹線",
      "worst": {
@@ -145,7 +145,7 @@
      "parallel": 2,
      "cap_mw": 1494.4,
      "base_loading_pct": 11.1,
-     "post_max_new_loading_pct": 70.9,
+     "post_max_new_loading_pct": 71.1,
      "post_n_new_over": 0,
      "label": "道東幹線",
      "worst": {
@@ -212,28 +212,28 @@
      "name": "室蘭西幹線",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 94.6,
-     "ac_post_max_new_loading_pct": 97.0,
+     "dc_post_max_new_loading_pct": 94.7,
+     "ac_post_max_new_loading_pct": 97.1,
      "ac_worst": "室蘭西幹線",
      "ac_n_new_over": 0,
      "label": "室蘭西幹線"
     },
     {
-     "name": "道央東幹線・北江別線",
+     "name": "北江別線",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 82.2,
-     "ac_post_max_new_loading_pct": 83.8,
-     "ac_worst": "道央東幹線・北江別線",
+     "dc_post_max_new_loading_pct": 82.0,
+     "ac_post_max_new_loading_pct": 83.7,
+     "ac_worst": "北江別線",
      "ac_n_new_over": 0,
-     "label": "道央東幹線・北江別線"
+     "label": "北江別線"
     },
     {
      "name": "追分線",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 78.8,
-     "ac_post_max_new_loading_pct": 80.6,
+     "dc_post_max_new_loading_pct": 79.1,
+     "ac_post_max_new_loading_pct": 80.9,
      "ac_worst": "追分線",
      "ac_n_new_over": 0,
      "label": "追分線"
@@ -244,7 +244,7 @@
      "name": "trafo_110/66kV@units@pub",
      "kv": 110.0,
      "class_label": "変圧器(推定容量)",
-     "isolated_n_bus": 11,
+     "isolated_n_bus": 9,
      "isolated_load_mw": 39.7,
      "isolated_gen_mw": 0.0,
      "label": "小頓別変電所の変圧器 110/66 kV"
@@ -289,97 +289,161 @@
   },
   {
    "island": "east",
-   "n_bus": 6657,
-   "n_bus_full": 7228,
-   "n_branch": 7551,
-   "n_outage_evaluated": 6532,
-   "n_islanding": 1018,
+   "n_bus": 6656,
+   "n_bus_full": 7225,
+   "n_branch": 7542,
+   "n_outage_evaluated": 6521,
+   "n_islanding": 1020,
    "min_kv": 154.0,
-   "n_monitor_physical": 1303,
+   "n_monitor_physical": 1302,
    "base_n_over_physical": 8,
-   "base_max_loading_physical_pct": 284.0,
-   "n_outage_causing_new_over_physical": 868,
-   "n_outage_new_over_120_physical": 13,
-   "max_new_loading_physical_pct": 190.5,
-   "islanding_total_load_mw": 4019.0,
+   "base_max_loading_physical_pct": 266.8,
+   "n_outage_causing_new_over_physical": 29,
+   "n_outage_new_over_120_physical": 18,
+   "max_new_loading_physical_pct": 181.4,
+   "islanding_total_load_mw": 4032.4,
    "islanding_n_over_100mw": 0,
    "top": [
     {
-     "name": "川崎高輪線",
+     "name": "扇島パワー線",
      "kv": 275.0,
      "class_label": "OSM実線",
-     "parallel": 3,
-     "cap_mw": 1054.6,
-     "base_loading_pct": 88.7,
-     "post_max_new_loading_pct": 113.0,
-     "post_n_new_over": 3,
-     "label": "川崎高輪線",
+     "parallel": 2,
+     "cap_mw": 703.0,
+     "base_loading_pct": 90.7,
+     "post_max_new_loading_pct": 181.4,
+     "post_n_new_over": 1,
+     "label": "扇島パワー線",
      "worst": {
-      "name": "川崎高輪線",
+      "name": "扇島パワー線",
       "kv": 275.0,
       "class_label": "OSM実線"
      }
     },
     {
-     "name": "北船橋線",
-     "kv": 154.0,
-     "class_label": "OSM実線",
-     "parallel": 2,
-     "cap_mw": 540.9,
-     "base_loading_pct": 67.4,
-     "post_max_new_loading_pct": 126.5,
-     "post_n_new_over": 2,
-     "label": "北船橋線",
-     "worst": {
-      "name": "北船橋線",
-      "kv": 154.0,
-      "class_label": "OSM実線"
-     }
-    },
-    {
-     "name": "南川崎線",
+     "name": "東扇島火力線",
      "kv": 275.0,
      "class_label": "OSM実線",
-     "parallel": 3,
-     "cap_mw": 1054.6,
-     "base_loading_pct": 89.5,
-     "post_max_new_loading_pct": 119.5,
-     "post_n_new_over": 2,
-     "label": "南川崎線",
+     "parallel": 2,
+     "cap_mw": 1905.3,
+     "base_loading_pct": 76.9,
+     "post_max_new_loading_pct": 153.9,
+     "post_n_new_over": 1,
+     "label": "東扇島火力線",
      "worst": {
-      "name": "南川崎線",
+      "name": "東扇島火力線",
       "kv": 275.0,
       "class_label": "OSM実線"
      }
     },
     {
-     "name": "横浜火力線7・8L",
-     "kv": 154.0,
+     "name": "東扇島火力線",
+     "kv": 275.0,
      "class_label": "OSM実線",
      "parallel": 2,
-     "cap_mw": 401.2,
-     "base_loading_pct": 82.6,
-     "post_max_new_loading_pct": 116.4,
-     "post_n_new_over": 2,
-     "label": "横浜火力線7・8L",
+     "cap_mw": 1905.3,
+     "base_loading_pct": 76.9,
+     "post_max_new_loading_pct": 153.9,
+     "post_n_new_over": 1,
+     "label": "東扇島火力線",
      "worst": {
-      "name": "横浜火力線7・8L",
+      "name": "東扇島火力線",
+      "kv": 275.0,
+      "class_label": "OSM実線"
+     }
+    },
+    {
+     "name": "東京電力パワーグリッド 275.0kV線",
+     "kv": 275.0,
+     "class_label": "OSM実線",
+     "parallel": 1,
+     "cap_mw": 475.8,
+     "base_loading_pct": 76.9,
+     "post_max_new_loading_pct": 150.6,
+     "post_n_new_over": 1,
+     "label": "東京電力パワーグリッド 275.0kV線",
+     "worst": {
+      "name": "東京電力パワーグリッド 275.0kV線",
+      "kv": 275.0,
+      "class_label": "OSM実線"
+     }
+    },
+    {
+     "name": "東京電力パワーグリッド 275.0kV線",
+     "kv": 275.0,
+     "class_label": "OSM実線",
+     "parallel": 1,
+     "cap_mw": 475.8,
+     "base_loading_pct": 73.7,
+     "post_max_new_loading_pct": 150.6,
+     "post_n_new_over": 1,
+     "label": "東京電力パワーグリッド 275.0kV線",
+     "worst": {
+      "name": "東京電力パワーグリッド 275.0kV線",
+      "kv": 275.0,
+      "class_label": "OSM実線"
+     }
+    },
+    {
+     "name": "tokyo_line_3987",
+     "kv": 275.0,
+     "class_label": "OSM実線",
+     "parallel": 1,
+     "cap_mw": 952.6,
+     "base_loading_pct": 38.4,
+     "post_max_new_loading_pct": 150.6,
+     "post_n_new_over": 1,
+     "label": "tokyo_line_3987",
+     "worst": {
+      "name": "東京電力パワーグリッド 275.0kV線",
+      "kv": 275.0,
+      "class_label": "OSM実線"
+     }
+    },
+    {
+     "name": "tokyo_line_3992",
+     "kv": 275.0,
+     "class_label": "OSM実線",
+     "parallel": 1,
+     "cap_mw": 952.6,
+     "base_loading_pct": 36.8,
+     "post_max_new_loading_pct": 150.6,
+     "post_n_new_over": 1,
+     "label": "tokyo_line_3992",
+     "worst": {
+      "name": "東京電力パワーグリッド 275.0kV線",
+      "kv": 275.0,
+      "class_label": "OSM実線"
+     }
+    },
+    {
+     "name": "北関内線1・2・3L",
+     "kv": 154.0,
+     "class_label": "OSM実線",
+     "parallel": 3,
+     "cap_mw": 601.8,
+     "base_loading_pct": 95.1,
+     "post_max_new_loading_pct": 136.3,
+     "post_n_new_over": 1,
+     "label": "北関内線1・2・3L",
+     "worst": {
+      "name": "北関内線1・2・3L",
       "kv": 154.0,
       "class_label": "OSM実線"
      }
     },
     {
-     "name": "川崎豊洲線",
+     "name": "南池上線",
      "kv": 275.0,
      "class_label": "OSM実線",
      "parallel": 3,
      "cap_mw": 1054.6,
-     "base_loading_pct": 89.1,
-     "post_max_new_loading_pct": 115.4,
-     "post_n_new_over": 2,
-     "label": "川崎豊洲線",
+     "base_loading_pct": 90.4,
+     "post_max_new_loading_pct": 129.1,
+     "post_n_new_over": 1,
+     "label": "南池上線",
      "worst": {
-      "name": "川崎豊洲線",
+      "name": "南池上線",
       "kv": 275.0,
       "class_label": "OSM実線"
      }
@@ -390,76 +454,12 @@
      "class_label": "OSM実線",
      "parallel": 2,
      "cap_mw": 540.9,
-     "base_loading_pct": 58.2,
-     "post_max_new_loading_pct": 113.6,
-     "post_n_new_over": 2,
+     "base_loading_pct": 66.0,
+     "post_max_new_loading_pct": 128.7,
+     "post_n_new_over": 1,
      "label": "筑南線",
      "worst": {
       "name": "筑南線",
-      "kv": 154.0,
-      "class_label": "OSM実線"
-     }
-    },
-    {
-     "name": "trafo_275/66kV@units@pub",
-     "kv": 275.0,
-     "class_label": "変圧器(推定容量)",
-     "parallel": 3,
-     "cap_mw": 900.0,
-     "base_loading_pct": 69.4,
-     "post_max_new_loading_pct": 108.4,
-     "post_n_new_over": 2,
-     "label": "世田谷変電所の変圧器 275/66 kV",
-     "worst": {
-      "name": "世田谷線",
-      "kv": 275.0,
-      "class_label": "OSM実線"
-     }
-    },
-    {
-     "name": "新袖ヶ浦線",
-     "kv": 500.0,
-     "class_label": "OSM実線",
-     "parallel": 2,
-     "cap_mw": 11483.5,
-     "base_loading_pct": 30.7,
-     "post_max_new_loading_pct": 107.3,
-     "post_n_new_over": 2,
-     "label": "新袖ヶ浦線",
-     "worst": {
-      "name": "世田谷線",
-      "kv": 275.0,
-      "class_label": "OSM実線"
-     }
-    },
-    {
-     "name": "北千葉線",
-     "kv": 275.0,
-     "class_label": "OSM実線",
-     "parallel": 2,
-     "cap_mw": 5757.7,
-     "base_loading_pct": 39.1,
-     "post_max_new_loading_pct": 106.8,
-     "post_n_new_over": 2,
-     "label": "北千葉線",
-     "worst": {
-      "name": "世田谷線",
-      "kv": 275.0,
-      "class_label": "OSM実線"
-     }
-    },
-    {
-     "name": "子浜線1・2・3L",
-     "kv": 154.0,
-     "class_label": "OSM実線",
-     "parallel": 3,
-     "cap_mw": 601.8,
-     "base_loading_pct": 75.0,
-     "post_max_new_loading_pct": 105.8,
-     "post_n_new_over": 2,
-     "label": "子浜線1・2・3L",
-     "worst": {
-      "name": "子浜線1・2・3L",
       "kv": 154.0,
       "class_label": "OSM実線"
      }
@@ -467,54 +467,54 @@
    ],
    "ac_verify": [
     {
-     "name": "川崎高輪線",
+     "name": "扇島パワー線",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 113.0,
-     "ac_post_max_new_loading_pct": 114.4,
-     "ac_worst": "川崎高輪線",
-     "ac_n_new_over": 3,
-     "label": "川崎高輪線"
+     "dc_post_max_new_loading_pct": 181.4,
+     "ac_post_max_new_loading_pct": 184.1,
+     "ac_worst": "扇島パワー線",
+     "ac_n_new_over": 1,
+     "label": "扇島パワー線"
     },
     {
-     "name": "北船橋線",
+     "name": "東扇島火力線",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 126.5,
-     "ac_post_max_new_loading_pct": 123.4,
-     "ac_worst": "北船橋線",
-     "ac_n_new_over": 2,
-     "label": "北船橋線"
+     "dc_post_max_new_loading_pct": 153.9,
+     "ac_post_max_new_loading_pct": 156.2,
+     "ac_worst": "東扇島火力線",
+     "ac_n_new_over": 1,
+     "label": "東扇島火力線"
     },
     {
-     "name": "南川崎線",
+     "name": "東扇島火力線",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 119.5,
-     "ac_post_max_new_loading_pct": 121.1,
-     "ac_worst": "南川崎線",
-     "ac_n_new_over": 2,
-     "label": "南川崎線"
+     "dc_post_max_new_loading_pct": 153.9,
+     "ac_post_max_new_loading_pct": 156.1,
+     "ac_worst": "東扇島火力線",
+     "ac_n_new_over": 1,
+     "label": "東扇島火力線"
     },
     {
-     "name": "横浜火力線7・8L",
+     "name": "東京電力パワーグリッド 275.0kV線",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 116.4,
-     "ac_post_max_new_loading_pct": 117.8,
-     "ac_worst": "横浜火力線7・8L",
-     "ac_n_new_over": 2,
-     "label": "横浜火力線7・8L"
+     "dc_post_max_new_loading_pct": 150.6,
+     "ac_post_max_new_loading_pct": 152.9,
+     "ac_worst": "東京電力パワーグリッド 275.0kV線",
+     "ac_n_new_over": 1,
+     "label": "東京電力パワーグリッド 275.0kV線"
     },
     {
-     "name": "川崎豊洲線",
+     "name": "東京電力パワーグリッド 275.0kV線",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 115.4,
-     "ac_post_max_new_loading_pct": 117.4,
-     "ac_worst": "川崎豊洲線",
-     "ac_n_new_over": 3,
-     "label": "川崎豊洲線"
+     "dc_post_max_new_loading_pct": 150.6,
+     "ac_post_max_new_loading_pct": 152.9,
+     "ac_worst": "東京電力パワーグリッド 275.0kV線",
+     "ac_n_new_over": 1,
+     "label": "東京電力パワーグリッド 275.0kV線"
     }
    ],
    "islanding_top": [
@@ -551,7 +551,7 @@
      "class_label": "OSM実線",
      "isolated_n_bus": 1,
      "isolated_load_mw": 62.4,
-     "isolated_gen_mw": 4.3,
+     "isolated_gen_mw": 4.1,
      "label": "東京送電線_236"
     },
     {
@@ -567,29 +567,77 @@
   },
   {
    "island": "west",
-   "n_bus": 9202,
-   "n_bus_full": 9951,
-   "n_branch": 10470,
-   "n_outage_evaluated": 8976,
-   "n_islanding": 1489,
+   "n_bus": 9165,
+   "n_bus_full": 9914,
+   "n_branch": 10395,
+   "n_outage_evaluated": 8889,
+   "n_islanding": 1501,
    "min_kv": 154.0,
-   "n_monitor_physical": 1507,
-   "base_n_over_physical": 24,
-   "base_max_loading_physical_pct": 265.2,
-   "n_outage_causing_new_over_physical": 50,
-   "n_outage_new_over_120_physical": 19,
-   "max_new_loading_physical_pct": 164.1,
-   "islanding_total_load_mw": 6183.8,
+   "n_monitor_physical": 1503,
+   "base_n_over_physical": 21,
+   "base_max_loading_physical_pct": 260.4,
+   "n_outage_causing_new_over_physical": 143,
+   "n_outage_new_over_120_physical": 13,
+   "max_new_loading_physical_pct": 172.4,
+   "islanding_total_load_mw": 6294.2,
    "islanding_n_over_100mw": 5,
    "top": [
+    {
+     "name": "金田線",
+     "kv": 154.0,
+     "class_label": "OSM実線",
+     "parallel": 2,
+     "cap_mw": 387.8,
+     "base_loading_pct": 85.2,
+     "post_max_new_loading_pct": 137.0,
+     "post_n_new_over": 2,
+     "label": "金田線",
+     "worst": {
+      "name": "金田線",
+      "kv": 154.0,
+      "class_label": "OSM実線"
+     }
+    },
+    {
+     "name": "高津線1L",
+     "kv": 154.0,
+     "class_label": "OSM実線",
+     "parallel": 1,
+     "cap_mw": 193.9,
+     "base_loading_pct": 72.7,
+     "post_max_new_loading_pct": 123.1,
+     "post_n_new_over": 2,
+     "label": "高津線1L",
+     "worst": {
+      "name": "高津線2L",
+      "kv": 154.0,
+      "class_label": "OSM実線"
+     }
+    },
+    {
+     "name": "高津線2L",
+     "kv": 154.0,
+     "class_label": "OSM実線",
+     "parallel": 1,
+     "cap_mw": 193.9,
+     "base_loading_pct": 77.8,
+     "post_max_new_loading_pct": 117.1,
+     "post_n_new_over": 2,
+     "label": "高津線2L",
+     "worst": {
+      "name": "高津線1L",
+      "kv": 154.0,
+      "class_label": "OSM実線"
+     }
+    },
     {
      "name": "新生駒野江線",
      "kv": 154.0,
      "class_label": "OSM実線",
      "parallel": 2,
      "cap_mw": 387.8,
-     "base_loading_pct": 155.6,
-     "post_max_new_loading_pct": 131.9,
+     "base_loading_pct": 150.0,
+     "post_max_new_loading_pct": 116.8,
      "post_n_new_over": 2,
      "label": "新生駒野江線",
      "worst": {
@@ -604,8 +652,8 @@
      "class_label": "OSM実線",
      "parallel": 2,
      "cap_mw": 772.6,
-     "base_loading_pct": 143.9,
-     "post_max_new_loading_pct": 110.1,
+     "base_loading_pct": 144.2,
+     "post_max_new_loading_pct": 114.5,
      "post_n_new_over": 2,
      "label": "梅森金山線",
      "worst": {
@@ -620,8 +668,8 @@
      "class_label": "OSM実線",
      "parallel": 2,
      "cap_mw": 772.6,
-     "base_loading_pct": 86.6,
-     "post_max_new_loading_pct": 164.1,
+     "base_loading_pct": 91.0,
+     "post_max_new_loading_pct": 172.4,
      "post_n_new_over": 1,
      "label": "海部牛島町線",
      "worst": {
@@ -636,8 +684,8 @@
      "class_label": "OSM実線",
      "parallel": 2,
      "cap_mw": 772.6,
-     "base_loading_pct": 86.6,
-     "post_max_new_loading_pct": 163.7,
+     "base_loading_pct": 91.0,
+     "post_max_new_loading_pct": 171.9,
      "post_n_new_over": 1,
      "label": "海部牛島町線",
      "worst": {
@@ -652,8 +700,8 @@
      "class_label": "OSM実線",
      "parallel": 2,
      "cap_mw": 387.8,
-     "base_loading_pct": 90.7,
-     "post_max_new_loading_pct": 162.8,
+     "base_loading_pct": 89.9,
+     "post_max_new_loading_pct": 161.4,
      "post_n_new_over": 1,
      "label": "東意岐部支線",
      "worst": {
@@ -668,8 +716,8 @@
      "class_label": "OSM実線",
      "parallel": 2,
      "cap_mw": 772.6,
-     "base_loading_pct": 85.8,
-     "post_max_new_loading_pct": 154.1,
+     "base_loading_pct": 87.1,
+     "post_max_new_loading_pct": 156.3,
      "post_n_new_over": 1,
      "label": "下広井南武平町線",
      "worst": {
@@ -679,65 +727,17 @@
      }
     },
     {
-     "name": "高津線",
-     "kv": 154.0,
-     "class_label": "OSM実線",
-     "parallel": 2,
-     "cap_mw": 387.8,
-     "base_loading_pct": 77.7,
-     "post_max_new_loading_pct": 144.2,
-     "post_n_new_over": 1,
-     "label": "高津線",
-     "worst": {
-      "name": "高津線",
-      "kv": 154.0,
-      "class_label": "OSM実線"
-     }
-    },
-    {
      "name": "新生駒野江線",
      "kv": 154.0,
      "class_label": "OSM実線",
      "parallel": 2,
      "cap_mw": 387.8,
-     "base_loading_pct": 78.4,
-     "post_max_new_loading_pct": 142.7,
+     "base_loading_pct": 83.7,
+     "post_max_new_loading_pct": 152.4,
      "post_n_new_over": 1,
      "label": "新生駒野江線",
      "worst": {
       "name": "新生駒野江線",
-      "kv": 154.0,
-      "class_label": "OSM実線"
-     }
-    },
-    {
-     "name": "新生駒野江線",
-     "kv": 154.0,
-     "class_label": "OSM実線",
-     "parallel": 2,
-     "cap_mw": 514.8,
-     "base_loading_pct": 71.1,
-     "post_max_new_loading_pct": 141.7,
-     "post_n_new_over": 1,
-     "label": "新生駒野江線",
-     "worst": {
-      "name": "新生駒野江線",
-      "kv": 154.0,
-      "class_label": "OSM実線"
-     }
-    },
-    {
-     "name": "御幣島線",
-     "kv": 154.0,
-     "class_label": "OSM実線",
-     "parallel": 2,
-     "cap_mw": 387.8,
-     "base_loading_pct": 80.4,
-     "post_max_new_loading_pct": 140.7,
-     "post_n_new_over": 1,
-     "label": "御幣島線",
-     "worst": {
-      "name": "御幣島線",
       "kv": 154.0,
       "class_label": "OSM実線"
      }
@@ -745,11 +745,41 @@
    ],
    "ac_verify": [
     {
+     "name": "金田線",
+     "ac_converged": true,
+     "ac_served_frac": 1.0,
+     "dc_post_max_new_loading_pct": 137.0,
+     "ac_post_max_new_loading_pct": 136.9,
+     "ac_worst": "金田線",
+     "ac_n_new_over": 2,
+     "label": "金田線"
+    },
+    {
+     "name": "高津線1L",
+     "ac_converged": true,
+     "ac_served_frac": 1.0,
+     "dc_post_max_new_loading_pct": 123.1,
+     "ac_post_max_new_loading_pct": 125.3,
+     "ac_worst": "高津線2L",
+     "ac_n_new_over": 2,
+     "label": "高津線1L"
+    },
+    {
+     "name": "高津線2L",
+     "ac_converged": true,
+     "ac_served_frac": 1.0,
+     "dc_post_max_new_loading_pct": 117.1,
+     "ac_post_max_new_loading_pct": 119.2,
+     "ac_worst": "高津線1L",
+     "ac_n_new_over": 2,
+     "label": "高津線2L"
+    },
+    {
      "name": "新生駒野江線",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 131.9,
-     "ac_post_max_new_loading_pct": 134.1,
+     "dc_post_max_new_loading_pct": 116.8,
+     "ac_post_max_new_loading_pct": 118.8,
      "ac_worst": "上本町本町線",
      "ac_n_new_over": 2,
      "label": "新生駒野江線"
@@ -758,41 +788,11 @@
      "name": "梅森金山線",
      "ac_converged": true,
      "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 110.1,
-     "ac_post_max_new_loading_pct": 112.9,
+     "dc_post_max_new_loading_pct": 114.5,
+     "ac_post_max_new_loading_pct": 117.3,
      "ac_worst": "海部牛島町線",
-     "ac_n_new_over": 2,
+     "ac_n_new_over": 3,
      "label": "梅森金山線"
-    },
-    {
-     "name": "海部牛島町線",
-     "ac_converged": true,
-     "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 164.1,
-     "ac_post_max_new_loading_pct": 168.9,
-     "ac_worst": "海部牛島町線",
-     "ac_n_new_over": 1,
-     "label": "海部牛島町線"
-    },
-    {
-     "name": "海部牛島町線",
-     "ac_converged": true,
-     "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 163.7,
-     "ac_post_max_new_loading_pct": 168.4,
-     "ac_worst": "海部牛島町線",
-     "ac_n_new_over": 1,
-     "label": "海部牛島町線"
-    },
-    {
-     "name": "東意岐部支線",
-     "ac_converged": true,
-     "ac_served_frac": 1.0,
-     "dc_post_max_new_loading_pct": 162.8,
-     "ac_post_max_new_loading_pct": 163.6,
-     "ac_worst": "東意岐部支線",
-     "ac_n_new_over": 1,
-     "label": "東意岐部支線"
     }
    ],
    "islanding_top": [
@@ -801,8 +801,8 @@
      "kv": 275.0,
      "class_label": "変圧器(推定容量)",
      "isolated_n_bus": 38,
-     "isolated_load_mw": 188.1,
-     "isolated_gen_mw": 135.8,
+     "isolated_load_mw": 191.3,
+     "isolated_gen_mw": 134.5,
      "label": "下北山村変電所の変圧器 275/154 kV"
     },
     {
@@ -810,8 +810,8 @@
      "kv": 154.0,
      "class_label": "OSM実線",
      "isolated_n_bus": 37,
-     "isolated_load_mw": 188.1,
-     "isolated_gen_mw": 135.8,
+     "isolated_load_mw": 191.3,
+     "isolated_gen_mw": 134.5,
      "label": "池原発電所 構内(154 kV)"
     },
     {
@@ -819,8 +819,8 @@
      "kv": 154.0,
      "class_label": "OSM実線",
      "isolated_n_bus": 36,
-     "isolated_load_mw": 180.1,
-     "isolated_gen_mw": 135.8,
+     "isolated_load_mw": 183.3,
+     "isolated_gen_mw": 134.5,
      "label": "電発池原尾鷲線"
     },
     {
@@ -828,8 +828,8 @@
      "kv": 154.0,
      "class_label": "OSM実線",
      "isolated_n_bus": 35,
-     "isolated_load_mw": 180.1,
-     "isolated_gen_mw": 135.8,
+     "isolated_load_mw": 183.3,
+     "isolated_gen_mw": 134.5,
      "label": "電発池原尾鷲線"
     },
     {
