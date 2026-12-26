@@ -1,7 +1,7 @@
 {
  "meta": {
-  "date": "2026-12-25",
-  "git_head": "28d2c50",
+  "date": "2026-12-26",
+  "git_head": "453bddd",
   "scenario": "fy2023r2",
   "model": "built_full_v4_nameplate",
   "bridge": false,
@@ -60,82 +60,80 @@
      "converged": true,
      "net_demand_mw": 1682.2,
      "load_scale": {
-      "okinawa": 1.2369
+      "okinawa": 1.1634
      },
-     "served_load_mw": 1682.2,
+     "served_load_mw": 1582.2,
      "served_frac": 1.0,
-     "slack_abs_mw": 33.7,
-     "solve_s": 10.5,
-     "injection_issues": {
+     "slack_abs_mw": 21.5,
+     "solve_s": 3.5,
+     "storage_netted_mw": {
       "okinawa": {
-       "unmatched": {
-        "battery": 10.3
-       }
+       "battery": 100.0
       }
      },
      "q_lims_enforced": true,
-     "vm_min": 0.9249,
+     "vm_min": 0.9355,
      "vm_max": 1.0002,
-     "vm_min_66kv_up": 0.9249,
+     "vm_min_66kv_up": 0.9355,
      "vm_low5": [
       [
        "本部変電所",
        66.0,
-       0.9249
+       0.9355
       ],
       [
        "海洋博変電所",
        66.0,
-       0.9256
+       0.9361
       ],
       [
        "okinawa junction 26.6927:127.8806:66",
        66.0,
-       0.9256
+       0.9361
       ],
       [
        "okinawa junction 26.6765:127.9317:66",
        66.0,
-       0.9266
+       0.9369
       ],
       [
        "今帰仁変電所",
        66.0,
-       0.9277
+       0.9379
       ]
      ],
      "vm_low5_66kv_up": [
       [
        "本部変電所",
        66.0,
-       0.9249
+       0.9355
       ],
       [
        "海洋博変電所",
        66.0,
-       0.9256
+       0.9361
       ],
       [
        "okinawa junction 26.6927:127.8806:66",
        66.0,
-       0.9256
+       0.9361
       ],
       [
        "okinawa junction 26.6765:127.9317:66",
        66.0,
-       0.9266
+       0.9369
       ],
       [
        "今帰仁変電所",
        66.0,
-       0.9277
+       0.9379
       ]
      ],
      "vm_min_bus": {
       "name": "本部変電所",
       "vn_kv": 66.0
      },
-     "loss_mw": 23.4,
+     "loss_mw": 21.5,
      "tie_mw": {}
     }
    },

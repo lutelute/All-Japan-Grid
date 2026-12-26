@@ -9,13 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **The national network was rebuilt from its inputs, checked against maps, aerial photographs and the operators' disclosures**
-  (interventions #66–#94, `docs/reports/network_completion_2026-12-24.md`). OSM snapshot 2026-12-21; 3,670 lines and 1,965
-  substations that the ten operators disclose but OSM lacks were added, each marked with its source. Nodes 15,605→18,340,
-  edges 17,510→19,839. Of the 9,212 substation pairs the operators list as connected, 9,200 now have a path of one voltage
-  class (was 5,836), and 4,390 of the 4,423 pairs with a disclosed circuit count have at least that many circuits (was 2,208).
+  (interventions #66–#94, `docs/reports/network_completion_2026-12-24.md`). OSM snapshot 2026-12-21; 3,665 lines and 1,965
+  substations that the ten operators disclose but OSM lacks were added, each marked with its source. Nodes 15,605→18,290,
+  edges 17,510→19,785. Of the 9,212 substation pairs the operators list as connected, 9,200 now have a path of one voltage
+  class (was 5,837), and 4,390 of the 4,423 pairs with a disclosed circuit count have at least that many circuits (was 2,209).
   Lines that changed voltage without a transformer 59→0. AC load flow converges on all four synchronous systems without
-  pruning any branch; lines above 100 % 579→198, transformers above 100 % 134→5.
-- **Nothing is connected on a guess any more.** Lines that only share a tower are kept apart (#94, 1,729 towers), lines whose use
+  pruning any branch; lines above 100 % 578→186, transformers above 100 % 134→5.
+- **Nothing is connected on a guess any more.** Lines that only share a tower are kept apart (#94, 1,789 towers), lines whose use
   could not be confirmed stay on the map but out of the network (98 lines), and the 225 connections that rest on an assumption are
   listed in `data/reference/connection_candidates.jsonl` instead of being built. The 636 lines drawn by hand in 2026-06 are gone.
 - **Line constants follow the conductors** (#89, `config/line_constants.yaml`): bundled conductors, overhead or cable, 50 or
@@ -32,7 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `dist/cim_canonical/okinawa_L2.zip`; `dist/cim_level2/` is the pre-canon lineage, kept for comparison. See `docs/CIM_PROFILE.md`.
 - `scripts/build_editor_data.py` alone now builds the canon. The eleven scripts that used to rewrite `all.json` afterwards
   are retired: they stay in the repository but refuse `--write`.
-- `scripts/regenerate_all.py` runs unrelated steps in parallel (`--jobs`, about 17 → 6 minutes), stops at the first failure without
+- `scripts/regenerate_all.py` runs unrelated steps in parallel (`--jobs`, about 17 → 5 minutes), stops at the first failure without
   stamping a version, and can check its own list of inputs and outputs (`--check-io`).
 - Transformer ratings are the median of the disclosed ratings per voltage pair (`config/transformer_capacity_by_pair.json`).
 - The plant layer no longer contains National Land Numerical Information P03 (its terms are non-commercial).
@@ -43,7 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Canon edges carry what is known about the line and where it came from: `par_src` (circuits: 95.7 % of the length has a source),
-  `wires` / `wires_src` (conductors per phase: 67.0 % of the overhead length), `kv_src`, `cable_km` (4,698 km) and `est_km`.
+  `wires` / `wires_src` (conductors per phase: 67.1 % of the overhead length), `kv_src`, `cable_km` (4,701 km) and `est_km`.
 - Canon substations carry `sub_props`: lines, circuits and conductors per voltage level, published transformer units, and the source of
   each. The map cards show them.
 - Stable ids: canon nodes carry `uid` (OSM id, or `agj:s:…` for added substations) and edges carry `id`; `net.bus` and
@@ -62,6 +62,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the same measurement is listed in two of the operator's tables, and called every value FY2024 although 95 % are FY2025. Each
   measurement now counts once and carries its fiscal year (`fy`). `obs_local.json` still held Tohoku's FY2024 table with a stray
   apostrophe in the line names; it is rebuilt, and `regenerate_derived.py` now keeps it up to date.
+- **A second review of the rebuilt network** (2026-12-26, addenda in `docs/MODEL_INTERVENTIONS.md`):
+  - Plants: Nakoso (1,450 MW) had been folded into the neighbouring IGCC because one name contains the other. Five thermal plants
+    carried a fuel their running units do not use, two were closed, and seven plants of J-Power and JAPC were counted in the area they
+    stand in instead of the area they supply. Okukiyotsu No. 2 (600 MW) now hangs on its 500 kV line.
+  - Transformers: a substation in an operator's list now gets only the voltage pairs of that list. 52 transformers that joined a line
+    merely passing overhead are gone; 20 pairs missing from the lists are kept with a reason
+    (`data/reference/transformer_pairs_unlisted.jsonl`).
+  - Lines: a name such as `甲線・乙線` is read as two lines, and two lines on one tower are no longer folded into one.
+  - Hourly day files (`docs/data/flow_map/days/`): Kyushu's fuel mix was read 30 minutes early, and the planned Kansai–Chugoku flow was
+    counted twice. Published unit outputs are matched by plant id (`config/hks_plant_aliases.yaml`), and a day computed on an older
+    network is recognised by `model_sig` and recomputed.
+  - UC → power flow: pumped-storage and battery discharge no longer falls on the slack bus (Okinawa 11:00, 124.5→21.5 MW).
 
 ## [1.9.0] - 2026-10-20
 

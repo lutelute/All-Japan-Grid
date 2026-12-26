@@ -19,6 +19,7 @@ import json
 import math
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import matplotlib
@@ -31,7 +32,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 FIGS = ROOT / "docs" / "reports" / "figs"
 STEM = "network_completion_2026-12-24"
-REGIONS = ("hokkaido", "tohoku", "tokyo", "chubu", "hokuriku", "kansai", "chugoku", "shikoku", "kyushu", "okinawa")
+ISLANDS = (("hokkaido",), ("tohoku", "tokyo"), ("chubu", "hokuriku", "kansai", "chugoku", "shikoku", "kyushu"), ("okinawa",))   # 同期島
 OK, NG, INK, SUB, LAND, NET = "#257de0", "#d03b3b", "#191919", "#666666", "#f1f1ef", "#c4c4c0"
 CABLE, ROUTED = "#f47230", "#00b894"        # 地中線: 道筋が OSM に描かれているもの・道路に沿わせたもの
 #: (題, 緯度, 経度, 中心からの半分の幅 km)
@@ -219,18 +220,40 @@ def cables(before):
     save(fig, "cables")
 
 
+def _loaded_lines(ref):
+    """→ (100% を超える線の線形, ほかの線の線形, 100% を超える線の数)。
+
+    同じ同期島の地域をまたぐ線は、両方の地域のファイルに入っているので 1 本に数える(同じファイルの中に並んだ 2 本は
+    2 本のまま)。前の版のファイルに混ざっている変圧器は除く。本数は、要約にあれば要約の値を使う(ファイルの負荷率は
+    小数 1 桁に丸めてあり、100% をわずかに超える線を落とす)。
+    """
+    hot, net = [], []
+    for island in ISLANDS:
+        seen = Counter()
+        for r in island:
+            here = Counter()
+            for f in at(ref, f"docs/data/powerflow_full/{r}_ac_lines.geojson")["features"]:
+                p, line = f["properties"], f["geometry"]["coordinates"]
+                if p.get("trafo"):
+                    continue
+                key = (p.get("id") or p.get("name"), str(line[0]), str(line[-1]), p.get("p_mw"), p.get("loading_pct"))
+                here[key] += 1
+                if here[key] > seen[key]:
+                    (hot if (p.get("loading_pct") or 0) > 100 else net).append(line)
+            seen |= here
+    told = [v.get("ac_n_line_overloaded") for v in at(ref, "docs/data/powerflow_full/summary.json")["islands"].values()]
+    return hot, net, len(hot) if None in told else sum(told)
+
+
 def overload(before):
     draw = []
     for head, ref in (("前", before), ("後", None)):
-        net, hot = [], []
-        for r in REGIONS:
-            for f in at(ref, f"docs/data/powerflow_full/{r}_ac_lines.geojson")["features"]:
-                (hot if (f["properties"].get("loading_pct") or 0) > 100 else net).append(f["geometry"]["coordinates"])
+        hot, net, n = _loaded_lines(ref)
 
         def one(ax, k, net=net, hot=hot):
             ax.add_collection(LineCollection(net, colors=NET, linewidths=0.35 * k, zorder=1))
             ax.add_collection(LineCollection(hot, colors=NG, linewidths=2.0 * k, zorder=2))
-        draw.append((f"{head}: {len(hot):,} 本 / {len(net) + len(hot):,} 本", one))
+        draw.append((f"{head}: {n:,} 本 / {len(net) + len(hot):,} 本", one))
     japan("交流の潮流で、負荷率が 100% を超える線", draw,
           [Line2D([], [], color=NG, lw=2.4, label="負荷率 100% 超"), Line2D([], [], color=NET, lw=1.5, label="ほかの線")],
           "モデルの 1 つの断面(需要はエリアごとの最大の 85%)。需要・発電の配り方には仮定が入っている(docs/MODEL_INTERVENTIONS.md)。"

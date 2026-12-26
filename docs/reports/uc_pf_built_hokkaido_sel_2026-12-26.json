@@ -1,7 +1,7 @@
 {
  "meta": {
-  "date": "2026-12-25",
-  "git_head": "28d2c50",
+  "date": "2026-12-26",
+  "git_head": "453bddd",
   "scenario": "fy2023r2",
   "model": "built_full_v4_nameplate",
   "bridge": false,
@@ -24,8 +24,8 @@
    "provisional_infeed": [],
    "implicit_stepdown": [],
    "lv_aggregate": null,
-   "n_bus": 976,
-   "n_trafo_nameplate": 1,
+   "n_bus": 966,
+   "n_trafo_nameplate": 0,
    "backbone_ledger": null,
    "pref_demand_ledger": {
     "mode": "pref_demand_fy2024",
@@ -52,7 +52,7 @@
    "fragment_unserved_load_mw": 0.0,
    "gate": {
     "pass": true,
-    "cond_max": 11311714.745715404
+    "cond_max": 11269836.046726802
    },
    "hours": {
     "18": {
@@ -64,25 +64,17 @@
      },
      "served_load_mw": 4434.3,
      "served_frac": 1.0,
-     "slack_abs_mw": 447.6,
-     "solve_s": 11.6,
-     "injection_issues": {
-      "hokkaido": {
-       "unmatched": {
-        "pumped_hydro": 237.7,
-        "battery": 300.0
-       }
-      }
-     },
+     "slack_abs_mw": 699.0,
+     "solve_s": 3.3,
      "q_lims_enforced": true,
-     "vm_min": 0.6901,
-     "vm_max": 1.0013,
-     "vm_min_66kv_up": 0.8541,
+     "vm_min": 0.69,
+     "vm_max": 1.0016,
+     "vm_min_66kv_up": 0.8627,
      "vm_low5": [
       [
        "浜益変電所",
        22.0,
-       0.6901
+       0.69
       ],
       [
        "送毛変電塔",
@@ -109,34 +101,34 @@
       [
        "東根室変電所",
        66.0,
-       0.8541
+       0.8627
       ],
       [
        "根室変電所",
        66.0,
-       0.8553
+       0.8639
       ],
       [
        "hokkaido junction 43.2812:145.5407:66",
        66.0,
-       0.8599
+       0.8684
       ],
       [
        "羅臼変電所",
        66.0,
-       0.862
+       0.8705
       ],
       [
        "浜松変電所",
        66.0,
-       0.8634
+       0.8718
       ]
      ],
      "vm_min_bus": {
       "name": "浜益変電所",
       "vn_kv": 22.0
      },
-     "loss_mw": 148.1,
+     "loss_mw": 149.5,
      "tie_mw": {}
     }
    },
