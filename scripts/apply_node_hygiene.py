@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """介入#35 — 偽断片のノード衛生(跨region二重登録の解消). オーナー承認 2026-08-26.
 
+**退役(2026-12-24)**: 正典を後から書き換える段は無くした。二重の写しはビルダーが組むときに整理し(介入#75)、周波数の所属も組むときに決める(介入#67)。
+このスクリプトは経緯を読むため・候補を探すために残す。いまの正典への ``--write`` は止める(介入#35・#38・#42 の「退役」)。
+
 原則(捏造ゼロ): 接続を「作る」のではなく、**同一物理設備が2つのregionで
 二重登録されて生じた幻の断片**を、双子側(別island本系統に接続済み)へ寄せて
 解消する。screen_false_fragments.py の suspect(=候補列挙)を入力とし、
@@ -34,8 +37,10 @@ tokyo対応物(同名変電所/junction)を持つ=**23ノード全部が二重�
 
 冪等: 適用後の再実行では suspect が消えるため何もしない。regen(STEPS)組込前提。
 
-介入#42(2026-09-02・混在県個別化): 同じ経路(--mixed-pref)で、混在県(長野・新潟・
-静岡)の周波数跨ぎ候補ノードを境界資産+ホワイトリスト+切断ガードで再帰属する
+介入#42(2026-09-02・混在県個別化)と #38 の正典化: **2026-12-23 に退役し、既定では使わない**。所属は
+ビルダーが地物ごとの根拠で決める(介入#66・#67)ので、県で付け替えると根拠のある設備を誤って移す。
+AGJ_FREQ_MEMBERSHIP=legacy か --mixed-pref・--freq-fix を付けたときだけ、前と同じように動く:
+混在県(長野・新潟・静岡)の周波数跨ぎ候補ノードを境界資産+ホワイトリスト+切断ガードで再帰属する
 (実装は src/powerflow/region_attribution.apply_mixed_pref_flips・ここは呼ぶだけ)。
 帳簿=docs/data/fragments/mixed_pref_ledger.json(全フリップ・逆再生で復元可能)、
 バックアップ=all.json.pre_mixed.bak、マーカー mixed_pref="intervention42"。冪等。
@@ -43,7 +48,7 @@ tokyo対応物(同名変電所/junction)を持つ=**23ノード全部が二重�
 usage:
   PYTHONPATH=. python3 scripts/apply_node_hygiene.py           # 判定のみ
   PYTHONPATH=. python3 scripts/apply_node_hygiene.py --write   # 適用
-  PYTHONPATH=. python3 scripts/apply_node_hygiene.py --mixed-pref --write   # #35+#42
+  PYTHONPATH=. python3 scripts/apply_node_hygiene.py --mixed-pref --freq-fix --write   # #35+#42+#38
 """
 from __future__ import annotations
 
@@ -68,9 +73,10 @@ ISLAND_OF = {"hokkaido": "hokkaido", "tohoku": "east", "tokyo": "east",
 MATCH_M = 150.0   # 近傍双子の許容距離(m)。c1実測: 名前つき最大117m・junction145m
 # #35 の追記(2026-11-09): 線の上の双子。docs/reports/canon_region_dedup_2026-11-07.md の「佐久の水力と小諸の太陽光」
 ON_PATH_DEFAULT = (os.environ.get("AJG_HYGIENE_ON_PATH", "1") == "1")
-# 介入#42 の既定。採用ゲート(docs/reports/mixed_pref_gate_2026-09-02.md)の結果で決める:
-#   合格 → True(STEPS/Snakefile は明示 --mixed-pref も渡す) / 不合格 → False
-MIXED_PREF_DEFAULT = True    # 採用 2026-09-02(ゲート全合格・west slack -291MW)
+# 介入#42・#38 の既定。None = region_attribution.pref_flips_default()(#66・#67 が効いていれば使わない)。
+# 2026-09-02 に採用(docs/reports/mixed_pref_gate_2026-09-02.md)、2026-12-23 に退役
+MIXED_PREF_DEFAULT = None
+FREQ_FIX_DEFAULT = None
 
 
 def k5(lat, lon):
@@ -134,17 +140,19 @@ def main() -> int:
     ap.add_argument("--mixed-pref", action=argparse.BooleanOptionalAction,
                     default=MIXED_PREF_DEFAULT,
                     help="介入#42 混在県個別化(長野/新潟/静岡の跨ぎ候補を境界資産で"
-                         "再帰属)。--no-mixed-pref で無効化(回帰比較用)")
+                         "再帰属)。2026-12-23 に退役。既定では使わない(回帰比較用)")
     ap.add_argument("--freq-fix", action=argparse.BooleanOptionalAction,
-                    default=True,
+                    default=FREQ_FIX_DEFAULT,
                     help="介入#38 の正典化(一意周波数県の跨ぎラベルを正典へ焼く)。"
-                         "既定ON・--no-freq-fix で無効化(回帰比較用)")
+                         "2026-12-23 に退役。既定では使わない(回帰比較用)")
     ap.add_argument("--on-path-twins", action=argparse.BooleanOptionalAction,
                     default=ON_PATH_DEFAULT,
                     help="#35 の追記(2026-11-09): 線の上の双子。完全双子が 1 つしかない断片でも、"
                          "残りの点が双子の島の線の頂点の上の分岐点で、断片の線がすべて双子の島の線の上に"
                          "あれば消す。--no-on-path-twins / 環境変数 AJG_HYGIENE_ON_PATH=0 で無効化")
     args = ap.parse_args()
+    if args.write and ROOT == Path(__file__).resolve().parents[1]:
+        ap.error("退役した段(介入#35・#38・#42)なので、いまの正典には書かない。理由は冒頭の説明と docs/MODEL_INTERVENTIONS.md")
 
     built = json.loads((ROOT / "docs/data/built/all.json").read_text())
     nodes, edges = built["nodes"], built["edges"]
@@ -302,10 +310,11 @@ def main() -> int:
     else:
         _apply_hygiene(built, nodes, edges, plans, isl_grid)
 
-    # ── 介入#42: 混在県個別化(#35 と同じ正典適用経路・冪等) ──
-    if args.mixed_pref:
+    # ── 介入#42・#38: 県で決める 50/60 Hz の付け替え(2026-12-23 に退役。#66・#67 を切ったときだけ) ──
+    from src.powerflow.region_attribution import pref_flips_default
+    if pref_flips_default() if args.mixed_pref is None else args.mixed_pref:
         _mixed_pref_stage(built, write=args.write)
-    if args.freq_fix:
+    if pref_flips_default() if args.freq_fix is None else args.freq_fix:
         _uniform_freq_stage(built, write=args.write)
     return 0
 

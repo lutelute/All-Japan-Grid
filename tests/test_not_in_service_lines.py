@@ -29,7 +29,10 @@ def test_exact_match_does_not_stop_shared_tower_lines():
 
 
 def test_rules_hit_the_canon_as_intended():
-    """正典で当たる枝の数を固定する(当たり過ぎ・外れを防ぐ)。"""
+    """正典で当たる枝の数を固定する(当たり過ぎ・外れを防ぐ)。
+
+    2026-12-24: 廃止・建設中の線は、名前とタグの印で網そのものから外すようになった(介入#80)。台帳の 4 行のうち
+    正典に残るのは、名前に印の無い大間幹線だけ。ほかの 3 行は、#80 を切ったとき(AGJ_SERVICE_STATE=off)の備え。"""
     from src.powerflow.full_from_built import nis_rule_matches
     built = json.loads((ROOT / "docs" / "data" / "built" / "all.json").read_text(encoding="utf-8"))
     hits = {r["real_name"][:6]: 0 for r in LEDGER["lines"]}
@@ -37,6 +40,20 @@ def test_rules_hit_the_canon_as_intended():
         for r in LEDGER["lines"]:
             if nis_rule_matches(r, e.get("name"), float(e.get("kv") or 0) or float(r["match"].get("kv", 0))):
                 hits[r["real_name"][:6]] += 1
-    assert hits["旧 青梅線 "] == 3          # 単独名の 3 本だけ(併記の 2 本は当たらない)
-    assert hits["西谷八幡線（"] == 3        # 中国・九州の二重抽出 3 組は介入#58 で 1 つにまとめた(前は 6)
-    assert hits["佐久間東幹線"] == 1        # 新ルートの 1 本(合成名の 66 kV 区間は当たらない)
+    assert hits["大間幹線 ("] == 1          # 大間町~東通村の 500 kV(建設中の原子力の専用線)
+    assert hits["旧 青梅線 "] == 0          # 前は 3(単独名の 3 本。併記の 2 本は当たらない)
+    assert hits["西谷八幡線（"] == 0        # 前は 3
+    assert hits["佐久間東幹線"] == 0        # 前は 1(新ルート)
+
+
+def test_retired_and_unbuilt_ways_are_kept_out_of_the_canon():
+    """台帳の廃止・建設中の way は、データには残っていて、正典の枝には入っていない(介入#80)。"""
+    from src.powerflow.service_state import out_of_service
+    ways = {1037333926: "tokyo", 1511280721: "kyushu", 1387658166: "chubu"}
+    for way, region in ways.items():
+        fc = json.loads((ROOT / "data" / f"{region}_lines.geojson").read_text(encoding="utf-8"))
+        props = next(f["properties"] for f in fc["features"] if f["properties"].get("osm_id") == way)
+        assert out_of_service(props), (way, props.get("name"))
+    built = json.loads((ROOT / "docs" / "data" / "built" / "all.json").read_text(encoding="utf-8"))
+    used = {str(w).lstrip("w") for e in built["edges"] for w in e.get("ways") or ()}
+    assert len(used) > 18000 and not used & {str(w) for w in ways}

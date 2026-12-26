@@ -1,7 +1,7 @@
 """介入#55: 公表の接続で電圧が分かる大型機の台帳(config/plant_connections.yaml)。
 
-規則(#24 cap / #41 capkv)が選んだバスの代わりに、台帳の電圧のバス(構内の点 → 公表の相手 → 最寄り)へ
-繋ぐこと、見つからなければ規則のままにすること、台帳を渡さなければ従来と同じことを、合成系統で固定する。
+規則(#24 cap / #41 capkv)が選んだバスの代わりに、台帳の電圧のバス(構内の点 → 自分の敷地の出口 → 公表の相手 →
+最寄り。出口の分は test_plant_terminals.py)へ繋ぐこと、見つからなければ規則のままにすること、台帳を渡さなければ従来と同じことを、合成系統で固定する。
 """
 from __future__ import annotations
 
@@ -121,7 +121,8 @@ def test_model_building_paths_pass_the_ledger():
                 "scripts/sensitivity/benchmark_sensitivity.py", "scripts/sensitivity/hosting_capacity.py",
                 "scripts/sensitivity/ibr_hosting_scr.py", "scripts/diagnose_pf_frontier.py"):
         src = (ROOT / rel).read_text(encoding="utf-8")
-        assert "plant_ledger=model_plant_ledger()" in src, f"{rel} が台帳(#55)を渡していない"
+        # 台帳(#55)と出口の表(#83)は、組み方を 1 か所に持つ model_attach_kwargs から渡る
+        assert "**model_attach_kwargs(island)" in src, f"{rel} がモデルの付け方を使っていない"
     src = (ROOT / "scripts/export_matpower_canonical.py").read_text(encoding="utf-8")
     assert "plant_ledger=load_plant_connections() if use_ledger else None" in src
     src = (ROOT / "src/powerflow/full_from_built.py").read_text(encoding="utf-8")

@@ -222,6 +222,9 @@ Step 7: Final audit validation
 
 ### 4.3 発電所エンリッチメント — P03 国土数値情報マッチング（Step 3）
 
+> **いまは使っていない(2026-12-24)**: P03 の利用条件は「非商用」で、ODbL で配る公開データには入れられない。発電所の層は OSM と
+> 会社の公表に置き換えた（[報告](docs/reports/network_completion_2026-12-24.md)）。以下は当時の方法の記録。
+
 国土数値情報 P03（発電施設）データセットは、全国の発電所の名称・事業者・燃料種別・出力容量を GML 形式で提供する。本ステップでは、GeoJSON 内の発電所を P03 データと空間的にマッチングし、欠落属性を補完する。
 
 **マッチングアルゴリズム**:
@@ -1042,7 +1045,7 @@ output/matpower_alljapan/
 | データソース | 提供内容 | アクセス |
 |-------------|---------|---------|
 | OCCTO | 連系線容量、地域需要、需給計画 | [occto.or.jp](https://www.occto.or.jp/) |
-| 国土数値情報 P03 | 発電所位置・容量・燃料 | [nlftp.mlit.go.jp](https://nlftp.mlit.go.jp/ksj/) |
+| 国土数値情報 P03（2026-12-24 から不使用。非商用の条件） | 発電所位置・容量・燃料 | [nlftp.mlit.go.jp](https://nlftp.mlit.go.jp/ksj/) |
 | JEPX | スポット市場価格 | [jepx.jp](http://www.jepx.jp/) |
 | PyPSA-Earth / atlite | 再エネ資源、合成系統補完 | [pypsa-earth.readthedocs.io](https://pypsa-earth.readthedocs.io/) |
 | MATPOWER テストケース | 検証済みベンチマークモデル | [matpower.org](https://matpower.org/) |

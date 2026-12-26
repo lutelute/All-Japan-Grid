@@ -31,8 +31,9 @@ from scipy.spatial import cKDTree
 from src.powerflow.snapped_topology import build_network_snapped
 
 
-def _xy(lat, lon):
-    return (lon * 111.0 * math.cos(math.radians(lat)), lat * 111.0)
+def _xy(lat, lon, lat0):
+    """1 つの緯度 ``lat0`` の縮みを使う平面の座標(km)。端ごとの緯度で縮めると、南北の差が東西の差に化ける。"""
+    return (lon * 111.0 * math.cos(math.radians(lat0)), lat * 111.0)
 
 
 def _bearing(a, b):
@@ -77,7 +78,8 @@ def candidates(region, search_km=2.0):
     main = set(comps[0])
     islands = comps[1:]
     main_ids = sorted(n for n in main if n in pos)
-    main_xy = np.array([_xy(*pos[n]) for n in main_ids])
+    lat0 = float(np.mean([pos[n][0] for n in main_ids]))
+    main_xy = np.array([_xy(*pos[n], lat0) for n in main_ids])
     tree = cKDTree(main_xy)
 
     out = []
@@ -93,7 +95,7 @@ def candidates(region, search_km=2.0):
         best = None
         for o in origins:
             okv = kv.get(o, 0.0)
-            oxy = _xy(*pos[o])
+            oxy = _xy(*pos[o], lat0)
             for i in tree.query_ball_point(oxy, search_km):
                 m = main_ids[i]
                 mkv = kv.get(m, 0.0)

@@ -21,6 +21,7 @@ import csv
 import datetime as dt
 import json
 import os
+import subprocess
 from pathlib import Path
 
 # 日別断面(scripts/export_day_flows.py)の既定。2026-11-09・11-13 の 2 日で、OCCTO の地内基幹 317 線路との同時刻の
@@ -38,8 +39,9 @@ TIE_KEYS = {
     "相馬双葉幹線": "soma",
     "周波数変換設備": "fc",
     "西播東岡山線・山崎智頭線": "kansai_chugoku",
-    "関西-中国（西）": "kansai_chugoku_w",     # 公表 04(計画潮流)は 2 本に分けて出す
-    "関西-中国（東）": "kansai_chugoku_e",
+    # 公表 04(計画潮流)は 2 行に分けて出すが、どちらも連系線の全体の値(2026-12-01〜24 の 552 時刻で、実績に対する比は
+    # 東 1.04・西 0.90)。2026-12-26 まで 2 行を足していて、計画に落ちた日の関西と中国の目標が約 3 GW ずつずれていた
+    "関西-中国（東）": "kansai_chugoku",
     "阿南紀北直流幹線": "anan_kihoku",
     "本四連系線": "honshi",
     "関門連系線": "kanmon",
@@ -61,8 +63,6 @@ def zone_net_export(ic: dict) -> dict | None:
     16〜89 MW だった(docs/reports/sync_scoreboard_2026-11-10.md)。
     """
     v = dict(ic)
-    if v.get("kansai_chugoku") is None and None not in (v.get("kansai_chugoku_w"), v.get("kansai_chugoku_e")):
-        v["kansai_chugoku"] = v["kansai_chugoku_w"] + v["kansai_chugoku_e"]
     if any(v.get(k) is None for k in REQUIRED):
         return None
     hk, sf, fc = v["hokuhon"], v["soma"], v["fc"]
@@ -110,9 +110,11 @@ def load_ic_from_occto_today(path: Path, day: dt.date) -> dict | None:
 
     返り値 {"kind": "実績", "source": ..., "hourly": {鍵: [24 個]}}。その日が入っていなければ None。
     """
-    if not path.exists():
-        return None
-    d = json.loads(path.read_text(encoding="utf-8"))
+    return _ic_from_occto(json.loads(path.read_text(encoding="utf-8")), day) if path.exists() else None
+
+
+def _ic_from_occto(d: dict, day: dt.date) -> dict | None:
+    """occto_today.json の中身から、その日の連系線の実績の 1 時間値を取り出す。"""
     if day.isoformat() not in (d.get("days") or []):
         return None
     times = [dt.datetime.strptime(t, "%Y-%m-%d %H:%M") for t in d["times"]]
@@ -124,6 +126,35 @@ def load_ic_from_occto_today(path: Path, day: dt.date) -> dict | None:
         stamps = {t: float(v[0]) for t, v in zip(times, vals) if v and v[0] is not None}
         hourly[key] = hourly_instant(stamps, day)
     return {"kind": "実績", "source": "OCCTO 系統情報サービス 連系線潮流実績(5 分値 → 30 分ごとの値)", "hourly": hourly}
+
+
+def load_ic_from_history(root: Path, day: dt.date, rel: str = "docs/data/flow_map/occto_today.json") -> dict | None:
+    """過ぎた日の連系線の実績を、git の履歴に残る版から読む(いまの occto_today.json には当日と前日しか無い)。
+
+    毎時の処理がコミットした版のうち、その日が入っているものを新しい順に見て、収支を閉じられる時刻がいちばん多い版を使う
+    (翌日の版なら 24 時までそろう)。その日の欄はあるのに連系線が 1 本も無い版がある(2026-12-17 の最後の版)。
+    24 時刻そろわないときは、その日が入っている版を 8 つまで見る。git が無い・浅い clone で履歴が無いときは None。
+    """
+    git = ["git", "-C", str(root), "-c", "core.fsmonitor=false"]
+    until = day + dt.timedelta(days=4)
+    try:
+        hashes = subprocess.run([*git, "log", "--format=%H", f"--since={day}T00:00:00+09:00",
+                                 f"--until={until}T00:00:00+09:00", "--", rel],
+                                capture_output=True, text=True, check=True).stdout.split()
+        best, n_best, seen = None, 0, 0
+        for h in hashes:                                                     # 新しい順
+            blob = subprocess.run([*git, "show", f"{h}:{rel}"], capture_output=True, check=True).stdout
+            got = _ic_from_occto(json.loads(blob), day)
+            if not got:
+                continue
+            seen, n = seen + 1, _closable_hours(got["hourly"])
+            if n > n_best:
+                best, n_best = got, n
+            if n_best == 24 or seen == 8:
+                break
+        return best
+    except (OSError, subprocess.CalledProcessError, ValueError):
+        return None
 
 
 def load_ic_from_kohyo04(path: Path, day: dt.date) -> dict | None:
@@ -158,18 +189,30 @@ def occto_dir(root: Path) -> Path:
     return Path(os.environ.get("AJG_OCCTO_DIR") or (root / "data" / "external" / "occto"))
 
 
-def load_ic(root: Path, day: dt.date) -> dict | None:
-    """その日の連系線の潮流を読む。実績(当日分)があればそれ、無ければ計画潮流(公表 04)。"""
-    for got in (load_ic_from_occto_today(root / "docs/data/flow_map/occto_today.json", day),
-                load_ic_from_kohyo04(occto_dir(root) / f"kohyo_04_{day:%Y%m}.csv", day)):
+def load_ic(root: Path, day: dt.date, history: bool = False) -> dict | None:
+    """その日の連系線の潮流を読む。実績(当日・前日)があればそれ、無ければ計画潮流(公表 04)。
+
+    history=True なら、計画に落ちる前に git の履歴に残る実績を探す(過ぎた日を計算し直すとき)。
+    """
+    readers = [lambda: load_ic_from_occto_today(root / "docs/data/flow_map/occto_today.json", day)]
+    if history:
+        readers.append(lambda: load_ic_from_history(root, day))
+    readers.append(lambda: load_ic_from_kohyo04(occto_dir(root) / f"kohyo_04_{day:%Y%m}.csv", day))
+    for read in readers:
+        got = read()
         if got and _complete(got["hourly"]):
             return got
     return None
 
 
+def _closable_hours(hourly: dict) -> int:
+    """収支を閉じるのに要る連系線の値がそろっている時刻の数。"""
+    return sum(targets_at({"hourly": hourly}, h) is not None for h in range(24))
+
+
 def _complete(hourly: dict) -> bool:
     """収支を閉じるのに要る連系線がそろっていて、値のある時刻が 1 つはあるか。"""
-    return any(targets_at({"hourly": hourly}, h) for h in range(24))
+    return _closable_hours(hourly) > 0
 
 
 def targets_at(ic: dict | None, h: int) -> dict | None:
@@ -198,12 +241,16 @@ def boundary_series(ic: dict | None, island: str) -> dict:
 
 
 def _spread(p, cap, amount: float):
-    """amount を出力 p の比で配る。増やすときは容量 cap まで(超える分は残りに回す)。返り値 (増分, 容量を超えた分)。"""
+    """amount を出力 p の比で配る。増やすときは容量 cap まで(超える分は残りに回す)、減らすときは 0 まで。
+
+    返り値 (増分, 容量を超えた分)。0 より下げると、発電所が電力を吸い込む向きの潮流になる(2026-12-26 まで、下げる量が
+    動かせる発電機の計を超えると、そうなっていた)。下げきれない分は配らず、呼び出し側が帳簿に残す。
+    """
     import numpy as np
     add = np.zeros(len(p))
     if amount <= 0:
         tot = float(p.sum())
-        return (p * (amount / tot) if tot > 0 else add), 0.0
+        return (p * max(amount / tot, -1.0) if tot > 0 else add), 0.0
     rest = float(amount)
     for _ in range(50):
         room = np.maximum(cap - (p + add), 0.0)
@@ -231,9 +278,10 @@ def close_zone_balance(net, targets: dict, island: str | None = None, tol_mw: fl
     - 配り先は、その区域の動いている発電機(出力 > 0)。出力の比で配る(分散スラックと同じ形)。止まっている
       発電機は動かさない。太陽光・風力は、ほかに動いている発電機があれば使わない
     - 増やす分は容量まで。動いている発電機の容量を使い切ったら、超えた分も出力比で載せ、帳簿の over_capacity_mw に書く
+    - 減らす分は、出力が 0 になるまで。下げきれない分は帳簿の left_mw に書く(島の基準の側が受け持つ)
     - 区域の本籍の島だけで当てる(境の点が別の島の網に入っていても、そこでは当てない)
     - exclude(発電機の番号): 出力が観測で決まっている発電機(介入 #63 の案)。ほかに動いている発電機があれば使わない
-    返り値 {区域: {before_mw, target_mw, moved_mw, over_capacity_mw, n_units}}。
+    返り値 {区域: {before_mw, target_mw, moved_mw, over_capacity_mw, left_mw, n_units}}。
     """
     import numpy as np
 
@@ -259,7 +307,7 @@ def close_zone_balance(net, targets: dict, island: str | None = None, tol_mw: fl
         cur = float(g.loc[gm, "p_mw"].astype(float).sum()) - float(ld.loc[l_main & (lz == z), "p_mw"].astype(float).sum())
         move = float(tgt) - cur
         rec = {"before_mw": round(cur, 1), "target_mw": round(float(tgt), 1), "moved_mw": 0.0,
-               "over_capacity_mw": 0.0, "n_units": 0}
+               "over_capacity_mw": 0.0, "left_mw": 0.0, "n_units": 0}
         if abs(move) > tol_mw:
             p_all = g.loc[gm, "p_mw"].astype(float)
             pick = (p_all > 0) & ~g.loc[gm, "type"].isin(WEATHER_TYPES)
@@ -276,6 +324,7 @@ def close_zone_balance(net, targets: dict, island: str | None = None, tol_mw: fl
                 add, over = _spread(p, np.maximum(cap, p), move)
                 net.gen.loc[idx, "p_mw"] = p + add
                 rec.update(moved_mw=round(float(add.sum()), 1), over_capacity_mw=round(over, 1), n_units=int(len(idx)))
+            rec["left_mw"] = round(move - rec["moved_mw"], 1) if abs(move - rec["moved_mw"]) > tol_mw else 0.0
         ledger[z] = rec
     return ledger
 
@@ -285,9 +334,11 @@ def summarize(hourly: dict) -> dict:
     out: dict = {}
     for h, zs in sorted(hourly.items()):
         for z, r in zs.items():
-            s = out.setdefault(z, {"hours": 0, "moved_abs_mwh": 0.0, "moved_max_mw": 0.0, "over_capacity_mwh": 0.0})
+            s = out.setdefault(z, {"hours": 0, "moved_abs_mwh": 0.0, "moved_max_mw": 0.0, "over_capacity_mwh": 0.0,
+                                   "left_abs_mwh": 0.0})
             s["hours"] += 1
             s["moved_abs_mwh"] += abs(r["moved_mw"])
             s["moved_max_mw"] = max(s["moved_max_mw"], abs(r["moved_mw"]))
             s["over_capacity_mwh"] += r["over_capacity_mw"]
+            s["left_abs_mwh"] += abs(r.get("left_mw", 0.0))
     return {z: {k: (round(v, 1) if isinstance(v, float) else v) for k, v in s.items()} for z, s in out.items()}

@@ -32,6 +32,8 @@ docs/data/map/subs_154kv.geojson   docs/data/map/lines_154kv.geojson
 docs/data/map/subs_all.geojson     docs/data/map/lines_all.geojson
 docs/data/map/regions.json     (substations/lines 件数 + bbox を built から再計算、
                                 frequency_hz/name_* は docs/data/regions.json の値を保持)
+docs/data/flow_map/subs_light.geojson  潮流マップ(docs/flow_map.html)の変電所の層。名前・電圧・つながりだけ
+                                (2026-12-24 から。それまで 2026-08-18 に一度作ったきりで、正典が変わっても古いままだった)
 
 フィールド契約 (grid_map.js を精読して確定)
 -------------------------------------------
@@ -45,12 +47,21 @@ docs/data/map/regions.json     (substations/lines 件数 + bbox を built から
     _display_name: 表示名 (subs=node.name / lines=建造edgeに名前が無いので "")
     _voltage_kv  : 電圧(数値 or null)。filterByVoltage / voltageColor / voltageKvToBracket。
   geometry: subs=Point(変電所のみ) / lines=LineString。座標は [lon, lat]。
+- lines の、正典の枝の欄(2026-12-25。値のあるときだけ):
+    _par 回線数・_ps その根拠(published/manual/tag/cables/adjacent)・_ks 電圧を隣の線から当てた印(adjacent)
+    _wc 1 相の導体数・_ws その根拠(impedance/tag/osm/capacity)・_km 長さ・_ug 地中と海底の長さ・_est 道筋が推定の長さ(km)
+  OSM のタグ(_cir・_cab・_wir・_op…)は、枝の `ways`(OSM の線の番号)で引く。_cir は OSM に書かれた値だけ
+  (公表の値で置き換えた線は `_osm:circuits`。公表の値で埋めた線には出さない)。
+- subs の、正典から数えた欄(2026-12-25。src/model/canon_sites.py):
+    _lv 級ごとの線の数・回線数・1 相の導体数・地中の線の数(label_levels)・_tr 公表の変圧器の台数(label_banks)・_kind 正典の種類
 - subs の追加属性(属性結合・grid_map.js buildSubPopup が読む): name/operator/operator_en/
   region_ja/voltage_kv/voltage_source/voltage_label/frequency_hz/rating/category_ja/
   substation_type/gas_insulated/ref/addr_city/website。値があるキーのみ焼く。
-  `_attr_source`∈{coord,name}=属性の突合方法(出所明示)。属性が引けないノードは _attr_source 無し
-  (旧 substations.geojson に存在しない=供給元不在。捏造で埋めない)。これにより grid_map.js の
-  別fetch(substations.geojson)+4桁座標突合(当たり≈8%)を、export時の名前優先+座標(≈56%)へ一元化。
+  `_attr_source`∈{uid,coord,name}=属性の突合方法(出所明示)。2026-12-24 から、正典の点の `uid`
+  (OSM の id)で結ぶのを先にした(それまでの名前と座標では「○○変電所 275kV」のような電圧の付いた
+  名前が当たらず、5 割ほどだった)。OSM に無く公表資料から足した変電所は、補足のファイル
+  (data/*_substations_supplement.geojson)の事業者と出どころを焼く(`_supp`・`_pos`・`_src_url`、
+  `_attr_source`="supplement")。どれにも無いノードは _attr_source 無し(捏造で埋めない)。
 - 異常/欠損電圧: grid_map.js は kv<=0 や kv>1100 を「不明」とし高電圧ビューから除外する。
   建造モデルの不明電圧は kv==0.0。本スクリプトは捏造防止のため _voltage_kv=null とし、
   偽の 500kV を作らない。null/不明は 'all' タイルにのみ載る(帯閾値を満たさないため)。
@@ -58,12 +69,18 @@ docs/data/map/regions.json     (substations/lines 件数 + bbox を built から
 base extract(data/ 直下のOSM生抽出)・okinawa補完(data/okinawa_*)・
 generators.geojson は触らない。
 """
+import glob
 import json
 import math
 import os
+import re
 import sys
+from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from src.model.canon_sites import banks_of, label_banks, label_levels, sites_of  # noqa: E402
+from src.model.site_transformers import load_banks  # noqa: E402
+from src.powerflow.line_media import path_km  # noqa: E402
 from src.topology import line_geometry as LG  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -74,6 +91,7 @@ REGIONS_JSON = os.path.join(DATA_DIR, "regions.json")      # 読む(frequency_hz
 # deploy でも regenerate_all でもこのスクリプトの後に走るので、正典の地図が一度も表示されて
 # いなかった(2026-10-21 に確認: 地図の線 40,087 本 = 基底 OSM、正典は枝 19,944)。別の場所に書く
 OUT_DIR = os.path.join(DATA_DIR, "map")
+SUBS_LIGHT = os.path.join(DATA_DIR, "flow_map", "subs_light.geojson")   # 潮流マップの変電所の層
 
 # 座標精度: 既存タイル / slim_geojson.py に合わせ 4 桁 (≈11m、可視化に十分)。
 COORD_PRECISION = 4
@@ -89,6 +107,9 @@ POPUP_FIELDS = [
     "voltage_label", "frequency_hz", "rating", "category_ja", "substation_type",
     "gas_insulated", "ref", "addr_city", "website",
 ]
+# OSM に無く、公表資料から足した変電所(補足)。事業者と出どころを焼く(2026-12-24)
+SUBS_SUPPLEMENT = os.path.join(ROOT, "data", "*_substations_supplement.geojson")
+SUPPLEMENT_FIELDS = ["_supp", "_pos", "_src_url"]
 # 名前一致で属性を結合する際、座標がこの距離(km)を超えたら別物として捨てる(誤接続防止)。
 ATTR_NAME_MAX_KM = 2.0
 
@@ -149,19 +170,20 @@ def _haversine_km(lat1, lon1, lat2, lon2):
 
 
 def load_attr_sources():
-    """旧 substations.geojson から属性を読み、座標index(4桁)と名前indexを作る。
+    """substations.geojson から属性を読み、座標index(4桁)・名前index・id の index を作る。
 
-    返り値 (by_coord, by_name):
+    返り値 (by_coord, by_name, by_uid):
       by_coord: {(lat4,lon4): props}             厳密座標一致用
       by_name : {name: [(props, lat, lon), ...]} 名前一致用(同名は座標で最寄りを選ぶ)
-    ファイルが無ければ (None, None)=属性結合なし(従来どおり幾何のみで安全に縮退)。
+      by_uid  : {uid: props}                     正典の点の uid(OSM の id か、補足の agj_id)
+    ファイルが無ければ (None, None, None)=属性結合なし(従来どおり幾何のみで安全に縮退)。
     """
     if not os.path.exists(SUBS_ENRICH):
         print(f"  (no attr source {SUBS_ENRICH}; emitting geometry-only subs)")
-        return None, None
+        return None, None, None
     with open(SUBS_ENRICH, encoding="utf-8") as f:
         feats = json.load(f).get("features", [])
-    by_coord, by_name = {}, {}
+    by_coord, by_name, by_uid = {}, {}, {}
     for ft in feats:
         g = ft.get("geometry") or {}
         c = g.get("coordinates")
@@ -173,18 +195,40 @@ def load_attr_sources():
         nm = (props.get("name") or "").strip()
         if nm:
             by_name.setdefault(nm, []).append((props, lat, lon))
-    print(f"  attr source: {len(feats)} features "
-          f"({len(by_coord)} coord keys, {len(by_name)} unique names)")
-    return by_coord, by_name
+        if props.get("osm"):
+            by_uid.setdefault(props["osm"], props)
+    n_osm = len(by_uid)
+    by_uid.update(load_supplement_attrs())
+    print(f"  attr source: {len(feats)} features ({n_osm} ids, {len(by_coord)} coord keys, "
+          f"{len(by_name)} unique names) + supplement {len(by_uid) - n_osm}")
+    return by_coord, by_name, by_uid
 
 
-def match_attr(node, by_coord, by_name):
-    """built ノードに旧属性を突合する。戻り値 (props|None, source|None)。
+def load_supplement_attrs(pattern=SUBS_SUPPLEMENT):
+    """OSM に無く、公表資料から足した変電所の {agj_id: 属性}。事業者と、どこから採ったかだけを持つ。"""
+    out = {}
+    for path in sorted(glob.glob(pattern)):
+        with open(path, encoding="utf-8") as f:
+            for ft in json.load(f).get("features", []):
+                p = ft.get("properties") or {}
+                if p.get("agj_id"):
+                    out[p["agj_id"]] = {
+                        "operator": p.get("operator"), "_supp": 1,
+                        "_pos": p.get("position_source"), "_src_url": p.get("source_url")}
+    return out
 
-    優先順: (1) 4桁座標厳密一致='coord'(最も確実)、(2) 名前完全一致='name'
+
+def match_attr(node, by_coord, by_name, by_uid=None):
+    """built ノードに属性を突合する。戻り値 (props|None, source|None)。
+
+    優先順: (0) 正典の点の uid='uid'(OSM の id)か 'supplement'(公表資料から足した変電所)、
+    (1) 4桁座標厳密一致='coord'、(2) 名前完全一致='name'
     (ただし座標が ATTR_NAME_MAX_KM を超える同名は別物として捨てる=誤接続防止)。
-    どちらも当たらなければ (None, None)=供給元に存在しない(捏造で埋めない)。
+    どれも当たらなければ (None, None)=供給元に存在しない(捏造で埋めない)。
     """
+    hit = (by_uid or {}).get(node.get("uid"))
+    if hit is not None:
+        return hit, "supplement" if hit.get("_supp") else "uid"
     lat, lon = float(node["lat"]), float(node["lon"])
     hit = by_coord.get((round(lat, COORD_PRECISION), round(lon, COORD_PRECISION)))
     if hit is not None:
@@ -201,18 +245,23 @@ def match_attr(node, by_coord, by_name):
     return None, None
 
 
-def build_sub_features(nodes, by_coord=None, by_name=None):
+def build_sub_features(nodes, by_coord=None, by_name=None, by_uid=None, sites=None, banks=None):
     """sub==1 のノードを Point feature 化(座標 [lon,lat]、4桁丸め)。
 
     建造モデルでは同一物理変電所が電圧別に複数ノードへ分かれる(例 "X 154kV"/"X 66kV"、
     同一 lat/lon)。これは旧 geojson が電圧別 Point を持っていたのと同じ粒度なので
     そのまま 1 ノード=1 feature とする(=捏造でない・潰さない)。
 
-    by_coord/by_name が与えられれば、旧 substations.geojson の属性を結合して焼き込む
+    by_coord/by_name/by_uid が与えられれば、substations.geojson の属性を結合して焼き込む
     (POPUP_FIELDS のうち値があるキーのみ + _attr_source)。供給元に無いノードは幾何のみ。
+    sites(sites_of の戻り値)と banks(load_banks の戻り値)が与えられれば、正典から数えた線と、公表の変圧器の台数も焼く。
     """
+    inside = {}
+    for uid, s in (sites or {}).items():
+        inside[uid] = {k: v for k, v in (("_lv", label_levels(s)), ("_tr", label_banks(banks_of(s, banks or {}))),
+                                         ("_kind", s.kind)) if v}
     feats = []
-    n_coord = n_name = n_none = 0
+    joined = Counter()
     for n in nodes:
         if n.get("sub") != 1:
             continue
@@ -226,21 +275,17 @@ def build_sub_features(nodes, by_coord=None, by_name=None):
             "_display_name": n.get("name") or "",
             "_voltage_kv": clean_kv(n.get("kv")),
             "_main": bool(n.get("main")),
+            **inside.get(str(n.get("uid") or n.get("id")), {}),
         }
         if by_coord is not None:
-            attrs, src = match_attr(n, by_coord, by_name)
+            attrs, src = match_attr(n, by_coord, by_name, by_uid)
+            joined[src or "none"] += 1
             if attrs:
-                for k in POPUP_FIELDS:
+                for k in POPUP_FIELDS + SUPPLEMENT_FIELDS:
                     v = attrs.get(k)
                     if v is not None and v != "":
                         props[k] = v
                 props["_attr_source"] = src
-                if src == "coord":
-                    n_coord += 1
-                else:
-                    n_name += 1
-            else:
-                n_none += 1
         feats.append({
             "type": "Feature",
             "properties": props,
@@ -250,11 +295,20 @@ def build_sub_features(nodes, by_coord=None, by_name=None):
             },
         })
     if by_coord is not None:
-        tot = n_coord + n_name + n_none
-        cov = 100 * (n_coord + n_name) // max(tot, 1)
-        print(f"  attr join: coord={n_coord} name={n_name} none={n_none} "
-              f"-> covered {cov}% of {tot} subs")
+        tot = sum(joined.values())
+        print("  attr join: " + " ".join(f"{k}={joined[k]}" for k in ("uid", "supplement", "coord", "name", "none"))
+              + f" -> covered {100 * (tot - joined['none']) // max(tot, 1)}% of {tot} subs")
     return feats
+
+
+def build_subs_light(nodes):
+    """潮流マップの変電所の層。1 点 = 1 feature で、名前 n・電圧 kv(不明は 0)・本系統につながるか m だけを持つ。"""
+    return [{"type": "Feature",
+             "geometry": {"type": "Point", "coordinates": [round(float(n["lon"]), 5), round(float(n["lat"]), 5)]},
+             "properties": {"n": n.get("name") or "", "kv": int(round(clean_kv(n.get("kv")) or 0)),
+                            "m": 1 if n.get("main") else 0}}
+            for n in nodes
+            if n.get("sub") == 1 and n.get("lat") is not None and n.get("lon") is not None]
 
 
 def _edge_region(edge, nodes_by_coord):
@@ -274,9 +328,9 @@ def _edge_region(edge, nodes_by_coord):
 
 
 # ── 線の OSM のタグ(回線数・導体数・素導体数・事業者など)を正典の枝に移す(2026-11-07) ──
-# 正典の枝は形(path)を持つが OSM のタグを持たないので、地図のカードに回線数・導体数が出なかった。
-# 基底 OSM の線(data/{region}_lines.geojson。タグは OSM のまま。名前だけ補っている)の頂点と、枝の形の
-# 頂点を座標(小数 5 桁)で突き合わせ、電圧の合う線のタグを移す。推測はしない(座標が一致しない枝には付けない)。
+# 正典の枝は OSM のタグを持たないので、地図のカードに回線数・導体数が出なかった。枝の `ways`(もとになった OSM の線の
+# 番号)で基底 OSM の線(data/{region}_lines.geojson)を引き、電圧の合う線のタグを移す。2026-12-25 まで座標の一致で
+# 結んでいたが、同じ鉄塔を通る別の線のタグが混じることがあった。
 OSM_LINE_TAGS = {           # OSM のタグ → 地図の線のプロパティ
     "circuits": "_cir",     # 回線数
     "cables": "_cab",       # 導体数(電線の本数。3 相なら 回線数×3)
@@ -293,15 +347,19 @@ LINE_SOURCES = os.path.join(ROOT, "data")
 
 
 def _kvset(v):
-    import re as _re
-    return {round(float(x) / 1000.0, 1) for x in _re.findall(r"\d+(?:\.\d+)?", str(v or "")) if float(x) >= 1000}
+    return {round(float(x) / 1000.0, 1) for x in re.findall(r"\d+(?:\.\d+)?", str(v or "")) if float(x) >= 1000}
 
 
-def load_osm_line_tags():
-    """基底 OSM の線を読み、頂点の座標(小数 5 桁)→ 線の番号 の索引を作る。"""
-    feats, idx = [], {}
+def _osm_value(pr, key):
+    """OSM に書かれた値。公表の値で置き換えたもの(``_src:<key>``)は、元の値(``_osm:<key>``)か、無ければ None。"""
+    return pr.get(f"_osm:{key}") if pr.get(f"_src:{key}") else pr.get(key)
+
+
+def load_osm_line_tags(data_dir=None):
+    """基底 OSM の線のタグ {番号("w123"): (電圧の集合, タグ)}。"""
+    out = {}
     for reg in REGION_JA:
-        p = os.path.join(LINE_SOURCES, f"{reg}_lines.geojson")
+        p = os.path.join(data_dir or LINE_SOURCES, f"{reg}_lines.geojson")
         if not os.path.exists(p):
             continue
         with open(p, encoding="utf-8") as fh:
@@ -309,55 +367,37 @@ def load_osm_line_tags():
         for ft in d.get("features", []):
             pr = ft.get("properties") or {}
             oid = pr.get("osm_id") if pr.get("osm_type", "way") == "way" else None
-            if not oid:
+            if not oid or f"w{oid}" in out:
                 continue                      # 手で足した線(supplement)は OSM のタグを持たない
-            g = ft.get("geometry") or {}
-            parts = [g.get("coordinates") or []] if g.get("type") == "LineString" else (g.get("coordinates") or [])
             tags = {}
             for k, short in OSM_LINE_TAGS.items():
-                v = pr.get(k)
+                v = _osm_value(pr, k)
                 if v not in (None, "") and short not in tags:
                     tags[short] = str(v)
-            k = len(feats)
-            feats.append((int(oid), _kvset(pr.get("voltage")), tags))
-            for part in parts:
-                for c in part:
-                    idx.setdefault((round(c[1], 5), round(c[0], 5)), []).append(k)
-    return feats, idx
+            out[f"w{oid}"] = (_kvset(pr.get("voltage")), tags)
+    return out
 
 
-def osm_tags_for_edge(e, osm_feats, osm_idx):
-    """枝の形の頂点が一致する OSM の線のうち、電圧の合うものから、タグを集める。
+def osm_tags_for_edge(e, osm_tags):
+    """枝のもとになった OSM の線(``ways``)のうち、電圧の合うものから、タグを集める。
 
-    1 本の枝が OSM の線いくつかにまたがるので、値は頂点の一致が多い順に並べ、違う値は「/」でつなぐ
+    1 本の枝が OSM の線いくつかにまたがるので、違う値は「/」でつなぐ
     (例: 回線数 "2/1" は区間によって 2 回線と 1 回線)。
     """
-    path = e.get("path")
-    if not path or len(path) < 2:
-        return {}
-    hits = {}
-    for lat, lon in path:
-        for k in osm_idx.get((round(lat, 5), round(lon, 5)), ()):
-            hits[k] = hits.get(k, 0) + 1
-    if not hits:
-        return {}
     ekv = clean_kv(e.get("kv"))
-    need = 2 if len(path) >= 3 else 1
     cand = []
-    for k, h in hits.items():
-        oid, kvs, tags = osm_feats[k]
-        if h < need:
-            continue
-        ok = (ekv is None) or (not kvs) or any(abs(x - ekv) < 0.6 for x in kvs)
-        if ok:
-            cand.append((-h, oid, tags))
+    for w in e.get("ways") or ():
+        if w not in osm_tags:
+            continue                          # 公表資料から足した線(番号が agj:…)
+        kvs, tags = osm_tags[w]
+        if ekv is None or not kvs or any(abs(x - ekv) < 0.6 for x in kvs):
+            cand.append((int(w[1:]), tags))
     if not cand:
         return {}
-    cand.sort(key=lambda c: (c[0], c[1]))
-    out = {"_osm": [oid for _, oid, _ in cand[:6]]}
+    out = {"_osm": [oid for oid, _ in cand[:6]]}
     for short in sorted(set(OSM_LINE_TAGS.values())):
         vals = []
-        for _, _, tags in cand:
+        for _, tags in cand:
             v = tags.get(short)
             if v and v not in vals:
                 vals.append(v)
@@ -366,17 +406,27 @@ def osm_tags_for_edge(e, osm_feats, osm_idx):
     return out
 
 
+# 正典の枝の欄 → 地図の線のプロパティ(値のあるときだけ)
+LINE_FACTS = {"kv_src": "_ks", "par_src": "_ps", "wires": "_wc", "wires_src": "_ws", "cable_km": "_ug", "est_km": "_est"}
+# 線名の無い枝に、網を組むときに付いた目印。名前としては出さない(変電所の構内のつなぎ・引込など)
+NOT_A_NAME = re.compile(r"^(?:[a-z]+_line_\d+|leadin|namebind|.* intra-substation .* stub)$")
+
+
 # 線の座標は丸めない(小数 6 桁 ≈ 0.1 m)。4 桁(≈11 m)に丸めていたので、線が鉄塔からずれていた(2026-11-07)
 LINE_PRECISION = 6
 
 
-def build_line_features(edges, nodes_by_coord, osm_feats=None, osm_idx=None, net=None):
+def build_line_features(edges, nodes_by_coord, osm_tags=None, net=None):
     """edge を LineString feature 化。
 
     geometry は path(実ルート、[lat,lon])を [lon,lat] へ反転して採用。
     path が無い edge(stitch/tie 等、約 1/4)は端点 [a,b] の 2 点線にフォールバック。
     _display_name は built edge の name(OSM線名。build_editor_data が付与)を採用。
     名前が無い edge は ""(JS側で "Unnamed" 表示)。捏造はしない。
+
+    もとの線(``ways``)のある枝は、正典の道筋のまま描く。2026-12-25 まで全部の枝を OSM の線をたどる形に描き直していて、
+    公表資料から足した線が、並んで走る別の線へ引き寄せられていた(100 m を超えて動いた線が 1,200 本ほど)。
+    描き直すのは、道筋を持たない枝(連系線・地域のつなぎ目・引込)だけ。
     """
     feats = []
     for e in edges:
@@ -387,7 +437,7 @@ def build_line_features(edges, nodes_by_coord, osm_feats=None, osm_idx=None, net
                 continue
             path = [a, b]
         geom_props = {}
-        if net is not None:
+        if net is not None and not e.get("ways"):
             # 枝の形を OSM の実際の経路(鉄塔をたどる形)に描き直す(src/topology/line_geometry.py)。
             # 見つからない区間は直線のまま残し、_unr(その区間の始点の番号)で地図に破線で出す
             has_path = bool(e.get("path")) and len(e.get("path")) >= 2
@@ -408,11 +458,13 @@ def build_line_features(edges, nodes_by_coord, osm_feats=None, osm_idx=None, net
             "properties": {
                 "_region": region,
                 "_region_ja": REGION_JA.get(region, ""),
-                "_display_name": e.get("name") or "",
+                "_display_name": "" if NOT_A_NAME.match(e.get("name") or "") else e.get("name") or "",
                 "_voltage_kv": clean_kv(e.get("kv")),
                 "_main": bool(e.get("main")),
                 "_par": e.get("par") or 1,
-                **(osm_tags_for_edge(e, osm_feats, osm_idx) if osm_feats else {}),
+                **{short: round(e[k], 2) if isinstance(e[k], float) else e[k] for k, short in LINE_FACTS.items() if e.get(k)},
+                "_km": round(path_km([(float(p[0]), float(p[1])) for p in path]), 2),
+                **(osm_tags_for_edge(e, osm_tags) if osm_tags else {}),
                 **geom_props,
             },
             "geometry": {
@@ -511,19 +563,21 @@ def main():
                         round(float(lon), COORD_PRECISION))] = n.get("region") or ""
 
     print("\n=== attribute join from substations.geojson (C層属性を D層へ焼き込み) ===")
-    by_coord, by_name = load_attr_sources()
-    all_subs = build_sub_features(nodes, by_coord, by_name)
-    osm_feats, osm_idx = load_osm_line_tags()
+    by_coord, by_name, by_uid = load_attr_sources()
+    all_subs = build_sub_features(nodes, by_coord, by_name, by_uid, sites_of(built), load_banks())
+    n_lv, n_tr = (sum(1 for f in all_subs if f["properties"].get(k)) for k in ("_lv", "_tr"))
+    print(f"変電所の中: 線の着く点 {n_lv}・公表の変圧器の台数のある点 {n_tr}(全 {len(all_subs)} 点)")
+    osm_tags = load_osm_line_tags()
     net = LG.load_net(LINE_SOURCES, list(REGION_JA))
     print(f"OSM の線の網: 点 {len(net.pos):,}・端どうしの橋 {getattr(net, 'n_bridges', 0):,}")
-    all_lines = build_line_features(edges, nodes_by_coord, osm_feats, osm_idx, net)
+    all_lines = build_line_features(edges, nodes_by_coord, osm_tags, net)
     n_unr = sum(1 for f in all_lines if f["properties"].get("_unr"))
     n_found = sum(1 for f in all_lines if f["properties"].get("_geom") == "found")
     print(f"線の形: 経路を探して当てた形の無い枝 {n_found}・直線の区間が残った線 {n_unr}")
     n_osm = sum(1 for f in all_lines if f["properties"].get("_osm"))
     n_cir = sum(1 for f in all_lines if f["properties"].get("_cir"))
     n_cab = sum(1 for f in all_lines if f["properties"].get("_cab"))
-    print(f"OSM の線のタグ: {len(osm_feats)} 本から、地図の線 {len(all_lines)} 本のうち {n_osm} 本に対応 "
+    print(f"OSM の線のタグ: {len(osm_tags)} 本から、地図の線 {len(all_lines)} 本のうち {n_osm} 本に対応 "
           f"(回線数あり {n_cir}・導体数あり {n_cab})")
     print(f"derived: {len(all_subs)} substation Points, {len(all_lines)} line LineStrings")
 
@@ -557,6 +611,12 @@ def main():
             summary.append((name, old, new))
 
     # regions.json (件数 + bbox 更新、frequency_hz 保持)
+    light = build_subs_light(nodes)
+    old_light = count_old(SUBS_LIGHT)
+    os.makedirs(os.path.dirname(SUBS_LIGHT), exist_ok=True)
+    write_geojson(SUBS_LIGHT, light)
+    print(f"flow_map/subs_light.geojson: {'-' if old_light is None else old_light} -> {len(light)}")
+
     print("\n=== regions.json (built件数 + bbox 更新、frequency_hz は保持) ===")
     regions = recompute_regions(all_subs, all_lines)
     print(f"{'region':<10}{'subs':>7}{'lines':>8}{'freqHz':>8}")

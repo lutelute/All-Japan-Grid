@@ -6,11 +6,12 @@ snapped系譜で、eastが素朴ACで解けなかった。正典系譜(build_isl
 注入)なら east は素朴NRで収束する。
 
 2026-10-20 からこれを配布物(dist/matpower_national)の正本にした。素朴 NR
-(既定の許容誤差)で解けない島は、電圧降下の見積もりが大きいアンテナの木から
-順に畳み(reduce_antenna.fold_until)、解けた最小の縮約を出す。west は
-線路容量を超える負荷が配られた 66kV の放射状の木 2 本(17 バス)を畳めば
-解ける。畳んだ木は meta.json の reduction に全部残す。緩い許容誤差の解は
-焼き込まない。
+(許容誤差 1e-6 MVA = MATPOWER の既定と同じ。src/powerflow/nr_guard.AC_TOL_MVA)で
+解けない島は、電圧降下の見積もりが大きいアンテナの木から順に畳み
+(reduce_antenna.fold_until)、解けた最小の縮約を出す。畳んだ木は meta.json の
+reduction に全部残す。緩い許容誤差の解は焼き込まない。
+2026-12-24 からは、離島の需要を人口の割合に直した(介入#88)ので、4 島とも 1 本も
+畳まずに解ける(それまで west は 66kV の放射状の木を畳まないと解けなかった)。
 
     PYTHONPATH=. python3 scripts/export_matpower_canonical.py \
         [--out dist/matpower_national] [--islands east west ...]
@@ -54,6 +55,8 @@ def build_canonical_net(island, nodes, edges, freq, point_demand=True, connected
         CONNECTED_DISPATCH, add_per_component_slacks, allocate_loads, attach_default_for,
         PLANT_CONNECTIONS, attach_generators, balance_by_zone, build_island_net,
         load_demand_config, load_plant_connections)
+    from src.powerflow.plant_terminals import enabled as terminals_enabled
+    from src.powerflow.plant_terminals import home_enabled as plant_home_enabled
     from src.powerflow.pref_demand import pref_zone_gwh
     from src.powerflow.compensation import add_reactive_compensation
 
@@ -63,8 +66,11 @@ def build_canonical_net(island, nodes, edges, freq, point_demand=True, connected
     use_ledger = PLANT_CONNECTIONS if plant_connections is None else plant_connections
     gst = attach_generators(net, bus_of, nodes, island, stats=True,
                             attach_mode=attach_mode or attach_default_for(island),
-                            plant_ledger=load_plant_connections() if use_ledger else None)
+                            plant_ledger=load_plant_connections() if use_ledger else None,
+                            plant_terminals=terminals_enabled(), plant_home=plant_home_enabled())
     net["plant_connections"] = gst.get("plant_ledger")      # 介入#55 の帳簿(meta へ)
+    net["plant_terminals"] = gst.get("plant_terminals")     # 介入#83 の帳簿(meta へ)
+    net["plant_home"] = gst.get("plant_home")               # 介入#84 の帳簿(meta へ)
     pinned = pdm.match_buses(net, pdm.load_point_demand())[0] if point_demand else None
     allocate_loads(net, cfg, pref_gwh=pref_gwh, point_demand=pinned)
     add_reactive_compensation(net, factor=cfg.get(
@@ -76,13 +82,15 @@ def build_canonical_net(island, nodes, edges, freq, point_demand=True, connected
 
 
 def try_ac(net):
-    """素朴NR(既定tol・フラット→DC初期化の2トライ)。緩tolは使わない=真解のみ。"""
+    """素朴NR(許容誤差 1e-6 MVA・DC→フラット始動の2トライ)。緩い許容誤差は使わない=真解のみ。"""
     import pandapower as pp
+
+    from src.powerflow.nr_guard import AC_TOL_MVA
     for init in ("dc", "flat"):
         n = copy.deepcopy(net)
         try:
             pp.runpp(n, init=init, calculate_voltage_angles=True,
-                     enforce_q_lims=False, numba=False, max_iteration=60)
+                     enforce_q_lims=False, numba=False, max_iteration=60, tolerance_mva=AC_TOL_MVA)
             return n, True, init
         except Exception:  # noqa: BLE001
             continue
@@ -153,7 +161,7 @@ def main() -> int:
             # 地点需要の表(git の外・再配布不可)の指紋。作り直した人が同じ表か確かめる(2026-10-26)
             "point_demand": __import__("src.powerflow.point_demand",
                                        fromlist=["fingerprint"]).fingerprint(),
-            "note": ("素朴NR(既定許容誤差・dc→flat 始動)で解けた島のみ "
+            "note": ("素朴NR(許容誤差 1e-6 MVA・dc→flat 始動)で解けた島のみ "
                      "ac_converged=true。解けない島は電圧降下の見積もりが大きい"
                      "アンテナの木(<100kV の行き止まり)から順に親バスへ畳み"
                      "(負荷は保存)、解けた最小の縮約を出す。畳んだ木は "
@@ -189,6 +197,10 @@ def main() -> int:
             rec["slack_spread"] = spread
         if net0.get("plant_connections") is not None:
             rec["plant_connections"] = net0["plant_connections"]
+        if net0.get("plant_terminals") is not None:
+            rec["plant_terminals"] = net0["plant_terminals"]
+        if net0.get("plant_home") is not None:
+            rec["plant_home"] = net0["plant_home"]
         if args.line_impedance:
             rec["line_impedance"] = li_ledger["n_applied"]
         meta["islands"].append(rec)

@@ -48,8 +48,7 @@ from scripts.run_full_powerflow_from_db import (  # noqa: E402
     add_per_component_slacks,
     allocate_loads,
     attach_generators,
-    GEN_ATTACH_DEFAULT,
-    build_island_net, attach_default_for, model_plant_ledger)
+    build_island_net, model_attach_kwargs)
 from src.powerflow.load_estimator import load_demand_config  # noqa: E402
 from src.powerflow.ybus_gate import ybus_gate  # noqa: E402
 from src.uc.pf_injection import inject_dispatch_by_zone, uc_snapshot  # noqa: E402
@@ -61,7 +60,7 @@ ISLAND_FREQ = {"hokkaido": 50.0, "east": 50.0, "west": 60.0, "okinawa": 60.0}
 # west: 2026-08-30 介入#38(周波数跨ぎ再属性の精緻化)で長野東信〜群馬の誤帰属
 # ポケット(旧・AC発散震源)が除去され、フルNRが収束するようになったため "ac" へ
 # (docs/reports/west_ac_onset_full_2026-08-30.json)。失敗時はsolve_hourが
-# dc_fallbackするため安全側。旧挙動比較は --no-freq-fix-reattr
+# dc_fallbackするため安全側。(#38 は 2026-12-23 に退役。同じ設備は介入#66・#67 が地物ごとに外す)
 ISLAND_MODE = {"hokkaido": "ac", "east": "ac", "west": "ac", "okinawa": "ac"}
 BACKBONE_KV = 154.0
 
@@ -446,10 +445,10 @@ def main():
                     help="介入#40 県内按分の人口メッシュ傾斜・既定OFF"
                          "(2026-08-30)。--no-pop-tilt=従来一様(回帰比較用)")
     ap.add_argument("--freq-fix-reattr",
-                    action=argparse.BooleanOptionalAction, default=True,
-                    help="介入#38 周波数跨ぎ再属性の精緻化・既定ON(2026-08-30)。"
-                         "一意周波数県への抽出こぼれのみ跨ぎ是正、混在県は"
-                         "ガード維持。--no-freq-fix-reattr=旧挙動(回帰比較用)")
+                    action=argparse.BooleanOptionalAction, default=None,
+                    help="介入#38 県の周波数で決める跨ぎ再属性。2026-12-23 に退役し、"
+                         "既定では使わない(所属は介入#66・#67 で地物ごとに決まる)。"
+                         "--freq-fix-reattr で使う(回帰比較用)")
     ap.add_argument("--provisional-infeed",
                     action=argparse.BooleanOptionalAction, default=True,
                     help="介入#37 都心給電の必然接続(仮)・既定ON"
@@ -575,9 +574,7 @@ def main():
         if args.site_trafos or args.deenergize_unbuilt:
             print(f"  介入#22/#23: site_trafo={bstats['n_site_trafo']} "
                   f"deenergized={bstats['n_deenergized']}")
-        attach_generators(base, bus_of, built["nodes"], island,
-                          attach_mode=attach_default_for(island),
-                          plant_ledger=model_plant_ledger())
+        attach_generators(base, bus_of, built["nodes"], island, **model_attach_kwargs(island))
         bridge_rep = None
         gen_zone_override = None
         if args.bridge:
@@ -806,6 +803,9 @@ def main():
             inj_issues = {r: d for r, d in inj_issues.items() if d}
             if inj_issues:
                 hrep["injection_issues"] = inj_issues
+            netted = {r: inj[r]["injection"]["netted"] for r in regions if inj[r]["injection"]["netted"]}
+            if netted:
+                hrep["storage_netted_mw"] = netted      # 需要から引いた、場所の無い蓄電池の放電
             if conv and used == "ac":
                 hrep["q_lims_enforced"] = bool(net_s.get("_ajg_q_lims", False))
                 vm = net_s.res_bus.vm_pu

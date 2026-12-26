@@ -1,9 +1,20 @@
 #!/usr/bin/env python3
 """Export enriched substation data from OSM GeoJSON with voltage inference.
 
-Reads raw OSM substation GeoJSON files, enriches properties, infers
-missing voltage from nearby transmission lines and substation type
-heuristics, and outputs a single GeoJSON for GitHub Pages.
+Reads raw OSM substation GeoJSON files, enriches properties, and outputs a
+single GeoJSON for GitHub Pages. 地図の変電所のカードと CSV のもとになる。
+
+電圧は 4 段で決め、どれで決めたかを ``voltage_source`` に残す:
+
+1. ``utility_disclosure``  一般送配電事業者が公表している変電所の一覧(``listed_voltage``)
+2. ``osm``                 OSM の ``voltage`` タグ
+3. ``inferred_from_lines`` 1 km 以内の線の端の、いちばん高い電圧
+4. ``inferred_from_type``  変電所の種類(``substation`` タグ)ごとの代表値
+
+1 を 2 の前に置くのは、両方ある変電所で食い違うとき、OSM の側が昔の電圧や隣の変電所の
+電圧だったため(2026-12-24。両方ある 3,374 か所のうち 75 か所)。
+
+全段の作り直し(``scripts/regenerate_all.py``)の中で、地図の層(export_map_tiers)より前に走る。
 
 Usage:
     python scripts/export_substations_geojson.py
@@ -281,9 +292,12 @@ def enrich_feature(feat, region, line_points):
 
     lon, lat = centroid
 
-    # Voltage
-    voltage_kv = normalize_voltage(p.get("voltage"))
-    voltage_source = "osm" if voltage_kv is not None else None
+    # Voltage: 公表の一覧 → OSM のタグ → 近くの線 → 種類
+    voltage_kv = normalize_voltage(p.get("listed_voltage"))
+    voltage_source = "utility_disclosure" if voltage_kv is not None else None
+    if voltage_kv is None:
+        voltage_kv = normalize_voltage(p.get("voltage"))
+        voltage_source = "osm" if voltage_kv is not None else None
 
     # Infer from nearby lines if missing
     if voltage_kv is None:
@@ -343,8 +357,14 @@ def enrich_feature(feat, region, line_points):
 
     rating = p.get("rating") or ""
 
+    # OSM の地物の id(w = way・n = node・r = relation)。正典の変電所の点の uid と同じ書き方なので、
+    # 地図の層はこれで属性を結び付ける
+    osm_type, osm_id = p.get("osm_type"), p.get("osm_id")
+    osm = f"{osm_type[0]}{osm_id}" if osm_type and osm_id not in (None, "") else ""
+
     properties = {
         # Identity
+        "osm": osm,
         "name": name,
         "name_en": name_en,
         "name_reading": name_reading,
@@ -406,6 +426,7 @@ def main():
     features = []
     stats = {
         "total_raw": 0,
+        "voltage_disclosed": 0,
         "voltage_osm": 0,
         "voltage_from_lines": 0,
         "voltage_from_type": 0,
@@ -443,7 +464,9 @@ def main():
 
             # Track voltage inference stats
             vs = p.get("voltage_source")
-            if vs == "osm":
+            if vs == "utility_disclosure":
+                stats["voltage_disclosed"] += 1
+            elif vs == "osm":
                 stats["voltage_osm"] += 1
             elif vs == "inferred_from_lines":
                 stats["voltage_from_lines"] += 1
@@ -472,11 +495,13 @@ def main():
     print(f"\nExported {len(features)} substations")
     print(f"  File: {args.output} ({size_mb:.1f} MB)")
     print(f"\nVoltage resolution:")
+    print(f"  Utility disclosure:    {stats['voltage_disclosed']}")
     print(f"  OSM (original):        {stats['voltage_osm']}")
     print(f"  Inferred from lines:   {stats['voltage_from_lines']}")
     print(f"  Inferred from type:    {stats['voltage_from_type']}")
     print(f"  Still unknown:         {stats['voltage_unknown']}")
-    resolved = stats["voltage_osm"] + stats["voltage_from_lines"] + stats["voltage_from_type"]
+    resolved = (stats["voltage_disclosed"] + stats["voltage_osm"]
+                + stats["voltage_from_lines"] + stats["voltage_from_type"])
     total = resolved + stats["voltage_unknown"]
     print(f"  Resolution rate:       {resolved}/{total} ({resolved/total*100:.1f}%)")
     print(f"\nBy category:")

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """介入#36 — 衛星判読クラスの接続適用(1件ずつオーナー承認制).
 
+**退役(2026-12-24)**: 正典を後から書き換える段は無くした。小千谷は OSM の堀之内線でつながった(介入#76)。
+このスクリプトは経緯を読むため・候補を探すために残す。いまの正典への ``--write`` は止める(介入#36 の「退役」)。
+
 根拠(①): docs/reports/satellite_photointerpretation_pilot_2026-08-20.md。
 衛星写真(地理院シームレスフォト z17/z18)で送電回廊(鉄塔・導体・伐開帯)を
 目視確認できた断片ギャップのみ、承認を得て接続する。第一波/第二波(OSM実線)と
@@ -74,6 +77,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args()
+    if args.write:
+        ap.error("退役した段(介入#36)なので、いまの正典には書かない。理由は冒頭の説明と docs/MODEL_INTERVENTIONS.md")
 
     built = json.loads((ROOT / "docs/data/built/all.json").read_text())
     edges = built["edges"]

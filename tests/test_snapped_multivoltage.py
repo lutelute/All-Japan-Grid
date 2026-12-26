@@ -109,16 +109,21 @@ def test_unknown_segment_joins_highest_known_class(data_dir):
         g.add_edge(ln.from_substation_id, ln.to_substation_id)
     # the unlabelled continuation must be reachable from the 154 kV line's
     # far endpoint — i.e. it merged into the 154 stack at the shared
-    # coordinate, not a parallel world. (Its own far endpoint keeps class 0
-    # in the id — no known class exists there — but inherits 154 kV as the
-    # max incident voltage after chain collapse.)
+    # coordinate, not a parallel world. Its class stays unknown (介入#86): it is
+    # not collapsed into the 154 kV line, so nobody reads it as a 154 kV line.
     j154_end = "testreg_jct_35.3:135.25:154"
     unk_ends = [s.id for s in net.substations
                 if "_jct_" in s.id and "135.35" in s.id]
     assert unk_ends, "unknown segment endpoint missing"
     assert nx.has_path(g, j154_end, unk_ends[0])
     unk = next(s for s in net.substations if s.id == unk_ends[0])
-    assert unk.voltage_kv == 154.0
+    assert unk.voltage_kv == 0.0
+
+
+def test_unknown_segment_is_shown_as_the_highest_class_in_the_old_way(data_dir, monkeypatch):
+    monkeypatch.setenv("AGJ_UNKNOWN_BRIDGE", "legacy")
+    net = build_network_snapped("testreg", data_dir=data_dir)
+    assert next(s for s in net.substations if "_jct_" in s.id and "135.35" in s.id).voltage_kv == 154.0
 
 
 def test_multi_voltage_false_preserves_legacy_single_bus(data_dir):

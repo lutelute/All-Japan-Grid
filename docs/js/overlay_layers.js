@@ -323,7 +323,7 @@
             rows: [["平均", fmt(Math.abs(o.mean)) + " MW"], ["上位 5%（p95）", "<b>" + fmt(o.p95) + " MW</b>"],
                    ["最大", fmt(o.max) + " MW"], ["区間", esc((r.from || "?") + " → " + (r.to || "（片端）"))],
                    ["照合", esc(r.conf + ": " + (CONF_JA[r.conf] || ""))]],
-            html: '<p class="agj-card-src">' + SRC.tso + "（2024 年度・ファイル " + esc(r.src || "—") + "）。" +
+            html: '<p class="agj-card-src">' + SRC.tso + "（" + (r.fy ? esc(r.fy) + " 年度・" : "") + "ファイル " + esc(r.src || "—") + "）。" +
                   "生の時系列は載せていません。モデルの線への照合は scripts/export_obs_compare.py。</p>",
             note: "公表の値です（AGJ の計算ではありません）。平均は年の平均から正負を外した値。",
         };

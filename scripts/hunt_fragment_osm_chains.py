@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """断片解消キャンペーン第二波 — OSM way連鎖の追跡回収.
 
+**退役(2026-12-24)**: 正典を後から書き換える段は無くした。断片は 1 件ずつ見て、つなぐものは補足(介入#69・#76)に、つながないものは理由の台帳 data/reference/fragment_reasons.jsonl に入れた。
+このスクリプトは経緯を読むため・候補を探すために残す。いまの正典への ``--write`` は止める(介入#34 の「退役」)。
+
 オーナー観察(2026-08-20): 「断片化しているところはOSMをよく見るとカクカクの
 線(実線形)が見えるところも多い。つまり線は存在している。ただしkm離れた
 ところを(直線で)接続するのは良くない」。
@@ -46,6 +49,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args()
+    if args.write:
+        ap.error("退役した段(介入#34)なので、いまの正典には書かない。理由は冒頭の説明と docs/MODEL_INTERVENTIONS.md")
 
     built = json.loads((ROOT / "docs/data/built/all.json").read_text())
     nodes, edges = built["nodes"], built["edges"]

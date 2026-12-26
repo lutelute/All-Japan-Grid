@@ -14,6 +14,18 @@
    ]
   },
   {
+   "name": "吉良変電所",
+   "structure_sites": [
+    "chubu_site_2eb166d3b8d9"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "下青野変電所",
    "structure_sites": [
     "chubu_site_ae15baf120f1"
@@ -33,18 +45,6 @@
    "pairs": [
     [
      33,
-     6
-    ]
-   ]
-  },
-  {
-   "name": "春日井変電所",
-   "structure_sites": [
-    "chubu_site_d81fe2fc3cd8"
-   ],
-   "pairs": [
-    [
-     77,
      6
     ]
    ]
@@ -156,6 +156,32 @@
    ]
   },
   {
+   "name": "足近変電所",
+   "structure_sites": [
+    "chubu_site_7d392f432de6",
+    "kansai_site_7d392f432de6"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南岐阜変電所",
+   "structure_sites": [
+    "chubu_site_90bf3752b8d1",
+    "kansai_site_90bf3752b8d1"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "加納変電所 (Kanō Hendensho)",
    "structure_sites": [
     "chubu_site_46e6918cbbe7",
@@ -164,24 +190,8 @@
    "pairs": [
     [
      154,
-     77
-    ],
-    [
-     154,
      33
     ],
-    [
-     77,
-     6
-    ]
-   ]
-  },
-  {
-   "name": "関開閉所",
-   "structure_sites": [
-    "chubu_site_5ee715e2e686"
-   ],
-   "pairs": [
     [
      77,
      6
@@ -232,14 +242,41 @@
    ]
   },
   {
-   "name": "電源名古屋",
+   "name": "日置江変電所",
    "structure_sites": [
-    "chubu_site_9920b0dbca8a"
+    "chubu_site_4d552c03c6ad",
+    "kansai_site_4d552c03c6ad"
    ],
    "pairs": [
     [
-     275,
-     77
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "六条変電所",
+   "structure_sites": [
+    "chubu_site_d7e6091d2e89",
+    "kansai_site_d7e6091d2e89"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "羽島変電所",
+   "structure_sites": [
+    "chubu_site_defc8811629d",
+    "kansai_site_defc8811629d"
+   ],
+   "pairs": [
+    [
+     77,
+     6
     ]
    ]
   },
@@ -256,21 +293,21 @@
    ]
   },
   {
-   "name": "田原",
+   "name": "築港変電所",
    "structure_sites": [
-    "chubu_site_dd1fa8ef8d81"
+    "chubu_site_7bc2c865507d"
    ],
    "pairs": [
     [
-     275,
-     154
+     77,
+     6
     ]
    ]
   },
   {
-   "name": "築港変電所",
+   "name": "弥次ヱ変電所",
    "structure_sites": [
-    "chubu_site_7bc2c865507d"
+    "chubu_site_37aaa80de170"
    ],
    "pairs": [
     [
@@ -332,6 +369,32 @@
    ]
   },
   {
+   "name": "蟹江変電所",
+   "structure_sites": [
+    "chubu_site_aa5017aff4d9",
+    "kansai_site_aa5017aff4d9"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "町屋変電所",
+   "structure_sites": [
+    "chubu_site_c32c323cc6bd",
+    "kansai_site_c32c323cc6bd"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "大口町変電所_2",
    "structure_sites": [
     "chubu_site_1d758aa1f0d4"
@@ -376,6 +439,18 @@
    ]
   },
   {
+   "name": "昭和町変電所",
+   "structure_sites": [
+    "chubu_site_8539d5fc4384"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "北岐阜変電所 (Kita Gifu Hendensho)",
    "structure_sites": [
     "chubu_site_0a175b9cc8b0"
@@ -388,15 +463,65 @@
    ]
   },
   {
-   "name": "稲沢変電所",
+   "name": "青野変電所",
    "structure_sites": [
-    "chubu_site_e28d49342714",
-    "kansai_site_e28d49342714"
+    "chubu_site_4e4e3fa40b27",
+    "kansai_site_4e4e3fa40b27"
    ],
    "pairs": [
     [
-     154,
-     77
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "関ヶ原変電所",
+   "structure_sites": [
+    "chubu_site_459e7298c9ae",
+    "kansai_site_459e7298c9ae"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "下牧変電所",
+   "structure_sites": [
+    "chubu_site_36d03a6f65e4"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南大垣変電所",
+   "structure_sites": [
+    "chubu_site_8e34ed4defae",
+    "kansai_site_8e34ed4defae"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "土田変電所",
+   "structure_sites": [
+    "chubu_site_a8920dd35cf2"
+   ],
+   "pairs": [
+    [
+     77,
+     6
     ]
    ]
   },
@@ -445,14 +570,44 @@
    ]
   },
   {
-   "name": "瑞浪変電所 (Mizunami Hendensho)",
+   "name": "今市場変電所",
    "structure_sites": [
-    "chubu_site_44c07bcdf87e"
+    "chubu_site_0fe531ecc9a7"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "音羽南変電所",
+   "structure_sites": [
+    "chubu_site_a1143f169122",
+    "kansai_site_a1143f169122"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "瀬戸水力発電所",
+   "structure_sites": [
+    "chubu_site_e07aa005abf1",
+    "hokuriku_site_e07aa005abf1"
    ],
    "pairs": [
     [
      154,
-     77
+     11
+    ],
+    [
+     11,
+     6
     ]
    ]
   },
@@ -464,9 +619,17 @@
    ],
    "pairs": [
     [
-     154,
-     77
-    ],
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "亀崎変電所",
+   "structure_sites": [
+    "chubu_site_1ce3d22d9bd0"
+   ],
+   "pairs": [
     [
      77,
      6
@@ -514,6 +677,42 @@
    ]
   },
   {
+   "name": "富之保変電所",
+   "structure_sites": [
+    "chubu_site_ab594219e06c"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "中郷変電所",
+   "structure_sites": [
+    "chubu_site_89f2b5ba237e"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "正地変電所",
+   "structure_sites": [
+    "chubu_site_a126ab676f56"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "楠町変電所",
    "structure_sites": [
     "chubu_site_13218c5d61d7"
@@ -526,16 +725,24 @@
    ]
   },
   {
-   "name": "南大垣変電所 (Ogaki Hendensho)",
+   "name": "青柳変電所",
    "structure_sites": [
-    "chubu_site_8240e41c9265",
-    "kansai_site_8240e41c9265"
+    "chubu_site_b316ec35acf0",
+    "kansai_site_b316ec35acf0"
    ],
    "pairs": [
     [
-     154,
-     77
-    ],
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "美濃変電所",
+   "structure_sites": [
+    "chubu_site_d82ac1c7fbfc"
+   ],
+   "pairs": [
     [
      77,
      6
@@ -565,6 +772,36 @@
     "kansai_site_1d3e180ff8ab"
    ],
    "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "佐屋変電所",
+   "structure_sites": [
+    "chubu_site_3c3e2cf79b62",
+    "kansai_site_3c3e2cf79b62"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "津島変電所",
+   "structure_sites": [
+    "chubu_site_3199049851b9",
+    "kansai_site_3199049851b9"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
     [
      77,
      6
@@ -608,6 +845,71 @@
    ]
   },
   {
+   "name": "津変電所",
+   "structure_sites": [
+    "chubu_site_06f50fcbeae8",
+    "kansai_site_06f50fcbeae8"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ]
+   ]
+  },
+  {
+   "name": "巽変電所",
+   "structure_sites": [
+    "chubu_site_ca3f9b289984"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "知多変電所",
+   "structure_sites": [
+    "chubu_site_337bb5758a7f"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ]
+   ]
+  },
+  {
+   "name": "烏森変電所",
+   "structure_sites": [
+    "chubu_site_5028451e9165"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "挙母変電所",
+   "structure_sites": [
+    "chubu_site_345e3ebedc5c"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "三好変電所",
    "structure_sites": [
     "chubu_site_4c681f2c709c"
@@ -624,6 +926,56 @@
    "structure_sites": [
     "chubu_site_06a2fed9ea8c",
     "kansai_site_06a2fed9ea8c"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "駒新変電所",
+   "structure_sites": [
+    "chubu_site_b54e97fbe44d"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "岩作変電所",
+   "structure_sites": [
+    "chubu_site_5e57a89c56fb"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "河芸変電所",
+   "structure_sites": [
+    "chubu_site_02126ffc4a56",
+    "kansai_site_02126ffc4a56"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "鍋田変電所",
+   "structure_sites": [
+    "chubu_site_1e08b6d7032b",
+    "kansai_site_1e08b6d7032b"
    ],
    "pairs": [
     [
@@ -661,6 +1013,70 @@
    ]
   },
   {
+   "name": "松下変電所",
+   "structure_sites": [
+    "chubu_site_22567d4a30c0"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "七宗水力発電所",
+   "structure_sites": [
+    "chubu_site_cfa8e9719476"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "鵜沼変電所",
+   "structure_sites": [
+    "chubu_site_25fb7e29e40e"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "下有知変電所",
+   "structure_sites": [
+    "chubu_site_04d49b4416ca"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "加茂野変電所",
+   "structure_sites": [
+    "chubu_site_3428ae714411"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "中部電力(株) 赤坂変電所",
    "structure_sites": [
     "chubu_site_a47e92a7c1e2"
@@ -678,10 +1094,6 @@
     "chubu_site_72c4fdc6eb6a"
    ],
    "pairs": [
-    [
-     77,
-     33
-    ],
     [
      77,
      6
@@ -769,9 +1181,33 @@
    ]
   },
   {
+   "name": "石堂山変電所",
+   "structure_sites": [
+    "chubu_site_e777f97baac5"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "福江変電所",
    "structure_sites": [
     "chubu_site_26361f420e1b"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "泉変電所",
+   "structure_sites": [
+    "chubu_site_ff3fc034c50a"
    ],
    "pairs": [
     [
@@ -832,6 +1268,18 @@
    "name": "飯村変電所",
    "structure_sites": [
     "chubu_site_6e51b298626c"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "二川変電所",
+   "structure_sites": [
+    "chubu_site_d74c1d589b73"
    ],
    "pairs": [
     [
@@ -979,6 +1427,32 @@
    ]
   },
   {
+   "name": "美杉変電所",
+   "structure_sites": [
+    "chubu_site_a42a1c3d33ac",
+    "kansai_site_a42a1c3d33ac"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "神戸変電所",
+   "structure_sites": [
+    "chubu_site_f0ac52f3031d",
+    "kansai_site_f0ac52f3031d"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "上小波田変電所",
    "structure_sites": [
     "chubu_site_eba4ee9b60e5",
@@ -1083,9 +1557,45 @@
    ]
   },
   {
+   "name": "蒲郡変電所",
+   "structure_sites": [
+    "chubu_site_f3e4146d5209"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "横落変電所",
    "structure_sites": [
     "chubu_site_b7c5ec970491"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "幡豆変電所",
+   "structure_sites": [
+    "chubu_site_cdffb053e120"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "西浦変電所",
+   "structure_sites": [
+    "chubu_site_2cebba218f59"
    ],
    "pairs": [
     [
@@ -1102,12 +1612,46 @@
    "pairs": [
     [
      154,
-     77
-    ],
-    [
-     154,
      33
     ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "藤山台変電所",
+   "structure_sites": [
+    "chubu_site_68911ca64039"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "北野変電所",
+   "structure_sites": [
+    "chubu_site_7930af28608f",
+    "kansai_site_7930af28608f"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "糸貫変電所",
+   "structure_sites": [
+    "chubu_site_c3b6fd39e68c",
+    "kansai_site_c3b6fd39e68c"
+   ],
+   "pairs": [
     [
      77,
      6
@@ -1119,6 +1663,32 @@
    "structure_sites": [
     "chubu_site_1bef9f9dc1ea",
     "kansai_site_1bef9f9dc1ea"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "梅原変電所",
+   "structure_sites": [
+    "chubu_site_7c46e1097bba",
+    "kansai_site_7c46e1097bba"
+   ],
+   "pairs": [
+    [
+     154,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "鷺山変電所",
+   "structure_sites": [
+    "chubu_site_723f316ce926",
+    "kansai_site_723f316ce926"
    ],
    "pairs": [
     [
@@ -1141,9 +1711,170 @@
    ]
   },
   {
+   "name": "能褒野変電所",
+   "structure_sites": [
+    "chubu_site_73fde0eba2e1",
+    "kansai_site_73fde0eba2e1"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "四港変電所",
+   "structure_sites": [
+    "chubu_site_0348cef276bf",
+    "kansai_site_0348cef276bf"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ]
+   ]
+  },
+  {
+   "name": "四日市火力発電所",
+   "structure_sites": [
+    "chubu_site_0b89b2792449",
+    "kansai_site_0b89b2792449"
+   ],
+   "pairs": [
+    [
+     154,
+     77
+    ]
+   ]
+  },
+  {
+   "name": "日東町変電所",
+   "structure_sites": [
+    "chubu_site_eb18221da561"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "東員変電所",
+   "structure_sites": [
+    "chubu_site_17151f5e3644",
+    "kansai_site_17151f5e3644"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "武芸川変電所",
    "structure_sites": [
     "chubu_site_8c2e79d4ba4c"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "川辺水力発電所",
+   "structure_sites": [
+    "chubu_site_d0cf2aa0a4da"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "半田変電所",
+   "structure_sites": [
+    "chubu_site_970dc1e503a8"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "成岩変電所",
+   "structure_sites": [
+    "chubu_site_8a7fbb83d4a0"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "安八変電所",
+   "structure_sites": [
+    "chubu_site_f822e5ca26cc",
+    "kansai_site_f822e5ca26cc"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "一色変電所",
+   "structure_sites": [
+    "chubu_site_6eeee2dde6db"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "高棚変電所",
+   "structure_sites": [
+    "chubu_site_d4fbb07b1492"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南刈谷変電所",
+   "structure_sites": [
+    "chubu_site_0bf1768da253"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "沖之島変電所",
+   "structure_sites": [
+    "chubu_site_411a89a9329a"
    ],
    "pairs": [
     [
@@ -1165,9 +1896,59 @@
    ]
   },
   {
+   "name": "徳原変電所",
+   "structure_sites": [
+    "chubu_site_b2957ceadae7"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "佐那具変電所",
+   "structure_sites": [
+    "chubu_site_029014f90763",
+    "kansai_site_029014f90763"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "草道島変電所",
+   "structure_sites": [
+    "chubu_site_023c93f50b38",
+    "kansai_site_023c93f50b38"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "花沢変電所",
    "structure_sites": [
     "chubu_site_0b674258a4e2"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南柴田変電所",
+   "structure_sites": [
+    "chubu_site_b970411dae72"
    ],
    "pairs": [
     [
@@ -1181,6 +1962,55 @@
    "structure_sites": [
     "chubu_site_f06ff3ea6d22",
     "kansai_site_f06ff3ea6d22"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "垂坂変電所",
+   "structure_sites": [
+    "chubu_site_13ad7351bc57",
+    "kansai_site_13ad7351bc57"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "品野変電所",
+   "structure_sites": [
+    "chubu_site_248e1f221d60"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "紺屋田変電所",
+   "structure_sites": [
+    "chubu_site_e82f657f45e5"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "暁変電所",
+   "structure_sites": [
+    "chubu_site_083a86a93f27"
    ],
    "pairs": [
     [
@@ -1218,6 +2048,81 @@
    ]
   },
   {
+   "name": "知立変電所",
+   "structure_sites": [
+    "chubu_site_b89eba2a18c3"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "平尾変電所",
+   "structure_sites": [
+    "chubu_site_a2dff6173441",
+    "kansai_site_a2dff6173441"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大原変電所",
+   "structure_sites": [
+    "chubu_site_2d87e391549e",
+    "kansai_site_2d87e391549e"
+   ],
+   "pairs": [
+    [
+     154,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "武豊変電所",
+   "structure_sites": [
+    "chubu_site_332d97a07c90"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "乙川変電所",
+   "structure_sites": [
+    "chubu_site_afbc63c3a3af"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "荒川変電所",
+   "structure_sites": [
+    "chubu_site_272ffe9b312a",
+    "kansai_site_272ffe9b312a"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "地蔵山変電所",
    "structure_sites": [
     "chubu_site_070bbd41c92d"
@@ -1230,9 +2135,228 @@
    ]
   },
   {
+   "name": "尾崎変電所",
+   "structure_sites": [
+    "chubu_site_dfd92778c5b9"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "竜泉寺変電所",
+   "structure_sites": [
+    "chubu_site_351ddf28584a"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "広神戸変電所",
+   "structure_sites": [
+    "chubu_site_55fb16096c1f",
+    "kansai_site_55fb16096c1f"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "月丘町変電所",
+   "structure_sites": [
+    "chubu_site_82383e89db3a",
+    "kansai_site_82383e89db3a"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "小泉変電所",
    "structure_sites": [
     "chubu_site_cb09ab98b707"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "日下部変電所",
+   "structure_sites": [
+    "chubu_site_853d7084cc64"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "稲永変電所",
+   "structure_sites": [
+    "chubu_site_48de8e51f4a3"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "播磨変電所",
+   "structure_sites": [
+    "chubu_site_9df6b60adb80",
+    "kansai_site_9df6b60adb80"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南武豊変電所",
+   "structure_sites": [
+    "chubu_site_855fdb2b2bc4"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南桜変電所",
+   "structure_sites": [
+    "chubu_site_69beaefe5a0e"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "古井変電所",
+   "structure_sites": [
+    "chubu_site_53cff62e6c3e"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大牧変電所",
+   "structure_sites": [
+    "chubu_site_aad27501ae2f",
+    "kansai_site_aad27501ae2f"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "国府宮変電所",
+   "structure_sites": [
+    "chubu_site_33197a7e4d49"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南木曽変電所",
+   "structure_sites": [
+    "chubu_site_9a0e21f6fdab"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "越戸水力発電所",
+   "structure_sites": [
+    "chubu_site_111008207344"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "西牧変電所",
+   "structure_sites": [
+    "chubu_site_2e5ff1da4dfb",
+    "kansai_site_2e5ff1da4dfb"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "住吉町変電所",
+   "structure_sites": [
+    "chubu_site_8089393503f9",
+    "kansai_site_8089393503f9"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "又丸変電所",
+   "structure_sites": [
+    "chubu_site_bbdfcb6f61d3",
+    "kansai_site_bbdfcb6f61d3"
    ],
    "pairs": [
     [
@@ -1255,9 +2379,59 @@
    ]
   },
   {
+   "name": "大針変電所",
+   "structure_sites": [
+    "chubu_site_52638593ae60"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "内多変電所",
+   "structure_sites": [
+    "chubu_site_525d38d65288",
+    "kansai_site_525d38d65288"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "猿投変電所",
+   "structure_sites": [
+    "chubu_site_80ffe161e5b5"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "石薬師変電所",
+   "structure_sites": [
+    "chubu_site_7d325f437e12",
+    "kansai_site_7d325f437e12"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "有松変電所",
    "structure_sites": [
-    "chubu_site_9aac1b2c4147"
+    "chubu_site_d9a5e98db672"
    ],
    "pairs": [
     [
@@ -1315,18 +2489,6 @@
    ]
   },
   {
-   "name": "遠江変電所",
-   "structure_sites": [
-    "chubu_site_702f31dd42e4"
-   ],
-   "pairs": [
-    [
-     275,
-     77
-    ]
-   ]
-  },
-  {
    "name": "浜松変電所",
    "structure_sites": [
     "chubu_site_ed1b52869358"
@@ -1358,6 +2520,18 @@
    "pairs": [
     [
      77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "秋葉変電所",
+   "structure_sites": [
+    "chubu_site_f449eb53547a"
+   ],
+   "pairs": [
+    [
+     154,
      6
     ]
    ]
@@ -1484,16 +2658,11 @@
    ]
   },
   {
-   "name": "玉川変電所",
+   "name": "西城北変電所",
    "structure_sites": [
-    "chubu_site_40812415fe9c",
-    "tokyo_site_40812415fe9c"
+    "chubu_site_b3b8497aaa53"
    ],
    "pairs": [
-    [
-     154,
-     77
-    ],
     [
      77,
      6
@@ -1589,18 +2758,6 @@
    ]
   },
   {
-   "name": "南磐田変電所",
-   "structure_sites": [
-    "chubu_site_f9c00c43827e"
-   ],
-   "pairs": [
-    [
-     154,
-     77
-    ]
-   ]
-  },
-  {
    "name": "岩水寺変電所",
    "structure_sites": [
     "chubu_site_a89f4abfc805"
@@ -1613,9 +2770,45 @@
    ]
   },
   {
+   "name": "二俣変電所",
+   "structure_sites": [
+    "chubu_site_db5f43dca92e"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "大東町変電所",
    "structure_sites": [
     "chubu_site_29da9c287ccf"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "土方変電所",
+   "structure_sites": [
+    "chubu_site_0127797de279"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "安養寺変電所",
+   "structure_sites": [
+    "chubu_site_b0c573f601fb"
    ],
    "pairs": [
     [
@@ -1649,9 +2842,10 @@
    ]
   },
   {
-   "name": "松尾変電所",
+   "name": "大井川水力発電所",
    "structure_sites": [
-    "chubu_site_081f8b3758cb"
+    "chubu_site_58af9f30e23f",
+    "tokyo_site_58af9f30e23f"
    ],
    "pairs": [
     [
@@ -1661,9 +2855,167 @@
    ]
   },
   {
-   "name": "上郷変電所",
+   "name": "奥泉水力発電所",
    "structure_sites": [
-    "chubu_site_d510dc4325ef"
+    "chubu_site_358b7eed6985"
+   ],
+   "pairs": [
+    [
+     154,
+     11
+    ],
+    [
+     11,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "松野変電所",
+   "structure_sites": [
+    "chubu_site_26e8fe5a0a81",
+    "tokyo_site_26e8fe5a0a81"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "犬居変電所",
+   "structure_sites": [
+    "chubu_site_bb4aa5459d60"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "貝島変電所",
+   "structure_sites": [
+    "chubu_site_c1c51450624d",
+    "tokyo_site_c1c51450624d"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "井川水力発電所",
+   "structure_sites": [
+    "chubu_site_9c6e70138e81",
+    "tokyo_site_9c6e70138e81"
+   ],
+   "pairs": [
+    [
+     154,
+     11
+    ],
+    [
+     11,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "富士川変電所",
+   "structure_sites": [
+    "chubu_site_c9da966e5be6",
+    "tokyo_site_c9da966e5be6"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "興津変電所",
+   "structure_sites": [
+    "chubu_site_a2dff26e7be3",
+    "tokyo_site_a2dff26e7be3"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "安西変電所",
+   "structure_sites": [
+    "chubu_site_cbd14f4c94c8",
+    "tokyo_site_cbd14f4c94c8"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "北浅羽変電所",
+   "structure_sites": [
+    "chubu_site_23c690379391"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "下瀬変電所",
+   "structure_sites": [
+    "chubu_site_a69f402c58c1"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "殿岡変電所",
+   "structure_sites": [
+    "chubu_site_7f35beee84ca"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "赤穂変電所",
+   "structure_sites": [
+    "chubu_site_2b5f06dfacb8"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "谷川変電所",
+   "structure_sites": [
+    "chubu_site_6e972360c759"
    ],
    "pairs": [
     [
@@ -1685,13 +3037,82 @@
    ]
   },
   {
-   "name": "駒場変電所",
+   "name": "横地変電所",
    "structure_sites": [
-    "chubu_site_ef696e856abd"
+    "chubu_site_e04401fb305c"
    ],
    "pairs": [
     [
-     33,
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "飯島水力発電所",
+   "structure_sites": [
+    "chubu_site_05d43e3c0bc4"
+   ],
+   "pairs": [
+    [
+     154,
+     11
+    ],
+    [
+     11,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "羽場変電所",
+   "structure_sites": [
+    "chubu_site_19e01bedef71"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "富草変電所",
+   "structure_sites": [
+    "chubu_site_8a2adb0e9f8b"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "駒場水力発電所",
+   "structure_sites": [
+    "chubu_site_19095d2430d8"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "畑薙第二水力発電所",
+   "structure_sites": [
+    "chubu_site_b7b7811b3906",
+    "tokyo_site_b7b7811b3906"
+   ],
+   "pairs": [
+    [
+     154,
+     11
+    ],
+    [
+     11,
      6
     ]
    ]
@@ -1709,10 +3130,9 @@
    ]
   },
   {
-   "name": "上野変電所",
+   "name": "佐倉変電所",
    "structure_sites": [
-    "chubu_site_762884e60ef7",
-    "hokuriku_site_762884e60ef7"
+    "chubu_site_a560cb4c586e"
    ],
    "pairs": [
     [
@@ -1722,10 +3142,10 @@
    ]
   },
   {
-   "name": "中野変電所",
+   "name": "焼津変電所",
    "structure_sites": [
-    "chubu_site_af8cb46e2e6a",
-    "hokuriku_site_af8cb46e2e6a"
+    "chubu_site_02a1360dc422",
+    "tokyo_site_02a1360dc422"
    ],
    "pairs": [
     [
@@ -1735,10 +3155,9 @@
    ]
   },
   {
-   "name": "大野変電所",
+   "name": "初倉変電所",
    "structure_sites": [
-    "chubu_site_72d585e143c4",
-    "hokuriku_site_72d585e143c4"
+    "chubu_site_06eea6ab3816"
    ],
    "pairs": [
     [
@@ -1748,10 +3167,77 @@
    ]
   },
   {
-   "name": "塚原変電所",
+   "name": "上郷変電所",
    "structure_sites": [
-    "chubu_site_b5b8fd7bdb8f",
-    "hokuriku_site_b5b8fd7bdb8f"
+    "chubu_site_aaef25c6e9dc"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "和村変電所",
+   "structure_sites": [
+    "chubu_site_876b8a33f57d",
+    "hokuriku_site_876b8a33f57d"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "飯田変電所",
+   "structure_sites": [
+    "chubu_site_121e00c9f958"
+   ],
+   "pairs": [
+    [
+     154,
+     77
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大島変電所",
+   "structure_sites": [
+    "chubu_site_3218974cd365",
+    "hokuriku_site_3218974cd365"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "木曽御岳変電所",
+   "structure_sites": [
+    "chubu_site_37b1f3284b0f",
+    "hokuriku_site_37b1f3284b0f"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "上枝変電所",
+   "structure_sites": [
+    "chubu_site_6010f5f47b47",
+    "hokuriku_site_6010f5f47b47"
    ],
    "pairs": [
     [
@@ -1774,10 +3260,10 @@
    ]
   },
   {
-   "name": "西島変電所",
+   "name": "黒谷変電所",
    "structure_sites": [
-    "chubu_site_e566c2909884",
-    "hokuriku_site_e566c2909884"
+    "chubu_site_224ec3be97e5",
+    "hokuriku_site_224ec3be97e5"
    ],
    "pairs": [
     [
@@ -1787,10 +3273,23 @@
    ]
   },
   {
-   "name": "森変電所",
+   "name": "蛭ヶ野変電所",
    "structure_sites": [
-    "chubu_site_9ba20bcc50da",
-    "hokuriku_site_9ba20bcc50da"
+    "chubu_site_db0d3abf5c17",
+    "hokuriku_site_db0d3abf5c17"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大野変電所",
+   "structure_sites": [
+    "chubu_site_0256b96d0eb7",
+    "hokuriku_site_0256b96d0eb7"
    ],
    "pairs": [
     [
@@ -1813,10 +3312,22 @@
    ]
   },
   {
-   "name": "大門変電所",
+   "name": "高山変電所",
    "structure_sites": [
-    "chubu_site_63967ae3fb0f",
-    "hokuriku_site_63967ae3fb0f"
+    "chubu_site_3324dfe2819c",
+    "hokuriku_site_3324dfe2819c"
+   ],
+   "pairs": [
+    [
+     154,
+     33
+    ]
+   ]
+  },
+  {
+   "name": "若穂変電所",
+   "structure_sites": [
+    "chubu_site_a240ddcf8538"
    ],
    "pairs": [
     [
@@ -1826,9 +3337,38 @@
    ]
   },
   {
-   "name": "田中変電所",
+   "name": "岩村田変電所",
    "structure_sites": [
-    "chubu_site_fc7eafaae45c"
+    "chubu_site_77f4e34c0c93",
+    "tokyo_site_77f4e34c0c93"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "須坂変電所",
+   "structure_sites": [
+    "chubu_site_b3f0e64d21e0"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "吉田変電所",
+   "structure_sites": [
+    "chubu_site_6147d9008df5"
    ],
    "pairs": [
     [
@@ -1852,11 +3392,53 @@
   {
    "name": "下諏訪変電所",
    "structure_sites": [
-    "chubu_site_f15e3ed538d3"
+    "chubu_site_f15e3ed538d3",
+    "tokyo_site_f15e3ed538d3"
    ],
    "pairs": [
     [
      77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "東茅野変電所",
+   "structure_sites": [
+    "chubu_site_f006348a5bb5"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "木曽駒変電所",
+   "structure_sites": [
+    "chubu_site_9cd081a9ef03",
+    "hokuriku_site_9cd081a9ef03"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南箕輪変電所",
+   "structure_sites": [
+    "chubu_site_bbb46756d2b8"
+   ],
+   "pairs": [
+    [
+     154,
+     22
+    ],
+    [
+     22,
      6
     ]
    ]
@@ -1878,19 +3460,6 @@
    ]
   },
   {
-   "name": "古里変電所",
-   "structure_sites": [
-    "chubu_site_4c2be1d4b56e",
-    "tokyo_site_4c2be1d4b56e"
-   ],
-   "pairs": [
-    [
-     77,
-     6
-    ]
-   ]
-  },
-  {
    "name": "岡谷変電所",
    "structure_sites": [
     "chubu_site_bcd7bdebf94c"
@@ -1907,10 +3476,153 @@
    ]
   },
   {
+   "name": "茅野変電所",
+   "structure_sites": [
+    "chubu_site_cc9f12255f7b"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "上諏訪変電所",
+   "structure_sites": [
+    "chubu_site_f7e1188c60b8"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "湖南変電所",
+   "structure_sites": [
+    "chubu_site_3826c73bccf7",
+    "tokyo_site_3826c73bccf7"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "犀川水力発電所",
+   "structure_sites": [
+    "chubu_site_e74c206b746e"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "本郷変電所",
+   "structure_sites": [
+    "chubu_site_d82dbc3824a7",
+    "tokyo_site_d82dbc3824a7"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "牟礼変電所",
+   "structure_sites": [
+    "chubu_site_fd254d678905"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "穂高変電所",
    "structure_sites": [
     "chubu_site_9a676657852b",
+    "tokyo_site_9a676657852b",
     "hokuriku_site_9a676657852b"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南豊科変電所",
+   "structure_sites": [
+    "chubu_site_c8cd10ebee47",
+    "tokyo_site_c8cd10ebee47"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "和田西変電所",
+   "structure_sites": [
+    "chubu_site_7c348ae40a8b",
+    "hokuriku_site_7c348ae40a8b"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "梓水力発電所",
+   "structure_sites": [
+    "chubu_site_941f19371db3",
+    "hokuriku_site_941f19371db3"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "霞沢変電所",
+   "structure_sites": [
+    "chubu_site_7f891369a0aa",
+    "tokyo_site_d332a90b888b",
+    "tokyo_site_7f891369a0aa",
+    "hokuriku_site_7f891369a0aa",
+    "hokuriku_site_d332a90b888b"
+   ],
+   "pairs": [
+    [
+     154,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大町変電所",
+   "structure_sites": [
+    "chubu_site_d0bdb4a32a92",
+    "hokuriku_site_d0bdb4a32a92"
    ],
    "pairs": [
     [
@@ -1933,40 +3645,10 @@
    ]
   },
   {
-   "name": "山田変電所",
-   "structure_sites": [
-    "chubu_site_95a6fa0ac558",
-    "tokyo_site_95a6fa0ac558"
-   ],
-   "pairs": [
-    [
-     77,
-     22
-    ],
-    [
-     77,
-     6
-    ]
-   ]
-  },
-  {
    "name": "磯部変電所",
    "structure_sites": [
     "chubu_site_eef943be02af",
     "tokyo_site_eef943be02af"
-   ],
-   "pairs": [
-    [
-     77,
-     6
-    ]
-   ]
-  },
-  {
-   "name": "高浜変電所",
-   "structure_sites": [
-    "chubu_site_30316ace5ec0",
-    "tokyo_site_30316ace5ec0"
    ],
    "pairs": [
     [
@@ -2016,12 +3698,40 @@
    ]
   },
   {
-   "name": "今井変電所",
+   "name": "南上田変電所",
    "structure_sites": [
-    "chubu_site_d08aa31f8a72",
-    "tokyo_site_d08aa31f8a72"
+    "chubu_site_13a1a5c5e99a"
    ],
    "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "戸隠変電所",
+   "structure_sites": [
+    "chubu_site_1388e96bdb23",
+    "tokyo_site_1388e96bdb23"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "旭山変電所",
+   "structure_sites": [
+    "chubu_site_49ca76670b5b"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
     [
      77,
      6
@@ -2041,9 +3751,167 @@
    ]
   },
   {
-   "name": "南条変電所",
+   "name": "鬼無里変電所",
    "structure_sites": [
-    "chubu_site_6b0976a927cc"
+    "chubu_site_86f39b4f6605",
+    "tokyo_site_86f39b4f6605"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ]
+   ]
+  },
+  {
+   "name": "坂北変電所",
+   "structure_sites": [
+    "chubu_site_bed4bcd37815"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "北大町変電所",
+   "structure_sites": [
+    "chubu_site_6f0b2ceacbda",
+    "hokuriku_site_6f0b2ceacbda"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "筑摩変電所",
+   "structure_sites": [
+    "chubu_site_7529bc6766e9"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "共和変電所",
+   "structure_sites": [
+    "chubu_site_38ce7bf22690",
+    "tokyo_site_38ce7bf22690"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "丸子変電所",
+   "structure_sites": [
+    "chubu_site_249740d8a861"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "北中込変電所",
+   "structure_sites": [
+    "chubu_site_e302b084ac2e",
+    "tokyo_site_e302b084ac2e"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "臼田水力発電所",
+   "structure_sites": [
+    "chubu_site_0dc3491850a2",
+    "tokyo_site_0dc3491850a2"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "野辺山変電所",
+   "structure_sites": [
+    "chubu_site_68518dfbbaef",
+    "tokyo_site_68518dfbbaef"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "八那池第一水力発電所",
+   "structure_sites": [
+    "chubu_site_5d74020cab49",
+    "tokyo_site_5d74020cab49"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "北原変電所",
+   "structure_sites": [
+    "chubu_site_d5e3cd88519a",
+    "tokyo_site_d5e3cd88519a"
+   ],
+   "pairs": [
+    [
+     154,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "出川変電所",
+   "structure_sites": [
+    "chubu_site_95993a1032d7",
+    "tokyo_site_95993a1032d7"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "木曽福島変電所",
+   "structure_sites": [
+    "chubu_site_fe6f6140081c",
+    "hokuriku_site_fe6f6140081c"
    ],
    "pairs": [
     [
@@ -2080,7 +3948,8 @@
   {
    "name": "松代変電所",
    "structure_sites": [
-    "chubu_site_f2142b5127b7"
+    "chubu_site_f2142b5127b7",
+    "tokyo_site_f2142b5127b7"
    ],
    "pairs": [
     [
@@ -2117,6 +3986,198 @@
    "name": "東塩田変電所",
    "structure_sites": [
     "chubu_site_8a1463368328"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "甚目寺変電所",
+   "structure_sites": [
+    "chubu_site_59690b26226d"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "鳥屋金変電所",
+   "structure_sites": [
+    "chubu_site_7291d10b8743"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "上境変電所",
+   "structure_sites": [
+    "chubu_site_a85f1bd27da5",
+    "tohoku_site_a85f1bd27da5",
+    "tokyo_site_a85f1bd27da5"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "志久見川第一水力発電所",
+   "structure_sites": [
+    "chubu_site_b970e1f651ce",
+    "tohoku_site_b970e1f651ce",
+    "tokyo_site_b970e1f651ce"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "奥志賀変電所",
+   "structure_sites": [
+    "chubu_site_44fbb169ed2e",
+    "tokyo_site_44fbb169ed2e"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "中奈良変電所",
+   "structure_sites": [
+    "chubu_site_2fa7d380babb"
+   ],
+   "pairs": [
+    [
+     33,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "鳥羽変電所",
+   "structure_sites": [
+    "chubu_site_366cb2257b11"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "西豊浜変電所",
+   "structure_sites": [
+    "chubu_site_2fa6cfb59c2a",
+    "kansai_site_2fa6cfb59c2a"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "五曲変電所",
+   "structure_sites": [
+    "chubu_site_ab87597843b0",
+    "kansai_site_ab87597843b0"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "通町変電所",
+   "structure_sites": [
+    "chubu_site_40b880f262b8",
+    "kansai_site_40b880f262b8"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "松阪変電所",
+   "structure_sites": [
+    "chubu_site_2c0eda321cb8",
+    "kansai_site_2c0eda321cb8"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "多気変電所",
+   "structure_sites": [
+    "chubu_site_5894a4fcb71c",
+    "kansai_site_5894a4fcb71c"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "鵜方変電所",
+   "structure_sites": [
+    "chubu_site_f343b307ebe3"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "広陽変電所",
+   "structure_sites": [
+    "chubu_site_2d95cef2479d",
+    "kansai_site_2d95cef2479d"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "宮ノ上変電所",
+   "structure_sites": [
+    "chubu_site_491b362075fa",
+    "kansai_site_491b362075fa"
    ],
    "pairs": [
     [
@@ -2193,23 +4254,6 @@
    ]
   },
   {
-   "name": "高松変電所",
-   "structure_sites": [
-    "chugoku_site_d8084721aac7",
-    "shikoku_site_d8084721aac7"
-   ],
-   "pairs": [
-    [
-     110,
-     22
-    ],
-    [
-     110,
-     6
-    ]
-   ]
-  },
-  {
    "name": "西広島変電所",
    "structure_sites": [
     "chugoku_site_f6ba7f9cedfa",
@@ -2217,10 +4261,6 @@
     "shikoku_site_678afd76695d"
    ],
    "pairs": [
-    [
-     110,
-     22
-    ],
     [
      110,
      6
@@ -2317,10 +4357,26 @@
    ]
   },
   {
-   "name": "川内発電所",
+   "name": "直江変電所",
    "structure_sites": [
-    "chugoku_site_e3b4b62f1b60",
-    "shikoku_site_e3b4b62f1b60"
+    "chugoku_site_54766348f45f"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "川内変電所",
+   "structure_sites": [
+    "chugoku_site_69798e0d8931",
+    "shikoku_site_69798e0d8931"
    ],
    "pairs": [
     [
@@ -2340,6 +4396,22 @@
     "shikoku_site_72f82d1be807"
    ],
    "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "瀬野川変電所",
+   "structure_sites": [
+    "chugoku_site_109c9bb04813"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
     [
      110,
      6
@@ -2380,20 +4452,28 @@
    ]
   },
   {
-   "name": "津田変電所",
+   "name": "南広島変電所",
    "structure_sites": [
-    "chugoku_site_6deb9ecefe97",
-    "shikoku_site_6deb9ecefe97"
+    "chugoku_site_720fba07d2bb",
+    "shikoku_site_720fba07d2bb"
    ],
    "pairs": [
     [
      110,
-     66
+     22
     ],
     [
      110,
-     22
-    ],
+     6
+    ]
+   ]
+  },
+  {
+   "name": "三篠変電所",
+   "structure_sites": [
+    "chugoku_site_4340313a89af"
+   ],
+   "pairs": [
     [
      110,
      6
@@ -2410,6 +4490,18 @@
     [
      110,
      66
+    ]
+   ]
+  },
+  {
+   "name": "玉野変電所",
+   "structure_sites": [
+    "chugoku_site_9349fb489daf"
+   ],
+   "pairs": [
+    [
+     66,
+     6
     ]
    ]
   },
@@ -2465,10 +4557,6 @@
    "pairs": [
     [
      110,
-     66
-    ],
-    [
-     110,
      22
     ],
     [
@@ -2507,15 +4595,27 @@
    ]
   },
   {
+   "name": "伊部変電所",
+   "structure_sites": [
+    "chugoku_site_884a20b3f6a7"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "建部変電所",
    "structure_sites": [
     "chugoku_site_c4b2b3043f0d"
    ],
    "pairs": [
-    [
-     110,
-     66
-    ],
     [
      110,
      6
@@ -2536,22 +4636,6 @@
     [
      110,
      6
-    ]
-   ]
-  },
-  {
-   "name": "西島根変電所",
-   "structure_sites": [
-    "chugoku_site_4897497de7fe"
-   ],
-   "pairs": [
-    [
-     500,
-     220
-    ],
-    [
-     220,
-     110
     ]
    ]
   },
@@ -2590,6 +4674,35 @@
    ]
   },
   {
+   "name": "竹原変電所",
+   "structure_sites": [
+    "chugoku_site_0d147067edd8",
+    "shikoku_site_0d147067edd8"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "知井宮変電所",
+   "structure_sites": [
+    "chugoku_site_78fbda5c58e9"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
    "name": "北松江変電所",
    "structure_sites": [
     "chugoku_site_9c11da07a376"
@@ -2606,17 +4719,17 @@
    ]
   },
   {
-   "name": "宍道変電所 (Shinji)",
+   "name": "木次変電所",
    "structure_sites": [
-    "chugoku_site_68666bca1306"
+    "chugoku_site_00e50b7a95ad"
    ],
    "pairs": [
     [
-     110,
-     66
+     66,
+     22
     ],
     [
-     110,
+     66,
      6
     ]
    ]
@@ -2666,6 +4779,30 @@
    ]
   },
   {
+   "name": "七日市変電所",
+   "structure_sites": [
+    "chugoku_site_c1f2f822b794"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "玉島火力発電所",
+   "structure_sites": [
+    "chugoku_site_02c20cca5f4d"
+   ],
+   "pairs": [
+    [
+     110,
+     66
+    ]
+   ]
+  },
+  {
    "name": "富吉変電所",
    "structure_sites": [
     "chugoku_site_53c143410231"
@@ -2702,15 +4839,52 @@
    ]
   },
   {
+   "name": "東尾道変電所",
+   "structure_sites": [
+    "chugoku_site_b166bfc77a51"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "箕島変電所",
+   "structure_sites": [
+    "chugoku_site_39d6a509cc4c"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "沼隈変電所",
+   "structure_sites": [
+    "chugoku_site_dff510e9f774",
+    "shikoku_site_dff510e9f774"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
    "name": "北尾道変電所",
    "structure_sites": [
     "chugoku_site_8806c9551836"
    ],
    "pairs": [
-    [
-     220,
-     110
-    ],
     [
      110,
      22
@@ -2762,6 +4936,22 @@
    ]
   },
   {
+   "name": "福山変電所",
+   "structure_sites": [
+    "chugoku_site_2f16a7da70df"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
    "name": "金光変電所 (Konkō Hendensho)",
    "structure_sites": [
     "chugoku_site_14b80c31ed1d"
@@ -2778,9 +4968,9 @@
    ]
   },
   {
-   "name": "打吹発電所",
+   "name": "打吹変電所",
    "structure_sites": [
-    "chugoku_site_61ff3c4890be"
+    "chugoku_site_7b84d5b206ff"
    ],
    "pairs": [
     [
@@ -2886,6 +5076,22 @@
    ]
   },
   {
+   "name": "福田変電所",
+   "structure_sites": [
+    "chugoku_site_90e7c2fdb966"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
    "name": "伊里変電所",
    "structure_sites": [
     "chugoku_site_f65a795d7356"
@@ -2923,10 +5129,6 @@
     "chugoku_site_68fa83e3d93a"
    ],
    "pairs": [
-    [
-     110,
-     66
-    ],
     [
      110,
      22
@@ -2975,6 +5177,30 @@
      66,
      22
     ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "津倉変電所",
+   "structure_sites": [
+    "chugoku_site_5057e7b2bfc7"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大田変電所",
+   "structure_sites": [
+    "chugoku_site_dcb11ab5292f"
+   ],
+   "pairs": [
     [
      66,
      6
@@ -3032,6 +5258,22 @@
    ]
   },
   {
+   "name": "可部変電所",
+   "structure_sites": [
+    "chugoku_site_0bbf88b4a850"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
    "name": "小郡変電所",
    "structure_sites": [
     "chugoku_site_795dfe0db400",
@@ -3044,6 +5286,26 @@
     ],
     [
      66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "深川変電所",
+   "structure_sites": [
+    "chugoku_site_a76692c48684"
+   ],
+   "pairs": [
+    [
+     110,
+     66
+    ],
+    [
+     110,
+     22
+    ],
+    [
+     110,
      6
     ]
    ]
@@ -3066,6 +5328,40 @@
     [
      110,
      6
+    ]
+   ]
+  },
+  {
+   "name": "見初変電所",
+   "structure_sites": [
+    "chugoku_site_223e3d43196c",
+    "kyushu_site_223e3d43196c"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "西宇部変電所",
+   "structure_sites": [
+    "chugoku_site_3aa0df9b57d1",
+    "kyushu_site_3aa0df9b57d1"
+   ],
+   "pairs": [
+    [
+     110,
+     66
+    ],
+    [
+     110,
+     22
     ]
    ]
   },
@@ -3137,6 +5433,56 @@
    ]
   },
   {
+   "name": "岩国変電所",
+   "structure_sites": [
+    "chugoku_site_99780c1b1060",
+    "shikoku_site_99780c1b1060"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "菅原変電所",
+   "structure_sites": [
+    "chugoku_site_801384433d5f"
+   ],
+   "pairs": [
+    [
+     110,
+     66
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "鋳銭司変電所",
+   "structure_sites": [
+    "chugoku_site_e55f3d9ccdcc",
+    "kyushu_site_e55f3d9ccdcc"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "佐野変電所",
    "structure_sites": [
     "chugoku_site_2607f79cc91d",
@@ -3154,16 +5500,73 @@
    ]
   },
   {
+   "name": "末武変電所",
+   "structure_sites": [
+    "chugoku_site_4d42c7b7cff4",
+    "kyushu_site_4d42c7b7cff4"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "小鯖変電所",
+   "structure_sites": [
+    "chugoku_site_6c747e6f90c7",
+    "kyushu_site_6c747e6f90c7"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "美和変電所",
+   "structure_sites": [
+    "chugoku_site_0b655aca0fc3",
+    "shikoku_site_0b655aca0fc3",
+    "kyushu_site_0b655aca0fc3"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "周防変電所",
+   "structure_sites": [
+    "chugoku_site_8224101c0b36",
+    "kyushu_site_8224101c0b36"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
    "name": "光変電所",
    "structure_sites": [
     "chugoku_site_1b16228c5e64",
     "kyushu_site_1b16228c5e64"
    ],
    "pairs": [
-    [
-     110,
-     66
-    ],
     [
      110,
      6
@@ -3211,6 +5614,30 @@
    "name": "東益田変電所",
    "structure_sites": [
     "chugoku_site_03e7ae6cc3b0"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "敬川変電所",
+   "structure_sites": [
+    "chugoku_site_1fe2bfb6147d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "下府変電所",
+   "structure_sites": [
+    "chugoku_site_6053cce92ab7"
    ],
    "pairs": [
     [
@@ -3310,6 +5737,99 @@
    ]
   },
   {
+   "name": "大和変電所",
+   "structure_sites": [
+    "chugoku_site_b0c945689663",
+    "kyushu_site_b0c945689663"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "駅家北変電所",
+   "structure_sites": [
+    "chugoku_site_8c9091191338"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "出雲変電所",
+   "structure_sites": [
+    "chugoku_site_90a026e71e47"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "川跡変電所",
+   "structure_sites": [
+    "chugoku_site_84254212b5f9"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "八重変電所",
+   "structure_sites": [
+    "chugoku_site_df61dbbc4308"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "田島変電所",
+   "structure_sites": [
+    "chugoku_site_77f1a4d3ea0d"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
    "name": "中国電力和気変電所",
    "structure_sites": [
     "chugoku_site_28618bdf1af8"
@@ -3342,9 +5862,9 @@
    ]
   },
   {
-   "name": "八東発電所",
+   "name": "八東変電所",
    "structure_sites": [
-    "chugoku_site_de5031feba6f"
+    "chugoku_site_821878bbaf8d"
    ],
    "pairs": [
     [
@@ -3454,7 +5974,20 @@
    "pairs": [
     [
      110,
-     66
+     6
+    ]
+   ]
+  },
+  {
+   "name": "中山変電所",
+   "structure_sites": [
+    "chugoku_site_68decf95a6e5",
+    "kyushu_site_68decf95a6e5"
+   ],
+   "pairs": [
+    [
+     110,
+     22
     ],
     [
      110,
@@ -3486,10 +6019,6 @@
    "pairs": [
     [
      110,
-     66
-    ],
-    [
-     110,
      22
     ],
     [
@@ -3502,6 +6031,71 @@
    "name": "御来屋変電所",
    "structure_sites": [
     "chugoku_site_1a424a5a2131"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "早島変電所",
+   "structure_sites": [
+    "chugoku_site_bf547dd4c9a6"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "酒津変電所",
+   "structure_sites": [
+    "chugoku_site_73f06ca85f7e"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "新湊変電所",
+   "structure_sites": [
+    "chugoku_site_758bdf2f1491"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "太華変電所",
+   "structure_sites": [
+    "chugoku_site_889a12d084df",
+    "kyushu_site_889a12d084df"
    ],
    "pairs": [
     [
@@ -3552,6 +6146,62 @@
    ]
   },
   {
+   "name": "勝央変電所",
+   "structure_sites": [
+    "chugoku_site_3e04a13b3ecf"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "太田川変電所",
+   "structure_sites": [
+    "chugoku_site_c982f505575c"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "来見野変電所",
+   "structure_sites": [
+    "chugoku_site_419368f61db2"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "吉成変電所",
+   "structure_sites": [
+    "chugoku_site_aa9f27a6a063"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
    "name": "高森",
    "structure_sites": [
     "chugoku_site_4131a34a0e8a",
@@ -3563,6 +6213,160 @@
      66,
      22
     ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "麻里布変電所",
+   "structure_sites": [
+    "chugoku_site_7464eb57b586",
+    "shikoku_site_7464eb57b586"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南岩国変電所",
+   "structure_sites": [
+    "chugoku_site_4bd18c867c9a",
+    "shikoku_site_4bd18c867c9a"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "境港変電所",
+   "structure_sites": [
+    "chugoku_site_ecf34c46182e"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "法吉変電所",
+   "structure_sites": [
+    "chugoku_site_8587ff122385"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "八橋変電所",
+   "structure_sites": [
+    "chugoku_site_5acf25c31e96"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "日登変電所",
+   "structure_sites": [
+    "chugoku_site_ff044d9818b6"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "益田変電所",
+   "structure_sites": [
+    "chugoku_site_95b6ec52d51c"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "津山変電所",
+   "structure_sites": [
+    "chugoku_site_ab629429db91"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "日比変電所",
+   "structure_sites": [
+    "chugoku_site_254025bb58d7"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "奥津変電所",
+   "structure_sites": [
+    "chugoku_site_c47648f2a1e2"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "久米変電所",
+   "structure_sites": [
+    "chugoku_site_0f178ba20a39"
+   ],
+   "pairs": [
     [
      66,
      6
@@ -3587,6 +6391,38 @@
    ]
   },
   {
+   "name": "二本木変電所",
+   "structure_sites": [
+    "chugoku_site_7b1dcb0acb37"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "出部変電所",
+   "structure_sites": [
+    "chugoku_site_816865d7356a"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "矢原変電所",
    "structure_sites": [
     "chugoku_site_becbbf134650",
@@ -3595,6 +6431,52 @@
    "pairs": [
     [
      110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大三島変電所",
+   "structure_sites": [
+    "chugoku_site_2958a77a20cd",
+    "shikoku_site_2958a77a20cd"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "玉島ハーバーアイランド変電所",
+   "structure_sites": [
+    "chugoku_site_783e29766943"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大竹変電所",
+   "structure_sites": [
+    "chugoku_site_96537ee90ac4",
+    "shikoku_site_96537ee90ac4"
+   ],
+   "pairs": [
+    [
+     66,
      6
     ]
    ]
@@ -3634,6 +6516,94 @@
    ]
   },
   {
+   "name": "三原変電所",
+   "structure_sites": [
+    "chugoku_site_4be23e6dc8c1",
+    "shikoku_site_4be23e6dc8c1"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "瀬戸田変電所",
+   "structure_sites": [
+    "chugoku_site_6947fe181d58",
+    "shikoku_site_6947fe181d58"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "藤田変電所",
+   "structure_sites": [
+    "chugoku_site_95ce456a4276"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "相生変電所",
+   "structure_sites": [
+    "chugoku_site_e8057a83cf55",
+    "kansai_site_e8057a83cf55"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "土居変電所",
+   "structure_sites": [
+    "chugoku_site_6af547c61b70",
+    "shikoku_site_6af547c61b70"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "宇田川変電所",
+   "structure_sites": [
+    "chugoku_site_056c5e6ab52f"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "平田変電所",
    "structure_sites": [
     "chugoku_site_53a17fddc5b6"
@@ -3641,8 +6611,30 @@
    "pairs": [
     [
      66,
-     33
-    ],
+     6
+    ]
+   ]
+  },
+  {
+   "name": "安浦変電所",
+   "structure_sites": [
+    "chugoku_site_e0de970dad07",
+    "shikoku_site_e0de970dad07"
+   ],
+   "pairs": [
+    [
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "川尻変電所",
+   "structure_sites": [
+    "chugoku_site_aae0df53169e",
+    "shikoku_site_aae0df53169e"
+   ],
+   "pairs": [
     [
      66,
      6
@@ -3666,11 +6658,148 @@
    ]
   },
   {
+   "name": "車尾変電所",
+   "structure_sites": [
+    "chugoku_site_cc62afb91e6f"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "日南変電所",
+   "structure_sites": [
+    "chugoku_site_2776af9ebf55"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "夜見変電所",
+   "structure_sites": [
+    "chugoku_site_b23220fb039a"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "白島変電所",
    "structure_sites": [
     "chugoku_site_41a200be0795"
    ],
    "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "堀南変電所",
+   "structure_sites": [
+    "chugoku_site_fc268d55b18f"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大原変電所",
+   "structure_sites": [
+    "chugoku_site_caa9f44d7056"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "矢上変電所",
+   "structure_sites": [
+    "chugoku_site_1959e982c3e8"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大内田変電所",
+   "structure_sites": [
+    "chugoku_site_8381c43db959"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "揖屋変電所",
+   "structure_sites": [
+    "chugoku_site_704bd06d1cef"
+   ],
+   "pairs": [
+    [
+     110,
+     66
+    ],
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "焼山変電所",
+   "structure_sites": [
+    "chugoku_site_8c843cf6bf3c",
+    "shikoku_site_8c843cf6bf3c"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
     [
      110,
      6
@@ -3722,6 +6851,22 @@
    ]
   },
   {
+   "name": "金岡変電所",
+   "structure_sites": [
+    "chugoku_site_f073f8c5ddaa"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "琴浦変電所",
    "structure_sites": [
     "chugoku_site_f5cf0a8f9c60"
@@ -3738,6 +6883,23 @@
    "structure_sites": [
     "chugoku_site_d66760a24020",
     "shikoku_site_d66760a24020"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "焼山南変電所",
+   "structure_sites": [
+    "chugoku_site_ed6464624a7a",
+    "shikoku_site_ed6464624a7a"
    ],
    "pairs": [
     [
@@ -3837,10 +6999,87 @@
    ]
   },
   {
-   "name": "三津変電所",
+   "name": "大元変電所",
    "structure_sites": [
-    "chugoku_site_752378c37158",
-    "shikoku_site_752378c37158"
+    "chugoku_site_99a90360d8c2"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大州変電所",
+   "structure_sites": [
+    "chugoku_site_9b2e8f47cb4d",
+    "shikoku_site_9b2e8f47cb4d"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "愛宕変電所",
+   "structure_sites": [
+    "chugoku_site_f6ae0084f103",
+    "shikoku_site_f6ae0084f103"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "佐山変電所",
+   "structure_sites": [
+    "chugoku_site_6689d6258eae",
+    "kyushu_site_6689d6258eae"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "阿知須変電所",
+   "structure_sites": [
+    "chugoku_site_d1af0f16fbf2",
+    "kyushu_site_d1af0f16fbf2"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "柳井変電所",
+   "structure_sites": [
+    "chugoku_site_2cd3303fe838",
+    "shikoku_site_2cd3303fe838",
+    "kyushu_site_2cd3303fe838"
    ],
    "pairs": [
     [
@@ -3871,10 +7110,202 @@
    ]
   },
   {
+   "name": "田布施変電所",
+   "structure_sites": [
+    "chugoku_site_0f8e897a5c84",
+    "shikoku_site_0f8e897a5c84",
+    "kyushu_site_0f8e897a5c84"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
    "name": "段原変電所",
    "structure_sites": [
     "chugoku_site_044e33847341",
     "shikoku_site_044e33847341"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "船穂変電所",
+   "structure_sites": [
+    "chugoku_site_ba2388994ad6"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "旭変電所",
+   "structure_sites": [
+    "chugoku_site_1ceb68871387"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "君田変電所",
+   "structure_sites": [
+    "chugoku_site_c74a0ba06973"
+   ],
+   "pairs": [
+    [
+     110,
+     11
+    ],
+    [
+     11,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "桜江変電所",
+   "structure_sites": [
+    "chugoku_site_94a3a0366a54"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "江津変電所",
+   "structure_sites": [
+    "chugoku_site_e272fc9b0c41"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "新熊見変電所",
+   "structure_sites": [
+    "chugoku_site_8296d22ac156"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "出口変電所",
+   "structure_sites": [
+    "chugoku_site_6034b944e07d"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "黒坂変電所",
+   "structure_sites": [
+    "chugoku_site_ad0c8cebfe9c"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "甲山変電所",
+   "structure_sites": [
+    "chugoku_site_9405fe268850"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "広変電所",
+   "structure_sites": [
+    "chugoku_site_a6afbf181f9c",
+    "shikoku_site_a6afbf181f9c"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "五日市変電所",
+   "structure_sites": [
+    "chugoku_site_95a974d931fd",
+    "shikoku_site_95a974d931fd"
+   ],
+   "pairs": [
+    [
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "矢掛変電所",
+   "structure_sites": [
+    "chugoku_site_0b544841062c"
    ],
    "pairs": [
     [
@@ -3931,6 +7362,80 @@
    ]
   },
   {
+   "name": "隅の浜変電所",
+   "structure_sites": [
+    "chugoku_site_accaeff309a3",
+    "shikoku_site_accaeff309a3"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "可部南変電所",
+   "structure_sites": [
+    "chugoku_site_90fa8ae1c715"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "小河原変電所",
+   "structure_sites": [
+    "chugoku_site_be7ab35e60b0"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "矢口変電所",
+   "structure_sites": [
+    "chugoku_site_320215fdd7f0"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "東三原変電所",
+   "structure_sites": [
+    "chugoku_site_d4d0dc707c6e",
+    "shikoku_site_d4d0dc707c6e"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
    "name": "八雲変電所",
    "structure_sites": [
     "hokkaido_site_7fc9a225b9e2"
@@ -3945,7 +7450,7 @@
   {
    "name": "円山変電所",
    "structure_sites": [
-    "hokkaido_site_2a386c8372e8"
+    "hokkaido_site_310dcee6f400"
    ],
    "pairs": [
     [
@@ -4015,14 +7520,14 @@
    ]
   },
   {
-   "name": "篠路変電所",
+   "name": "拓北変電所",
    "structure_sites": [
-    "hokkaido_site_f56508233c8d"
+    "hokkaido_site_afa919510960"
    ],
    "pairs": [
     [
-     187,
-     66
+     66,
+     6
     ]
    ]
   },
@@ -4070,6 +7575,22 @@
    "name": "島松変電所",
    "structure_sites": [
     "hokkaido_site_0ef0ae3fd4a8"
+   ],
+   "pairs": [
+    [
+     66,
+     33
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大曲変電所",
+   "structure_sites": [
+    "hokkaido_site_c75d55b660e3"
    ],
    "pairs": [
     [
@@ -4179,6 +7700,18 @@
    ]
   },
   {
+   "name": "北村変電所",
+   "structure_sites": [
+    "hokkaido_site_78f40d8644f6"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "石狩変電所",
    "structure_sites": [
     "hokkaido_site_36fea510b901"
@@ -4206,18 +7739,6 @@
    "name": "御崎変電所",
    "structure_sites": [
     "hokkaido_site_8dbb93c39bdc"
-   ],
-   "pairs": [
-    [
-     66,
-     6
-    ]
-   ]
-  },
-  {
-   "name": "七飯発電所",
-   "structure_sites": [
-    "hokkaido_site_db563ea9560f"
    ],
    "pairs": [
     [
@@ -4347,6 +7868,18 @@
    ]
   },
   {
+   "name": "幾春別変電所",
+   "structure_sites": [
+    "hokkaido_site_368dc592e5d7"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "早来変電所",
    "structure_sites": [
     "hokkaido_site_ef68ebcf36a3"
@@ -4371,6 +7904,18 @@
    ]
   },
   {
+   "name": "柏原変電所",
+   "structure_sites": [
+    "hokkaido_site_a7c260389238"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "恵山変電所",
    "structure_sites": [
     "hokkaido_site_86c78999e0eb"
@@ -4378,6 +7923,18 @@
    "pairs": [
     [
      33,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "豊浦変電所",
+   "structure_sites": [
+    "hokkaido_site_db3c884427a7"
+   ],
+   "pairs": [
+    [
+     66,
      6
     ]
    ]
@@ -4411,6 +7968,18 @@
    "name": "ニセコ変電所",
    "structure_sites": [
     "hokkaido_site_55b7c8af8d4d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "比羅夫変電所",
+   "structure_sites": [
+    "hokkaido_site_c499a89230da"
    ],
    "pairs": [
     [
@@ -4484,6 +8053,42 @@
    ]
   },
   {
+   "name": "山鼻変電所",
+   "structure_sites": [
+    "hokkaido_site_a249d5de3f0b"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "豊平変電所",
+   "structure_sites": [
+    "hokkaido_site_e4a08a64650d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "澄川変電所",
+   "structure_sites": [
+    "hokkaido_site_d8286db743d2"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "東町変電所",
    "structure_sites": [
     "hokkaido_site_168a312ec536"
@@ -4515,6 +8120,22 @@
    "pairs": [
     [
      33,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "錦橋変電所",
+   "structure_sites": [
+    "hokkaido_site_773c4495b87b"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
      6
     ]
    ]
@@ -4632,6 +8253,30 @@
    ]
   },
   {
+   "name": "七重浜変電所",
+   "structure_sites": [
+    "hokkaido_site_8f1ef92ca76e"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "渡島当別変電所",
+   "structure_sites": [
+    "hokkaido_site_e3df8910551b"
+   ],
+   "pairs": [
+    [
+     33,
+     6
+    ]
+   ]
+  },
+  {
    "name": "鵡川変電所",
    "structure_sites": [
     "hokkaido_site_4e5f9247a404"
@@ -4716,6 +8361,18 @@
    ]
   },
   {
+   "name": "金山変電所",
+   "structure_sites": [
+    "hokkaido_site_0c01c0f9cffd"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "鹿越変電所",
    "structure_sites": [
     "hokkaido_site_e1dc54387e14"
@@ -4776,6 +8433,18 @@
    ]
   },
   {
+   "name": "南清水沢変電所",
+   "structure_sites": [
+    "hokkaido_site_31b3b5750723"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "鹿部変電所",
    "structure_sites": [
     "hokkaido_site_925714ab13be"
@@ -4800,9 +8469,9 @@
    ]
   },
   {
-   "name": "ピリカ発電所",
+   "name": "ピリカ変電所",
    "structure_sites": [
-    "hokkaido_site_9aed9a3d6921"
+    "hokkaido_site_f35c235c11f5"
    ],
    "pairs": [
     [
@@ -4880,6 +8549,18 @@
    ]
   },
   {
+   "name": "本輪西変電所",
+   "structure_sites": [
+    "hokkaido_site_c134c8fdeef1"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "厚賀変電所",
    "structure_sites": [
     "hokkaido_site_d1aba0436d43"
@@ -4892,6 +8573,18 @@
    ]
   },
   {
+   "name": "振内変電所",
+   "structure_sites": [
+    "hokkaido_site_ed1f8b2e37ad"
+   ],
+   "pairs": [
+    [
+     33,
+     6
+    ]
+   ]
+  },
+  {
    "name": "壮瞥変電所",
    "structure_sites": [
     "hokkaido_site_d21a5dd01cfa"
@@ -4899,6 +8592,18 @@
    "pairs": [
     [
      66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "古平変電所",
+   "structure_sites": [
+    "hokkaido_site_7d8bceeb3970"
+   ],
+   "pairs": [
+    [
+     33,
      6
     ]
    ]
@@ -4948,6 +8653,18 @@
    "pairs": [
     [
      22,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "平取変電所",
+   "structure_sites": [
+    "hokkaido_site_8d56aae2aa8a"
+   ],
+   "pairs": [
+    [
+     33,
      6
     ]
    ]
@@ -5016,6 +8733,18 @@
    "name": "登別青葉変電所",
    "structure_sites": [
     "hokkaido_site_c0eddac0fcea"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南町変電所",
+   "structure_sites": [
+    "hokkaido_site_62dd50022ebb"
    ],
    "pairs": [
     [
@@ -5109,9 +8838,57 @@
    ]
   },
   {
-   "name": "本町変電所",
+   "name": "日の出変電所",
    "structure_sites": [
-    "hokkaido_site_3c3b65ca7478"
+    "hokkaido_site_1167ec406c12"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "輪厚変電所",
+   "structure_sites": [
+    "hokkaido_site_3a35d9cb0db5"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "平岡変電所",
+   "structure_sites": [
+    "hokkaido_site_696d5c327c33"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "木古内変電所",
+   "structure_sites": [
+    "hokkaido_site_eae2089d7451"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "元町変電所",
+   "structure_sites": [
+    "hokkaido_site_ea2c9690e045"
    ],
    "pairs": [
     [
@@ -5217,6 +8994,18 @@
    ]
   },
   {
+   "name": "錦岡変電所",
+   "structure_sites": [
+    "hokkaido_site_fe7fc899e1d8"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "晩翠変電所",
    "structure_sites": [
     "hokkaido_site_2c8e4fdb6d7d"
@@ -5253,9 +9042,69 @@
    ]
   },
   {
+   "name": "札幌中央変電所",
+   "structure_sites": [
+    "hokkaido_site_740816d66faa"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "南札幌変電所",
    "structure_sites": [
-    "hokkaido_site_d87a841b8635"
+    "hokkaido_site_895cfd6b0bc3"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "蘇牛変電所",
+   "structure_sites": [
+    "hokkaido_site_71a416455a4d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "舌辛変電所",
+   "structure_sites": [
+    "hokkaido_site_9c947d66f33f"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "湖畔変電所",
+   "structure_sites": [
+    "hokkaido_site_1c11b2e51436"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "音別変電所",
+   "structure_sites": [
+    "hokkaido_site_3f3035df3374"
    ],
    "pairs": [
     [
@@ -5272,18 +9121,6 @@
    "pairs": [
     [
      66,
-     6
-    ]
-   ]
-  },
-  {
-   "name": "足寄変電所 (Ashoro Hendensho)",
-   "structure_sites": [
-    "hokkaido_site_c259107ae94f"
-   ],
-   "pairs": [
-    [
-     33,
      6
     ]
    ]
@@ -5377,9 +9214,33 @@
    ]
   },
   {
+   "name": "東根室変電所",
+   "structure_sites": [
+    "hokkaido_site_abbd4ff2b047"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "厚岸変電所 (Akkeshi Hendensho)",
    "structure_sites": [
     "hokkaido_site_fbe8fc9331f7"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "尾幌変電所",
+   "structure_sites": [
+    "hokkaido_site_26889898b17b"
    ],
    "pairs": [
     [
@@ -5457,6 +9318,18 @@
     [
      66,
      33
+    ]
+   ]
+  },
+  {
+   "name": "北静内変電所",
+   "structure_sites": [
+    "hokkaido_site_c32559a4259e"
+   ],
+   "pairs": [
+    [
+     11,
+     6
     ]
    ]
   },
@@ -5557,6 +9430,18 @@
    ]
   },
   {
+   "name": "御影変電所",
+   "structure_sites": [
+    "hokkaido_site_292e25754b3b"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "札内変電所",
    "structure_sites": [
     "hokkaido_site_20ef7ddfedb9"
@@ -5629,6 +9514,18 @@
    ]
   },
   {
+   "name": "別海変電所",
+   "structure_sites": [
+    "hokkaido_site_c69741cf6fee"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "浦河変電所",
    "structure_sites": [
     "hokkaido_site_ee20ba21d3b4"
@@ -5665,9 +9562,9 @@
    ]
   },
   {
-   "name": "緑町変電所",
+   "name": "浜中変電所",
    "structure_sites": [
-    "hokkaido_site_7c32b0e79be4"
+    "hokkaido_site_f99bd3244af9"
    ],
    "pairs": [
     [
@@ -5677,11 +9574,15 @@
    ]
   },
   {
-   "name": "浜中変電所",
+   "name": "磯分内変電所",
    "structure_sites": [
-    "hokkaido_site_f99bd3244af9"
+    "hokkaido_site_050695037d84"
    ],
    "pairs": [
+    [
+     66,
+     33
+    ],
     [
      66,
      6
@@ -5737,6 +9638,30 @@
    ]
   },
   {
+   "name": "根室変電所",
+   "structure_sites": [
+    "hokkaido_site_536e73e8418e"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "神居変電所",
+   "structure_sites": [
+    "hokkaido_site_c9a4b414cc4e"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "新旭川変電所",
    "structure_sites": [
     "hokkaido_site_a346ef3f226e"
@@ -5773,9 +9698,33 @@
    ]
   },
   {
+   "name": "鬼鹿変電所",
+   "structure_sites": [
+    "hokkaido_site_f9b8aa4871aa"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "小平変電所 (Obira Hendensho)",
    "structure_sites": [
     "hokkaido_site_5c7c5aed799c"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "沼田変電所",
+   "structure_sites": [
+    "hokkaido_site_9a852229d930"
    ],
    "pairs": [
     [
@@ -5797,6 +9746,42 @@
    ]
   },
   {
+   "name": "文珠変電所",
+   "structure_sites": [
+    "hokkaido_site_60e62c4e32e6"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "美瑛変電所",
+   "structure_sites": [
+    "hokkaido_site_a6eec42988a4"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "上富良野変電所",
+   "structure_sites": [
+    "hokkaido_site_6e32844cc76a"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "美深変電所",
    "structure_sites": [
     "hokkaido_site_5e68faafe375"
@@ -5809,9 +9794,109 @@
    ]
   },
   {
+   "name": "士別変電所",
+   "structure_sites": [
+    "hokkaido_site_22d087d40272"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "幌加内変電所",
+   "structure_sites": [
+    "hokkaido_site_9438ddd3ab8d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "剣淵変電所",
+   "structure_sites": [
+    "hokkaido_site_475721f9e865"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "増毛変電所",
+   "structure_sites": [
+    "hokkaido_site_7f0099eda12c"
+   ],
+   "pairs": [
+    [
+     33,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "留萌変電所",
+   "structure_sites": [
+    "hokkaido_site_c445e4c685d4"
+   ],
+   "pairs": [
+    [
+     66,
+     33
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "上士別変電所",
+   "structure_sites": [
+    "hokkaido_site_49dbf85b9e84"
+   ],
+   "pairs": [
+    [
+     100,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "芦別変電所",
+   "structure_sites": [
+    "hokkaido_site_6c43b2998ad3"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "茂尻変電所",
    "structure_sites": [
     "hokkaido_site_e5d9ec54d977"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "西滝川変電所",
+   "structure_sites": [
+    "hokkaido_site_3fbbe65af90f"
    ],
    "pairs": [
     [
@@ -5840,6 +9925,90 @@
    "pairs": [
     [
      22,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "新十津川変電所",
+   "structure_sites": [
+    "hokkaido_site_7444fe5ab83e"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "深川変電所",
+   "structure_sites": [
+    "hokkaido_site_6442137515c4"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "音江変電所",
+   "structure_sites": [
+    "hokkaido_site_55af6d4bf34a"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "二の坂変電所",
+   "structure_sites": [
+    "hokkaido_site_4dff7a610dab"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "江部乙変電所",
+   "structure_sites": [
+    "hokkaido_site_4e5093e975a8"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "滝川変電所",
+   "structure_sites": [
+    "hokkaido_site_8ae8df9e623d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "朱鞠内変電所",
+   "structure_sites": [
+    "hokkaido_site_9d9927f6e569"
+   ],
+   "pairs": [
+    [
+     66,
      6
     ]
    ]
@@ -5937,6 +10106,30 @@
    ]
   },
   {
+   "name": "網走変電所",
+   "structure_sites": [
+    "hokkaido_site_c7e20d1f376d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "湖南変電所",
+   "structure_sites": [
+    "hokkaido_site_d8ee02fc7a8e"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "留辺蘂変電所",
    "structure_sites": [
     "hokkaido_site_6c1187dc8717"
@@ -5944,6 +10137,30 @@
    "pairs": [
     [
      66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "北見西変電所",
+   "structure_sites": [
+    "hokkaido_site_952c9c008750"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "置戸変電所",
+   "structure_sites": [
+    "hokkaido_site_ce72a22b5a95"
+   ],
+   "pairs": [
+    [
+     22,
      6
     ]
    ]
@@ -5964,6 +10181,18 @@
    "name": "弟子屈変電所",
    "structure_sites": [
     "hokkaido_site_a7d289e964f0"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "計根別変電所",
+   "structure_sites": [
+    "hokkaido_site_da01b0140739"
    ],
    "pairs": [
     [
@@ -6021,6 +10250,42 @@
    ]
   },
   {
+   "name": "中標津変電所",
+   "structure_sites": [
+    "hokkaido_site_5cea404b57f4"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "上川変電所",
+   "structure_sites": [
+    "hokkaido_site_276ecd8fb088"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "峰浜変電所",
+   "structure_sites": [
+    "hokkaido_site_1fe0f74e369d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "沢木変電所",
    "structure_sites": [
     "hokkaido_site_95e18250c467"
@@ -6048,6 +10313,18 @@
    "name": "紋別変電所",
    "structure_sites": [
     "hokkaido_site_f34e8b7b8ef4"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "丸瀬布変電所",
+   "structure_sites": [
+    "hokkaido_site_93541a9f252b"
    ],
    "pairs": [
     [
@@ -6117,9 +10394,69 @@
    ]
   },
   {
+   "name": "斜里変電所",
+   "structure_sites": [
+    "hokkaido_site_d1471633dd08"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "北見変電所",
    "structure_sites": [
     "hokkaido_site_eae8e94179a4"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "田端変電所",
+   "structure_sites": [
+    "hokkaido_site_e1ea0c56861f"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "相内変電所",
+   "structure_sites": [
+    "hokkaido_site_ae7a8cd708f1"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "訓子府変電所",
+   "structure_sites": [
+    "hokkaido_site_ba3315017513"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "東藻琴変電所",
+   "structure_sites": [
+    "hokkaido_site_9d8e9fe7782e"
    ],
    "pairs": [
     [
@@ -6141,9 +10478,61 @@
    ]
   },
   {
+   "name": "忠別川変電所",
+   "structure_sites": [
+    "hokkaido_site_0c1899cf2d6f"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "層雲峡変電所",
+   "structure_sites": [
+    "hokkaido_site_22c1007dc06c"
+   ],
+   "pairs": [
+    [
+     110,
+     11
+    ],
+    [
+     11,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "標津変電所",
+   "structure_sites": [
+    "hokkaido_site_45c4f78f9a7c"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "学田変電所",
    "structure_sites": [
     "hokkaido_site_b8a17a6a9bad"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "潮見変電所",
+   "structure_sites": [
+    "hokkaido_site_65a88595ba65"
    ],
    "pairs": [
     [
@@ -6254,6 +10643,19 @@
    ]
   },
   {
+   "name": "福光変電所",
+   "structure_sites": [
+    "hokuriku_site_54f1e35a8db9",
+    "chubu_site_54f1e35a8db9"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "越前変電所",
    "structure_sites": [
     "hokuriku_site_2b0d3ad905dc",
@@ -6263,6 +10665,58 @@
     [
      275,
      77
+    ]
+   ]
+  },
+  {
+   "name": "北庄変電所",
+   "structure_sites": [
+    "hokuriku_site_86446da0954b",
+    "chubu_site_86446da0954b"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "増泉変電所",
+   "structure_sites": [
+    "hokuriku_site_97cb6d2c02a8",
+    "chubu_site_97cb6d2c02a8"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "根上変電所",
+   "structure_sites": [
+    "hokuriku_site_c1359c4154f7",
+    "chubu_site_c1359c4154f7"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "久常変電所",
+   "structure_sites": [
+    "hokuriku_site_961807eb77c9",
+    "chubu_site_961807eb77c9"
+   ],
+   "pairs": [
+    [
+     77,
+     6
     ]
    ]
   },
@@ -6295,7 +10749,8 @@
   {
    "name": "箱宮変電所",
    "structure_sites": [
-    "hokuriku_site_0520c6a3653c"
+    "hokuriku_site_0520c6a3653c",
+    "chubu_site_0520c6a3653c"
    ],
    "pairs": [
     [
@@ -6307,7 +10762,34 @@
   {
    "name": "大聖寺変電所",
    "structure_sites": [
-    "hokuriku_site_c01956d4cb94"
+    "hokuriku_site_c01956d4cb94",
+    "chubu_site_c01956d4cb94"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "荒木田変電所",
+   "structure_sites": [
+    "hokuriku_site_8621b1c50372",
+    "chubu_site_8621b1c50372"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "三国変電所",
+   "structure_sites": [
+    "hokuriku_site_2b0b7d0e9df9",
+    "chubu_site_2b0b7d0e9df9"
    ],
    "pairs": [
     [
@@ -6319,11 +10801,38 @@
   {
    "name": "片山津変電所",
    "structure_sites": [
-    "hokuriku_site_36f6f6af2828"
+    "hokuriku_site_36f6f6af2828",
+    "chubu_site_36f6f6af2828"
    ],
    "pairs": [
     [
      77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "新武生変電所",
+   "structure_sites": [
+    "hokuriku_site_14bc78738a75",
+    "chubu_site_14bc78738a75"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "江口変電所",
+   "structure_sites": [
+    "hokuriku_site_c7c893e26940",
+    "chubu_site_c7c893e26940"
+   ],
+   "pairs": [
+    [
+     66,
      6
     ]
    ]
@@ -6372,6 +10881,23 @@
    ]
   },
   {
+   "name": "八尾変電所",
+   "structure_sites": [
+    "hokuriku_site_f3a42814d71d",
+    "chubu_site_f3a42814d71d"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "伏木変電所",
    "structure_sites": [
     "hokuriku_site_5283d0281e62",
@@ -6385,35 +10911,10 @@
    ]
   },
   {
-   "name": "大野変電所",
+   "name": "石動変電所",
    "structure_sites": [
-    "hokuriku_site_72d585e143c4",
-    "chubu_site_72d585e143c4"
-   ],
-   "pairs": [
-    [
-     77,
-     6
-    ]
-   ]
-  },
-  {
-   "name": "山中変電所",
-   "structure_sites": [
-    "hokuriku_site_887671f72079"
-   ],
-   "pairs": [
-    [
-     77,
-     6
-    ]
-   ]
-  },
-  {
-   "name": "福岡変電所",
-   "structure_sites": [
-    "hokuriku_site_1726727ccdf7",
-    "chubu_site_1726727ccdf7"
+    "hokuriku_site_21eeb0d7a541",
+    "chubu_site_21eeb0d7a541"
    ],
    "pairs": [
     [
@@ -6423,10 +10924,336 @@
    ]
   },
   {
+   "name": "針原変電所",
+   "structure_sites": [
+    "hokuriku_site_49de3be1494a",
+    "chubu_site_49de3be1494a"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "黒東第二変電所",
+   "structure_sites": [
+    "hokuriku_site_f991be5d01f3",
+    "chubu_site_f991be5d01f3"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "入善変電所",
+   "structure_sites": [
+    "hokuriku_site_50fc525e34dd",
+    "chubu_site_50fc525e34dd"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "境川第二変電所",
+   "structure_sites": [
+    "hokuriku_site_a1af5a03aafe",
+    "chubu_site_a1af5a03aafe"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "山中変電所",
+   "structure_sites": [
+    "hokuriku_site_887671f72079",
+    "chubu_site_887671f72079"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "下林変電所",
+   "structure_sites": [
+    "hokuriku_site_d10a551d163c",
+    "chubu_site_d10a551d163c"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大沢野変電所",
+   "structure_sites": [
+    "hokuriku_site_a1ee6f8ce855",
+    "chubu_site_a1ee6f8ce855"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "東滑川変電所",
+   "structure_sites": [
+    "hokuriku_site_4403d737c1a4",
+    "chubu_site_4403d737c1a4"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "芦原変電所",
+   "structure_sites": [
+    "hokuriku_site_4811bc8c7b32",
+    "chubu_site_4811bc8c7b32"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "粟津変電所",
+   "structure_sites": [
+    "hokuriku_site_40f801c34dc7",
+    "chubu_site_40f801c34dc7"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "浅地変電所",
+   "structure_sites": [
+    "hokuriku_site_7bd097aa2e40",
+    "chubu_site_7bd097aa2e40"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "岩瀬変電所",
+   "structure_sites": [
+    "hokuriku_site_56f88ad3b311",
+    "chubu_site_56f88ad3b311"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "真川変電所",
+   "structure_sites": [
+    "hokuriku_site_2924a4d67d78",
+    "chubu_site_2924a4d67d78"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "東郷変電所",
+   "structure_sites": [
+    "hokuriku_site_de8d93062d06",
+    "chubu_site_de8d93062d06"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "上滝変電所",
+   "structure_sites": [
+    "hokuriku_site_100b54b4de92",
+    "chubu_site_100b54b4de92"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "常願寺第一変電所",
+   "structure_sites": [
+    "hokuriku_site_73be47c5c4db",
+    "chubu_site_73be47c5c4db"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "庄西変電所",
+   "structure_sites": [
+    "hokuriku_site_baea9ce62032",
+    "chubu_site_baea9ce62032"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "小杉変電所",
+   "structure_sites": [
+    "hokuriku_site_b618e78af532",
+    "chubu_site_b618e78af532"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "湯尾変電所",
+   "structure_sites": [
+    "hokuriku_site_84a90d6ba954",
+    "chubu_site_84a90d6ba954",
+    "kansai_site_84a90d6ba954"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "西武生変電所",
+   "structure_sites": [
+    "hokuriku_site_4fb1b0a24b66",
+    "chubu_site_4fb1b0a24b66"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "新寺田変電所",
+   "structure_sites": [
+    "hokuriku_site_9f983aecd5b7",
+    "chubu_site_9f983aecd5b7"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ]
+   ]
+  },
+  {
    "name": "友江変電所",
    "structure_sites": [
     "hokuriku_site_4e59ac592e71",
     "chubu_site_4e59ac592e71"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "東富山変電所",
+   "structure_sites": [
+    "hokuriku_site_1ce164996117",
+    "chubu_site_1ce164996117"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "五百石変電所",
+   "structure_sites": [
+    "hokuriku_site_e3917954960a",
+    "chubu_site_e3917954960a"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "五平定変電所",
+   "structure_sites": [
+    "hokuriku_site_49b40afce030",
+    "chubu_site_49b40afce030"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "長坂変電所",
+   "structure_sites": [
+    "hokuriku_site_624297c85b4a",
+    "chubu_site_624297c85b4a"
    ],
    "pairs": [
     [
@@ -6449,6 +11276,32 @@
    ]
   },
   {
+   "name": "大野変電所",
+   "structure_sites": [
+    "hokuriku_site_0256b96d0eb7",
+    "chubu_site_0256b96d0eb7"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "粟田部変電所",
+   "structure_sites": [
+    "hokuriku_site_718813185382",
+    "chubu_site_718813185382"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "宇出津変電所",
    "structure_sites": [
     "hokuriku_site_aa2ccaed9c32"
@@ -6457,6 +11310,32 @@
     [
      66,
      22
+    ]
+   ]
+  },
+  {
+   "name": "宇奈月変電所",
+   "structure_sites": [
+    "hokuriku_site_f11134d4c6ee",
+    "chubu_site_f11134d4c6ee"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "牧変電所",
+   "structure_sites": [
+    "hokuriku_site_8f27649efad0",
+    "chubu_site_8f27649efad0"
+   ],
+   "pairs": [
+    [
+     154,
+     6
     ]
    ]
   },
@@ -6477,14 +11356,123 @@
    ]
   },
   {
-   "name": "大門変電所",
+   "name": "東金沢変電所",
    "structure_sites": [
-    "hokuriku_site_63967ae3fb0f",
-    "chubu_site_63967ae3fb0f"
+    "hokuriku_site_7ada259ca6ff",
+    "chubu_site_7ada259ca6ff"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "山代変電所",
+   "structure_sites": [
+    "hokuriku_site_b962431ace84",
+    "chubu_site_b962431ace84"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "荒土変電所",
+   "structure_sites": [
+    "hokuriku_site_65a97f710518",
+    "chubu_site_65a97f710518"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "西長田変電所",
+   "structure_sites": [
+    "hokuriku_site_9de06b604b3b",
+    "chubu_site_9de06b604b3b"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "橋南変電所",
+   "structure_sites": [
+    "hokuriku_site_d68075e31222",
+    "chubu_site_d68075e31222"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "沖布変電所",
+   "structure_sites": [
+    "hokuriku_site_3197a1ef02a3",
+    "chubu_site_3197a1ef02a3"
    ],
    "pairs": [
     [
      66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "氷見変電所",
+   "structure_sites": [
+    "hokuriku_site_77de236d0cee",
+    "chubu_site_77de236d0cee"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "黒部変電所",
+   "structure_sites": [
+    "hokuriku_site_fb5ddb2bc4ec",
+    "chubu_site_fb5ddb2bc4ec"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "敦賀変電所",
+   "structure_sites": [
+    "hokuriku_site_48894ecc6da5",
+    "chubu_site_48894ecc6da5",
+    "kansai_site_48894ecc6da5"
+   ],
+   "pairs": [
+    [
+     77,
      6
     ]
    ]
@@ -6510,6 +11498,18 @@
     [
      77,
      6
+    ]
+   ]
+  },
+  {
+   "name": "円町変電所",
+   "structure_sites": [
+    "kansai_site_5fcab6023a5a"
+   ],
+   "pairs": [
+    [
+     154,
+     77
     ]
    ]
   },
@@ -6545,6 +11545,18 @@
    "name": "関西電力中町変電所",
    "structure_sites": [
     "kansai_site_ea42d45e7170"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "白梅町変電所",
+   "structure_sites": [
+    "kansai_site_636506a2f029"
    ],
    "pairs": [
     [
@@ -6608,6 +11620,34 @@
    ]
   },
   {
+   "name": "水間変電所",
+   "structure_sites": [
+    "kansai_site_92fe14690e04"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "新狭山変電所",
+   "structure_sites": [
+    "kansai_site_9b26b36cd828"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "滝谷変電所",
    "structure_sites": [
     "kansai_site_45e9e16c7249"
@@ -6631,6 +11671,70 @@
    "pairs": [
     [
      33,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "山下変電所",
+   "structure_sites": [
+    "kansai_site_c76ae30d3d95"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "小野原変電所",
+   "structure_sites": [
+    "kansai_site_0d2abce2e9a6"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "堺港変電所",
+   "structure_sites": [
+    "kansai_site_a51fa78d757e"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "久代変電所",
+   "structure_sites": [
+    "kansai_site_0e1549f7624b"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "川西変電所",
+   "structure_sites": [
+    "kansai_site_08926eaf38e0"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
      6
     ]
    ]
@@ -6669,6 +11773,34 @@
     "kansai_site_6148db7c88ba"
    ],
    "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "玉出変電所",
+   "structure_sites": [
+    "kansai_site_9f058291649f"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "花園変電所",
+   "structure_sites": [
+    "kansai_site_e8216f71e812"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
     [
      77,
      6
@@ -6721,18 +11853,6 @@
    ]
   },
   {
-   "name": "西京都変電所",
-   "structure_sites": [
-    "kansai_site_cb54df6bdfe6"
-   ],
-   "pairs": [
-    [
-     275,
-     77
-    ]
-   ]
-  },
-  {
    "name": "木幡変電所",
    "structure_sites": [
     "kansai_site_ed5eb1291331"
@@ -6773,23 +11893,6 @@
    ]
   },
   {
-   "name": "正法寺変電所",
-   "structure_sites": [
-    "kansai_site_bc24b0aff3b6",
-    "chubu_site_bc24b0aff3b6"
-   ],
-   "pairs": [
-    [
-     77,
-     22
-    ],
-    [
-     77,
-     6
-    ]
-   ]
-  },
-  {
    "name": "勝堂変電所",
    "structure_sites": [
     "kansai_site_90d458227ffa",
@@ -6819,30 +11922,6 @@
     [
      77,
      6
-    ]
-   ]
-  },
-  {
-   "name": "湖南変電所",
-   "structure_sites": [
-    "kansai_site_dbde1c61fa8d"
-   ],
-   "pairs": [
-    [
-     275,
-     77
-    ]
-   ]
-  },
-  {
-   "name": "栗東変電所",
-   "structure_sites": [
-    "kansai_site_c7b47eac2f36"
-   ],
-   "pairs": [
-    [
-     275,
-     77
     ]
    ]
   },
@@ -6880,6 +11959,18 @@
      77,
      22
     ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "西天川変電所",
+   "structure_sites": [
+    "kansai_site_cd7197965965"
+   ],
+   "pairs": [
     [
      77,
      6
@@ -6956,6 +12047,22 @@
     "kansai_site_cdad12d0a327"
    ],
    "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "長野変電所",
+   "structure_sites": [
+    "kansai_site_52f34cbf7a54"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
     [
      77,
      6
@@ -7081,12 +12188,25 @@
    ],
    "pairs": [
     [
-     154,
-     77
+     77,
+     22
     ],
     [
      77,
-     22
+     6
+    ]
+   ]
+  },
+  {
+   "name": "青野変電所",
+   "structure_sites": [
+    "kansai_site_4e4e3fa40b27",
+    "chubu_site_4e4e3fa40b27"
+   ],
+   "pairs": [
+    [
+     77,
+     33
     ],
     [
      77,
@@ -7103,8 +12223,28 @@
    "pairs": [
     [
      77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "尼東変電所",
+   "structure_sites": [
+    "kansai_site_f9781f151462"
+   ],
+   "pairs": [
+    [
+     77,
      22
-    ],
+    ]
+   ]
+  },
+  {
+   "name": "松陰変電所",
+   "structure_sites": [
+    "kansai_site_769475c1684f"
+   ],
+   "pairs": [
     [
      77,
      6
@@ -7112,9 +12252,9 @@
    ]
   },
   {
-   "name": "長野変電所",
+   "name": "神足変電所",
    "structure_sites": [
-    "kansai_site_5c6009c22f62"
+    "kansai_site_a965b8cad7ee"
    ],
    "pairs": [
     [
@@ -7124,13 +12264,17 @@
     [
      77,
      6
-    ],
+    ]
+   ]
+  },
+  {
+   "name": "大原野変電所",
+   "structure_sites": [
+    "kansai_site_42d5e7bac4fa"
+   ],
+   "pairs": [
     [
-     33,
-     6
-    ],
-    [
-     22,
+     77,
      6
     ]
    ]
@@ -7143,10 +12287,18 @@
    "pairs": [
     [
      77,
-     22
-    ],
+     6
+    ]
+   ]
+  },
+  {
+   "name": "宮井変電所",
+   "structure_sites": [
+    "kansai_site_179654212082"
+   ],
+   "pairs": [
     [
-     77,
+     33,
      6
     ]
    ]
@@ -7159,10 +12311,6 @@
    "pairs": [
     [
      33,
-     6
-    ],
-    [
-     22,
      6
     ]
    ]
@@ -7258,25 +12406,10 @@
    ]
   },
   {
-   "name": "山崎開閉所",
-   "structure_sites": [
-    "kansai_site_3aaa1e0d675c"
-   ],
-   "pairs": [
-    [
-     77,
-     33
-    ],
-    [
-     77,
-     6
-    ]
-   ]
-  },
-  {
    "name": "伊勢開閉所",
    "structure_sites": [
-    "kansai_site_52b25172d443"
+    "kansai_site_52b25172d443",
+    "chubu_site_52b25172d443"
    ],
    "pairs": [
     [
@@ -7298,11 +12431,15 @@
    ]
   },
   {
-   "name": "都島変電所",
+   "name": "広畑変電所",
    "structure_sites": [
-    "kansai_site_becd03144ced"
+    "kansai_site_25f95c44d4c0"
    ],
    "pairs": [
+    [
+     77,
+     33
+    ],
     [
      77,
      6
@@ -7310,22 +12447,13 @@
    ]
   },
   {
-   "name": "富田変電所",
+   "name": "都島変電所",
    "structure_sites": [
-    "kansai_site_06a2fed9ea8c",
-    "chubu_site_06a2fed9ea8c"
+    "kansai_site_becd03144ced"
    ],
    "pairs": [
     [
      77,
-     22
-    ],
-    [
-     77,
-     6
-    ],
-    [
-     33,
      6
     ]
    ]
@@ -7371,19 +12499,6 @@
    ]
   },
   {
-   "name": "海部開閉所",
-   "structure_sites": [
-    "kansai_site_31507bbfca2a",
-    "chubu_site_31507bbfca2a"
-   ],
-   "pairs": [
-    [
-     33,
-     6
-    ]
-   ]
-  },
-  {
    "name": "西三国変電所",
    "structure_sites": [
     "kansai_site_46add155f5dc"
@@ -7401,10 +12516,6 @@
     "kansai_site_2adf62b4d6a3"
    ],
    "pairs": [
-    [
-     154,
-     77
-    ],
     [
      77,
      22
@@ -7521,6 +12632,34 @@
    ]
   },
   {
+   "name": "長田野変電所",
+   "structure_sites": [
+    "kansai_site_260726e96e27"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大蔵谷変電所",
+   "structure_sites": [
+    "kansai_site_c9e42fa64914"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "須磨変電所",
    "structure_sites": [
     "kansai_site_84db04f37bb5"
@@ -7535,7 +12674,19 @@
   {
    "name": "田口変電所",
    "structure_sites": [
-    "kansai_site_9f5857667435"
+    "kansai_site_2cc60c6a0800"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "錦織変電所",
+   "structure_sites": [
+    "kansai_site_9578ac159a4d"
    ],
    "pairs": [
     [
@@ -7573,6 +12724,18 @@
    ]
   },
   {
+   "name": "太地変電所",
+   "structure_sites": [
+    "kansai_site_589afbddbe26"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "布施変電所",
    "structure_sites": [
     "kansai_site_3c518fed9c8a"
@@ -7588,18 +12751,6 @@
    "name": "足代変電所",
    "structure_sites": [
     "kansai_site_12ab32c361dd"
-   ],
-   "pairs": [
-    [
-     77,
-     6
-    ]
-   ]
-  },
-  {
-   "name": "別府変電所",
-   "structure_sites": [
-    "kansai_site_5c04e0b2059d"
    ],
    "pairs": [
     [
@@ -7655,10 +12806,6 @@
     "chubu_site_67e53dfbb86a"
    ],
    "pairs": [
-    [
-     77,
-     22
-    ],
     [
      77,
      6
@@ -8014,6 +13161,30 @@
    ]
   },
   {
+   "name": "岩井変電所",
+   "structure_sites": [
+    "kansai_site_0050268b53ff"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "波路変電所",
+   "structure_sites": [
+    "kansai_site_2795ecfae2dc"
+   ],
+   "pairs": [
+    [
+     33,
+     6
+    ]
+   ]
+  },
+  {
    "name": "大山崎変電所",
    "structure_sites": [
     "kansai_site_85a35f211478"
@@ -8030,10 +13201,35 @@
    ]
   },
   {
+   "name": "押部谷変電所",
+   "structure_sites": [
+    "kansai_site_2c54f582bf9d"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "甲西変電所",
    "structure_sites": [
     "kansai_site_3b241021008e",
     "chubu_site_3b241021008e"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大砂後変電所",
+   "structure_sites": [
+    "kansai_site_7b0715e5e66e",
+    "chubu_site_7b0715e5e66e"
    ],
    "pairs": [
     [
@@ -8079,6 +13275,22 @@
    ]
   },
   {
+   "name": "別所変電所",
+   "structure_sites": [
+    "kansai_site_82734912638e"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "塚口変電所",
    "structure_sites": [
     "kansai_site_3a2674e0b08d"
@@ -8086,6 +13298,18 @@
    "pairs": [
     [
      77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "新舞子変電所",
+   "structure_sites": [
+    "kansai_site_f48c6cbb5f8d"
+   ],
+   "pairs": [
+    [
+     33,
      6
     ]
    ]
@@ -8099,6 +13323,18 @@
     [
      77,
      22
+    ]
+   ]
+  },
+  {
+   "name": "如是変電所",
+   "structure_sites": [
+    "kansai_site_a6e8220fde6f"
+   ],
+   "pairs": [
+    [
+     77,
+     6
     ]
    ]
   },
@@ -8143,9 +13379,21 @@
    ]
   },
   {
-   "name": "久世変電所",
+   "name": "久津川変電所",
    "structure_sites": [
-    "kansai_site_02b83e4f5c74"
+    "kansai_site_d3eb4b130df0"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "岡変電所",
+   "structure_sites": [
+    "kansai_site_c1f4fc7f093f"
    ],
    "pairs": [
     [
@@ -8197,14 +13445,6 @@
    ],
    "pairs": [
     [
-     154,
-     77
-    ],
-    [
-     77,
-     33
-    ],
-    [
      77,
      6
     ]
@@ -8239,23 +13479,6 @@
    ]
   },
   {
-   "name": "北野変電所",
-   "structure_sites": [
-    "kansai_site_7930af28608f",
-    "chubu_site_7930af28608f"
-   ],
-   "pairs": [
-    [
-     77,
-     6
-    ],
-    [
-     22,
-     6
-    ]
-   ]
-  },
-  {
    "name": "田中変電所",
    "structure_sites": [
     "kansai_site_c29108091e22"
@@ -8265,19 +13488,6 @@
      77,
      22
     ],
-    [
-     77,
-     6
-    ]
-   ]
-  },
-  {
-   "name": "石原変電所",
-   "structure_sites": [
-    "kansai_site_62a93cb8a52b",
-    "chubu_site_62a93cb8a52b"
-   ],
-   "pairs": [
     [
      77,
      6
@@ -8314,18 +13524,6 @@
    ]
   },
   {
-   "name": "河原町変電所",
-   "structure_sites": [
-    "kansai_site_0f027c7cd776"
-   ],
-   "pairs": [
-    [
-     77,
-     6
-    ]
-   ]
-  },
-  {
    "name": "香芝変電所",
    "structure_sites": [
     "kansai_site_b0d09796e3a1"
@@ -8338,15 +13536,27 @@
    ]
   },
   {
+   "name": "三田変電所",
+   "structure_sites": [
+    "kansai_site_cea2df77f0e8"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "東吉野変電所",
    "structure_sites": [
     "kansai_site_3e6411011f45"
    ],
    "pairs": [
-    [
-     77,
-     33
-    ],
     [
      77,
      6
@@ -8434,10 +13644,78 @@
    ]
   },
   {
+   "name": "岩滝変電所",
+   "structure_sites": [
+    "kansai_site_50c43fbce6b1"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "峰山変電所",
+   "structure_sites": [
+    "kansai_site_c4b2cc417d69"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "弥栄町変電所",
+   "structure_sites": [
+    "kansai_site_e940c092bb3a"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "高宮変電所",
    "structure_sites": [
     "kansai_site_3e979596f09f",
     "chubu_site_3e979596f09f"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "佃変電所",
+   "structure_sites": [
+    "kansai_site_cb1f65db2291"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "山南町変電所",
+   "structure_sites": [
+    "kansai_site_2abea7b46e14"
    ],
    "pairs": [
     [
@@ -8459,6 +13737,22 @@
    ]
   },
   {
+   "name": "生瀬変電所",
+   "structure_sites": [
+    "kansai_site_0f796e5796c7"
+   ],
+   "pairs": [
+    [
+     154,
+     22
+    ],
+    [
+     22,
+     6
+    ]
+   ]
+  },
+  {
    "name": "長瀬変電所",
    "structure_sites": [
     "kansai_site_4eb06e07a792"
@@ -8474,6 +13768,18 @@
    "name": "広野変電所",
    "structure_sites": [
     "kansai_site_8cfa0169f098"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "氷上変電所",
+   "structure_sites": [
+    "kansai_site_cc4ceea96476"
    ],
    "pairs": [
     [
@@ -8522,6 +13828,30 @@
    "name": "大和田 変電所",
    "structure_sites": [
     "kansai_site_1bbb196df6ad"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "川合変電所",
+   "structure_sites": [
+    "kansai_site_ef4c6c253657"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "西向変電所",
+   "structure_sites": [
+    "kansai_site_960010fdb571"
    ],
    "pairs": [
     [
@@ -8615,6 +13945,23 @@
    ]
   },
   {
+   "name": "桜谷変電所",
+   "structure_sites": [
+    "kansai_site_787ee09a82aa",
+    "chubu_site_787ee09a82aa"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "広田変電所",
    "structure_sites": [
     "kansai_site_1e25f9240d68"
@@ -8624,6 +13971,43 @@
      77,
      22
     ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "西淡変電所",
+   "structure_sites": [
+    "kansai_site_e81e6a045bf5",
+    "shikoku_site_e81e6a045bf5"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "仮屋変電所",
+   "structure_sites": [
+    "kansai_site_cce4abe8cba5"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "緑町変電所",
+   "structure_sites": [
+    "kansai_site_9cc1c39494e6"
+   ],
+   "pairs": [
     [
      77,
      6
@@ -8647,6 +14031,22 @@
    ]
   },
   {
+   "name": "高塚山変電所",
+   "structure_sites": [
+    "kansai_site_142eb9786cf3"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "市岡変電所",
    "structure_sites": [
     "kansai_site_5d810625da29"
@@ -8655,6 +14055,38 @@
     [
      77,
      22
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "有馬変電所",
+   "structure_sites": [
+    "kansai_site_422bdbec2727"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "柏原変電所",
+   "structure_sites": [
+    "kansai_site_9806ea095528"
+   ],
+   "pairs": [
+    [
+     77,
+     33
     ],
     [
      77,
@@ -8708,6 +14140,19 @@
    ]
   },
   {
+   "name": "高島変電所",
+   "structure_sites": [
+    "kansai_site_6b21eb654700",
+    "chubu_site_6b21eb654700"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "今津変電所",
    "structure_sites": [
     "kansai_site_2a17faf18dc2",
@@ -8753,6 +14198,22 @@
    ]
   },
   {
+   "name": "飾磨港変電所",
+   "structure_sites": [
+    "kansai_site_86977b028df1"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "田辺変電所",
    "structure_sites": [
     "kansai_site_0790c0013298"
@@ -8765,14 +14226,17 @@
    ]
   },
   {
-   "name": "深川変電所",
+   "name": "滝野変電所",
    "structure_sites": [
-    "kansai_site_dfcf611bc98b",
-    "chubu_site_dfcf611bc98b"
+    "kansai_site_0427f6e9369c"
    ],
    "pairs": [
     [
-     22,
+     77,
+     33
+    ],
+    [
+     77,
      6
     ]
    ]
@@ -8806,9 +14270,10 @@
    ]
   },
   {
-   "name": "武庫変電所",
+   "name": "塩津変電所",
    "structure_sites": [
-    "kansai_site_301fc2db77a3"
+    "kansai_site_a7b43b229616",
+    "chubu_site_a7b43b229616"
    ],
    "pairs": [
     [
@@ -8818,15 +14283,11 @@
    ]
   },
   {
-   "name": "神戸変電所",
+   "name": "武庫変電所",
    "structure_sites": [
-    "kansai_site_176790c208da"
+    "kansai_site_301fc2db77a3"
    ],
    "pairs": [
-    [
-     77,
-     33
-    ],
     [
      77,
      6
@@ -8848,7 +14309,7 @@
   {
    "name": "香里変電所",
    "structure_sites": [
-    "kansai_site_460c5d4d5900"
+    "kansai_site_cee187f5ffe8"
    ],
    "pairs": [
     [
@@ -8883,6 +14344,46 @@
      77,
      33
     ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "小代変電所",
+   "structure_sites": [
+    "kansai_site_e0fada3880c1"
+   ],
+   "pairs": [
+    [
+     33,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南山変電所",
+   "structure_sites": [
+    "kansai_site_a5fbdecca81f"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "河原町変電所",
+   "structure_sites": [
+    "kansai_site_9c4c81787a23"
+   ],
+   "pairs": [
     [
      77,
      6
@@ -8930,11 +14431,51 @@
    ]
   },
   {
+   "name": "高野口変電所",
+   "structure_sites": [
+    "kansai_site_b1e042dc9f20"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "四貫島変電所",
+   "structure_sites": [
+    "kansai_site_14e4cc5cd46f"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "大野芝変電所",
    "structure_sites": [
     "kansai_site_8e6d4c5a18da"
    ],
    "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "北条変電所",
+   "structure_sites": [
+    "kansai_site_99514627bad7"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
     [
      77,
      6
@@ -8974,9 +14515,37 @@
    ]
   },
   {
+   "name": "六甲I変電所",
+   "structure_sites": [
+    "kansai_site_4c0eb2b9fb87"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "馬堀変電所",
    "structure_sites": [
     "kansai_site_4e60d45cc4f3"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "住之江変電所",
+   "structure_sites": [
+    "kansai_site_d46032d776e1"
    ],
    "pairs": [
     [
@@ -9011,22 +14580,6 @@
    ]
   },
   {
-   "name": "橋本変電所",
-   "structure_sites": [
-    "kansai_site_70d12cc8da1a"
-   ],
-   "pairs": [
-    [
-     77,
-     33
-    ],
-    [
-     77,
-     6
-    ]
-   ]
-  },
-  {
    "name": "北鳴尾変電所",
    "structure_sites": [
     "kansai_site_79c6b38a61a6"
@@ -9042,6 +14595,34 @@
    "name": "立花変電所",
    "structure_sites": [
     "kansai_site_b89859bbce72"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "新草津変電所",
+   "structure_sites": [
+    "kansai_site_7ecffc3b6d1d"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "矢橋変電所",
+   "structure_sites": [
+    "kansai_site_76f66a8f5c70"
    ],
    "pairs": [
     [
@@ -9148,9 +14729,18 @@
     [
      77,
      6
-    ],
+    ]
+   ]
+  },
+  {
+   "name": "河瀬変電所",
+   "structure_sites": [
+    "kansai_site_8db5f0dbfc4b",
+    "chubu_site_8db5f0dbfc4b"
+   ],
+   "pairs": [
     [
-     22,
+     77,
      6
     ]
    ]
@@ -9172,6 +14762,31 @@
    ]
   },
   {
+   "name": "鈴蘭台変電所",
+   "structure_sites": [
+    "kansai_site_65c6e2832af6"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "平尾変電所",
+   "structure_sites": [
+    "kansai_site_a2dff6173441",
+    "chubu_site_a2dff6173441"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "梅町変電所",
    "structure_sites": [
     "kansai_site_b5a4902e2109"
@@ -9184,11 +14799,116 @@
    ]
   },
   {
+   "name": "養父変電所",
+   "structure_sites": [
+    "kansai_site_70de7136f167"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "生野変電所",
+   "structure_sites": [
+    "kansai_site_342fa2e5cbff"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "竹田変電所",
+   "structure_sites": [
+    "kansai_site_30da755f433e"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大原変電所",
+   "structure_sites": [
+    "kansai_site_2d87e391549e",
+    "chubu_site_2d87e391549e"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "園部変電所",
    "structure_sites": [
     "kansai_site_53ddd7cebbd9"
    ],
    "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "和知変電所",
+   "structure_sites": [
+    "kansai_site_6ef6611ddfdb"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "白鳥変電所",
+   "structure_sites": [
+    "kansai_site_cf76c27f1e0d"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "西舞鶴変電所",
+   "structure_sites": [
+    "kansai_site_631a061fbf6d"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
     [
      77,
      6
@@ -9217,6 +14937,42 @@
      77,
      22
     ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "比良変電所",
+   "structure_sites": [
+    "kansai_site_78af13cc16da"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "中河内変電所",
+   "structure_sites": [
+    "kansai_site_58857ae35c51"
+   ],
+   "pairs": [
+    [
+     154,
+     77
+    ]
+   ]
+  },
+  {
+   "name": "和田山変電所",
+   "structure_sites": [
+    "kansai_site_776a55bf0111"
+   ],
+   "pairs": [
     [
      77,
      6
@@ -9277,15 +15033,27 @@
    ]
   },
   {
+   "name": "加美町変電所",
+   "structure_sites": [
+    "kansai_site_7f2b01bf5cc8"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "新島変電所_2",
    "structure_sites": [
     "kansai_site_f7d845b07f22"
    ],
    "pairs": [
-    [
-     77,
-     22
-    ],
     [
      77,
      6
@@ -9296,6 +15064,18 @@
    "name": "加古川変電所",
    "structure_sites": [
     "kansai_site_b038e71228d7"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "三木変電所",
+   "structure_sites": [
+    "kansai_site_0d5498984f9c"
    ],
    "pairs": [
     [
@@ -9367,9 +15147,37 @@
     [
      77,
      6
+    ]
+   ]
+  },
+  {
+   "name": "洲本変電所",
+   "structure_sites": [
+    "kansai_site_02a92826d11d"
+   ],
+   "pairs": [
+    [
+     77,
+     22
     ],
     [
-     22,
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "野口変電所",
+   "structure_sites": [
+    "kansai_site_b594f845e868"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
      6
     ]
    ]
@@ -9423,18 +15231,6 @@
    ]
   },
   {
-   "name": "梅原変電所",
-   "structure_sites": [
-    "kansai_site_85b92680f8eb"
-   ],
-   "pairs": [
-    [
-     77,
-     6
-    ]
-   ]
-  },
-  {
    "name": "関西電力 旭東変電所",
    "structure_sites": [
     "kansai_site_154e37ae2ce9"
@@ -9447,29 +15243,25 @@
    ]
   },
   {
-   "name": "旭変電所",
+   "name": "城崎変電所",
    "structure_sites": [
-    "kansai_site_784d40ad3b1b"
+    "kansai_site_5549a97323a2"
    ],
    "pairs": [
     [
-     77,
+     33,
      6
     ]
    ]
   },
   {
-   "name": "市場変電所",
+   "name": "東舞鶴変電所",
    "structure_sites": [
-    "kansai_site_dd7cdbcccb2c"
+    "kansai_site_ada610525387"
    ],
    "pairs": [
     [
      77,
-     6
-    ],
-    [
-     33,
      6
     ]
    ]
@@ -9487,14 +15279,14 @@
    ]
   },
   {
-   "name": "松原変電所",
+   "name": "薬師変電所",
    "structure_sites": [
-    "kansai_site_31c8cc5df93a"
+    "kansai_site_c9b1a7959599"
    ],
    "pairs": [
     [
      77,
-     22
+     33
     ],
     [
      77,
@@ -9515,11 +15307,39 @@
    ]
   },
   {
+   "name": "山本変電所",
+   "structure_sites": [
+    "kansai_site_d895e01e8eb4"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "荒木変電所",
    "structure_sites": [
     "kansai_site_fea850831595"
    ],
    "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "岸和田変電所",
+   "structure_sites": [
+    "kansai_site_a718dea22f27"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
     [
      77,
      6
@@ -9546,6 +15366,19 @@
    "pairs": [
     [
      77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "荒川変電所",
+   "structure_sites": [
+    "kansai_site_272ffe9b312a",
+    "chubu_site_272ffe9b312a"
+   ],
+   "pairs": [
+    [
+     33,
      6
     ]
    ]
@@ -9660,6 +15493,50 @@
    ]
   },
   {
+   "name": "三山木変電所",
+   "structure_sites": [
+    "kansai_site_42e556c200db"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "三国変電所",
+   "structure_sites": [
+    "kansai_site_0d50033ae498"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "菅原町変電所",
+   "structure_sites": [
+    "kansai_site_5acf3a60beaf"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "竹野変電所",
    "structure_sites": [
     "kansai_site_9739851b3249"
@@ -9672,16 +15549,12 @@
    ]
   },
   {
-   "name": "川西変電所",
+   "name": "彦根変電所",
    "structure_sites": [
-    "kansai_site_58aee27a13ac",
-    "chubu_site_58aee27a13ac"
+    "kansai_site_c13c0a9b9780",
+    "chubu_site_c13c0a9b9780"
    ],
    "pairs": [
-    [
-     77,
-     22
-    ],
     [
      77,
      6
@@ -9697,10 +15570,6 @@
     [
      77,
      6
-    ],
-    [
-     22,
-     6
     ]
    ]
   },
@@ -9708,6 +15577,18 @@
    "name": "青山変電所",
    "structure_sites": [
     "kansai_site_f2cadde4eda2"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "岩園変電所",
+   "structure_sites": [
+    "kansai_site_7dff6896d3c2"
    ],
    "pairs": [
     [
@@ -9773,6 +15654,36 @@
    "structure_sites": [
     "kansai_site_c22d8a552e91",
     "chubu_site_c22d8a552e91"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "豊郷変電所",
+   "structure_sites": [
+    "kansai_site_551d7c19b4e4",
+    "chubu_site_551d7c19b4e4"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "五個荘変電所",
+   "structure_sites": [
+    "kansai_site_e97128c28e3a",
+    "chubu_site_e97128c28e3a"
    ],
    "pairs": [
     [
@@ -9870,6 +15781,18 @@
    ]
   },
   {
+   "name": "寺方変電所",
+   "structure_sites": [
+    "kansai_site_bb277622655c"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "浜の宮変電所",
    "structure_sites": [
     "kansai_site_00f805efe418"
@@ -9905,50 +15828,6 @@
     ],
     [
      77,
-     6
-    ]
-   ]
-  },
-  {
-   "name": "末広変電所",
-   "structure_sites": [
-    "kansai_site_f83a2353dc74"
-   ],
-   "pairs": [
-    [
-     77,
-     6
-    ]
-   ]
-  },
-  {
-   "name": "茨木変電所",
-   "structure_sites": [
-    "kansai_site_c25d62a7c56e"
-   ],
-   "pairs": [
-    [
-     77,
-     6
-    ]
-   ]
-  },
-  {
-   "name": "三田変電所",
-   "structure_sites": [
-    "kansai_site_5b1ff6270622"
-   ],
-   "pairs": [
-    [
-     77,
-     22
-    ],
-    [
-     77,
-     6
-    ],
-    [
-     33,
      6
     ]
    ]
@@ -10062,6 +15941,18 @@
    ]
   },
   {
+   "name": "丹後木津変電所",
+   "structure_sites": [
+    "kansai_site_2b8123a0dd56"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "神田変電所",
    "structure_sites": [
     "kansai_site_4e2775ec2215"
@@ -10079,6 +15970,34 @@
     "kansai_site_9d3cf84829af"
    ],
    "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "姫島変電所",
+   "structure_sites": [
+    "kansai_site_2cf47786dd9c"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南港変電所",
+   "structure_sites": [
+    "kansai_site_15e19742b3ec"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
     [
      77,
      6
@@ -10115,10 +16034,6 @@
     "kansai_site_b2c91ed64292"
    ],
    "pairs": [
-    [
-     77,
-     22
-    ],
     [
      77,
      6
@@ -10162,6 +16077,20 @@
    ]
   },
   {
+   "name": "葉山東変電所",
+   "structure_sites": [
+    "kansai_site_0c3ca846287e",
+    "chubu_site_0c3ca846287e",
+    "chubu_site_50dcce6b2510"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "栄変電所",
    "structure_sites": [
     "kansai_site_c34fcd93ecfc",
@@ -10178,6 +16107,18 @@
    "name": "夢洲変電所",
    "structure_sites": [
     "kansai_site_9919f01bcec6"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "鳥飼変電所",
+   "structure_sites": [
+    "kansai_site_a9a647ca3dea"
    ],
    "pairs": [
     [
@@ -10217,7 +16158,7 @@
   {
    "name": "箕面変電所",
    "structure_sites": [
-    "kansai_site_f494fe2c8acc"
+    "kansai_site_6f090f0b6d71"
    ],
    "pairs": [
     [
@@ -10303,6 +16244,18 @@
    ]
   },
   {
+   "name": "皇子山変電所",
+   "structure_sites": [
+    "kansai_site_69758801acae"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "関西電力 真砂変電所",
    "structure_sites": [
     "kansai_site_a6dcbb61c1ad"
@@ -10359,6 +16312,35 @@
    ]
   },
   {
+   "name": "木浜変電所",
+   "structure_sites": [
+    "kansai_site_39d0e5c7af4c"
+   ],
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "中主変電所",
+   "structure_sites": [
+    "kansai_site_011f56c5ffe7",
+    "chubu_site_011f56c5ffe7"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "関西電力 東郷変電所",
    "structure_sites": [
     "kansai_site_48add08c43db"
@@ -10403,26 +16385,6 @@
     [
      77,
      6
-    ],
-    [
-     33,
-     6
-    ]
-   ]
-  },
-  {
-   "name": "神足変電所",
-   "structure_sites": [
-    "kansai_site_0fa9ac81a3f1"
-   ],
-   "pairs": [
-    [
-     77,
-     22
-    ],
-    [
-     77,
-     6
     ]
    ]
   },
@@ -10442,6 +16404,42 @@
    "name": "谷変電所",
    "structure_sites": [
     "kansai_site_6ca196c33f38"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南部変電所",
+   "structure_sites": [
+    "kansai_site_a49b276deddc"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "芳養変電所",
+   "structure_sites": [
+    "kansai_site_d5df6cb3cfbf"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "印南町変電所",
+   "structure_sites": [
+    "kansai_site_010f02a363b9"
    ],
    "pairs": [
     [
@@ -10504,9 +16502,217 @@
    ]
   },
   {
+   "name": "芥川変電所",
+   "structure_sites": [
+    "kansai_site_dde6a491f1dc"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "岩田変電所",
+   "structure_sites": [
+    "kansai_site_788afe777248"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "関西電力 日置荘変電所",
+   "structure_sites": [
+    "kansai_site_1f34deec5fa3"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "北野田変電所",
+   "structure_sites": [
+    "kansai_site_11661a220fd4"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "小山変電所",
+   "structure_sites": [
+    "kansai_site_65ff8cceac0a"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "深阪変電所",
+   "structure_sites": [
+    "kansai_site_8ad05a210f19"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南赤穂変電所",
+   "structure_sites": [
+    "kansai_site_4bbdacdd9fe9",
+    "chugoku_site_4bbdacdd9fe9"
+   ],
+   "pairs": [
+    [
+     275,
+     77
+    ]
+   ]
+  },
+  {
+   "name": "佐用変電所",
+   "structure_sites": [
+    "kansai_site_d7b3d55a80f2",
+    "chugoku_site_d7b3d55a80f2"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "西赤穂変電所",
+   "structure_sites": [
+    "kansai_site_64685d076899",
+    "chugoku_site_64685d076899"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "相生変電所",
+   "structure_sites": [
+    "kansai_site_e8057a83cf55",
+    "chugoku_site_e8057a83cf55"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "上月変電所",
+   "structure_sites": [
+    "kansai_site_172f5b8dcb21",
+    "chugoku_site_172f5b8dcb21"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "上郡変電所",
+   "structure_sites": [
+    "kansai_site_1be7beb7d7c1",
+    "chugoku_site_1be7beb7d7c1"
+   ],
+   "pairs": [
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "テクノポリス変電所",
+   "structure_sites": [
+    "kansai_site_0c64368d8a06",
+    "chugoku_site_0c64368d8a06"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "赤穂変電所",
+   "structure_sites": [
+    "kansai_site_f4b2c9494dcc",
+    "chugoku_site_f4b2c9494dcc"
+   ],
+   "pairs": [
+    [
+     77,
+     33
+    ],
+    [
+     77,
+     6
+    ]
+   ]
+  },
+  {
    "name": "人吉変電所",
    "structure_sites": [
     "kyushu_site_95be28fa0410"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "本渡変電所",
+   "structure_sites": [
+    "kyushu_site_7c39d58e28f6"
    ],
    "pairs": [
     [
@@ -10530,7 +16736,7 @@
   {
    "name": "水俣変電所",
    "structure_sites": [
-    "kyushu_site_c29a880e4ea3"
+    "kyushu_site_c8fa15086794"
    ],
    "pairs": [
     [
@@ -10640,6 +16846,18 @@
    ]
   },
   {
+   "name": "佐志変電所",
+   "structure_sites": [
+    "kyushu_site_c4fa66838479"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "横川変電所",
    "structure_sites": [
     "kyushu_site_813001c4e21f"
@@ -10732,15 +16950,35 @@
    ]
   },
   {
+   "name": "阿久根変電所",
+   "structure_sites": [
+    "kyushu_site_b019a92c6dbf"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "牛深変電所",
+   "structure_sites": [
+    "kyushu_site_7f49ed53462d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "八代変電所",
    "structure_sites": [
     "kyushu_site_050d6cffa3fe"
    ],
    "pairs": [
-    [
-     220,
-     66
-    ],
     [
      66,
      6
@@ -10753,10 +16991,6 @@
     "kyushu_site_fa0bda35e88c"
    ],
    "pairs": [
-    [
-     110,
-     66
-    ],
     [
      66,
      6
@@ -10780,6 +17014,30 @@
    ]
   },
   {
+   "name": "芦北変電所",
+   "structure_sites": [
+    "kyushu_site_3000330a3cb7"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "日奈久変電所",
+   "structure_sites": [
+    "kyushu_site_7266944a8f81"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "三角変電所",
    "structure_sites": [
     "kyushu_site_a0aa650c0dfb"
@@ -10795,6 +17053,18 @@
    "name": "大矢野変電所",
    "structure_sites": [
     "kyushu_site_00e527df7217"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "田浦変電所",
+   "structure_sites": [
+    "kyushu_site_b5d82f15011e"
    ],
    "pairs": [
     [
@@ -10868,18 +17138,6 @@
     [
      66,
      6
-    ]
-   ]
-  },
-  {
-   "name": "宮崎変電所",
-   "structure_sites": [
-    "kyushu_site_fc9ba2efc0cc"
-   ],
-   "pairs": [
-    [
-     500,
-     220
     ]
    ]
   },
@@ -10987,6 +17245,30 @@
    "name": "野方変電所",
    "structure_sites": [
     "kyushu_site_54eab3e2baa7"
+   ],
+   "pairs": [
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "笠之原変電所",
+   "structure_sites": [
+    "kyushu_site_69d925ad9469"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "末吉変電所",
+   "structure_sites": [
+    "kyushu_site_c68ee952f327"
    ],
    "pairs": [
     [
@@ -11148,6 +17430,18 @@
    ]
   },
   {
+   "name": "若葉変電所",
+   "structure_sites": [
+    "kyushu_site_d70d83427402"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "木上変電所",
    "structure_sites": [
     "kyushu_site_35ebbb863e2b"
@@ -11198,7 +17492,7 @@
   {
    "name": "延岡変電所",
    "structure_sites": [
-    "kyushu_site_d8a383040f84"
+    "kyushu_site_d58de8058731"
    ],
    "pairs": [
     [
@@ -11267,6 +17561,18 @@
     ],
     [
      22,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "塚原変電所",
+   "structure_sites": [
+    "kyushu_site_688b0bf18040"
+   ],
+   "pairs": [
+    [
+     110,
      6
     ]
    ]
@@ -11404,10 +17710,6 @@
     [
      66,
      6
-    ],
-    [
-     22,
-     6
     ]
    ]
   },
@@ -11472,11 +17774,51 @@
    ]
   },
   {
+   "name": "新宮変電所",
+   "structure_sites": [
+    "kyushu_site_dffb1874d0c8"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "九州電力 古賀変電所",
    "structure_sites": [
     "kyushu_site_9117d36a4ed6"
    ],
    "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "平田台変電所",
+   "structure_sites": [
+    "kyushu_site_0f4c35274dfd"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "上白水変電所",
+   "structure_sites": [
+    "kyushu_site_597123b356fb"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
     [
      66,
      6
@@ -11543,6 +17885,18 @@
    "name": "北佐賀変電所",
    "structure_sites": [
     "kyushu_site_22babaddad35"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "宇美変電所",
+   "structure_sites": [
+    "kyushu_site_2cfaf8b77096"
    ],
    "pairs": [
     [
@@ -11776,6 +18130,22 @@
    ]
   },
   {
+   "name": "今宿変電所",
+   "structure_sites": [
+    "kyushu_site_f4b5d7cd3c1b"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "武雄変電所",
    "structure_sites": [
     "kyushu_site_083a31804d46"
@@ -11788,13 +18158,13 @@
    ]
   },
   {
-   "name": "松島変電所",
+   "name": "広川変電所",
    "structure_sites": [
-    "kyushu_site_b02696909789"
+    "kyushu_site_3d8cd5fbf5eb"
    ],
    "pairs": [
     [
-     22,
+     66,
      6
     ]
    ]
@@ -11888,11 +18258,39 @@
    ]
   },
   {
+   "name": "横竹変電所",
+   "structure_sites": [
+    "kyushu_site_4add8b7b10be"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "九州電力福間変電所",
    "structure_sites": [
     "kyushu_site_ac4e1d6a5388"
    ],
    "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "塩屋変電所",
+   "structure_sites": [
+    "kyushu_site_cc5d5c198679"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
     [
      66,
      6
@@ -11959,10 +18357,6 @@
    "pairs": [
     [
      66,
-     6
-    ],
-    [
-     22,
      6
     ]
    ]
@@ -12040,6 +18434,22 @@
    ]
   },
   {
+   "name": "大牟田変電所",
+   "structure_sites": [
+    "kyushu_site_18f9b189e14d"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "九州電力 万田変電所",
    "structure_sites": [
     "kyushu_site_e8abcd2a2dc2"
@@ -12052,9 +18462,21 @@
    ]
   },
   {
-   "name": "九州電力 大和変電所",
+   "name": "柳川変電所",
    "structure_sites": [
-    "kyushu_site_2bc1ed2b2592"
+    "kyushu_site_7ccca3260062"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "浜田変電所",
+   "structure_sites": [
+    "kyushu_site_faa40422b78d"
    ],
    "pairs": [
     [
@@ -12088,6 +18510,50 @@
    ]
   },
   {
+   "name": "前原変電所",
+   "structure_sites": [
+    "kyushu_site_8f90bbdc116d"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "瀬高変電所",
+   "structure_sites": [
+    "kyushu_site_65cbe3b706ae"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "アイランドシティ変電所",
+   "structure_sites": [
+    "kyushu_site_f7161c1ec4e7"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "田川変電所",
    "structure_sites": [
     "kyushu_site_bfffc60461f0"
@@ -12107,18 +18573,6 @@
    "pairs": [
     [
      66,
-     6
-    ]
-   ]
-  },
-  {
-   "name": "山田変電所",
-   "structure_sites": [
-    "kyushu_site_97bafdccba5e"
-   ],
-   "pairs": [
-    [
-     22,
      6
     ]
    ]
@@ -12160,9 +18614,37 @@
    ]
   },
   {
+   "name": "木室変電所",
+   "structure_sites": [
+    "kyushu_site_f7482588d8e9"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "菰屋変電所",
    "structure_sites": [
     "kyushu_site_95b79addc571"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "延命寺変電所",
+   "structure_sites": [
+    "kyushu_site_708699f3f5c0"
    ],
    "pairs": [
     [
@@ -12183,18 +18665,6 @@
     ],
     [
      66,
-     6
-    ]
-   ]
-  },
-  {
-   "name": "日吉変電所",
-   "structure_sites": [
-    "kyushu_site_8b89f0c92a5b"
-   ],
-   "pairs": [
-    [
-     22,
      6
     ]
    ]
@@ -12240,6 +18710,46 @@
    ]
   },
   {
+   "name": "吉井変電所",
+   "structure_sites": [
+    "kyushu_site_bf0ca53b27b7"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "相浦変電所",
+   "structure_sites": [
+    "kyushu_site_329f9504d625"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "周船寺変電所",
+   "structure_sites": [
+    "kyushu_site_44106e7640ca"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "九州電力飛田変電所",
    "structure_sites": [
     "kyushu_site_68dc03dcfea9"
@@ -12277,6 +18787,62 @@
      66,
      22
     ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "早岐変電所",
+   "structure_sites": [
+    "kyushu_site_3c2ea6a72780"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "神野変電所",
+   "structure_sites": [
+    "kyushu_site_460638d45f82"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "鍋島変電所",
+   "structure_sites": [
+    "kyushu_site_8e5954f50939"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "高木瀬変電所",
+   "structure_sites": [
+    "kyushu_site_b1a93efbb86c"
+   ],
+   "pairs": [
     [
      66,
      6
@@ -12396,6 +18962,22 @@
    ]
   },
   {
+   "name": "西山鹿変電所",
+   "structure_sites": [
+    "kyushu_site_59cea1e908bf"
+   ],
+   "pairs": [
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     6
+    ]
+   ]
+  },
+  {
    "name": "山鹿変電所",
    "structure_sites": [
     "kyushu_site_6f176537612f"
@@ -12422,7 +19004,7 @@
   {
    "name": "牛津変電所",
    "structure_sites": [
-    "kyushu_site_ecff44c2cdf2"
+    "kyushu_site_f89352807dd8"
    ],
    "pairs": [
     [
@@ -12488,15 +19070,35 @@
    ]
   },
   {
+   "name": "徳須恵変電所",
+   "structure_sites": [
+    "kyushu_site_427c3f6f168e"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "浜玉変電所",
+   "structure_sites": [
+    "kyushu_site_86ad88215315"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "大村変電所",
    "structure_sites": [
     "kyushu_site_25a415e3743e"
    ],
    "pairs": [
-    [
-     110,
-     66
-    ],
     [
      66,
      22
@@ -12668,6 +19270,18 @@
    ]
   },
   {
+   "name": "嬉野変電所",
+   "structure_sites": [
+    "kyushu_site_f47c3fa2c1d3"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "有家変電所",
    "structure_sites": [
     "kyushu_site_31c62867f18a"
@@ -12728,6 +19342,42 @@
    ]
   },
   {
+   "name": "元石変電所",
+   "structure_sites": [
+    "kyushu_site_1eabc3530545"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "塩田変電所",
+   "structure_sites": [
+    "kyushu_site_e67b21a2f9f7"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大財変電所",
+   "structure_sites": [
+    "kyushu_site_2f0d80683fc0"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "九州電力　日宇変電所",
    "structure_sites": [
     "kyushu_site_9f65aa965ea7"
@@ -12768,6 +19418,22 @@
    ]
   },
   {
+   "name": "村田変電所",
+   "structure_sites": [
+    "kyushu_site_57f74793f984"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "壱岐変電所",
    "structure_sites": [
     "kyushu_site_74054a699d86"
@@ -12783,6 +19449,18 @@
    "name": "七隈変電所",
    "structure_sites": [
     "kyushu_site_7467b81b5ba6"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "岩屋変電所",
+   "structure_sites": [
+    "kyushu_site_7878da5f8fdf"
    ],
    "pairs": [
     [
@@ -12832,26 +19510,29 @@
    ]
   },
   {
-   "name": "小倉変電所",
+   "name": "大分変電所",
    "structure_sites": [
-    "kyushu_site_820f4e144314",
-    "chugoku_site_820f4e144314"
+    "kyushu_site_e3af89bc7234"
    ],
    "pairs": [
     [
-     22,
+     66,
      6
     ]
    ]
   },
   {
-   "name": "中津変電所",
+   "name": "岸井変電所",
    "structure_sites": [
-    "kyushu_site_948269abf816"
+    "kyushu_site_8d6913b14002"
    ],
    "pairs": [
     [
-     22,
+     66,
+     22
+    ],
+    [
+     66,
      6
     ]
    ]
@@ -12887,9 +19568,57 @@
    ]
   },
   {
+   "name": "下筌変電所",
+   "structure_sites": [
+    "kyushu_site_ec20becd7bbc"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "九州電力 湯布院変電所",
    "structure_sites": [
     "kyushu_site_bce7b0119aca"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "宇島変電所",
+   "structure_sites": [
+    "kyushu_site_3333b69ed3f7"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "鶴川変電所",
+   "structure_sites": [
+    "kyushu_site_f6269d7bb26d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "安岐変電所",
+   "structure_sites": [
+    "kyushu_site_6cb1ec753d63"
    ],
    "pairs": [
     [
@@ -12935,6 +19664,42 @@
    ]
   },
   {
+   "name": "柿原変電所",
+   "structure_sites": [
+    "kyushu_site_cdf630dcacc3"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "幸野変電所",
+   "structure_sites": [
+    "kyushu_site_3f11030e194c"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "沈堕変電所",
+   "structure_sites": [
+    "kyushu_site_4999c143f54e"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "犬飼変電所",
    "structure_sites": [
     "kyushu_site_e7b172854d90"
@@ -12947,9 +19712,9 @@
    ]
   },
   {
-   "name": "海崎変電所",
+   "name": "湯山変電所",
    "structure_sites": [
-    "kyushu_site_b390b96dc33a"
+    "kyushu_site_02417892a340"
    ],
    "pairs": [
     [
@@ -12959,9 +19724,34 @@
    ]
   },
   {
-   "name": "上野変電所",
+   "name": "中山変電所",
    "structure_sites": [
-    "kyushu_site_69a9475425f4"
+    "kyushu_site_68decf95a6e5",
+    "chugoku_site_68decf95a6e5"
+   ],
+   "pairs": [
+    [
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大津変電所",
+   "structure_sites": [
+    "kyushu_site_6c26af93dc0e"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "海崎変電所",
+   "structure_sites": [
+    "kyushu_site_99588806dc72"
    ],
    "pairs": [
     [
@@ -13127,15 +19917,14 @@
    ]
   },
   {
-   "name": "原町変電所",
+   "name": "上岡変電所",
    "structure_sites": [
-    "kyushu_site_9664fc12d23f",
-    "chugoku_site_9664fc12d23f"
+    "kyushu_site_608245140899"
    ],
    "pairs": [
     [
-     22,
-     6
+     66,
+     22
     ]
    ]
   },
@@ -13162,6 +19951,42 @@
     [
      66,
      22
+    ]
+   ]
+  },
+  {
+   "name": "東小城変電所",
+   "structure_sites": [
+    "kyushu_site_3089a0f3f8a8"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "種子島第一変電所",
+   "structure_sites": [
+    "kyushu_site_380c10b973e4"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "新種子島変電所",
+   "structure_sites": [
+    "kyushu_site_552734408cef"
+   ],
+   "pairs": [
+    [
+     66,
+     6
     ]
    ]
   },
@@ -13195,6 +20020,34 @@
     "okinawa_site_12e0c2352999"
    ],
    "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "具志頭変電所",
+   "structure_sites": [
+    "okinawa_site_82c747255d52"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "仲石変電所",
+   "structure_sites": [
+    "okinawa_site_fb899f77881c"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
     [
      66,
      6
@@ -13354,9 +20207,61 @@
    ]
   },
   {
+   "name": "城間変電所",
+   "structure_sites": [
+    "okinawa_site_3a20f9d5167e"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "牧港第一変電所",
+   "structure_sites": [
+    "okinawa_site_4af577edd833"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "瑞慶覧変電所",
    "structure_sites": [
     "okinawa_site_ba436a18dace"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "知花変電所",
+   "structure_sites": [
+    "okinawa_site_afce1cd8c3a1"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "石川変電所",
+   "structure_sites": [
+    "okinawa_site_bc04e9cc0aad"
    ],
    "pairs": [
     [
@@ -13410,9 +20315,157 @@
    ]
   },
   {
+   "name": "本部変電所",
+   "structure_sites": [
+    "okinawa_site_bb071f186471"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "糸満変電所",
+   "structure_sites": [
+    "okinawa_site_df2fe3eb3122"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大保変電所",
+   "structure_sites": [
+    "okinawa_site_6a0d6a7c68d2"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "与勝変電所",
+   "structure_sites": [
+    "okinawa_site_c5a01f221150"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "天願変電所",
+   "structure_sites": [
+    "okinawa_site_45dfd12ee3a0"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "今帰仁変電所",
+   "structure_sites": [
+    "okinawa_site_e40b198ed040"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "安和変電所",
+   "structure_sites": [
+    "okinawa_site_00569c53c48f"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "名護変電所",
+   "structure_sites": [
+    "okinawa_site_f2711f23e493"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "喜瀬変電所",
    "structure_sites": [
     "okinawa_site_1b5fc7294049"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "冨着変電所",
+   "structure_sites": [
+    "okinawa_site_5584d108940e"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "伊波変電所",
+   "structure_sites": [
+    "okinawa_site_03c60475a15a"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "高安変電所",
+   "structure_sites": [
+    "okinawa_site_1a05b61fe966"
    ],
    "pairs": [
     [
@@ -13454,6 +20507,42 @@
    ]
   },
   {
+   "name": "古波蔵変電所",
+   "structure_sites": [
+    "okinawa_site_ac7356355f3e"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "伊平変電所",
+   "structure_sites": [
+    "okinawa_site_dc54248e11b1"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大名変電所",
+   "structure_sites": [
+    "okinawa_site_d7203db8d8ee"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "壷川変電所",
    "structure_sites": [
     "okinawa_site_5e6d61416a84"
@@ -13468,8 +20557,8 @@
   {
    "name": "栗林変電所",
    "structure_sites": [
-    "shikoku_site_a1a6572ee5b8",
-    "chugoku_site_a1a6572ee5b8"
+    "shikoku_site_dd1f6f418fb6",
+    "chugoku_site_dd1f6f418fb6"
    ],
    "pairs": [
     [
@@ -13505,6 +20594,19 @@
    ]
   },
   {
+   "name": "大浜変電所",
+   "structure_sites": [
+    "shikoku_site_b8c627afc405",
+    "chugoku_site_b8c627afc405"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "富士見変電所",
    "structure_sites": [
     "shikoku_site_df95f988509e",
@@ -13522,6 +20624,19 @@
    "structure_sites": [
     "shikoku_site_d57647ac936d",
     "chugoku_site_d57647ac936d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "林田変電所",
+   "structure_sites": [
+    "shikoku_site_1ed9f7084d5b",
+    "chugoku_site_1ed9f7084d5b"
    ],
    "pairs": [
     [
@@ -13577,12 +20692,80 @@
    ]
   },
   {
+   "name": "仏生山変電所",
+   "structure_sites": [
+    "shikoku_site_122033cf99c6",
+    "chugoku_site_122033cf99c6"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "重信変電所",
+   "structure_sites": [
+    "shikoku_site_c13ea09747c0",
+    "chugoku_site_c13ea09747c0"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "下知変電所",
+   "structure_sites": [
+    "shikoku_site_76f7e2038faf"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "屋島変電所",
+   "structure_sites": [
+    "shikoku_site_08336e8c1686",
+    "chugoku_site_08336e8c1686"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "幸町変電所",
    "structure_sites": [
     "shikoku_site_478ad8638757",
     "kansai_site_478ad8638757"
    ],
    "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "香東変電所",
+   "structure_sites": [
+    "shikoku_site_0df1bf7e981d",
+    "chugoku_site_0df1bf7e981d"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
     [
      66,
      6
@@ -13636,6 +20819,19 @@
    ]
   },
   {
+   "name": "小松島変電所",
+   "structure_sites": [
+    "shikoku_site_c7bd11ada55d",
+    "kansai_site_c7bd11ada55d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "応神変電所",
    "structure_sites": [
     "shikoku_site_681cdaab259c",
@@ -13665,6 +20861,73 @@
    ]
   },
   {
+   "name": "香我美変電所",
+   "structure_sites": [
+    "shikoku_site_a92028383218"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "竹原変電所",
+   "structure_sites": [
+    "shikoku_site_0d147067edd8",
+    "chugoku_site_0d147067edd8"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "海南変電所",
+   "structure_sites": [
+    "shikoku_site_7cc820807511"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "末広変電所",
+   "structure_sites": [
+    "shikoku_site_3745bca0403d",
+    "kansai_site_3745bca0403d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "蔵本変電所",
+   "structure_sites": [
+    "shikoku_site_30b64aea2433",
+    "kansai_site_30b64aea2433"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "佐川変電所",
    "structure_sites": [
     "shikoku_site_6908302f3812"
@@ -13685,6 +20948,30 @@
    "structure_sites": [
     "shikoku_site_ffb5a472fdcf",
     "kansai_site_ffb5a472fdcf"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "新改変電所",
+   "structure_sites": [
+    "shikoku_site_a7187bb98de1"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "筆山変電所",
+   "structure_sites": [
+    "shikoku_site_a42c98cae74f"
    ],
    "pairs": [
     [
@@ -13724,10 +21011,218 @@
    ]
   },
   {
+   "name": "豊浜変電所",
+   "structure_sites": [
+    "shikoku_site_5888c2186f7b",
+    "chugoku_site_5888c2186f7b"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "今切変電所",
+   "structure_sites": [
+    "shikoku_site_e8fcedfef0ed",
+    "kansai_site_e8fcedfef0ed"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "常磐変電所",
+   "structure_sites": [
+    "shikoku_site_cbaf38a4a674",
+    "chugoku_site_cbaf38a4a674"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "豊中変電所",
+   "structure_sites": [
+    "shikoku_site_5631b4b89b27",
+    "chugoku_site_5631b4b89b27"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "山本変電所",
+   "structure_sites": [
+    "shikoku_site_6614a9496001",
+    "chugoku_site_6614a9496001"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "一宮変電所",
+   "structure_sites": [
+    "shikoku_site_08615ea84943"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "詫間変電所",
+   "structure_sites": [
+    "shikoku_site_377e198e3b95",
+    "chugoku_site_377e198e3b95"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "仁尾変電所",
+   "structure_sites": [
+    "shikoku_site_b9e57f423418",
+    "chugoku_site_b9e57f423418"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "高瀬変電所",
+   "structure_sites": [
+    "shikoku_site_c16cc8375835",
+    "chugoku_site_c16cc8375835"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "江の口変電所",
+   "structure_sites": [
+    "shikoku_site_ce47d0d47bf8"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "壬生川変電所",
+   "structure_sites": [
+    "shikoku_site_945984505c8a",
+    "chugoku_site_945984505c8a"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "今治変電所",
+   "structure_sites": [
+    "shikoku_site_fd2eee6bbb02",
+    "chugoku_site_fd2eee6bbb02"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "桂浜変電所",
+   "structure_sites": [
+    "shikoku_site_0ecfd74338bc"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "鳴門変電所",
    "structure_sites": [
     "shikoku_site_8afbb61fb698",
     "kansai_site_8afbb61fb698"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "敷地変電所",
+   "structure_sites": [
+    "shikoku_site_b24b7e503ad4",
+    "chugoku_site_b24b7e503ad4"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "寄井変電所",
+   "structure_sites": [
+    "shikoku_site_7c7eecda207b",
+    "chugoku_site_7c7eecda207b"
    ],
    "pairs": [
     [
@@ -13750,10 +21245,342 @@
    ]
   },
   {
+   "name": "池田変電所",
+   "structure_sites": [
+    "shikoku_site_d743c47d2aa3",
+    "chugoku_site_d743c47d2aa3",
+    "chugoku_site_a1cb614005d4",
+    "chugoku_site_33c7697f63cd"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "東雲変電所",
+   "structure_sites": [
+    "shikoku_site_dd62f16b8732",
+    "chugoku_site_dd62f16b8732"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "多喜浜変電所",
+   "structure_sites": [
+    "shikoku_site_2bae6bc147c3",
+    "chugoku_site_2bae6bc147c3"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "宿毛変電所",
+   "structure_sites": [
+    "shikoku_site_6dc72e56e009"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "戸内変電所",
+   "structure_sites": [
+    "shikoku_site_072194d75755"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "富田変電所",
+   "structure_sites": [
+    "shikoku_site_f2faa35aa79a",
+    "chugoku_site_f2faa35aa79a"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "山川変電所",
+   "structure_sites": [
+    "shikoku_site_afbe7b2f7095",
+    "chugoku_site_afbe7b2f7095",
+    "chugoku_site_ab24f4f9e008"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南井上変電所",
+   "structure_sites": [
+    "shikoku_site_1dea777f9ced",
+    "chugoku_site_1dea777f9ced"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "出合変電所",
+   "structure_sites": [
+    "shikoku_site_48ddc597360c",
+    "chugoku_site_48ddc597360c"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "松尾川第二変電所",
+   "structure_sites": [
+    "shikoku_site_725604350440",
+    "chugoku_site_725604350440"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "三野変電所",
+   "structure_sites": [
+    "shikoku_site_a8299f9f724f",
+    "chugoku_site_a8299f9f724f"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "切越変電所",
    "structure_sites": [
     "shikoku_site_ec356ede060f",
     "chugoku_site_ec356ede060f"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "貞光変電所",
+   "structure_sites": [
+    "shikoku_site_91d4bf9e1223",
+    "chugoku_site_91d4bf9e1223"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "脇町変電所",
+   "structure_sites": [
+    "shikoku_site_ada5c1f8cd4d",
+    "chugoku_site_ada5c1f8cd4d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "穴吹変電所",
+   "structure_sites": [
+    "shikoku_site_7bf317edb82c",
+    "chugoku_site_7bf317edb82c"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "林変電所",
+   "structure_sites": [
+    "shikoku_site_9b694576a4ca",
+    "chugoku_site_9b694576a4ca"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "切幡変電所",
+   "structure_sites": [
+    "shikoku_site_cbc38e7085aa",
+    "chugoku_site_cbc38e7085aa"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "浜田変電所",
+   "structure_sites": [
+    "shikoku_site_4effbce33199",
+    "chugoku_site_4effbce33199"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "朝日町変電所",
+   "structure_sites": [
+    "shikoku_site_bcce5c40a705",
+    "chugoku_site_bcce5c40a705"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "寒川変電所",
+   "structure_sites": [
+    "shikoku_site_de93c57f1e6c",
+    "chugoku_site_de93c57f1e6c"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "土居変電所",
+   "structure_sites": [
+    "shikoku_site_6af547c61b70",
+    "chugoku_site_6af547c61b70"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "多賀変電所",
+   "structure_sites": [
+    "shikoku_site_4bca71e3ee88",
+    "chugoku_site_4bca71e3ee88"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "中野変電所",
+   "structure_sites": [
+    "shikoku_site_348276833444",
+    "chugoku_site_348276833444"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "広野変電所",
+   "structure_sites": [
+    "shikoku_site_8d9a5152bd33",
+    "chugoku_site_8d9a5152bd33"
    ],
    "pairs": [
     [
@@ -13771,6 +21598,46 @@
    "pairs": [
     [
      187,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "三瓶変電所",
+   "structure_sites": [
+    "shikoku_site_f0695e57da74"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "吉田変電所",
+   "structure_sites": [
+    "shikoku_site_49af4138a096"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "岩松変電所",
+   "structure_sites": [
+    "shikoku_site_3f53588fe2b1"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
      6
     ]
    ]
@@ -13841,9 +21708,34 @@
    ]
   },
   {
+   "name": "田野変電所",
+   "structure_sites": [
+    "shikoku_site_ce41b8bb1663"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "牟岐変電所",
    "structure_sites": [
     "shikoku_site_174f18cfc6f4"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "日和佐変電所",
+   "structure_sites": [
+    "shikoku_site_f9ceed74feb2",
+    "kansai_site_f9ceed74feb2"
    ],
    "pairs": [
     [
@@ -13865,9 +21757,62 @@
    ]
   },
   {
+   "name": "富岡変電所",
+   "structure_sites": [
+    "shikoku_site_b087961a3251",
+    "kansai_site_b087961a3251"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "室戸変電所",
+   "structure_sites": [
+    "shikoku_site_b5a6228f5333"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "宇和島変電所",
    "structure_sites": [
     "shikoku_site_1d7542adbc9b"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "御荘変電所",
+   "structure_sites": [
+    "shikoku_site_3c0382a7352f"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "窪川変電所",
+   "structure_sites": [
+    "shikoku_site_d9c955503414"
    ],
    "pairs": [
     [
@@ -13893,6 +21838,18 @@
    ]
   },
   {
+   "name": "大浦変電所",
+   "structure_sites": [
+    "shikoku_site_f5b19ebfb76d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "吉田浜変電所",
    "structure_sites": [
     "shikoku_site_330a1625839a",
@@ -13910,10 +21867,10 @@
    ]
   },
   {
-   "name": "三津変電所",
+   "name": "北条変電所",
    "structure_sites": [
-    "shikoku_site_752378c37158",
-    "chugoku_site_752378c37158"
+    "shikoku_site_043d089a50e2",
+    "chugoku_site_043d089a50e2"
    ],
    "pairs": [
     [
@@ -13932,6 +21889,36 @@
     "shikoku_site_04f434575753"
    ],
    "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "垂水変電所",
+   "structure_sites": [
+    "shikoku_site_e9fd14fbca13",
+    "chugoku_site_e9fd14fbca13"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "琴平変電所",
+   "structure_sites": [
+    "shikoku_site_badc6d71f2e5",
+    "chugoku_site_badc6d71f2e5"
+   ],
+   "pairs": [
+    [
+     66,
+     22
+    ],
     [
      66,
      6
@@ -13979,6 +21966,19 @@
     ],
     [
      110,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "一宇変電所",
+   "structure_sites": [
+    "shikoku_site_ad227d4b689b",
+    "chugoku_site_ad227d4b689b"
+   ],
+   "pairs": [
+    [
+     66,
      6
     ]
    ]
@@ -14068,6 +22068,18 @@
    ]
   },
   {
+   "name": "西新潟変電所",
+   "structure_sites": [
+    "tohoku_site_3c2f2704e67b"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "葛塚変電所",
    "structure_sites": [
     "tohoku_site_abe6134d8870"
@@ -14104,6 +22116,58 @@
    ]
   },
   {
+   "name": "藤見変電所",
+   "structure_sites": [
+    "tohoku_site_6deec78e9af7"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "関屋変電所",
+   "structure_sites": [
+    "tohoku_site_4370baa165b6"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "東栃尾変電所",
+   "structure_sites": [
+    "tohoku_site_2bc31c084ff6"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "滝沢変電所",
+   "structure_sites": [
+    "tohoku_site_c2f6e4390d9b"
+   ],
+   "pairs": [
+    [
+     66,
+     33
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "若松変電所",
    "structure_sites": [
     "tohoku_site_a6c1113649f6"
@@ -14116,9 +22180,9 @@
    ]
   },
   {
-   "name": "神指変電所",
+   "name": "南湖変電所",
    "structure_sites": [
-    "tohoku_site_8c2ebc042741"
+    "tohoku_site_d3dd5fc1301e"
    ],
    "pairs": [
     [
@@ -14140,9 +22204,57 @@
    ]
   },
   {
+   "name": "真室川変電所",
+   "structure_sites": [
+    "tohoku_site_c8a0dd3fde0e"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "岩月変電所",
+   "structure_sites": [
+    "tohoku_site_1a2ac85ffc43"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "更科変電所",
+   "structure_sites": [
+    "tohoku_site_2fd92c9ab247"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "新庄変電所",
    "structure_sites": [
     "tohoku_site_974f25bb3e1f"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "長崎変電所",
+   "structure_sites": [
+    "tohoku_site_f8c3cf80e12a"
    ],
    "pairs": [
     [
@@ -14179,6 +22291,42 @@
    "name": "紫竹変電所",
    "structure_sites": [
     "tohoku_site_87f612098d23"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "加茂郷変電所",
+   "structure_sites": [
+    "tohoku_site_78aa1a99f7c6"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "白根変電所",
+   "structure_sites": [
+    "tohoku_site_54297d00466f"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "加茂変電所",
+   "structure_sites": [
+    "tohoku_site_95ed83185fda"
    ],
    "pairs": [
     [
@@ -14248,9 +22396,33 @@
    ]
   },
   {
+   "name": "西鶴岡変電所",
+   "structure_sites": [
+    "tohoku_site_80584b4c5423"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "北鶴岡変電所",
    "structure_sites": [
     "tohoku_site_7b3444461cd3"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大山変電所",
+   "structure_sites": [
+    "tohoku_site_05eeae98abf0"
    ],
    "pairs": [
     [
@@ -14281,6 +22453,30 @@
      154,
      66
     ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "日和田変電所",
+   "structure_sites": [
+    "tohoku_site_3eade4f96563"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "窪田町変電所",
+   "structure_sites": [
+    "tohoku_site_a9b12e2cbb22"
+   ],
+   "pairs": [
     [
      66,
      6
@@ -14360,6 +22556,18 @@
    ]
   },
   {
+   "name": "高畠変電所",
+   "structure_sites": [
+    "tohoku_site_eb4b552eb978"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "藤島変電所",
    "structure_sites": [
     "tohoku_site_2d1849c8eeaf"
@@ -14432,6 +22640,46 @@
    ]
   },
   {
+   "name": "猪苗代変電所",
+   "structure_sites": [
+    "tohoku_site_e090c538fd2c"
+   ],
+   "pairs": [
+    [
+     66,
+     33
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "久保田変電所",
+   "structure_sites": [
+    "tohoku_site_2cd93585c973"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "鏡石変電所",
+   "structure_sites": [
+    "tohoku_site_77353668d5ba"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "久留米変電所",
    "structure_sites": [
     "tohoku_site_9b88e9511964"
@@ -14439,8 +22687,40 @@
    "pairs": [
     [
      66,
-     22
-    ],
+     6
+    ]
+   ]
+  },
+  {
+   "name": "本宮変電所",
+   "structure_sites": [
+    "tohoku_site_b1d0628dde98"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "向町変電所",
+   "structure_sites": [
+    "tohoku_site_ebc0dc88adf7"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "三春変電所",
+   "structure_sites": [
+    "tohoku_site_4511bb48039f"
+   ],
+   "pairs": [
     [
      66,
      6
@@ -14451,6 +22731,94 @@
    "name": "酒田北港変電所",
    "structure_sites": [
     "tohoku_site_ea64024b6d1e"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "小国変電所",
+   "structure_sites": [
+    "tohoku_site_a397ca978c0e"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "杉田変電所",
+   "structure_sites": [
+    "tohoku_site_86741c8d9373"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "山の下変電所",
+   "structure_sites": [
+    "tohoku_site_ce1a470ce2fc"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "寒河江変電所",
+   "structure_sites": [
+    "tohoku_site_d848364fdfd2"
+   ],
+   "pairs": [
+    [
+     66,
+     33
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "尾花沢変電所",
+   "structure_sites": [
+    "tohoku_site_a403caaf440c"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "石岡変電所",
+   "structure_sites": [
+    "tohoku_site_f40690d2451b"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "高瀬変電所",
+   "structure_sites": [
+    "tohoku_site_011172ebbd48"
    ],
    "pairs": [
     [
@@ -14472,9 +22840,141 @@
    ]
   },
   {
-   "name": "十日町変電所",
+   "name": "寒河江陵西変電所",
    "structure_sites": [
-    "tohoku_site_3f552536ac7b"
+    "tohoku_site_5ddbf3b6e762"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "浜中変電所",
+   "structure_sites": [
+    "tohoku_site_f4a86e1a14fb"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "狩川変電所",
+   "structure_sites": [
+    "tohoku_site_59c7a1f492ed"
+   ],
+   "pairs": [
+    [
+     33,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "東酒田変電所",
+   "structure_sites": [
+    "tohoku_site_5f858c48e455"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "新庄十日町変電所",
+   "structure_sites": [
+    "tohoku_site_ee4ef9fd8cbc"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "鳥越変電所",
+   "structure_sites": [
+    "tohoku_site_eaf027f6b70f"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "戸沢変電所",
+   "structure_sites": [
+    "tohoku_site_da57761e5120"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "東釜子変電所",
+   "structure_sites": [
+    "tohoku_site_458e8adf9f7f"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "棚倉変電所",
+   "structure_sites": [
+    "tohoku_site_2407d4fa5e51"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "白河変電所",
+   "structure_sites": [
+    "tohoku_site_f8099e801858"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "泉崎変電所",
+   "structure_sites": [
+    "tohoku_site_67ed36f7299f"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "矢吹変電所",
+   "structure_sites": [
+    "tohoku_site_5ae6f13a305e"
    ],
    "pairs": [
     [
@@ -14487,6 +22987,30 @@
    "name": "笹川変電所",
    "structure_sites": [
     "tohoku_site_d2aa9f13e3c5"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "石川変電所",
+   "structure_sites": [
+    "tohoku_site_3419938d9c9f"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "東北電力ネットワーク(株) 清水変電所",
+   "structure_sites": [
+    "tohoku_site_69e3c49ecdcd"
    ],
    "pairs": [
     [
@@ -14524,6 +23048,18 @@
    "name": "栄町変電所",
    "structure_sites": [
     "tohoku_site_5d92a9491f35"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大槻変電所",
+   "structure_sites": [
+    "tohoku_site_4cf61a18778a"
    ],
    "pairs": [
     [
@@ -14573,6 +23109,54 @@
    ]
   },
   {
+   "name": "久野本変電所",
+   "structure_sites": [
+    "tohoku_site_a384a88d96ac"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "城南変電所",
+   "structure_sites": [
+    "tohoku_site_00cede11c1b6"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "あかねヶ丘変電所",
+   "structure_sites": [
+    "tohoku_site_7027d83b41a2"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "宮町変電所",
+   "structure_sites": [
+    "tohoku_site_ca6a2aa556c1"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "飯豊町変電所",
    "structure_sites": [
     "tohoku_site_12672e7b603d"
@@ -14585,13 +23169,61 @@
    ]
   },
   {
-   "name": "関森変電所",
+   "name": "小松変電所",
    "structure_sites": [
-    "tohoku_site_8b7aba073d46"
+    "tohoku_site_f60ed53be691"
    ],
    "pairs": [
     [
-     22,
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "松浜変電所",
+   "structure_sites": [
+    "tohoku_site_d21e910a2dce"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "亀塚浜変電所",
+   "structure_sites": [
+    "tohoku_site_bbd4ec1eb9ae"
+   ],
+   "pairs": [
+    [
+     154,
+     66
+    ]
+   ]
+  },
+  {
+   "name": "森宿変電所",
+   "structure_sites": [
+    "tohoku_site_8201bdc0f27c"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "北酒田変電所",
+   "structure_sites": [
+    "tohoku_site_edc56c4f93c4"
+   ],
+   "pairs": [
+    [
+     66,
      6
     ]
    ]
@@ -14641,9 +23273,57 @@
    ]
   },
   {
+   "name": "多賀城変電所",
+   "structure_sites": [
+    "tohoku_site_f65f90ab4e0b"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "仙台変電所",
    "structure_sites": [
     "tohoku_site_aa1294ede4e7"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "鶴ヶ谷変電所",
+   "structure_sites": [
+    "tohoku_site_268fe9b99f62"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "塩釜変電所",
+   "structure_sites": [
+    "tohoku_site_df10a5f1d0d5"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "利府変電所",
+   "structure_sites": [
+    "tohoku_site_e324e6133d81"
    ],
    "pairs": [
     [
@@ -14677,6 +23357,66 @@
     ],
     [
      154,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "福田町変電所",
+   "structure_sites": [
+    "tohoku_site_1cb8947cfa4c"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "豊里変電所",
+   "structure_sites": [
+    "tohoku_site_79c3328100bb"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "美田園変電所",
+   "structure_sites": [
+    "tohoku_site_ed19115613bc"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "中新田変電所",
+   "structure_sites": [
+    "tohoku_site_15f83a3adf66"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "古川変電所",
+   "structure_sites": [
+    "tohoku_site_886bed062c98"
+   ],
+   "pairs": [
+    [
+     66,
      6
     ]
    ]
@@ -14718,9 +23458,69 @@
    ]
   },
   {
+   "name": "松島変電所",
+   "structure_sites": [
+    "tohoku_site_523136dbfa51"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "佐沼変電所",
+   "structure_sites": [
+    "tohoku_site_34d6310d7313"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南二又変電所",
+   "structure_sites": [
+    "tohoku_site_2763d74395ea"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "登米変電所",
+   "structure_sites": [
+    "tohoku_site_05b50d4bb8d2"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "高清水変電所",
    "structure_sites": [
     "tohoku_site_4865f468b595"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "飯野川変電所",
+   "structure_sites": [
+    "tohoku_site_dfa3cd07ab77"
    ],
    "pairs": [
     [
@@ -14754,6 +23554,30 @@
    ]
   },
   {
+   "name": "塩釜築港変電所",
+   "structure_sites": [
+    "tohoku_site_b6bcb45b5806"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "釜谷変電所",
+   "structure_sites": [
+    "tohoku_site_7a51147e056d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "小野変電所",
    "structure_sites": [
     "tohoku_site_3235f2ddfd61"
@@ -14769,6 +23593,30 @@
    "name": "好間変電所",
    "structure_sites": [
     "tohoku_site_10617736ff4d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "沢変電所",
+   "structure_sites": [
+    "tohoku_site_58674814a43c"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "浪江変電所",
+   "structure_sites": [
+    "tohoku_site_ce5a03929c91"
    ],
    "pairs": [
     [
@@ -14802,9 +23650,33 @@
    ]
   },
   {
+   "name": "津谷変電所",
+   "structure_sites": [
+    "tohoku_site_e8f4b1b8ae04"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "川崎変電所",
    "structure_sites": [
     "tohoku_site_aa4f214151e1"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "増田変電所",
+   "structure_sites": [
+    "tohoku_site_765c832c1d68"
    ],
    "pairs": [
     [
@@ -14850,6 +23722,94 @@
    ]
   },
   {
+   "name": "岩出山変電所",
+   "structure_sites": [
+    "tohoku_site_829fc5bd49cf"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "吉岡変電所",
+   "structure_sites": [
+    "tohoku_site_d5fff8708fba"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "松坂変電所",
+   "structure_sites": [
+    "tohoku_site_5c83119a6aa3"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "陸前大幡変電所",
+   "structure_sites": [
+    "tohoku_site_92b78271aabf"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大崎変電所",
+   "structure_sites": [
+    "tohoku_site_90393c8aeb62"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "宮崎変電所",
+   "structure_sites": [
+    "tohoku_site_79d58a989365"
+   ],
+   "pairs": [
+    [
+     66,
+     33
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "梁川変電所",
+   "structure_sites": [
+    "tohoku_site_7e860cc3f3c2"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "小野新町変電所",
    "structure_sites": [
     "tohoku_site_c0cc7f872ea9"
@@ -14874,9 +23834,33 @@
    ]
   },
   {
+   "name": "卸町変電所",
+   "structure_sites": [
+    "tohoku_site_31683391d8aa"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "東北電力ネットワーク 苦竹変電所",
    "structure_sites": [
     "tohoku_site_b80da0952616"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "鬼首変電所",
+   "structure_sites": [
+    "tohoku_site_6d717b35f90f"
    ],
    "pairs": [
     [
@@ -14990,6 +23974,42 @@
    ]
   },
   {
+   "name": "富谷変電所",
+   "structure_sites": [
+    "tohoku_site_783a074b5c6a"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南方変電所",
+   "structure_sites": [
+    "tohoku_site_e17d622a6a16"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "双葉変電所",
+   "structure_sites": [
+    "tohoku_site_445296890bc5"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "御所野変電所",
    "structure_sites": [
     "tohoku_site_a186fc370f4e"
@@ -15038,9 +24058,9 @@
    ]
   },
   {
-   "name": "湯沢変電所",
+   "name": "西馬音内変電所",
    "structure_sites": [
-    "tohoku_site_9712d0922d2a"
+    "tohoku_site_b84af5334cfc"
    ],
    "pairs": [
     [
@@ -15065,6 +24085,18 @@
    "name": "由利変電所",
    "structure_sites": [
     "tohoku_site_24543de12988"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "八橋変電所",
+   "structure_sites": [
+    "tohoku_site_83bacd875ee8"
    ],
    "pairs": [
     [
@@ -15258,9 +24290,25 @@
    ]
   },
   {
-   "name": "雫石開閉所",
+   "name": "八森変電所",
    "structure_sites": [
-    "tohoku_site_eed376af9399"
+    "tohoku_site_352a894cde4f"
+   ],
+   "pairs": [
+    [
+     66,
+     33
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "大川反変電所",
+   "structure_sites": [
+    "tohoku_site_7c57aff3c120"
    ],
    "pairs": [
     [
@@ -15318,6 +24366,18 @@
    ]
   },
   {
+   "name": "高松変電所",
+   "structure_sites": [
+    "tohoku_site_1344433da7a5"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "遠野変電所",
    "structure_sites": [
     "tohoku_site_cdcab3445c16"
@@ -15344,7 +24404,7 @@
   {
    "name": "三戸変電所",
    "structure_sites": [
-    "tohoku_site_a18d75b64980"
+    "tohoku_site_a1e29fd6a9da"
    ],
    "pairs": [
     [
@@ -15527,18 +24587,6 @@
    ]
   },
   {
-   "name": "荒川変電所",
-   "structure_sites": [
-    "tohoku_site_1f695ac98a2c"
-   ],
-   "pairs": [
-    [
-     66,
-     6
-    ]
-   ]
-  },
-  {
    "name": "野沢変電所",
    "structure_sites": [
     "tohoku_site_ba65c0301611"
@@ -15599,9 +24647,671 @@
    ]
   },
   {
+   "name": "向燕変電所",
+   "structure_sites": [
+    "tohoku_site_fc6940e4d640"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "巻変電所",
+   "structure_sites": [
+    "tohoku_site_024c3882a80f"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "燕変電所",
+   "structure_sites": [
+    "tohoku_site_95d63e654918"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "長岡変電所",
+   "structure_sites": [
+    "tohoku_site_a550103fa2f8"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "来迎寺変電所 (Raikoji Hendensho)",
+   "structure_sites": [
+    "tohoku_site_dbd0c922f5fb"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "小国町変電所",
+   "structure_sites": [
+    "tohoku_site_b0f95fcf4e9e"
+   ],
+   "pairs": [
+    [
+     154,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "日吉変電所",
+   "structure_sites": [
+    "tohoku_site_5c7ac4a02472"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "見附変電所 (Mitsuke Hendensho)",
+   "structure_sites": [
+    "tohoku_site_f7e005942fc3"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "桐島変電所",
+   "structure_sites": [
+    "tohoku_site_fd16e113b5c3"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "蓮潟変電所",
+   "structure_sites": [
+    "tohoku_site_fa31eec481f9"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "城岡変電所",
+   "structure_sites": [
+    "tohoku_site_ed7030383ac6"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "塩沢変電所",
+   "structure_sites": [
+    "tohoku_site_492f19708b7a",
+    "tokyo_site_492f19708b7a"
+   ],
+   "pairs": [
+    [
+     66,
+     33
+    ],
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "小千谷変電所",
+   "structure_sites": [
+    "tohoku_site_611a6c8f82e1"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "西三条変電所",
+   "structure_sites": [
+    "tohoku_site_10c7c49423a6"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "東小千谷変電所",
+   "structure_sites": [
+    "tohoku_site_9e96fc2e520c",
+    "tokyo_site_9e96fc2e520c"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "東三条変電所",
+   "structure_sites": [
+    "tohoku_site_821e1ce6547a"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "礼拝変電所",
+   "structure_sites": [
+    "tohoku_site_e40f1cd4259e"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "比角変電所",
+   "structure_sites": [
+    "tohoku_site_b1a1430f5f77"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "小出",
+   "structure_sites": [
+    "tohoku_site_a28297edb4ba",
+    "tokyo_site_a28297edb4ba"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "十日町変電所",
+   "structure_sites": [
+    "tohoku_site_567380e6cf5b",
+    "tokyo_site_567380e6cf5b"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南十日町変電所",
+   "structure_sites": [
+    "tohoku_site_45aa60794657",
+    "tokyo_site_45aa60794657"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "魚沼変電所",
+   "structure_sites": [
+    "tohoku_site_b6399fcca5d0",
+    "tokyo_site_b6399fcca5d0"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "南魚沼変電所",
+   "structure_sites": [
+    "tohoku_site_28a5470e447f",
+    "tokyo_site_28a5470e447f",
+    "chubu_site_28a5470e447f"
+   ],
+   "pairs": [
+    [
+     154,
+     66
+    ]
+   ]
+  },
+  {
+   "name": "浦佐変電所 (Urasa Hendensho)",
+   "structure_sites": [
+    "tohoku_site_d2258320e02d",
+    "tokyo_site_d2258320e02d"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "栃尾変電所",
+   "structure_sites": [
+    "tohoku_site_42e11ac50d23"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "内野変電所 (Uchino Hendensho)",
+   "structure_sites": [
+    "tohoku_site_7399071efbf4"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "潟町変電所",
+   "structure_sites": [
+    "tohoku_site_b1ba7680adc6"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "柿崎変電所",
+   "structure_sites": [
+    "tohoku_site_c07b424235a2",
+    "tokyo_site_c07b424235a2"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "東直江津変電所",
+   "structure_sites": [
+    "tohoku_site_ae82d20ccb71",
+    "tokyo_site_ae82d20ccb71"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "越後中里変電所",
+   "structure_sites": [
+    "tohoku_site_e17667cd2cbb",
+    "tokyo_site_e17667cd2cbb",
+    "chubu_site_e17667cd2cbb"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "神立変電所",
+   "structure_sites": [
+    "tohoku_site_f0ed6182cf0a",
+    "tokyo_site_f0ed6182cf0a",
+    "chubu_site_f0ed6182cf0a"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "地蔵堂変電所",
+   "structure_sites": [
+    "tohoku_site_dd0dae824734"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "小関変電所",
+   "structure_sites": [
+    "tohoku_site_0fb646b3cad5"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "新飯田変電所",
+   "structure_sites": [
+    "tohoku_site_2f08b595c6f8"
+   ],
+   "pairs": [
+    [
+     154,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "堀之内変電所",
+   "structure_sites": [
+    "tohoku_site_f1b4b2ebcc5c",
+    "tokyo_site_f1b4b2ebcc5c"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "和田変電所",
+   "structure_sites": [
+    "tohoku_site_27e1958f0916",
+    "tokyo_site_27e1958f0916"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "高田変電所",
+   "structure_sites": [
+    "tohoku_site_ee1d6ea994f3",
+    "tokyo_site_ee1d6ea994f3"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "稲田変電所",
+   "structure_sites": [
+    "tohoku_site_f67bc3b74a13",
+    "tokyo_site_f67bc3b74a13"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "北長岡変電所",
+   "structure_sites": [
+    "tohoku_site_78ee5eb49382"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "春日山変電所",
+   "structure_sites": [
+    "tohoku_site_776876a14776",
+    "tokyo_site_776876a14776"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "直江津変電所",
+   "structure_sites": [
+    "tohoku_site_aa8987c0b223",
+    "tokyo_site_aa8987c0b223"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "東燕変電所",
+   "structure_sites": [
+    "tohoku_site_860b09ff9dc8"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "東北電力ネットワーク(株）茨目変電所",
+   "structure_sites": [
+    "tohoku_site_7a0a5a53c93b"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "浅貝変電所",
+   "structure_sites": [
+    "tohoku_site_d43b3caae4c2",
+    "tokyo_site_d43b3caae4c2",
+    "chubu_site_d43b3caae4c2"
+   ],
+   "pairs": [
+    [
+     154,
+     6
+    ],
+    [
+     33,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "糸魚川変電所",
+   "structure_sites": [
+    "tohoku_site_ca8ebbddf7eb",
+    "hokuriku_site_ca8ebbddf7eb"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "能生変電所 (Nou Hendensho)",
+   "structure_sites": [
+    "tohoku_site_b845abf009df",
+    "tokyo_site_b845abf009df"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "田海変電所",
+   "structure_sites": [
+    "tohoku_site_d588424bb4b5",
+    "hokuriku_site_d588424bb4b5"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "妙高変電所",
+   "structure_sites": [
+    "tohoku_site_561af4a826b4",
+    "tokyo_site_561af4a826b4",
+    "chubu_site_561af4a826b4"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "関山変電所",
+   "structure_sites": [
+    "tohoku_site_cffb2cbd6803",
+    "chubu_site_cffb2cbd6803"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "塙町変電所",
+   "structure_sites": [
+    "tohoku_site_5e233282a3d3",
+    "tokyo_site_5e233282a3d3"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "二本松変電所",
+   "structure_sites": [
+    "tohoku_site_8ddf6f1de980"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
+   "name": "本宮南変電所",
+   "structure_sites": [
+    "tohoku_site_3a337b1c785b"
+   ],
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ]
+  },
+  {
    "name": "昭島変電所",
    "structure_sites": [
-    "tokyo_site_696faa278553"
+    "tokyo_site_259c17d27012"
    ],
    "pairs": [
     [
@@ -15721,7 +25431,7 @@
   {
    "name": "新宿変電所",
    "structure_sites": [
-    "tokyo_site_f6fd30586017"
+    "tokyo_site_bf5e0dc4a969"
    ],
    "pairs": [
     [
@@ -15745,7 +25455,7 @@
   {
    "name": "豊島変電所",
    "structure_sites": [
-    "tokyo_site_b4b78ca731a6"
+    "tokyo_site_4b6e58f9745e"
    ],
    "pairs": [
     [
@@ -15777,7 +25487,7 @@
   {
    "name": "高輪変電所",
    "structure_sites": [
-    "tokyo_site_7f36519d70ce"
+    "tokyo_site_84ab85672b12"
    ],
    "pairs": [
     [
@@ -15817,10 +25527,6 @@
    ],
    "pairs": [
     [
-     500,
-     275
-    ],
-    [
      275,
      66
     ]
@@ -15834,6 +25540,22 @@
    "pairs": [
     [
      275,
+     66
+    ]
+   ]
+  },
+  {
+   "name": "霞沢変電所",
+   "structure_sites": [
+    "tokyo_site_d332a90b888b",
+    "chubu_site_7f891369a0aa",
+    "chubu_site_d332a90b888b",
+    "hokuriku_site_7f891369a0aa",
+    "hokuriku_site_d332a90b888b"
+   ],
+   "pairs": [
+    [
+     154,
      66
     ]
    ]

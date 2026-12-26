@@ -421,8 +421,8 @@ def main():
     # 全国サマリを stats.json に同梱(HTMLが連系線数等を動的表示するため)
     stats["_national"] = {
         "n_nodes": int(nb),
-        "n_sub": int(sum(v.get("n_sub", 0) for k, v in stats.items()
-                         if not k.startswith("_"))),
+        # 地域別のファイルは境の設備が重なるので、足し合わせずに全国の網で数える
+        "n_sub": int(sum(1 for n in nodes_ord if n.get("sub"))),
         "n_intra": int(n_intra),
         "n_inter": int(len(inter)),
         "n_edges_model": int(nstats.get("n_edges", n_intra + len(inter))),

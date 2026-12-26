@@ -115,11 +115,12 @@ def test_seam_tie_is_live_only_when_region_dedup_is_off(monkeypatch):
 
 
 def test_real_canon_honshi_circuits_stay_on_the_bridge_lines():
-    """正典で、本四連系線の 2 回線(出典 circuit_counts_manual.jsonl)は瀬戸大橋の実在の 500 kV 線に付き、
-    合成タイ「中国四国間連系線」は東岡山〜讃岐を結ぶ(端は 2026-11-08 に東山口から直した)。"""
+    """正典で、本四連系線の 2 回線は瀬戸大橋の実在の 500 kV 線に付き、合成タイ「中国四国間連系線」は
+    東岡山〜讃岐を結ぶ(端は 2026-11-08 に東山口から直した)。
+    2026-12-24: 回線数は介入#44 の後付けの段ではなく、公表の値を way のタグへ入れる形(#85)になったので、
+    出典の書き込み(par_note)は見ない。"""
     d = json.loads((ROOT / "docs" / "data" / "built" / "all.json").read_text(encoding="utf-8"))
-    bridge = [e for e in d["edges"] if "福江町三丁目変電所線" in str(e.get("name")) and e.get("kv") == 500.0
-              and "本四連系線" in str(e.get("par_note"))]
+    bridge = [e for e in d["edges"] if "福江町三丁目変電所線" in str(e.get("name")) and e.get("kv") == 500.0]
     # 本数は数えない: 中国と四国の取り出しの写しが重なっていた正典では 3 本、介入#58 で写しをまとめると 2 本
     # (2026-11-09)。2 回線が橋の両側(児島の側 34.46・坂出の側 34.30)の区間に付いていることを見る
     assert len(bridge) >= 2 and all(e["par"] == 2 for e in bridge)

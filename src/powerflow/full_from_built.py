@@ -14,11 +14,12 @@ connectivity is treated as ground truth ("OSM で繋がっているものは極�
 
 Key modelling choices (stated, not fabricated):
   * Bus     = built node (lat/lon/kv/sub/region preserved; id is unique).
-  * Branch  = built edge. R/X/C and ampacity come from the committed per-class
-              reference table (config/line_types.yaml via line_parameters), at
-              the island frequency (50 Hz east / 60 Hz west). ``par`` sets the
-              number of parallel circuits. edge kv==0 inherits the max kv of its
-              endpoints. Branch length = haversine over the stored polyline.
+  * Branch  = built edge. R/X/C and ampacity come from src/converter/line_constants.py
+              (介入#89): voltage class, conductors per phase (``wires``), underground
+              share (``cable_km``) and the island frequency (50 Hz east / 60 Hz west),
+              with medians of the published values (config/line_constants.yaml).
+              ``par`` sets the number of parallel circuits. edge kv==0 inherits the max
+              kv of its endpoints. Branch length = haversine over the stored polyline.
   * Transformer = a SITE that hosts >1 distinct voltage (co-located nodes of
               different kv). We connect the voltage levels with an ideal-ish
               pandapower 2-winding transformer instead of a zero-length line or
@@ -67,9 +68,25 @@ sys.path.insert(0, ROOT)
 import networkx as nx
 import pandapower as pp
 
+from src.converter import line_constants  # 介入#89
 from src.converter.line_parameters import get_line_parameters_safe
+from src.model.site_transformers import (BANKS_PATH, UNLISTED_PAIRS_PATH, banks_enabled, load_banks,  # 介入#92
+                                         load_unlisted_pairs, resolve_banks)
+from src.powerflow.connectivity import pick_class
+from src.powerflow.junction_cuts import (  # 介入#57・#87
+    JUNCTION_CUTS_DEFAULT, apply_junction_cuts, crossing_points, load_cut_points, no_transformer)
+from src.powerflow.line_names import line_name_list, own_line_name
 from src.powerflow.load_estimator import load_demand_config
 from src.powerflow.batch_solve import run_powerflow
+from src.powerflow.plant_terminals import (  # 介入#83・#84
+    SMALL_PLANT_MW, TERMINAL_OVER, TerminalPicker, once_per_plant, plant_site, split_idle)
+from src.powerflow.plant_terminals import enabled as terminals_enabled
+from src.powerflow.plant_terminals import home_enabled as plant_home_enabled
+from src.powerflow.site_kind import NO_LOAD_KINDS  # 介入#82
+from src.powerflow.site_kind import enabled as no_load_kinds_enabled
+from src.powerflow.site_kind import merge_kind
+from src.powerflow import substation_demand  # 介入#93
+from src.powerflow import island_demand  # 介入#88
 from src.topology.region_dedup import live_synthetic_ties
 
 # AGJ_BUILT_PATH: 適用候補モデル(scratch)での影響測定用。正典を書かずに before/after を取る。
@@ -90,16 +107,10 @@ ISLAND_FREQ = {"hokkaido": 50, "east": 50, "west": 60, "okinawa": 60}
 
 from src.utils.voltage import KV_CLASSES as _KV_CLASSES  # noqa: E402  介入#64: 級の表は 1 か所
 VALID_KV = list(_KV_CLASSES)
-# 介入#25: `capacity_mw` 欠損を埋める燃料別既定容量＝**出典のない合成容量**。
-# solar は 2026-08-10 に 10.0 → 0.10（OSM 実容量 600 件の中央値）へ是正した。
-# 10.0 は中央値の 100 倍で、太陽光を 180GW＝実績ピークの 318% に膨らませ、
-# `balance_by_zone` が容量比例で配分するため**そのままゾーン内の空間配分**になっていた
-# （夕方17時の断面で east 注入の 45.9% が太陽光ノードに載る＝17時の太陽光出力はゼロ）。
-# 合成率 48.3% → 20.1%。無効化は `--default-cap solar=10.0`。
-# 出典と波及: `docs/reports/intervention25_impact_inventory_2026-08-10.md`
-_DEFAULT_CAP = {"nuclear": 1000.0, "coal": 600.0, "gas": 400.0, "oil": 300.0,
-                "hydro": 50.0, "solar": 0.10, "wind": 10.0, "biomass": 20.0}
-_CAP_FALLBACK = 30.0
+# 介入#25: 出力の分からない発電所に入れる燃料別の既定容量。値と根拠は src/capacity_sources.py の 1 か所にある。
+# 切り替えは `--default-cap 燃料=MW`(この辞書を書き換える)。
+from src.capacity_sources import (  # noqa: E402
+    DEFAULT_CAPACITY_FALLBACK_MW as _CAP_FALLBACK, DEFAULT_CAPACITY_MW as _DEFAULT_CAP)
 
 
 def _haversine_km(lat1, lon1, lat2, lon2):
@@ -147,6 +158,11 @@ def _load_not_in_service():
             return json.load(f).get("lines", [])
     except FileNotFoundError:
         return []
+
+
+def _pair_key(e):
+    """枝の両端の座標(向きに依らない)と電圧。同じ 2 点を結ぶ回線を数えるため。"""
+    return (*sorted((_k5(*e["a"]), _k5(*e["b"]))), float(e.get("kv") or 0.0))
 
 
 def _nearest_kv(kv):
@@ -209,15 +225,25 @@ def load_nameplates(structures_dir=STRUCTURES_DIR):
             out.setdefault(key, []).extend(
                 {"hv_kv": _kv(t.get("hv_vl_id")), "lv_kv": _kv(t.get("lv_vl_id")),
                  "sn_mva": float(t["sn_mva"]),
-                 "n_parallel": max(int(t.get("n_parallel") or 1), 1)}
+                 **_plate_units(t)}
                 for t in plates)
     return out
+
+
+def _plate_units(spec):
+    """銘板の行の台数。公表一覧から入れた台数(介入 #92)は、それを切ったときは使わない。"""
+    if spec.get("units_source") == "published" and not banks_enabled():
+        return {"n_parallel": 1, "units_known": False}
+    return {"n_parallel": max(int(spec.get("n_parallel") or 1), 1), "units_known": bool(spec.get("units_known"))}
 
 
 def _get_nameplates():
     global _NAMEPLATES_CACHE
     if _NAMEPLATES_CACHE is None:
         _NAMEPLATES_CACHE = load_nameplates()
+        if not _NAMEPLATES_CACHE:       # 構造 DB は git の外。無いまま組むと容量が黙って変わるので、1 行出す
+            print("  [注意] 構造 DB(data/structures/<地域>.json)に銘板が無いので、銘板のある変圧器の容量も"
+                  "電圧の組の中央値にする(作り方: python scripts/build_structures_batch.py --all)")
     return _NAMEPLATES_CACHE
 
 
@@ -276,14 +302,64 @@ PUBLISHED_TRAFOS_DEFAULT = True
 # 実際より 1 桁小さく、新しい過負荷を作っていた。入力=config/transformer_capacity_by_pair.json(10 社の
 # 空容量・予想潮流一覧から集計した、組ごとの中央値と件数だけ。変電所ごとの値は含まない)。銘板(出典付き)が
 # あればそちらを優先。無効化=--no-pair-capacity / AGJ_PAIR_CAPACITY=0。
+# 2026-12-24 追補: 「梯子」(その敷地にある電圧の級を隣どうしで結ぶ)で張った変圧器にも使う。それまでは下位側の線路容量
+# からの推定(66・77 kV ならどこも 100 MVA)のままだった。公表の一覧と照らした割合(実際の 2 倍以内が 17.6% → 80.9%、1,327 組)は
+# もともと直結に限らない全部の組で取ったもの。実在しない変圧器を除いた網(#57・#75・#78・#87)では、残った本物の変電所の
+# 100 MVA が足りず、東 121 台・西 189 台・沖縄は 9 台すべてが過負荷になった。中央値の無い組(沖縄の 132/66 など)は、
+# 下位の電圧が同じで上位の電圧がいちばん近い組の値で代える。台数の記録が無い銘板は 1 台ぶんの値とみる(trafo_rating)。
+# 前の範囲に戻す=AGJ_PAIR_CAPACITY=direct。
+#
+# ── 介入#92(2026-12-24): 変圧器の台数。公表の一覧に台数のある変電所は、組ごとの「1 台の容量の中央値」× 公表の台数にする
+# (入力=data/reference/transformer_bank_counts.jsonl。正典の点の uid で引く)。前は台数が分からず、どの変電所も「合計の中央値」
+# の 1 台だった。公表の値と照らすと、2 倍以内に入る割合は 500/275 で 86 → 100%、154/66 で 76 → 95%、77/33 で 52 → 91%。
+# 1 台止まったときに残る容量(N-1)と、CIM に書く変圧器の台数もこれで決まる。組(どの級とどの級か)も同じ表から取る
+# (#49 の表は、前のモデルと食い違う 97 か所だけ)。無効化=AGJ_BANK_COUNTS=off。
 PAIR_CAPACITY_DEFAULT = True
 PAIR_CAPACITY_PATH = os.path.join(ROOT, "config", "transformer_capacity_by_pair.json")
+
+
+def pair_capacity_of(table, hv_kv, lv_kv):
+    """電圧の組の容量(MVA)と印。table={(上位, 下位): 中央値}。印は、その組の中央値が "@pairmed"、
+    下位の電圧が同じで上位がいちばん近い組で代えた値が "@pairnear"。どちらも無ければ (None, "")。"""
+    h, l = int(hv_kv + 1e-9), int(lv_kv + 1e-9)
+    if (h, l) in table:
+        return float(table[(h, l)]), "@pairmed"
+    near = [(abs(math.log(h / hh)), -hh) for hh, ll in table if ll == l]
+    if not near:
+        return None, ""
+    return float(table[(-min(near)[1], l)]), "@pairnear"
+
+
+def trafo_rating(hv_kv, lv_kv, plates, table, default_mva, whole=True, units=0, unit_table=None):
+    """変電所の 1 つの組の変圧器の (1 台の容量 MVA, 台数, 印)。
+
+    順に 銘板 → 公表の台数 ``units`` × 組ごとの 1 台の中央値("@units"、介入#92)→ 組ごとの合計の中央値 1 台 → default_mva。
+    台数の記録が無い銘板(units_known が偽で 1 台)は、1 台ぶんの値。出典の「主要変電所の整備計画」の台数は取り替える
+    台数で、変電所の全台数ではない。公表の台数があればそれを掛け、無ければ、変電所全体の容量としては小さすぎるので、
+    中央値と比べて大きいほうを採る。whole=False は 2026-12-24 より前の扱い(銘板をそのまま変電所全体の容量とし、中央値は使わない)。"""
+    med, mark = pair_capacity_of(table, hv_kv, lv_kv) if table and whole else (None, "")
+    unit = pair_capacity_of(unit_table, hv_kv, lv_kv)[0] if unit_table and units and whole else None
+    for p in plates:
+        if p["hv_kv"] is None or abs(p["hv_kv"] - hv_kv) > 0.5:
+            continue
+        if p["lv_kv"] is None or abs(p["lv_kv"] - lv_kv) > 0.5:
+            continue
+        if p.get("units_known") or p["n_parallel"] > 1:
+            return p["sn_mva"], p["n_parallel"], "@nameplate"
+        if unit:
+            return p["sn_mva"], int(units), "@nameplate"
+        if not med or p["sn_mva"] >= med:
+            return p["sn_mva"], p["n_parallel"], "@nameplate"
+        break
+    if unit:
+        return unit, int(units), "@units"
+    return (med, 1, mark) if med else (default_mva, 1, "")
 
 
 def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
                      territory=True, dedup_nodes=True, site_trafos=False,
                      deenergize_unbuilt=DEENERGIZE_UNBUILT_DEFAULT, synthetic_ties_live=False,
-                     btb_split=True, freq_fix=True, implicit_stepdown=None,
+                     btb_split=True, freq_fix=None, implicit_stepdown=None,
                      cap_calib=None, observed_trafos=None, published_trafos=None, pair_capacity=None,
                      junction_cuts=None):
     """Return (net, bus_of_nodeidx, stats). One bus per node, one line per edge,
@@ -324,15 +400,25 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
     if published_trafos is None:
         _env = os.environ.get("AGJ_PUBLISHED_TRAFOS", "")
         published_trafos = (_env == "1") if _env in ("0", "1") else PUBLISHED_TRAFOS_DEFAULT
+    pair_scope_all = os.environ.get("AGJ_PAIR_CAPACITY", "") != "direct"
     if pair_capacity is None:
         _env = os.environ.get("AGJ_PAIR_CAPACITY", "")
         pair_capacity = (_env == "1") if _env in ("0", "1") else PAIR_CAPACITY_DEFAULT
-    _pair_cap = {}
+    _pair_cap, _unit_cap = {}, {}
     if pair_capacity and os.path.exists(PAIR_CAPACITY_PATH):
         with open(PAIR_CAPACITY_PATH, encoding="utf-8") as _f:
-            _pair_cap = {tuple(int(x) for x in k.split("/")): v["median_mva"]
-                         for k, v in json.load(_f)["pairs"].items()}
-    n_pair_cap = 0
+            _pairs = {tuple(int(x) for x in k.split("/")): v for k, v in json.load(_f)["pairs"].items()}
+        _pair_cap = {k: v["median_mva"] for k, v in _pairs.items()}
+        _unit_cap = {k: v["unit_median_mva"] for k, v in _pairs.items() if v.get("unit_median_mva")}
+    _banks = load_banks() if _pair_cap and pair_scope_all and banks_enabled() else {}      # 介入#92
+    _unlisted = load_unlisted_pairs() if _banks else {}
+
+    def _units_at(idxs, levels):
+        """同じ変電所のバス群 → 公表の台数 {(上位, 下位): 台数}(級は kV の切り捨て整数)。"""
+        return resolve_banks([b for u in sorted({nodes[j].get("uid") for j in idxs} & _banks.keys())
+                              for b in _banks[u][1]], levels)
+
+    n_pair_cap = n_units = 0
     # 帳簿は介入を切っていても作る(結び直す候補の変電所と、その変圧器の潮流を前後で比べるため)
     obs_ledger = []
     import re as _re48
@@ -362,7 +448,7 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
     rstats = None
     if territory:
         from src.powerflow.region_attribution import reattribute_node_regions
-        # freq_fix=介入#38(2026-08-30): 周波数一意県への抽出こぼれは跨ぎ是正
+        # freq_fix=介入#38: 県の周波数で決める跨ぎ是正。None(既定)なら使わない(2026-12-23 退役。所属は #66・#67)
         rstats = reattribute_node_regions(nodes, freq_fix=freq_fix)  # in-place・冪等
         if rstats.get("freq_fixed"):
             print(f"  介入#38 跨ぎ是正(一意周波数県): {rstats['freq_fixed']}")
@@ -371,32 +457,81 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
     # candidate buses = nodes whose region maps to this island
     isl_nodes = [(i, n) for i, n in enumerate(nodes)
                  if ISLAND_OF.get(n.get("region"), (None, None))[0] == island]
+    # coord -> node indices in this island (for edge endpoint resolution + trafos)
+    coord_nodes = defaultdict(list)
+    node_kv = {}
+    for i, n in isl_nodes:
+        coord_nodes[_k5(n["lat"], n["lon"])].append(i)
+        node_kv[i] = round(float(n.get("kv") or 0.0), 1)
+    sub_coords = {c for c, idxs in coord_nodes.items() if any(nodes[j].get("sub") for j in idxs)}
+    # 電圧の違う母線があっても、変圧器は無いと分かっている敷地(介入#87)
+    bare_yards = {c for c in sub_coords if all(no_transformer(nodes[j]) for j in coord_nodes[c] if nodes[j].get("sub"))}
+
+    def pick(cands, ekv):
+        """枝が着く点。正典の枝は座標と電圧で点を指すので、同じ座標の点から電圧で選ぶ。"""
+        want = pick_class(ekv, {node_kv[j] for j in cands})
+        return next(j for j in cands if node_kv[j] == want)
+
+    # 変電所の電圧の分からない母線は、同じ変電所の一番高い電圧の母線と同じバスにする。正典を作るときの約束
+    # (一番高い電圧の母線につなぐ)と同じで、変圧器は作らない
+    top_of = {}
+    for c in sub_coords:
+        top = max(coord_nodes[c], key=node_kv.get)
+        if node_kv[top] > 0:
+            top_of.update({j: top for j in coord_nodes[c] if node_kv[j] <= 0})
+    unknown_kv = _unknown_node_kv(coord_nodes, {**node_kv, **{i: node_kv[t] for i, t in top_of.items()}},
+                                  edges, pick)
     bus_of = {}
+    bus_kind = {}           # 変電所のバス -> 種類(需要の無い敷地 #82・需要家 #93)。同じバスの点の全部がそうのときだけ
     dedup_key = {}          # (lat6,lon6,kv1) -> bus (B案: 重複ノードを畳む)
     n_dedup_merged = 0
     for i, n in isl_nodes:
-        vn = float(n.get("kv") or 0.0)
-        if vn <= 0:
-            vn = 66.0  # unknown -> lowest transmission class (kept solvable)
+        if i in top_of:
+            continue
+        # 電圧の分からない点は着いている相手の電圧。相手も分からなければ一番低い送電の階級(解けるように)
+        vn = node_kv[i] if node_kv[i] > 0 else unknown_kv.get(i, 66.0)
         if dedup_nodes:
-            key = (round(float(n["lat"]), 6), round(float(n["lon"]), 6),
-                   round(vn, 1))
+            # 電圧の分からない点は、同じ座標の本物の 66 kV の点とは別のバスにする(介入#86)
+            key = (round(float(n["lat"]), 6), round(float(n["lon"]), 6), node_kv[i])
             if key in dedup_key:
                 bus_of[i] = dedup_key[key]   # 同一物理点の二重抽出 -> 既存バスへ
+                if n.get("sub"):
+                    bus_kind[bus_of[i]] = merge_kind(bus_kind.get(bus_of[i], ""), n.get("kind") or "")
                 n_dedup_merged += 1
                 continue
         b = pp.create_bus(net, vn_kv=vn, name=str(n.get("name") or n["id"]),
                           type="b" if n.get("sub") == 1 else "n",
                           geodata=(n["lon"], n["lat"]))
         net.bus.at[b, "zone"] = n.get("region")
+        if n.get("sub") and n.get("kind"):
+            bus_kind[b] = n["kind"]
         bus_of[i] = b
         if dedup_nodes:
             dedup_key[key] = b
-
-    # coord -> node indices in this island (for edge endpoint resolution + trafos)
-    coord_nodes = defaultdict(list)
+    bus_of.update({i: bus_of[top] for i, top in top_of.items()})
+    net.bus["kind"] = [bus_kind.get(b, "") for b in net.bus.index]
+    # 介入#93: 変電所の母線ごとの、配電用変圧器の容量(MVA)と特別高圧の需要家の契約電力の目安(MW)。需要を配る重み
+    if _banks and substation_demand.enabled():
+        feeder, customer = defaultdict(float), defaultdict(float)
+        for c in sub_coords:
+            at = {}                                     # 級 -> 母線
+            for j in coord_nodes[c]:
+                if nodes[j].get("sub"):
+                    at.setdefault(float(net.bus.at[bus_of[j], "vn_kv"]), bus_of[j])
+            uids = sorted({nodes[j].get("uid") for j in coord_nodes[c]} & _banks.keys())
+            kinds = {bus_kind.get(b, "") for b in at.values()}
+            for bank in [_banks[u] for u in uids] or [None]:
+                for kv, (f, k) in substation_demand.site_capacity(bank, at, "" if "" in kinds else min(kinds)).items():
+                    feeder[at[kv]] += f
+                    customer[at[kv]] += k
+        net.bus["feeder_mva"] = [round(feeder.get(b, 0.0), 3) for b in net.bus.index]
+        net.bus["customer_mw"] = [round(customer.get(b, 0.0), 3) for b in net.bus.index]
+    # 正典の点の id(issue #188)。1 つのバスにまとまった点が 2 つ以上あるときは、代表のほかを帳簿に残す
+    merged = defaultdict(list)
     for i, n in isl_nodes:
-        coord_nodes[_k5(n["lat"], n["lon"])].append(i)
+        merged[bus_of[i]].append(n["id"])
+    net.bus["canon_id"] = [merged[b][0] for b in net.bus.index]
+    bus_canon_ids = {int(b): ids for b, ids in merged.items() if len(ids) > 1}
 
     # ---- lines from edges (skip a leg if its two endpoints differ in kv at the
     #      SAME coordinate — that is a transformer, handled below) ----
@@ -406,28 +541,26 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
     n_deenergized = 0
     n_tie_nis = 0
     nis_rules = _load_not_in_service() if deenergize_unbuilt else []
-    seen_edges = {}         # (min bus, max bus, kv, path署名) -> line idx(B案 エッジ側)
+    seen_edges = {}         # (min bus, max bus, kv, path署名) -> [(line idx, 線名の集合)](B案 エッジ側)
     line_ends = {}          # 線 -> (from 側の座標, to 側の座標, 枝の kV, 名前)。介入#57 が使う
+    line_canon = {}         # 線 -> 正典の枝の id(issue #188)
+    line_media = {}         # 線 -> (1 相の導体数〔0 = 不明〕, その根拠, 地中の延長 km)。介入#89・#90
+    line_theo = {}          # 線 -> 理論定格 kA(接続規則の判定に使う。下の #45・#89 の注)
+    pair_circuits = Counter()   # (両端, kV) -> 同じ 2 点を結ぶ回線の数。1 回線だけの線は許容電流が低い(介入#89)
     for e in edges:
+        pair_circuits[_pair_key(e)] += max(int(e.get("par") or 1), 1) * (not (e.get("tie") or e.get("dc_tie")))
+    for e in sorted(edges, key=lambda e: not e.get("kv")):      # 電圧の分からない枝は、級の分かる線の写しかを見るので後
         ka, kb = _k5(*e["a"]), _k5(*e["b"])
         ca, cb = coord_nodes.get(ka), coord_nodes.get(kb)
         if not ca or not cb:
             continue  # edge not in this island
         ekv = float(e.get("kv") or 0.0)
-        # endpoint node: prefer the one whose kv matches the edge kv, else first
-        def pick(cands):
-            if ekv > 0:
-                for j in cands:
-                    if abs(float(nodes[j].get("kv") or 0) - ekv) < 0.5:
-                        return j
-            return cands[0]
-        ja, jb = pick(ca), pick(cb)
-        if ja == jb:
+        ja, jb = pick(ca, ekv), pick(cb, ekv)
+        fa, ta = bus_of[ja], bus_of[jb]
+        if fa == ta:
             n_edge_skipped += 1
             continue
-        fa, ta = bus_of[ja], bus_of[jb]
-        kv = ekv or max(float(nodes[ja].get("kv") or 0),
-                        float(nodes[jb].get("kv") or 0)) or 66.0
+        kv = ekv or max(float(net.bus.at[fa, "vn_kv"]), float(net.bus.at[ta, "vn_kv"]))
         if dedup_nodes:
             # エッジ側の二重抽出除去(B案): 同一バス対+同一電圧階級+同一経路の線は
             # 同一OSM wayがbbox重なりで二重抽出されたもの(実測99.6%が経路完全一致)。
@@ -437,22 +570,17 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
             psig = tuple((round(p[0], 5), round(p[1], 5)) for p in ppath)
             esig = (min(fa, ta), max(fa, ta), _nearest_kv(kv) or round(kv, 0),
                     min(psig, tuple(reversed(psig))))
-            if esig in seen_edges:
+            # 同じ鉄塔に載る別の線(介入#94)は両端も道筋も同じになるので、線名で見分ける。電圧の分からない枝
+            # (並びの最後に来る)は、どの線の写しとも言えるので名前を数えない
+            names = {own_line_name(n) for n in line_name_list(e.get("name"))} if ekv else set()
+            kept = next((k for k, own in seen_edges.get(esig, ()) if not own or not names or own & names), None)
+            if kept is not None:
                 # 二重抽出: 既存線を残し、回線数(par)は大きい方を採用(過少計上防止)
-                kept = seen_edges[esig]
                 net.line.at[kept, "parallel"] = max(
                     int(net.line.at[kept, "parallel"]),
                     max(int(e.get("par") or 1), 1))
                 n_edge_dup += 1
                 continue
-        # AGJ_CALIBRATED_LINES=1 で line_types.yaml の calibrated 値（介入#27:
-        # 187kV r=0.060 等・既定OFF）を使う。影響測定・採否判断用のスイッチ。
-        params = get_line_parameters_safe(
-            _nearest_kv(kv) or kv, freq,
-            calibrated=os.environ.get("AGJ_CALIBRATED_LINES", "") == "1")
-        if params is None:
-            n_edge_skipped += 1
-            continue
         # A reviewed identity alias may change a bus coordinate while retaining
         # the original endpoint-based length estimate (no observed line path).
         # This reference is an estimate, not a newly observed wire geometry.
@@ -460,6 +588,11 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
         length = _path_len_km(e.get("path") or length_reference)
         if length <= 0:
             length = max(_haversine_km(*length_reference[0], *length_reference[1]), 0.05)
+        # 介入#89: 級・導体数・地中の割合・周波数・会社から。AGJ_LINE_CONSTANTS=legacy と AGJ_CALIBRATED_LINES=1(#46)は前の表
+        params = line_constants.edge_params(e, kv, freq, length, nodes[ja].get("region"), pair_circuits[_pair_key(e)])
+        if params is None:
+            n_edge_skipped += 1
+            continue
         x = params["x_ohm_per_km"] or 0.001
         # 介入#31(2026-08-17 オーナー承認): 合成連系タイ(tie)とDC連系枝(dc_tie/dc)は
         # in_service=False で建てる。実連系線の実線形が既にあり二重計上(タイは直線・
@@ -470,8 +603,8 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
         keep_live = str(e.get("name") or "") in KEEP_LIVE_TIES
         # 介入#45: 運用容量較正(係数は (エリア, 階級) → 全国 → 全体 の順に引き帳簿へ)
         ika = params["max_i_ka"]
-        if cap_calib:
-            ika = ika * _cap_factor(kv, nodes[ja].get("region"), cap_ledger)
+        if cap_calib:       # 係数は前の表の定格に対する比なので、前の表の定格に掛ける
+            ika = line_constants.legacy_params(kv, freq)["max_i_ka"] * _cap_factor(kv, nodes[ja].get("region"), cap_ledger)
         li = pp.create_line_from_parameters(
             net, from_bus=fa, to_bus=ta, length_km=length,
             r_ohm_per_km=params["r_ohm_per_km"], x_ohm_per_km=x,
@@ -479,17 +612,19 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
             name=str(e.get("name") or f"line_{n_line}"),
             parallel=max(int(e.get("par") or 1), 1),
             in_service=(not synthetic) or keep_live or synthetic_ties_live)
-        if cap_calib:
-            # 較正前の理論定格を残す。接続規則(#24 cap/capkv: bus_incident_mva・
-            # class_branch_mva)は**理論定格**で判定する — 較正を通すと繋ぎ先が変わり
-            # 潮流解そのものが動いてしまう(2026-09-02 実測: west AC→dc_fallback)。
-            # 較正は「制約側の数字(loading%)」だけに効かせる
-            net.line.at[li, "max_i_ka_theo"] = float(params["max_i_ka"])
+        # 理論定格(級ごとに 1 組の前の表)を残す。接続規則(#24 cap/capkv: bus_incident_mva・class_branch_mva、#83 の
+        # TERMINAL_OVER)は**理論定格**で判定する — 較正(#45)や、公表の設備容量の中央値(#89)で量ると繋ぎ先が変わる。
+        # 較正: west AC→dc_fallback(2026-09-02 実測)。#89: 発電所の出口の地中線は級の中央値より太く(東京湾岸の 275 kV は
+        # 1.3〜2 倍)、東扇島・堺港(各 2,000 MW)が自分の 275 kV の線では運べないとみなされ、隣の 154 kV へ移った(2026-12-24)。
+        # しきい値(2 倍)も前の表で決めたもの。較正と #89 は「制約側の数字(loading%)」とインピーダンスだけに効かせる
+        line_theo[int(li)] = float((line_constants.legacy_params(kv, freq) or params)["max_i_ka"])
         if synthetic and not (keep_live or synthetic_ties_live):
             n_tie_nis += 1
         if dedup_nodes:
-            seen_edges[esig] = li
+            seen_edges.setdefault(esig, []).append((li, names))
         line_ends[int(li)] = (ka, kb, ekv, str(e.get("name") or ""))
+        line_canon[int(li)] = str(e.get("id") or "")
+        line_media[int(li)] = (int(e.get("wires") or 0), str(e.get("wires_src") or ""), float(e.get("cable_km") or 0.0))
         if nis_rules:
             enm = str(e.get("name") or "")
             for rule in nis_rules:
@@ -505,23 +640,31 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
         coords = [[p[1], p[0]] for p in path]
         geom_out[(a5, b5)] = coords
         geom_out[(b5, a5)] = list(reversed(coords))
+        if e.get("id"):
+            geom_out[e["id"]] = (a5, coords)      # 同じ 2 点を結ぶ別の道の線は、両端では引き分けられない
+    if any(ika != net.line.max_i_ka.at[li] for li, ika in line_theo.items()):
+        net.line["max_i_ka_theo"] = net.line.index.map(line_theo)
 
-    # ---- 介入#57(2026-11-07): 航空写真で誤接続と分かった分岐点(data/reference/junction_misconnects.json)
-    #      では、線の端を自分の電圧のバスへ付け替え、下の「同じ座標の変圧器」を張らない(線とバスの電圧が
-    #      そろうので #43a も足さない)。ロジック= src/powerflow/junction_cuts.py ----
-    from src.powerflow.junction_cuts import (JUNCTION_CUTS_DEFAULT as _JC_DEFAULT,
-                                             apply_junction_cuts as _apply_jc, load_cut_points as _load_jc)
+    # ---- 介入#57(2026-11-07。2026-12-23 に変電所でない点の全部へ): 線が交差するか同じ鉄塔に載るだけの所では、
+    #      線の端を自分の電圧のバスへ付け替え、下の「同じ座標の変圧器」を張らない(線とバスの電圧がそろうので
+    #      #43a も足さない)。ロジック= src/powerflow/junction_cuts.py ----
     if junction_cuts is None:
-        junction_cuts = _JC_DEFAULT
+        junction_cuts = JUNCTION_CUTS_DEFAULT
     jc_ledger, jc_applied = [], set()
     if junction_cuts:
-        _cps = _load_jc()
-        _cb = {c: [bus_of[j] for j in idxs] for c, idxs in coord_nodes.items() if c in _cps}
-        jc_ledger, jc_applied = _apply_jc(net, _cps, _cb, line_ends)
+        # 台帳の点ごとの指定(電圧の分からない線をどの級に着けるか)は、台帳だけを当てるときに使う。いまの正典では
+        # その級を線のデータ(公表の表・鉄塔での線の向き)と介入#86 で決めてある
+        _cps = load_cut_points() if junction_cuts == "ledger" else crossing_points(
+            {c: {node_kv[j] for j in idxs} for c, idxs in coord_nodes.items()}, sub_coords - bare_yards, line_ends)
+        _cb = {c: [bus_of[j] for j in idxs if node_kv[j] > 0 or not any(node_kv[k] > 0 for k in idxs)]
+               for c, idxs in coord_nodes.items() if c in _cps}
+        jc_ledger, jc_applied = apply_junction_cuts(net, _cps, _cb, line_ends)
         if jc_ledger:
             n_mv = sum(len(r["moved"]) for r in jc_ledger)
-            print(f"  介入#57 junction-cuts: 分岐点 {len(jc_ledger)} か所で変圧器を張らない"
-                  f"(線の端の付け替え {n_mv})")
+            n_bare = sum((r["lat"], r["lon"]) in bare_yards for r in jc_ledger)
+            print(f"  介入#57 junction-cuts: 変電所でない点 {len(jc_ledger) - n_bare} か所"
+                  f"{'(台帳の点だけ)' if junction_cuts == 'ledger' else ''}で変圧器を張らない(線の端の付け替え {n_mv})"
+                  + (f" / 介入#87 変圧器の無い敷地 {n_bare} か所" if n_bare else ""))
 
     # ---- transformers between co-located voltage levels (a real substation
     #      that steps voltage). For each site, chain adjacent distinct-kv buses
@@ -531,11 +674,12 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
     for coord, idxs in coord_nodes.items():
         if len(idxs) < 2:
             continue
-        if coord in jc_applied:
-            continue        # 介入#57: 写真で誤接続と分かった分岐点
-        # distinct voltage levels at this site -> representative bus each
+        if coord in jc_applied or coord in bare_yards:
+            continue        # 介入#57: 変電所でない点、#87: 変圧器が無いと分かっている敷地
+        # distinct voltage levels at this site -> representative bus each。変電所の点と、上を通り過ぎるだけの線の
+        # 分岐点が同じ座標に重なることがある(安八の 154 kV)。変電所の級は、変電所の点だけで数える
         by_kv = {}
-        for j in idxs:
+        for j in [j for j in idxs if nodes[j].get("sub")] or idxs:
             vn = float(net.bus.at[bus_of[j], "vn_kv"])
             by_kv.setdefault(round(vn, 1), bus_of[j])
         kvs = sorted(by_kv.keys(), reverse=True)
@@ -553,9 +697,16 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
                 if key not in seen_site:
                     seen_site.add(key)
                     plates.extend(nameplates.get(key, ()))
+        # 会社の一覧に載る変電所は、一覧の組(と、一覧に行が欠けていると分かる組)だけ。梯子で足さない(介入#92 の追補)
+        uids = {nodes[j].get("uid") for j in idxs}
+        listed = published_trafos and not _banks.keys().isdisjoint(uids)
+        unlisted = [p for u in uids & _unlisted.keys() for p in _unlisted[u]] if listed else []
         links = [(h, l, "ladder") for h, l in zip(kvs, kvs[1:])]
         site_rec = None
+        units = _units_at(idxs, kvs)
         pub, pub_name = _observed_for(idxs, _pub_index) if _pub_index else ((), None)
+        if units:       # #49 の表に古い級(下川の 100 kV)が残っていても、台数の一覧(#92)の組で張る
+            pub, pub_name = [*pub, *units], pub_name or nodes[idxs[0]].get("name")
         obs, obs_name = _observed_for(idxs) if _obs_index else ((), None)
         # 優先: 公表(#49) > 観測(#48) > 梯子。切っている介入は「候補」として帳簿にだけ残す
         if pub and published_trafos:
@@ -564,11 +715,13 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
             chosen = ("osm", obs, obs_name, bool(observed_trafos))
         elif pub:
             chosen = ("published", pub, pub_name, False)
+        elif listed:
+            chosen = ("published", (), nodes[idxs[0]].get("name"), True)
         else:
             chosen = None
         if chosen:
             by, pairs_, nm_, on = chosen
-            new = _link_levels(kvs, pairs_, by)
+            new = _link_levels(kvs, groups=[(pairs_, by), (unlisted, "inferred")], ladder=not listed)
             if {(h, l) for h, l, _ in new} != {(h, l) for h, l, _ in links}:
                 site_rec = {"site": nm_, "kv": kvs, "by": by, "applied": on,
                             "ladder": [[h, l] for h, l, _ in links],
@@ -585,20 +738,15 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
             sn = max(100.0, math.sqrt(3) * lv_kv
                      * (get_line_parameters_safe(_nearest_kv(lv_kv) or lv_kv, freq) or
                         {"max_i_ka": 1.0})["max_i_ka"])
-            par, tag = 1, ""
-            for p in plates:
-                if p["hv_kv"] is None or abs(p["hv_kv"] - hv_kv) > 0.5:
-                    continue
-                if p["lv_kv"] is None or abs(p["lv_kv"] - lv_kv) > 0.5:
-                    continue
-                sn, par, tag = p["sn_mva"], p["n_parallel"], "@nameplate"
-                break
-            # 介入#50: 公表・観測の組で張った変圧器で銘板が無ければ、組ごとの公表容量の中央値
-            if not tag and link_src in ("osm", "published"):
-                med = _pair_cap.get((int(hv_kv + 1e-9), int(lv_kv + 1e-9)))
-                if med:
-                    sn, tag = float(med), "@pairmed"
-                    n_pair_cap += 1
+            # 介入#50: 銘板が無ければ、組ごとの公表容量の中央値(2026-12-24 から梯子で張った変圧器にも)
+            sn, par, tag = trafo_rating(hv_kv, lv_kv, plates, _pair_cap, sn, whole=pair_scope_all,
+                                        units=units.get((int(hv_kv + 1e-9), int(lv_kv + 1e-9)), 0), unit_table=_unit_cap)
+            if not tag and link_src in ("osm", "published"):      # AGJ_PAIR_CAPACITY=direct(前の範囲)
+                med, mark = pair_capacity_of(_pair_cap, hv_kv, lv_kv)
+                if mark == "@pairmed":
+                    sn, tag = med, mark
+            n_pair_cap += tag.startswith("@pair")
+            n_units += tag == "@units"
             try:
                 ti = pp.create_transformer_from_parameters(
                     net, hv_bus=hb, lv_bus=lb, sn_mva=sn,
@@ -610,8 +758,7 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
                 if site_rec is not None:
                     site_rec["trafo_idx"].append(int(ti))
                 n_trafo += 1
-                if tag:
-                    n_trafo_nameplate += 1
+                n_trafo_nameplate += tag == "@nameplate"
             except (ValueError, TypeError):
                 pass
 
@@ -673,6 +820,7 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
                         if key not in seen_site:
                             seen_site.add(key)
                             plates.extend(nameplates.get(key, ()))
+                units = _units_at(cl, kvs2)
                 for hv_kv, lv_kv in zip(kvs2, kvs2[1:]):
                     hb, lb = bus_of[by_kv2[hv_kv]], bus_of[by_kv2[lv_kv]]
                     if hb == lb or frozenset((hb, lb)) in linked:
@@ -681,14 +829,10 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
                              * (get_line_parameters_safe(
                                  _nearest_kv(lv_kv) or lv_kv, freq) or
                                 {"max_i_ka": 1.0})["max_i_ka"])
-                    par, tag = 1, ""
-                    for p in plates:
-                        if p["hv_kv"] is None or abs(p["hv_kv"] - hv_kv) > 0.5:
-                            continue
-                        if p["lv_kv"] is None or abs(p["lv_kv"] - lv_kv) > 0.5:
-                            continue
-                        sn, par, tag = p["sn_mva"], p["n_parallel"], "@nameplate"
-                        break
+                    sn, par, tag = trafo_rating(hv_kv, lv_kv, plates, _pair_cap, sn, whole=pair_scope_all,
+                                                units=units.get((int(hv_kv + 1e-9), int(lv_kv + 1e-9)), 0), unit_table=_unit_cap)
+                    n_pair_cap += tag.startswith("@pair")
+                    n_units += tag == "@units"
                     try:
                         pp.create_transformer_from_parameters(
                             net, hv_bus=hb, lv_bus=lb, sn_mva=sn,
@@ -699,8 +843,7 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
                         linked.add(frozenset((hb, lb)))
                         n_site_trafo += 1
                         n_trafo += 1
-                        if tag:
-                            n_trafo_nameplate += 1
+                        n_trafo_nameplate += tag == "@nameplate"
                     except (ValueError, TypeError):
                         pass
 
@@ -750,8 +893,18 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
                         net.line.at[li, "to_bus"] = nb
                     n_btb_split += 1
 
+    # 正典の id を写す(issue #188)。介入で足したバス(#32・#43a)は正典に無いので空。変圧器は両側のバスの id で表す
+    net.bus["canon_id"] = net.bus["canon_id"].fillna("")
+    net.line["canon_id"] = [line_canon.get(int(li), "") for li in net.line.index]
+    for k, col in enumerate(("n_conductors", "conductors_src", "cable_km")):
+        net.line[col] = [line_media.get(int(li), (0, "", 0.0))[k] for li in net.line.index]
+    net.trafo["canon_id"] = [f"{net.bus.at[h, 'canon_id']}/{net.bus.at[lo, 'canon_id']}"
+                             for h, lo in zip(net.trafo.hv_bus, net.trafo.lv_bus)]
+    if n_units:
+        k = net.trafo["name"].str.contains("@units")
+        print(f"  介入#92 bank-counts: 公表の台数で組んだ変圧器 {n_units} 組・{int(net.trafo.parallel[k].sum())} 台")
     if n_pair_cap:
-        print(f"  介入#50 pair-capacity: 組ごとの公表容量の中央値で容量を決めた変圧器 {n_pair_cap} 台")
+        print(f"  介入#50 pair-capacity: 組ごとの公表容量の中央値で容量を決めた変圧器 {n_pair_cap} 組")
     if observed_trafos or published_trafos:
         n_osm = int(net.trafo["name"].str.contains("@osm").sum())
         n_pub = int(net.trafo["name"].str.contains("@pub").sum())
@@ -759,8 +912,9 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
         print(f"  介入#48/#49 site-trafo-links: 結び直した変電所 公表 {n_rel.get('published', 0)}・"
               f"観測 {n_rel.get('osm', 0)} / 公表由来の変圧器 {n_pub} 台・観測由来 {n_osm} 台")
     return net, bus_of, {"n_bus": len(net.bus), "n_line": n_line,
+                         "bus_canon_ids": bus_canon_ids,
                          "n_trafo": n_trafo, "n_trafo_nameplate": n_trafo_nameplate,
-                         "observed_trafos": obs_ledger, "n_pair_capacity": n_pair_cap,
+                         "observed_trafos": obs_ledger, "n_pair_capacity": n_pair_cap, "n_bank_counts": n_units,
                          "n_edge_skipped": n_edge_skipped,
                          "n_dedup_merged": n_dedup_merged,
                          "n_edge_dup_removed": n_edge_dup,
@@ -775,6 +929,39 @@ def build_island_net(island, nodes, edges, freq, geom_out, nameplates="auto",
                          "n_junction_cuts": len(jc_ledger),
                          "junction_cuts_ledger": jc_ledger,
                          "region_reattribution": rstats}
+
+
+def _unknown_node_kv(coord_nodes, node_kv, edges, pick):
+    """電圧の分からない点に仮に置く電圧 {点: kV}(介入#86)。
+
+    電圧の分からない線でつながる点をひとまとまりにし、まとまりが着いている相手の一番高い電圧を置く。線の両端の
+    バスの電圧がそろうので、間に実在しない変圧器を作らずに解ける。相手の電圧も分からないまとまりは入れない。
+    """
+    root, best = {}, {}
+
+    def find(i):
+        while root.setdefault(i, i) != i:
+            root[i] = root[root[i]]
+            i = root[i]
+        return i
+
+    for e in edges:
+        ca, cb = coord_nodes.get(_k5(*e["a"])), coord_nodes.get(_k5(*e["b"]))
+        if not ca or not cb:
+            continue
+        ekv = float(e.get("kv") or 0.0)
+        ends = [pick(ca, ekv), pick(cb, ekv)]
+        blank = [i for i in ends if node_kv[i] <= 0]
+        if not blank:
+            continue
+        seen = max(ekv, *(node_kv[i] for i in ends))
+        if ekv <= 0 and len(blank) == 2:
+            a, b = find(blank[0]), find(blank[1])
+            root[b] = a
+            best[a] = max(best.get(a, 0.0), best.pop(b, 0.0) if a != b else 0.0)
+        for i in blank:
+            best[find(i)] = max(best.get(find(i), 0.0), seen)
+    return {i: best[find(i)] for i in list(root) if best.get(find(i), 0.0) > 0}
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -905,13 +1092,16 @@ def model_plant_ledger():
 
 
 def model_attach_kwargs(island: str) -> dict:
-    """モデルの既定の発電機の付け方(介入#24・#41 の島別の規則と #55 の台帳)。`attach_generators(**…)` に渡す。
+    """モデルの既定の発電機の付け方(介入#24・#41 の島別の規則、#55 の台帳、#83 の出口、#84 の所属)。
+
+    `attach_generators(**…)` に渡す。
 
     関数の引数の既定は旧挙動のまま(what-if の基準を黙って変えない)なので、モデルを組む経路はこれを渡す。
     2026-11-12 まで、潮流マップの基準・NOW 断面・日別断面は `attach_mode="cap"` を書き込み台帳を渡していなかった
     (姉崎火力が公表の 275 kV・房総でなく中袖 500 kV に付いていた。`docs/reports/sync_scoreboard_2026-11-10.md` §11)。
     """
-    return {"attach_mode": attach_default_for(island), "plant_ledger": model_plant_ledger()}
+    return {"attach_mode": attach_default_for(island), "plant_ledger": model_plant_ledger(),
+            "plant_terminals": terminals_enabled(), "plant_home": plant_home_enabled()}
 
 
 def model_recipe_tag() -> str:
@@ -923,6 +1113,20 @@ def model_recipe_tag() -> str:
     if PLANT_CONNECTIONS and os.path.exists(PLANT_CONNECTIONS_PATH):
         with open(PLANT_CONNECTIONS_PATH, "rb") as f:
             h.update(f.read())
+    h.update(f"{terminals_enabled()}|{plant_home_enabled()}|{TERMINAL_OVER}|{SMALL_PLANT_MW}".encode())  # 介入#83・#84
+    h.update(f"{JUNCTION_CUTS_DEFAULT}|{no_transformer({'no_transformer': 1})}".encode())                 # 介入#57・#87
+    h.update(f"{no_load_kinds_enabled()}".encode())                                                       # 介入#82
+    h.update(f"{island_demand.enabled()}".encode())                                                       # 介入#88
+    with open(island_demand.CONFIG, "rb") as f:
+        h.update(f.read())
+    h.update(f"{line_constants.enabled()}".encode())                                                      # 介入#89
+    h.update(line_constants.CONFIG.read_bytes())
+    h.update(f"{PAIR_CAPACITY_DEFAULT}|{os.environ.get('AGJ_PAIR_CAPACITY', '')}".encode())               # 介入#50
+    h.update(f"{banks_enabled()}|{substation_demand.enabled()}".encode())                                 # 介入#92・#93
+    for path in (PAIR_CAPACITY_PATH, BANKS_PATH, UNLISTED_PAIRS_PATH):
+        if os.path.exists(path):
+            with open(path, "rb") as f:
+                h.update(f.read())
     return h.hexdigest()[:10]
 
 
@@ -954,7 +1158,7 @@ def bus_incident_mva(net):
         if not r["in_service"]:
             continue
         kv = float(net.bus.at[int(r["from_bus"]), "vn_kv"])
-        # 介入#45 較正 ON でも接続規則は理論定格(max_i_ka_theo)で判定する
+        # 介入#45 較正 ON でも、介入#89 の定数でも、接続規則は理論定格(max_i_ka_theo)で判定する
         ika = r.get("max_i_ka_theo")
         ika = float(r["max_i_ka"]) if ika is None or ika != ika else float(ika)
         mva = ika * kv * math.sqrt(3.0) * max(1, int(r.get("parallel") or 1))
@@ -1000,7 +1204,8 @@ def required_kv(p_mw, ladder):
 
 def attach_generators(net, bus_of, nodes, island, territory=True,
                       attach_mode="nearest", site_km=1.5, kvfit_km=25.0,
-                      stats=False, use_sourced=USE_SOURCED_CAPACITY, plant_ledger=None):
+                      stats=False, use_sourced=USE_SOURCED_CAPACITY, plant_ledger=None,
+                      plant_terminals=False, plant_home=False):
     """Attach OSM plants to an in-island substation bus (<=20 km).
 
     territory: True(既定)=同一 osm_id が複数地域ファイルに存在する場合
@@ -1024,8 +1229,19 @@ def attach_generators(net, bus_of, nodes, island, territory=True,
     stats=True で件数だけでなく繋ぎ替え内訳を dict で返す（既定は従来どおり n_gen）。
 
     plant_ledger: **介入#55**。`load_plant_connections()` の dict。名前が載っている機は、規則の選んだ
-    バスの代わりに、25 km 以内で電圧が公表の値のバスのうち、公表の相手(`to`)→ 最寄り を選ぶ。
-    該当するバスが無ければ規則のまま(未解決として数える)。None(既定)は台帳なし。
+    バスの代わりに、電圧が公表の値のバスを、構内の点(`at`)→ 自分の敷地の出口(#83 の印)→ 25 km 以内の公表の
+    相手(`to`)→ 25 km 以内の最寄り の順に選ぶ。相手へ直に繋ぐのは、網に自分の構内の点が無いときの代わりなので、
+    出口があればそちらが先。該当するバスが無ければ規則のまま(未解決として数える)。None(既定)は台帳なし。
+
+    plant_terminals: **介入#83**。正典の節点の `plants`(その点が構内にある発電所の番号)を読み、自分の線の先か
+    構内の変電所が分かっている機は、規則の選んだバスの代わりにそこへ繋ぐ(#55 の台帳が優先)。出力が、その点に
+    集まる枝の合計容量の TERMINAL_OVER 倍を超えるとき(帳簿の over)と、その点が本系統につながっていないとき
+    (帳簿の isolated)は規則のまま。
+
+    plant_home: **介入#84**。発電所を 1 つの同期島に 1 回だけ繋ぐ(src/powerflow/plant_terminals.once_per_plant)。
+    全地域の層を読み、境の発電所が東西の両方に入るのと、同じ敷地の 2 つ目の地物を防ぐ。
+
+    どちらも関数の引数の既定は旧挙動(False)。モデルを組む経路は `model_attach_kwargs(island)` を渡す。
     """
     import glob
     if attach_mode not in ATTACH_MODES:
@@ -1035,7 +1251,7 @@ def attach_generators(net, bus_of, nodes, island, territory=True,
                for i in bus_of if nodes[i].get("sub") == 1]
     if not sub_bus:
         return 0
-    regions = [r for r, (isl, _f) in ISLAND_OF.items() if isl == island]
+    regions = [r for r, (isl, _f) in ISLAND_OF.items() if isl == island or plant_home]
     feats = []          # (region, feat) 収集
     # どのファイルの何番目の地物か（UC の発電機 id `{地域}_g{番号}` と同じ番号）。
     # 網の発電機と UC の発電機を 1 対 1 で結ぶため net.gen["src_feature"] に残す。
@@ -1049,7 +1265,26 @@ def attach_generators(net, bus_of, nodes, island, territory=True,
         for idx, feat in enumerate(data.get("features", [])):
             feats.append((region, feat))
             src_of[id(feat)] = f"{region}_g{idx}"
-    if territory:
+    feats, idle = split_idle(feats)      # 介入#80: 廃止・休止・建設中の発電所と、OSM から消えた地物
+    if idle:
+        n_removed = sum(1 for why, _, _ in idle if why == "osm_removed")
+        print(f"  介入#80 service-state: 発電所の層のうち {len(idle):,} 件は発電機にしない"
+              f"(廃止・休止・建設中 {len(idle) - n_removed:,}・OSM から消えた {n_removed:,})")
+    incident = (bus_incident_mva(net) if attach_mode in ("cap", "capkv") or plant_terminals
+                else {})
+    picker = (TerminalPicker(nodes, bus_of, lambda b: float(net.bus.at[b, "vn_kv"]), incident,
+                             lambda n: ISLAND_OF.get(n.get("region"), (None,))[0],
+                             {b for b, k in bus_component_index(net).items() if k == 0})
+              if plant_terminals or plant_home else None)
+    sourced = sourced_capacity_index() if use_sourced else {}
+    home_ledger = None
+    if plant_home:                       # 介入#84
+        feats, home_ledger = once_per_plant(
+            feats, island, picker.islands,
+            lambda region, lon, lat: f"{region}:{lon:.4f},{lat:.4f}" in sourced)
+        print(f"  介入#84 plant-home: {home_ledger['plants']:,}か所(写し {home_ledger['copies_dropped']:,}件を除く・"
+              f"別の島へ {home_ledger['to_other_island']:,}・隣のファイルから {home_ledger['from_other_island']:,})")
+    elif territory:
         from src.powerflow.region_attribution import area_of_coord
         chosen, extra = {}, []
         for region, feat in feats:
@@ -1072,7 +1307,6 @@ def attach_generators(net, bus_of, nodes, island, territory=True,
                   f"(領土地域優先)")
         feats = list(chosen.values()) + extra
 
-    incident = bus_incident_mva(net) if attach_mode in ("cap", "capkv") else {}
     ladder = (sorted(class_branch_mva(net).items())
               if attach_mode in ("kvfit", "capkv") else [])
     # kvfit だけは大型機の引込線に相当する分だけ探索半径を伸ばす（比較の基準は 20km のまま）
@@ -1084,10 +1318,11 @@ def attach_generators(net, bus_of, nodes, island, territory=True,
     kv_hist = defaultdict(float)
     zone_src: dict[int, str] = {}
     src_feature: dict[int, str] = {}
-    sourced = sourced_capacity_index() if use_sourced else {}
+    plant_id: dict[int, str] = {}        # 発電所の固有番号(敷地の番号)。公表のユニット別の実績と結ぶ(介入#63)
     n_sourced = 0
     sourced_mw = 0.0
     ledger_hit, ledger_changed, ledger_unresolved = [], [], []
+    term_mw, term_changed, term_over, term_isolated = {}, [], [], []
     for k, (region, feat) in enumerate(feats):
         g = feat.get("geometry") or {}
         if g.get("type") != "Point":
@@ -1116,11 +1351,24 @@ def attach_generators(net, bus_of, nodes, island, territory=True,
         near = [(d, s) for d, s in cands if d <= max_km]
         # 現行の繋ぎ先＝20km 以内の最寄り。ここに繋がらない発電所はどのモードでも入れない
         base_near = [(d, s) for d, s in near if d <= 20.0]
-        if not base_near:
+        site = plant_site(props, lat, lon) if plant_terminals else None
+        term = picker.pick(site, cap) if plant_terminals else None
+        if plant_terminals and term is None and picker.marked(site):
+            term_isolated.append({"name": str(props.get("name") or ""), "mw": round(cap, 1), "site": site})
+        if term is not None and cap > TERMINAL_OVER * incident.get(term[0], 0.0):
+            # 介入#83 の歯止め: その点の線では運べない出力。出口の見立てか出力の値を疑い、規則のままにする
+            term_over.append({"name": str(props.get("name") or ""), "mw": round(cap, 1),
+                              "mva": round(incident.get(term[0], 0.0), 1),
+                              "terminal": f"{net.bus.at[term[0], 'name']} "
+                                          f"{float(net.bus.at[term[0], 'vn_kv']):.0f}kV"})
+            term = None
+        if not base_near and term is None:
             continue
-        base_pick = base_near[0][1][1]
+        base_pick = base_near[0][1][1] if base_near else term[0]
         pick = base_pick
-        if attach_mode == "site":
+        if not base_near:
+            pass                     # 20 km 以内に変電所が無い。自分の線の先(介入#83)だけが頼り
+        elif attach_mode == "site":
             same_site = [(d, s) for d, s in near if d <= site_km]
             if same_site:            # 同一サイト内で最高電圧、同点なら近い方
                 pick = max(same_site,
@@ -1148,9 +1396,21 @@ def attach_generators(net, bus_of, nodes, island, territory=True,
             pick = ok[1] if ok is not None else \
                 max(near, key=lambda t: (float(net.bus.at[t[1][1], "vn_kv"]),
                                          incident.get(t[1][1], 0.0), -t[0]))[1][1]
+        if term is not None:
+            # 介入#83: 自分の線の先(敷地で終わっている線の端か、敷地の中の変電所)
+            nm = str(props.get("name") or "")
+            term_mw[term[0]] = term_mw.get(term[0], 0.0) + cap
+            if term[0] != pick:
+                term_changed.append({
+                    "name": nm, "mw": round(cap, 1),
+                    "rule": f"{net.bus.at[pick, 'name']} {float(net.bus.at[pick, 'vn_kv']):.0f}kV",
+                    "terminal": f"{net.bus.at[term[0], 'name']} "
+                                f"{float(net.bus.at[term[0], 'vn_kv']):.0f}kV",
+                    "by": "sub" if term[1].get("sub") else "line"})
+            pick = term[0]
         led = plant_ledger.get(str(props.get("name") or "")) if plant_ledger else None
         if led is not None:
-            # 介入#55: 公表の接続の電圧(と相手)。構内の点 → 電圧が合うバスの、相手 → 最寄り
+            # 介入#55: 公表の接続の電圧(と相手)。構内の点 → 自分の敷地の出口 → 電圧が合うバスの、相手 → 最寄り
             fit = [(d, s) for d, s in cands if d <= 25.0
                    and abs(float(net.bus.at[s[1], "vn_kv"]) - led["kv"]) < 0.5]
             to = [(d, s) for d, s in fit if str(net.bus.at[s[1], "name"]) in led["to"]]
@@ -1164,7 +1424,14 @@ def attach_generators(net, bus_of, nodes, island, territory=True,
                             if _haversine_km(led["at"][0], led["at"][1],
                                              nodes[i]["lat"], nodes[i]["lon"]) <= 0.5
                             and abs(float(net.bus.at[bus_of[i], "vn_kv"]) - led["kv"]) < 0.5)
-            hit = at or to or fit
+            # 自分の敷地の出口(介入#83 の印)のうち、公表の電圧のもの。相手の変電所へ直に繋ぐと、間の電源線に
+            # 流れない(川越 4,802 MW が 10.6 km 先の西名古屋に載っていた)
+            own = []
+            tv = picker.at_voltage(site, led["kv"]) if plant_terminals else None
+            if tv is not None:
+                own = [(_haversine_km(lat, lon, tv[1]["lat"], tv[1]["lon"]),
+                        (None, tv[0], tv[1]["lat"], tv[1]["lon"]))]
+            hit = at or own or to or fit
             nm = str(props.get("name"))
             if hit:
                 d_led, s_led = hit[0]
@@ -1174,7 +1441,8 @@ def attach_generators(net, bus_of, nodes, island, territory=True,
                         "name": nm, "mw": round(cap, 1),
                         "rule": f"{net.bus.at[pick, 'name']} {float(net.bus.at[pick, 'vn_kv']):.0f}kV",
                         "ledger": f"{net.bus.at[s_led[1], 'name']} {led['kv']:.0f}kV",
-                        "km": round(d_led, 1), "by": "at" if at else ("to" if to else "kv")})
+                        "km": round(d_led, 1),
+                        "by": "at" if at else "own" if own else "to" if to else "kv"})
                 pick = s_led[1]
             else:
                 ledger_unresolved.append(nm)
@@ -1189,11 +1457,16 @@ def attach_generators(net, bus_of, nodes, island, territory=True,
                                max_q_mvar=0.5 * cap, min_q_mvar=-0.3 * cap)
             n_gen += 1
             src_feature[gi] = src_of.get(id(feat))
+            plant_id[gi] = plant_site(props, lat, lon)
             # 介入#26 の材料: operator タグから管内を引いて持たせる（使うかは別判断）。
             # 嶺南原発群(大飯/高浜)は立地=福井(hokuriku)だが関西電力の電源。
             # 表は src/uc/scenario.OPERATOR_REGION（既存の単一出典）。
+            # 層の `grid_area`(公表の実績のエリアか、会社の承継を根拠に台帳で決めたもの)があれば、そちらを先に見る。
+            # 広野火力は福島県にある JERA の発電所で、社名からも立地からも東京エリアと分からない
             op = props.get("operator")
-            if isinstance(op, str) and op:
+            if props.get("grid_area") in ISLAND_OF:
+                zone_src[gi] = props["grid_area"]
+            elif isinstance(op, str) and op:
                 for k_op, reg in _operator_region().items():
                     if k_op in op:
                         zone_src[gi] = reg
@@ -1203,10 +1476,16 @@ def attach_generators(net, bus_of, nodes, island, territory=True,
     if plant_ledger:
         print(f"  介入#55 plant-connections: 公表の電圧へ {len(ledger_hit)} 機"
               f"(規則から動いた {len(ledger_changed)} 機・未解決 {len(ledger_unresolved)})")
+    if plant_terminals:
+        print(f"  介入#83 plant-terminals: 自分の線の先・構内の変電所へ {len(term_mw)} か所"
+              f" {sum(term_mw.values()):,.0f} MW(規則から動いた {len(term_changed)} 機"
+              f" {sum(r['mw'] for r in term_changed):,.0f} MW・線の容量に合わず規則へ戻した {len(term_over)} 機・"
+              f"出口が本系統につながっていない {len(term_isolated)} 機)")
     if zone_src:
         net.gen["zone_src"] = net.gen.index.map(lambda i: zone_src.get(int(i)))
     if src_feature:
         net.gen["src_feature"] = net.gen.index.map(lambda i: src_feature.get(int(i)))
+        net.gen["plant_id"] = net.gen.index.map(lambda i: plant_id.get(int(i)))
     if not stats:
         return n_gen
     tot = sum(kv_hist.values()) or 1.0
@@ -1219,7 +1498,16 @@ def attach_generators(net, bus_of, nodes, island, territory=True,
             "share_at_or_below_110kv": round(
                 sum(v for k, v in kv_hist.items() if k <= 110.0) / tot, 4),
             "plant_ledger": ({"applied": len(ledger_hit), "changed": ledger_changed,
-                              "unresolved": ledger_unresolved} if plant_ledger else None)}
+                              "unresolved": ledger_unresolved} if plant_ledger else None),
+            "plant_terminals": ({"buses": len(term_mw), "mw": round(sum(term_mw.values()), 1),
+                                 "changed": len(term_changed),
+                                 "changed_mw": round(sum(r["mw"] for r in term_changed), 1),
+                                 "over": sorted(term_over, key=lambda r: -r["mw"]),
+                                 "isolated": sorted(term_isolated, key=lambda r: -r["mw"]),
+                                 "largest": sorted(term_changed, key=lambda r: -r["mw"])[:60]}
+                                if plant_terminals else None),
+            "plant_home": home_ledger,
+            "idle_plants": {why: sum(1 for w, _, _ in idle if w == why) for why, _, _ in idle}}
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -1251,6 +1539,10 @@ def allocate_loads(net, cfg, pref_gwh=None, point_demand=None,
       住民人口は代理変数(工業・業務需要は乖離) — 帳簿に開示。
       False=従来(回帰比較用)。帳簿=net._pop_tilt_ledger。
 
+    介入#93(2026-12-24): 県の分かる区画は、母線の列 feeder_mva・customer_mw(build_island_net が公表の台数から作る)と
+      電圧別の需要の統計で配る(src/powerflow/substation_demand.py)。列が無い網、県を渡さない呼び方、#65・#40 を使うときは
+      電圧の重みのまま。帳簿=net._substation_demand_ledger。無効化=AJG_SUBSTATION_DEMAND=0。
+
     dist_share: **介入#65(2026-11-17・既定 OFF)**。{"radius_km": R} を渡すと、県内(またはzone内)の
       配り方を ajg-dist の配電の需要(下から積んだ起点ごとの需要)の割合にする(src/powerflow/dist_load.py)。
       起点の需要を半径 R km の中の 77 kV 以下の需要の点へ電圧の重み × ガウスでならす。県・zone の合計は不変。
@@ -1261,11 +1553,22 @@ def allocate_loads(net, cfg, pref_gwh=None, point_demand=None,
     lf = cfg.get("load_factor", 0.85)
     pf = cfg.get("power_factor", 0.95)
     vw = cfg.get("voltage_weights", {})
+    tower = float(cfg.get("tower_weight", 1.0))         # 介入#64: 柱の上などの小さな変電塔
     tan_phi = math.tan(math.acos(pf))
     total = 0.0
     is_sub = net.bus["type"] != "n"
 
     pinned = dict(point_demand or {})
+    if no_load_kinds_enabled() and "kind" in net.bus:
+        # 介入#82: 開閉所・変換所・ケーブルの立ち上がり・発電所の構内には、需要を配らない。県・zone の合計は変えず、
+        # 残りの変電所へ配る。観測の地点需要(#30)で留めたバスは、観測のとおりにする
+        kind = net.bus["kind"].fillna("")
+        skip = is_sub & kind.isin(NO_LOAD_KINDS) & ~net.bus.index.isin(list(pinned))
+        is_sub &= ~skip
+        net._no_load_ledger = {"n_bus": int(skip.sum()),
+                               "by_kind": {k: int(v) for k, v in kind[skip].value_counts().items()}}
+        if skip.any():
+            print(f"  介入#82 需要を配らない敷地のバス {int(skip.sum())}: {net._no_load_ledger['by_kind']}")
     pinned_by_zone: dict = {}
     if pinned:
         for b, p in pinned.items():
@@ -1296,9 +1599,10 @@ def allocate_loads(net, cfg, pref_gwh=None, point_demand=None,
     def _vweight(b):
         vn = float(net.bus.at[b, "vn_kv"])
         key = int(round(vn))
-        return vw.get(key) or vw.get(min(
+        w = vw.get(key) or vw.get(min(
             [k for k in vw if isinstance(k, (int, float)) and k > 0] or [0],
             key=lambda k: abs(k - vn)), 0.5)
+        return w * tower if "変電塔" in str(net.bus.at[b, "name"]) else w
 
     dist_w = None
     if dist_share:
@@ -1314,8 +1618,29 @@ def allocate_loads(net, cfg, pref_gwh=None, point_demand=None,
               f"・母線 {dled['n_bus_weighted']}・半径 {dled['radius_km']} km"
               f"(観測の近くで使わない {dled['n_points_near_pinned']})")
 
-    def _spread(idxs, target):
+    by_capacity = (substation_demand.enabled() and "feeder_mva" in net.bus and dist_w is None and not pop_f)
+    feeder = net.bus["feeder_mva"].to_dict() if by_capacity else {}
+    customer = net.bus["customer_mw"].to_dict() if by_capacity else {}
+    tower_of = lambda b: tower if "変電塔" in str(net.bus.at[b, "name"]) else 1.0  # noqa: E731
+    if by_capacity:
+        net._substation_demand_ledger = {"n_feeder_bus": 0, "n_customer_bus": 0, "feeder_mw": 0.0, "customer_mw": 0.0,
+                                         "by_voltage_weight": []}
+
+    def _spread(idxs, target, pref=None):
         nonlocal total
+        if by_capacity:
+            led = net._substation_demand_ledger
+            got = pref and substation_demand.split(pref, target, idxs, {b: feeder[b] * tower_of(b) for b in idxs}, customer)
+            if got:
+                for b, (f, c) in got.items():
+                    pp.create_load(net, bus=b, p_mw=f + c, q_mvar=(f + c) * tan_phi, name=f"load_{b}")
+                    total += f + c
+                    led["n_feeder_bus"] += f > 0
+                    led["n_customer_bus"] += c > 0
+                    led["feeder_mw"] += f
+                    led["customer_mw"] += c
+                return
+            led["by_voltage_weight"].append({"pref": pref, "n_bus": len(idxs), "mw": round(target, 1)})
         if dist_w is not None and sum(dist_w.get(b, 0.0) for b in idxs) > 0:
             weights = [dist_w.get(b, 0.0) for b in idxs]
         else:
@@ -1350,6 +1675,7 @@ def allocate_loads(net, cfg, pref_gwh=None, point_demand=None,
         _national = {p: rec["total_gwh"]
                      for p, rec in load_pref_demand()["prefectures"].items()}
         ledger = {"mode": "pref_demand_fy2024", "zones": {}}
+    islands: list = []        # 介入#88 の帳簿
 
     for zone, grp in net.bus.groupby("zone"):
         target = peak.get(zone, 0) * lf
@@ -1382,17 +1708,41 @@ def allocate_loads(net, cfg, pref_gwh=None, point_demand=None,
         pos = [v for v in gwh_of.values() if v > 0]
         fill = (sum(pos) / len(pos)) if pos else 1.0
         gwh_of = {p: (v if v > 0 else fill) for p, v in gwh_of.items()}
+        even = {p: target * v / sum(gwh_of.values()) for p, v in gwh_of.items()}   # 島を分けないときの県の MW
+        parts = {p: [(None, gwh_of[p], bs)] for p, bs in by_pref.items()}
+        if island_demand.enabled() and dist_w is None:
+            # 介入#88: 橋・海底ケーブルでつながる島の分は、県の需要 × 人口の割合(#65 のときは dist の配り方のまま)
+            parts = {p: (island_demand.split_pref(p, gwh_of[p], _national.get(p, 0.0), bs,
+                                                  lambda b: _bus_lonlat(net, b)) if p else parts[p])
+                     for p, bs in by_pref.items()}
+            gwh_of = {p: sum(g for _n, g, _b in ps) for p, ps in parts.items()}
         tg = sum(gwh_of.values())
         zl = {}
-        for pref, buses in by_pref.items():
-            t_pref = target * (gwh_of[pref] / tg)
-            _spread(buses, t_pref)
-            zl[str(pref)] = {"n_bus": len(buses),
+        for pref, ps in parts.items():
+            for name, gwh, buses in ps:
+                t_part = target * (gwh / tg)
+                _spread(buses, t_part, pref)
+                if name is not None:
+                    w = sum(map(_vweight, buses)) / (sum(map(_vweight, by_pref[pref])) or 1.0)
+                    islands.append({"name": name, "pref": pref, "zone": zone, "n_bus": len(buses),
+                                    "target_mw": round(t_part, 1), "even_mw": round(even[pref] * w, 1)})
+            zl[str(pref)] = {"n_bus": len(by_pref[pref]),
                              "gwh": round(gwh_of[pref], 1),
-                             "target_mw": round(t_pref, 1)}
+                             "target_mw": round(target * (gwh_of[pref] / tg), 1)}
         ledger["zones"][zone] = zl
     if ledger is not None:
         net._pref_demand_ledger = ledger
+    if by_capacity and pref_gwh is not None:
+        led = net._substation_demand_ledger
+        led.update(feeder_mw=round(led["feeder_mw"], 1), customer_mw=round(led["customer_mw"], 1))
+        print(f"  介入#93 需要の配り方: 配電用変圧器の容量で {led['n_feeder_bus']} 母線 {led['feeder_mw']:,.0f} MW・"
+              f"特別高圧の需要家 {led['n_customer_bus']} 母線 {led['customer_mw']:,.0f} MW"
+              + (f"・電圧の重みのまま {len(led['by_voltage_weight'])} 区画 "
+                 f"{sum(r['mw'] for r in led['by_voltage_weight']):,.0f} MW" if led["by_voltage_weight"] else ""))
+    if islands:
+        net._island_demand_ledger = islands
+        print(f"  介入#88 離島の需要を人口の割合に: {len(islands)} 島 {sum(r['even_mw'] for r in islands):,.0f} → "
+              f"{sum(r['target_mw'] for r in islands):,.0f} MW")
     return total
 
 
@@ -1629,6 +1979,22 @@ def _bus_lonlat(net, b):
         return None, None
 
 
+def _canon_id(table, i):
+    """正典の点・枝の id。正典に無いもの(介入で足したバスなど)は空。"""
+    return str(table.at[i, "canon_id"]) if "canon_id" in table.columns else ""
+
+
+def line_path(net, li, geom, start, end):
+    """線の道筋 [[経度, 緯度], ...] を from 側から。``geom`` は build_island_net の geom_out、start・end は (経度, 緯度)。
+
+    同じ 2 点を別の道で結ぶ線(安曇幹線の 1 号と 2 号など)があるので、枝の id で引く。両端で引くのは id の無い網のとき。
+    """
+    a = _k5(start[1], start[0])
+    if (hit := geom.get(_canon_id(net.line, li))) is not None:
+        return hit[1] if hit[0] == a else hit[1][::-1]
+    return geom.get((a, _k5(end[1], end[0]))) or [list(start), list(end)]
+
+
 def export_region(net, region, geom, mode, out_dir):
     buses = []
     region_bus = set()
@@ -1645,7 +2011,7 @@ def export_region(net, region, geom, mode, out_dir):
             continue
         buses.append({"type": "Feature",
                       "geometry": {"type": "Point", "coordinates": [x, y]},
-                      "properties": {"name": str(net.bus.at[b, "name"]),
+                      "properties": {"id": _canon_id(net.bus, b), "name": str(net.bus.at[b, "name"]),
                                      "vn_kv": round(float(net.bus.at[b, "vn_kv"]), 1),
                                      "vm_pu": _r(vm, 4), "va_deg": _r(va, 2)}})
     lines = []
@@ -1663,11 +2029,11 @@ def export_region(net, region, geom, mode, out_dir):
         p = float(net.res_line.at[li, "p_from_mw"]) if li in net.res_line.index and "p_from_mw" in net.res_line.columns else 0.0
         load = load if math.isfinite(load) else 0.0
         p = p if math.isfinite(p) else 0.0
-        coords = geom.get((_k5(fy, fx), _k5(ty, tx))) or [[fx, fy], [tx, ty]]
+        coords = line_path(net, li, geom, (fx, fy), (tx, ty))
         coords = [[fx, fy]] + list(coords)[1:-1] + [[tx, ty]] if len(coords) > 2 else [[fx, fy], [tx, ty]]
         lines.append({"type": "Feature",
                       "geometry": {"type": "LineString", "coordinates": coords},
-                      "properties": {"name": str(net.line.at[li, "name"]),
+                      "properties": {"id": _canon_id(net.line, li), "name": str(net.line.at[li, "name"]),
                                      # 線の電圧(母線の vn_kv)。同じ敷地に電圧の違う母線が重なるので、
                                      # 端の座標から電圧を引くと取り違える(2026-11-15、介入#64 で 22・33 kV の
                                      # 母線が増えて表に出た。全国の概観・単線結線図はこれを先に読む)
@@ -1689,7 +2055,7 @@ def export_region(net, region, geom, mode, out_dir):
         ld = ld if math.isfinite(ld) else 0.0
         lines.append({"type": "Feature",
                       "geometry": {"type": "LineString", "coordinates": [[hx, hy], [lx, ly]]},
-                      "properties": {"name": str(net.trafo.at[ti, "name"]),
+                      "properties": {"id": _canon_id(net.trafo, ti), "name": str(net.trafo.at[ti, "name"]),
                                      "loading_pct": _r(min(ld, 200), 1),
                                      "p_mw": 0.0, "tie": False, "trafo": True}})
     tag = mode
@@ -1699,6 +2065,13 @@ def export_region(net, region, geom, mode, out_dir):
     json.dump({"type": "FeatureCollection", "features": lines},
               open(f"{out_dir}/{region}_{tag}_lines.geojson", "w"),
               separators=(",", ":"), allow_nan=False)
+    # 前に別の解き方(交流・直流)で書いたファイルを残さない。西が直流でしか解けなかった頃の 12 本が、
+    # 交流で解けるようになったあとも、古い網のまま残っていた(2026-08-28〜12-24)
+    for other in {"ac", "dc"} - {tag}:
+        for what in ("buses", "lines"):
+            stale = f"{out_dir}/{region}_{other}_{what}.geojson"
+            if os.path.exists(stale):
+                os.remove(stale)
     return len(buses), len(lines)
 
 
@@ -1808,6 +2181,15 @@ def main():
                          "(config/plant_connections.yaml)は、その電圧のバス(公表の相手→最寄り)へ繋ぐ。"
                          "評価=docs/reports/plant_connections_2026-10-28.md。"
                          "**無効化=--no-plant-connections**")
+    ap.add_argument("--plant-terminals", action=argparse.BooleanOptionalAction,
+                    default=terminals_enabled(),
+                    help="**介入#83**(2026-12-23・既定ON): 線が発電所の構内に着いている機と、構内に変電所が"
+                         "ある機(正典の節点の plants)は、その点へ繋ぐ。"
+                         "**無効化=--no-plant-terminals**(環境変数 AJG_PLANT_TERMINALS=0)")
+    ap.add_argument("--plant-home", action=argparse.BooleanOptionalAction,
+                    default=plant_home_enabled(),
+                    help="**介入#84**(2026-12-23・既定ON): 発電所を 1 つの同期島に 1 回だけ繋ぐ(東西の境の写しと、"
+                         "同じ敷地の 2 つ目の地物を除く)。**無効化=--no-plant-home**(環境変数 AJG_PLANT_HOME=0)")
     ap.add_argument("--default-cap", nargs="*", metavar="FUEL=MW", default=None,
                     help="燃料別の既定容量を上書き(**介入#25**)。`capacity_mw` が無い"
                          "発電所はこの値で埋まる=**出典のない合成容量**。既定は "
@@ -1847,12 +2229,11 @@ def main():
     ap.add_argument("--dist-radius-km", type=float, default=20.0,
                     help="介入#65 起点の需要をならす半径(km、既定 20)")
     ap.add_argument("--freq-fix-reattr",
-                    action=argparse.BooleanOptionalAction, default=True,
-                    help="介入#38 周波数跨ぎ再属性の精緻化・既定ON(2026-08-30)。"
-                         "周波数が県内で一意な県(関東+山梨=50Hz純、愛知以西+"
-                         "北陸=60Hz純)への抽出こぼれは跨ぎ是正する。混在県"
-                         "(長野・新潟・静岡)は従来どおりガード。"
-                         "--no-freq-fix-reattr=旧挙動(回帰比較用)")
+                    action=argparse.BooleanOptionalAction, default=None,
+                    help="介入#38 県の周波数で決める跨ぎ再属性。周波数が県内で一意な県"
+                         "(関東+山梨=50Hz、愛知以西+北陸=60Hz)にある点を県の側の島へ移す。"
+                         "2026-12-23 に退役し、既定では使わない(所属は介入#66・#67 で地物ごとに"
+                         "決まる)。--freq-fix-reattr で使う(回帰比較用)")
     ap.add_argument("--provisional-infeed",
                     action=argparse.BooleanOptionalAction, default=True,
                     help="介入#37 都心給電の必然接続(仮)。上位変圧器を持たない"
@@ -1906,9 +2287,10 @@ def main():
                     help="線(鍵つき)と変圧器ごとの潮流を <output-dir>/flows.json に書く。介入の前後を"
                          "観測と比べる検証用(scripts/validate_intervention_flows.py)")
     ap.add_argument("--pair-capacity", action=argparse.BooleanOptionalAction, default=None,
-                    help="介入#50 公表・観測の組で張った変圧器の容量を、組ごとの公表容量の中央値で決める"
+                    help="介入#50 銘板の無い変圧器の容量を、電圧の組ごとの公表容量の中央値で決める"
                          "(config/transformer_capacity_by_pair.json)。既定=PAIR_CAPACITY_DEFAULT(True)。"
-                         "環境変数 AGJ_PAIR_CAPACITY=1/0 でも指定可")
+                         "環境変数 AGJ_PAIR_CAPACITY=1/0 でも指定可。direct は 2026-12-24 より前の範囲"
+                         "(公表・観測の組で張った変圧器だけ)")
     ap.add_argument("--published-trafos", action=argparse.BooleanOptionalAction, default=None,
                     help="介入#49 各社の空容量・予想潮流一覧の変圧器の組を観測より先に張る。入力="
                          "data/reference/published_transformer_pairs.json。既定=PUBLISHED_TRAFOS_DEFAULT(True)。"
@@ -1930,9 +2312,9 @@ def main():
                          "in_service=Falseで建てる。初例=大間幹線(運転開始未定)。"
                          "2026-10-21 から既定ON(--no-deenergize-unbuilt で旧挙動)")
     ap.add_argument("--junction-cuts", action=argparse.BooleanOptionalAction, default=None,
-                    help="介入#57 航空写真で誤接続と分かった分岐点(data/reference/junction_misconnects.json の "
-                         "adopt=true)に変圧器を張らない(2026-11-07)。既定=JUNCTION_CUTS_DEFAULT(True)。"
-                         "環境変数 AJG_JUNCTION_CUTS=1/0 でも指定可")
+                    help="介入#57 変電所でない点(線の交差・併架の鉄塔)に変圧器を張らない。既定=JUNCTION_CUTS_DEFAULT"
+                         "(全部の点)。環境変数 AJG_JUNCTION_CUTS=1/ledger/0 でも指定可(ledger=写真で確かめた台帳 "
+                         "data/reference/junction_misconnects.json の点だけ)")
     ap.add_argument("--implicit-stepdown", action=argparse.BooleanOptionalAction,
                     default=IMPLICIT_STEPDOWN_DEFAULT,
                     help="介入#43a 異階級直結線の暗黙降圧(2026-09-02): 線 kv の端点に同階級"
@@ -2012,7 +2394,9 @@ def main():
                                    stats=True,
                                    use_sourced=args.sourced_capacity,
                                    plant_ledger=(load_plant_connections()
-                                                 if args.plant_connections else None))
+                                                 if args.plant_connections else None),
+                                   plant_terminals=args.plant_terminals,
+                                   plant_home=args.plant_home)
         n_gen = gstats["n_gen"]
         split_ledger = model_split_154(net, enabled=args.split_154)   # 介入#56(既定 OFF)
         if gstats.get("n_sourced_cap"):
@@ -2105,6 +2489,11 @@ def main():
         summary["islands"][island] = {
             "frequency_hz": freq, **bstats, "n_gen": n_gen,
             "plant_connections": gstats.get("plant_ledger"),   # 介入#55 台帳
+            "plant_terminals": gstats.get("plant_terminals"),  # 介入#83 の帳簿
+            "plant_home": gstats.get("plant_home"),            # 介入#84 の帳簿
+            "no_load_sites": getattr(net, "_no_load_ledger", None),   # 介入#82 の帳簿
+            "island_demand": getattr(net, "_island_demand_ledger", None),   # 介入#88 の帳簿
+            "substation_demand": getattr(net, "_substation_demand_ledger", None),   # 介入#93 の帳簿(None=無効)
             "split_154": split_ledger,             # 介入#56 台帳(None=無効)
             "provisional_infeed": infeed_ledger,   # 介入#37 全件台帳((仮)明記)
             "implicit_stepdown": bstats.get("implicit_stepdown_ledger", []),  # 介入#43a
@@ -2116,9 +2505,15 @@ def main():
             "n_components": n_comp, "n_slack": n_slack, "n_synthetic_slack": n_synth,
             "ac_converged": bool(ac.get("converged")),
             "ac_solver": ac.get("solver"), "ac_error": ac.get("error"),
+            "ac_tolerance_mva": ac.get("tolerance_mva"),   # どの許容誤差で解けたか(緩い段の「収束」を見分ける)
+            "ac_q_lims_enforced": ac.get("q_lims_enforced"),   # 発電機の無効電力の上限を守った解か
             "dc_converged": bool(dc.get("converged")),
             "ac_vm_min": ac.get("vm_pu_min"), "ac_vm_max": ac.get("vm_pu_max"),
             "ac_max_loading_pct": ac.get("max_loading_pct"),
+            # 過負荷の本数・台数(2026-12-24)。線だけを見ていて、変圧器の過負荷に気づくのが遅れた
+            "ac_n_line_overloaded": ac.get("n_line_overloaded"),
+            "ac_n_trafo_overloaded": ac.get("n_trafo_overloaded"),
+            "ac_max_trafo_loading_pct": ac.get("max_trafo_loading_pct"),
             "dc_max_loading_pct": dc.get("max_loading_pct"),
             "ac_total_loss_mw": ac.get("total_loss_mw"),
             "slack_spread": {"dc": dc.get("spread"), "ac": ac.get("spread")},   # 介入#54②
@@ -2128,7 +2523,8 @@ def main():
               f"trafo={bstats['n_trafo']} gen={n_gen} comps={n_comp} "
               f"AC={'OK' if ac.get('converged') else 'FAIL'} DC={'OK' if dc.get('converged') else 'FAIL'} "
               f"vm=[{ac.get('vm_pu_min')},{ac.get('vm_pu_max')}] "
-              f"maxload={ac.get('max_loading_pct')} {time.time()-t0:.0f}s", flush=True)
+              f"maxload={ac.get('max_loading_pct')} over(line/trafo)={ac.get('n_line_overloaded')}/"
+              f"{ac.get('n_trafo_overloaded')} {time.time()-t0:.0f}s", flush=True)
 
     with open(f"{args.output_dir}/summary.json", "w", encoding="utf-8") as f:
         json.dump(_sig(summary), f, indent=2, ensure_ascii=False)

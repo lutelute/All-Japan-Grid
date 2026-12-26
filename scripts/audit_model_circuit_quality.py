@@ -135,7 +135,7 @@ def main():
         else:
             net,bus_of,stats=build_island_net(island,copy.deepcopy(data['nodes']),data['edges'],ISLAND_FREQ[island],{},
                 territory=True,dedup_nodes=True,site_trafos=False,deenergize_unbuilt=False,
-                synthetic_ties_live=False,btb_split=True,freq_fix=True,implicit_stepdown=True,cap_calib=False)
+                synthetic_ties_live=False,btb_split=True,freq_fix=None,implicit_stepdown=True,cap_calib=False)
             pp.to_pickle(net,str(np))
             mp.write_text(json.dumps(dict(bus_of={int(i):int(b) for i,b in bus_of.items()},stats=stats,
                                          source_sha256=sha,assembly_signature=signature),default=lambda v:v.item()))
@@ -153,7 +153,7 @@ def main():
         membership=membership_audit(data['nodes'],data['edges']),
         scope='Default circuit assembly; no loads/generators added, no national power-flow solve; graph sensitivity only.',
         settings=dict(territory=True,dedup_nodes=True,site_trafos=False,deenergize_unbuilt=False,
-                      synthetic_ties_live=False,btb_split=True,freq_fix=True,implicit_stepdown=True,cap_calib=False))
+                      synthetic_ties_live=False,btb_split=True,freq_fix=None,implicit_stepdown=True,cap_calib=False))
     (args.out_dir/'model_quality.json').write_text(json.dumps(report,ensure_ascii=False,indent=2,default=lambda v:v.item())+'\n')
     assert digest(built)==sha
     print('Complete; canonical SHA unchanged',sha,flush=True)

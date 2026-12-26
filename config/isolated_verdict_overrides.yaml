@@ -12,7 +12,7 @@ overrides:
   #     名前付き変電所として不在（新潟市街は目視でも確認・該当位置は無名の他社変電所●のみ）。
   #     東北NW自社の66kV系統変電所ではない＝A(繋ぐべき送電網変電所)の根拠が崩れる。
   #     他社受電点(JR等)か配電(<66kV)の可能性 → ? へ降格を提案。
-  - name: 青山一丁目変電所
+  - name: 関屋変電所
     region: tohoku
     verdict: "?"
     approved: true
@@ -22,7 +22,7 @@ overrides:
     verdict: "?"
     approved: true
     evidence: 新潟66kV系統図に不在・潮流実績CSVにも不在(2026-08-15判読)
-  - name: 平五丁目変電所
+  - name: 東栃尾変電所
     region: tohoku
     verdict: "?"
     approved: true
@@ -76,17 +76,17 @@ overrides:
     verdict: "?"
     approved: true
     evidence: 北九州市戸畑区。小倉地区図(RMS0.48km)の投影位置に名前付き記号なし=日本製鉄構内の無名△(自家用)の疑い
-  - name: 中央南変電所
+  - name: 田布施変電所
     region: shikoku
     verdict: "?"
     approved: true
     evidence: 座標は山口県田布施町(陸上・regionはchugokuが正)。中国電力の公表全図に「中央南」不在。3region重複登録
-  - name: 中央南変電所
+  - name: 田布施変電所
     region: kyushu
     verdict: "?"
     approved: true
     evidence: 同上
-  - name: 中央南変電所
+  - name: 田布施変電所
     region: chugoku
     verdict: "?"
     approved: true
@@ -111,15 +111,15 @@ overrides:
   # --- 2026-08-15 東京都市部判読(map-tokyo-city)のflags由来 ---
   - {name: 立花二丁目変電所 66kV, region: tokyo, verdict: "?", approved: true,
      evidence: TEPCO静岡(富士川以東)の配電用一覧・系統構成図・潮流実績のいずれにも不在。0.6km隣の天野と共に伊豆の国市の需要家(自家用受電)疑い}
-  - {name: 天野変電所, region: tokyo, verdict: "?", approved: true,
+  - {name: 長岡変電所, region: tokyo, verdict: "?", approved: true,
      evidence: 同上(TEPCO全14県PDF横断検索でも該当なし)}
 
   # --- 2026-08-16 中部77kV長野図の判読(松本圏) ---
-  - {name: 県一丁目変電所, region: chubu, verdict: "?", approved: true,
+  - {name: 筑摩変電所, region: chubu, verdict: "?", approved: true,
      evidence: "中部の77kV長野図にも44kV以下長野図にも不在(松本市街の77kV局は沢村/本郷/筑摩/本庄/出川/寿/大門/片丘のみ)。公表不在=中部の系統変電所でない(需要家/自家用受電)疑い"}
 
   # --- 2026-08-16 九州31地区プール全面突合の副産物: モデル名は住所合成でkv=66も誤り ---
   - {name: 岱明町野口変電所, region: kyushu, verdict: B, approved: true,
      evidence: "OSM way/691691048 = substation=traction・voltage=20000(交流き電20kV・新玉名駅近傍)。九州31地区表・31図のどこにも不在。真の66kV局は1.7km東の玉名変電所(モデル実在)。モデルkv=66は合成誤り"}
-  - {name: 敷川内町変電所, region: kyushu, verdict: "?", approved: true,
+  - {name: 日奈久変電所, region: kyushu, verdict: "?", approved: true,
      evidence: "OSM way/759869575 = substation=distribution・電圧タグ無し・周囲はソーラー発電所群(plant:source=solar)。九電の配電用変電所は66kV受電なら地区表に全記載されるが不在 → 66kV系統ノードでない(6kV配電or太陽光連系)疑い。モデルkv=66は根拠不明"}

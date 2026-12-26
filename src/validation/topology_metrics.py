@@ -132,7 +132,7 @@ def topology_metrics(region: str, builder: str = "snapped", snap_km: float = 1.5
             multi_circuit += 1
         max_parallel = max(max_parallel, par)
         circuit_km += float(ln.length_km or 0) * par
-        # connection provenance written by the builder (conn=S-J;circuits=tag)
+        # connection provenance written by the builder (conn=S-J;circuits=published)
         desc = getattr(ln, "description", "") or ""
         for part in desc.split(";"):
             if part.startswith("conn="):
@@ -163,8 +163,7 @@ def topology_metrics(region: str, builder: str = "snapped", snap_km: float = 1.5
         "circuit_evidence": dict(circuit_evidence),
         "kv_provenance": dict(kv_provenance),
         "evidenced_circuit_share": round(
-            (circuit_evidence["tag"] + circuit_evidence["cables"])
-            / max(sum(circuit_evidence.values()), 1), 4),
+            1 - circuit_evidence["geom"] / max(sum(circuit_evidence.values()), 1), 4),   # geom = 根拠なし(1 本を 1 回線)
         "build_s": round(time.time() - t0, 2),
     }
 

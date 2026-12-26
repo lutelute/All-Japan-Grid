@@ -14,11 +14,15 @@
 （実測ピン+合成残差）は独立に作られている。検証ドライバは PF側 load を
 UC断面の地域純需要へスケールして需給を揃え、残差は slack に現れる —
 slackの大きさが「UC運用断面とPF網の整合度」のKPIになる。
+
+貯蔵設備の放電（2026-12-26）: 発電所の層は揚水を hydro と書き、蓄電池はシナリオの地域ごとの合計で場所が無い。
+どちらも網に同じ燃料の発電機が無く、そのまま slack に落ちていた。揚水は水力の発電機に載せ、蓄電池は、充電を
+需要に足すのと同じように需要から引く（``settle_storage``）。
 """
 
 from __future__ import annotations
 
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
@@ -28,6 +32,11 @@ from src.uc.scenario import FUEL_MAP
 from src.utils.logging_config import get_logger
 
 logger = get_logger(__name__)
+
+#: 発電所の層に区別の無い燃料の受け先。層は揚水を hydro と書くので、UC の揚水の発電は水力の発電機に載せる
+PF_FUEL_FALLBACK = {"pumped_hydro": "hydro"}
+#: 場所を持たない貯蔵設備（シナリオの地域ごとの合計）。網の発電機に載り切らない分は、充電と同じく需要の側で扱う
+UNPLACED_STORAGE = ("battery",)
 
 
 def normalize_fuel(fuel_type: Optional[str]) -> str:
@@ -63,6 +72,45 @@ def uc_snapshot(
     return out
 
 
+def _active_gens(net, gen_mask=None):
+    """注入の対象の発電機（稼働中・slack でない・gen_mask の中）と、その燃料の正規形。"""
+    gen = net.gen
+    is_slack = (gen["slack"].fillna(False).astype(bool)
+                if "slack" in gen.columns else
+                np.zeros(len(gen), dtype=bool))
+    active = gen["in_service"].astype(bool) & ~is_slack
+    if gen_mask is not None:
+        active &= gen_mask.reindex(gen.index, fill_value=False).astype(bool)
+    return active, gen["type"].map(normalize_fuel)
+
+
+def settle_storage(net, fuel_mw: Dict[str, float], gen_mask=None) -> Tuple[Dict[str, float], Dict[str, float]]:
+    """貯蔵設備の放電を、網の側で受けられる形に直す。→ (載せる燃料別 MW, {燃料: 需要から引く MW})
+
+    揚水は、網に揚水の発電機が無ければ水力の発電機に足す（PF_FUEL_FALLBACK）。蓄電池は、網の蓄電池に載る分だけ
+    載せ、残りは需要から引く（UNPLACED_STORAGE。発電所の層の蓄電池は東北 40 MW・九州 50 MW だけで、シナリオは
+    地域ごとに 100〜1,200 MW）。充電は、呼び出し元がすでに需要に足している。
+
+    直さないと、どちらもそのまま slack に落ちる。UC は最適値との差 1% で止まるので、貯蔵設備をどの時刻に使うかは、
+    入力のわずかな違いや計算機で変わる。沖縄の 11 時の slack は、網が同じでも 34 MW にも 125 MW にもなった。
+    """
+    active, fuels_pf = _active_gens(net, gen_mask)
+
+    def room(fuel: str) -> float:
+        return float(net.gen.loc[active & (fuels_pf == fuel), "max_p_mw"].sum())
+
+    placed, netted = dict(fuel_mw), {}
+    for fuel, to in PF_FUEL_FALLBACK.items():
+        if placed.get(fuel, 0.0) > 0 and not room(fuel) and room(to):
+            placed[to] = placed.get(to, 0.0) + placed.pop(fuel)
+    for fuel in UNPLACED_STORAGE:
+        mw = placed.get(fuel, 0.0)
+        if mw > room(fuel):
+            netted[fuel] = mw - room(fuel)
+            placed[fuel] = room(fuel)
+    return {fuel: mw for fuel, mw in placed.items() if mw or fuel not in netted}, netted
+
+
 def inject_dispatch(net, fuel_mw: Dict[str, float], gen_mask=None) -> Dict:
     """燃料別MWをPF側genへ容量比例で注入する（slack機は対象外）。
 
@@ -80,13 +128,7 @@ def inject_dispatch(net, fuel_mw: Dict[str, float], gen_mask=None) -> Dict:
           （UCでOFFの燃料はPF側でも止める — コミットメントの反映）
     """
     gen = net.gen
-    is_slack = (gen["slack"].fillna(False).astype(bool)
-                if "slack" in gen.columns else
-                np.zeros(len(gen), dtype=bool))
-    active = gen["in_service"].astype(bool) & ~is_slack
-    if gen_mask is not None:
-        active &= gen_mask.reindex(gen.index, fill_value=False).astype(bool)
-    fuels_pf = gen["type"].map(normalize_fuel)
+    active, fuels_pf = _active_gens(net, gen_mask)
 
     report = {"requested_mw": round(sum(fuel_mw.values()), 1),
               "injected_mw": 0.0, "clipped": {}, "unmatched": {},
@@ -147,7 +189,8 @@ def inject_dispatch_by_zone(
 ) -> Dict[str, Dict]:
     """多地域同期島ネット（bus 'zone'=地域名）へ地域別にUC断面を注入する。
 
-    地域ごとに load をUC純需要へスケールし、gen へ容量比例注入する。
+    地域ごとに load をUC純需要へスケールし、gen へ容量比例注入する。網に対応する発電機の無い貯蔵設備の
+    放電は ``settle_storage`` で直してから載せる（需要から引いた分は report の netted）。
     指定地域に属さないバスの load/gen は触らない。zone列が無い島ネットは
     対象外（build_island_networks 由来であることが前提）。
 
@@ -171,9 +214,11 @@ def inject_dispatch_by_zone(
     load_zone = net.load["bus"].map(zone_of_bus)
     out: Dict[str, Dict] = {}
     for region, fuel_mw in fuel_mw_by_zone.items():
+        fuel_mw, netted = settle_storage(net, fuel_mw, gen_mask=(gen_zone == region))
         ratio = scale_loads_to(
-            net, float(zone_demand_mw.get(region, 0.0)),
+            net, float(zone_demand_mw.get(region, 0.0)) - sum(netted.values()),
             load_mask=(load_zone == region))
         rep = inject_dispatch(net, fuel_mw, gen_mask=(gen_zone == region))
+        rep["netted"] = {fuel: round(mw, 1) for fuel, mw in netted.items()}
         out[region] = {"load_scale": round(ratio, 4), "injection": rep}
     return out

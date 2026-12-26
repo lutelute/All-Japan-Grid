@@ -1,13 +1,14 @@
-"""介入#38 の正典化(2026-09-03)のゲート。
+"""周波数が県内で一意な県にある設備の、50/60 Hz の所属。
 
-#38(周波数跨ぎ再属性の精緻化)は**潮流を組むときだけ**効いていて、正典
-docs/data/built/all.json のラベルは古いままだった(実測 253 ノード)。地図・エディタ・
-輸出は正典を直接読むので、群馬の設備が「中部」と着色される実害が残っていた。
-混在県(長野・新潟・静岡)は #42 の担当で、ここでは触らない。
+介入#38(2026-08-30、正典化 2026-09-03)は、抜き出しの四角い範囲からこぼれた設備(群馬の設備が「中部」になる
+など。実測 253 ノード)を県の周波数で直していた。2026-12-23 からは、ビルダーが地物ごとの根拠で所属を決める
+(介入#66・#67)ので既定では使わない。ここでは、正典に残る「県と違う島の点」に根拠があることを確かめる。
+#38 の計画の関数は、#66・#67 を切ったときのために残している。
 """
 from __future__ import annotations
 
 import json
+from collections import defaultdict
 from pathlib import Path
 
 import pytest
@@ -52,20 +53,61 @@ def test_guard_refuses_a_plan_that_adds_island_crossings():
         assert all(n["region"] == "chubu" for n in nodes), "拒否したのに書き換えた"
 
 
-def test_canon_is_already_flipped_and_the_stage_is_idempotent():
-    """正典は適用済みで、再計画が 0 件になる（regen の段として再実行できる）。"""
+def test_points_on_the_other_side_have_evidence():
+    """県の周波数と違う島にある点は、その周波数の根拠(タグ・会社名)を持つ設備につながっている。"""
+    from src.powerflow.freq_membership import SYNC_ISLAND, own_evidence
+    from src.powerflow.region_attribution import AREA_FREQ, UNIFORM_FREQ_PREFS, prefecture_of
     if not BUILT.exists():
         pytest.skip("正典が無い")
-    with open(BUILT, encoding="utf-8") as f:
-        d = json.load(f)
-    marked = sum(1 for n in d["nodes"] if n.get("freq_fix") == "intervention38")
-    assert marked >= 200, f"#38 の正典化マーカーが少なすぎる: {marked}"
-    p = _plan()(d["nodes"], d["edges"])
-    assert p["plan"] == {}, f"再計画が残っている: {len(p['plan'])} 件"
+    d = json.loads(BUILT.read_text(encoding="utf-8"))
+    odd = [n for n in d["nodes"]
+           if UNIFORM_FREQ_PREFS.get(prefecture_of(n["lat"], n["lon"]), AREA_FREQ[n["region"]])
+           != AREA_FREQ[n["region"]]]
+    assert len(odd) <= 40, f"県と違う島の点が多すぎる: {len(odd)}"
+    props = {}
+    for p in sorted((ROOT / "data").glob("*_lines*.geojson")) + sorted((ROOT / "data").glob("*_substations*.geojson")):
+        for f in json.loads(p.read_text(encoding="utf-8"))["features"]:
+            q = f["properties"]
+            props.setdefault(f"{(q.get('osm_type') or 'way')[0]}{q['osm_id']}" if q.get("osm_id") else q.get("agj_id"), q)
+    isl = {}
+    for n in d["nodes"]:
+        isl.setdefault((round(n["lat"], 5), round(n["lon"], 5)), set()).add(SYNC_ISLAND[n["region"]])
+    at = defaultdict(list)
+    for e in d["edges"]:
+        if e.get("tie"):
+            continue
+        a, b = (tuple(round(x, 5) for x in e[k]) for k in "ab")
+        at[a].append((b, e))
+        at[b].append((a, e))
+    uid = defaultdict(list)
+    for n in d["nodes"]:
+        uid[(round(n["lat"], 5), round(n["lon"], 5))].append(n.get("uid"))
+
+    def evidence(n):
+        """点から同じ島の線をたどって、最初に見つかる根拠。"""
+        hz, here = AREA_FREQ[n["region"]], SYNC_ISLAND[n["region"]]
+        todo, seen = [(round(n["lat"], 5), round(n["lon"], 5))], set()
+        while todo and len(seen) < 400:
+            c = todo.pop(0)
+            if c in seen:
+                continue
+            seen.add(c)
+            for u in uid[c]:
+                if hz in (own_evidence(props.get(u) or {}, c) or ()):
+                    return u
+            for other, e in at[c]:
+                for w in e.get("ways") or ():
+                    if hz in (own_evidence(props.get(w) or {}, c) or ()):
+                        return w
+                if here in isl.get(other, ()):
+                    todo.append(other)
+        return None
+
+    assert not [(n["id"], n.get("name")) for n in odd if evidence(n) is None]
 
 
 def test_ledger_can_reverse_every_flip():
-    """帳簿だけで to→from の逆再生ができる（無効化手段の存在）。"""
+    """(#66・#67 を切って流したときの)帳簿だけで to→from の逆再生ができる。"""
     led = ROOT / "docs" / "data" / "fragments" / "uniform_freq_ledger.json"
     if not led.exists():
         pytest.skip("帳簿が無い")

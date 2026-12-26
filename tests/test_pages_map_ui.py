@@ -93,7 +93,8 @@ _PICK = """
       // 線は必ず自分の頂点を通る(OSM の線は頂点が細かく、区間の中点は使いにくい)
       for (const ll of ln.getLatLngs().flat(2)) {
         const m = map.latLngToContainerPoint(ll);
-        if (inside(m) && clear(m, 14)) return out(m);
+        // 点の当たり判定は半径 4 + 許容 10 = 14 px。境目の点を選ぶと変電所のほうに当たるので、余白を取る
+        if (inside(m) && clear(m, 18)) return out(m);
       }
     }
     return null;

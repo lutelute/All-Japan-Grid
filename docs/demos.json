@@ -11,7 +11,7 @@
           "title": "全国の送電網が組み上がる(動く絵)",
           "headline": "誰も持たない電気の地図。",
           "desc": "500 kV の背骨 → 各社の基幹(275・220・187 kV)→ 地域の網(154・110 kV)→ 変電所へ(77・66 kV)→ 33・22 kV → 連系線 → 50 Hz と 60 Hz の 4 つの島 → 正典の数、の 9 つの場面を順に動かす。線は、上の電圧の網から道のりの順に伸びる。線・変換所にふれると名前・電圧・km が出る",
-          "caveat": "線の形は OSM、つなぎ方は正典(OSM から作ったモデル)で、電力会社の系統図そのものではない。33・22 kV は 2026-11-15 から正典の級(介入 #64)。沖縄は本州から離れているので入れていない",
+          "caveat": "線の形は OSM と国土地理院の地図から(どちらにも無い地中線などは直線)、つなぎ方は正典(OSM から作ったモデル)で、電力会社の系統図そのものではない。33・22 kV は 2026-11-15 から正典の級(介入 #64)。沖縄は本州から離れているので入れていない",
           "path": "docs/demos/grid_assembly.html",
           "variants": [
             {"id": "full", "label": "最初から", "query": ""},
@@ -33,8 +33,8 @@
           "label": "正典の作り方",
           "title": "正典の作り方(新潟の中越で、OSM → 照合 → 介入)",
           "headline": "正典の作り方。",
-          "desc": "OSM の線の切れ端 → 点と線にする → 公表の資料で確かめる → 介入 #61(取り込みの四角のすき間)の前と後 → 介入台帳、の 6 つの場面を、新潟県の中越(長岡・柏崎)で順に動かす。変電所・枝・台帳の番号にふれると中身が出る",
-          "caveat": "数は北緯 36.95〜37.80 度・東経 138.20〜139.30 度の窓の中だけ。#61 の前は、その直前の main(7f0993b2)の正典。「触れていない端」は、変電所の敷地で正しく終わる端も含む",
+          "desc": "OSM の線の切れ端 → 点と線にする → 公表の資料で確かめて足す → 介入 #61(取り込みの四角のすき間)の前と後 → 介入台帳、の 6 つの場面を、新潟県の中越(長岡・柏崎)で順に動かす。変電所・枝・台帳の番号にふれると中身が出る",
+          "caveat": "数は北緯 36.95〜37.80 度・東経 138.20〜139.30 度の窓の中だけ。#61 の場面だけは、その直前(7f0993b2)と直後(86c54816)の正典の比べ。「触れていない端」は、変電所の敷地で正しく終わる端も含む",
           "path": "docs/demos/canon_recipe.html",
           "variants": [
             {"id": "full", "label": "最初から", "query": ""},
@@ -48,7 +48,7 @@
           "badge": "正典",
           "script": "scripts/build_desk_demos.py",
           "rebuild": "PYTHONPATH=. python scripts/build_desk_demos.py recipe",
-          "needs": ["docs/data/built/all.json", "data/{tohoku,tokyo,chubu,hokuriku}_{lines,substations}.geojson", "data/tohoku_plants.geojson", "git の履歴(7f0993b2 の正典と config/regions.yaml)"]
+          "needs": ["docs/data/built/all.json", "data/{tohoku,tokyo,chubu,hokuriku}_{lines,substations}.geojson", "data/{地域}_lines_supplement.geojson", "data/tohoku_plants.geojson", "git の履歴(#61 の直前 7f0993b2 と直後 86c54816 の正典、7f0993b2 の config/regions.yaml)"]
         }
       ]
     },

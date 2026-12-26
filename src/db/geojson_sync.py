@@ -48,6 +48,9 @@ LAYERS: Tuple[str, ...] = ("substations", "lines", "plants")
 SOURCE_PRIORITY: Tuple[str, ...] = (
     "manual",
     "audit_fix",
+    "utility_disclosure",      # 各社の公表の線・変電所の表と、地図で重ねて決めた値
+    "osm_plant_site",          # OSM の発電所の敷地と、電源線の端の重なり(介入#83)
+    "osm_generator",           # 敷地の中の OSM の発電機のタグ
     "p03",
     "overpass",
     "jrp_lite",
@@ -556,48 +559,40 @@ def apply_enrichments(
     Returns:
         Number of rows upserted.
     """
+    from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+
     now = _now_iso()
+    # 1 行ずつ読んで書くと 30 万行で何分もかかる。まとめて入れ、ぶつかった行だけ書き換える。
+    # 「行に無い列は、もとの値を残す」を守るため、持っている列の組ごとに分けて入れる。
+    optional = ("confidence", "source_url", "quote", "retrieved_at", "collected_by")
+    groups: Dict[Tuple[str, ...], List[Dict[str, Any]]] = {}
+    for row in rows:
+        have = tuple(col for col in optional if col in row)
+        groups.setdefault(have, []).append(
+            {
+                "layer": row["layer"],
+                "region": row["region"],
+                "feature_key": row["feature_key"],
+                "field": row["field"],
+                "source": row.get("source", "manual"),
+                "value": _dumps(row["value"]) if "value" in row else None,
+                "run_id": run_id,
+                "updated_at": now,
+                **{col: row[col] for col in have},
+            }
+        )
     with db.session_factory() as session:
-        for row in rows:
-            source = row.get("source", "manual")
-            existing = session.get(
-                Enrichment,
-                {
-                    "layer": row["layer"],
-                    "region": row["region"],
-                    "feature_key": row["feature_key"],
-                    "field": row["field"],
-                    "source": source,
-                },
-            )
-            value = _dumps(row["value"]) if "value" in row else None
-            if existing is None:
-                session.add(
-                    Enrichment(
-                        layer=row["layer"],
-                        region=row["region"],
-                        feature_key=row["feature_key"],
-                        field=row["field"],
-                        source=source,
-                        value=value,
-                        confidence=row.get("confidence"),
-                        run_id=run_id,
-                        updated_at=now,
-                        source_url=row.get("source_url"),
-                        quote=row.get("quote"),
-                        retrieved_at=row.get("retrieved_at"),
-                        collected_by=row.get("collected_by"),
+        for have, batch in groups.items():
+            for i in range(0, len(batch), _INSERT_CHUNK):
+                stmt = sqlite_insert(Enrichment).values(batch[i : i + _INSERT_CHUNK])
+                session.execute(
+                    stmt.on_conflict_do_update(
+                        index_elements=["layer", "region", "feature_key",
+                                        "field", "source"],
+                        set_={col: getattr(stmt.excluded, col)
+                              for col in ("value", "run_id", "updated_at") + have},
                     )
                 )
-            else:
-                existing.value = value
-                existing.confidence = row.get("confidence", existing.confidence)
-                existing.run_id = run_id
-                existing.updated_at = now
-                for col in ("source_url", "quote",
-                            "retrieved_at", "collected_by"):
-                    if col in row:
-                        setattr(existing, col, row[col])
         session.commit()
     return len(rows)
 

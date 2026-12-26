@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """併架線の回線数を電圧クラスごとに正す — 介入#45 候補(2026-09-21).
 
+**退役(2026-12-24)**: 正典を後から書き換える段は無くした。併架の回線数はビルダーが級ごとに分ける(介入#85)。
+このスクリプトは経緯を読むため・候補を探すために残す。いまの正典への ``--write`` は止める(介入#47 の「退役」)。
+
 背景: OSM は同じ鉄塔に別電圧の回線が乗る線路(併架)を 1 本の way にまとめ、
 電圧と回線数を併記する(``voltage=275000;66000`` ``circuits=6`` = 275 kV 2 回線
 + 66 kV 4 回線)。ビルダーは長らく **合計を最大電圧のクラスに全部付け、展開した
@@ -116,6 +119,8 @@ def main():
     ap.add_argument("--min-support", type=int, default=2)
     ap.add_argument("--limit", type=int, default=25, help="画面に出す件数")
     a = ap.parse_args()
+    if a.write:
+        ap.error("退役した段(介入#47)なので、いまの正典には書かない。理由は冒頭の説明と docs/MODEL_INTERVENTIONS.md")
 
     ev, name_kv = load_evidence(a.min_support)
     with open(BUILT, encoding="utf-8") as fh:

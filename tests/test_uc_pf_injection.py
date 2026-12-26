@@ -12,6 +12,7 @@ from src.uc.pf_injection import (
     inject_dispatch_by_zone,
     normalize_fuel,
     scale_loads_to,
+    settle_storage,
     uc_snapshot,
 )
 
@@ -143,6 +144,50 @@ class TestInjectByZone:
         assert net.load.at[1, "p_mw"] == pytest.approx(600.0)
         # slack は不変
         assert net.gen.at[0, "p_mw"] == pytest.approx(0.0)
+
+    def test_pumped_storage_goes_to_the_hydro_units(self):
+        """発電所の層は揚水を hydro と書く。UC の揚水の発電は、水力の発電機に載る(slack に落とさない)。"""
+        net = _two_zone_net()
+        pp.create_gen(net, 1, p_mw=0.0, vm_pu=1.0, name="tokyo_hydro", type="hydro", max_p_mw=900.0, min_p_mw=0.0)
+        rep = inject_dispatch_by_zone(net, {"tokyo": {"hydro": 100.0, "pumped_hydro": 300.0}}, {"tokyo": 400.0})["tokyo"]
+        assert net.gen.at[4, "p_mw"] == pytest.approx(400.0)
+        assert rep["injection"]["unmatched"] == {} and rep["injection"]["netted"] == {}
+        assert net.load.at[1, "p_mw"] == pytest.approx(400.0)
+
+    def test_unplaced_battery_is_taken_from_the_load(self):
+        """場所の無い蓄電池の放電は、充電を需要に足すのと同じように、需要から引く。釣り合いは変わらない。"""
+        net = _two_zone_net()
+        rep = inject_dispatch_by_zone(net, {"tokyo": {"lng": 300.0, "battery": 100.0}, "tohoku": {"coal": 100.0}},
+                                      {"tokyo": 400.0, "tohoku": 100.0})
+        assert net.load.at[1, "p_mw"] == pytest.approx(300.0) and net.load.at[0, "p_mw"] == pytest.approx(100.0)
+        assert rep["tokyo"]["injection"]["netted"] == {"battery": 100.0} and rep["tokyo"]["injection"]["unmatched"] == {}
+        assert net.gen.p_mw.sum() == pytest.approx(net.load.p_mw.sum())
+
+    def test_storage_with_its_own_unit_is_left_as_is(self):
+        """網に蓄電池・揚水の発電機があれば、そこに載せる。"""
+        net = _two_zone_net()
+        for i, fuel in enumerate(("battery", "pumped_hydro", "hydro")):
+            pp.create_gen(net, 1, p_mw=0.0, vm_pu=1.0, name=fuel, type=fuel, max_p_mw=200.0, min_p_mw=0.0)
+        asked = {"battery": 50.0, "pumped_hydro": 60.0, "hydro": 70.0}
+        assert settle_storage(net, asked) == (asked, {})
+        inject_dispatch_by_zone(net, {"tokyo": asked}, {"tokyo": 400.0})
+        assert list(net.gen.p_mw[4:]) == pytest.approx([50.0, 60.0, 70.0])
+        assert net.load.at[1, "p_mw"] == pytest.approx(400.0)
+
+    def test_battery_beyond_its_units_is_taken_from_the_load(self):
+        """網の蓄電池に載り切らない分だけを需要から引く。はみ出し(clipped)として slack に落とさない。"""
+        net = _two_zone_net()
+        pp.create_gen(net, 1, p_mw=0.0, vm_pu=1.0, name="battery", type="battery", max_p_mw=40.0, min_p_mw=0.0)
+        rep = inject_dispatch_by_zone(net, {"tokyo": {"battery": 100.0}}, {"tokyo": 400.0})["tokyo"]["injection"]
+        assert net.gen.at[4, "p_mw"] == pytest.approx(40.0) and net.load.at[1, "p_mw"] == pytest.approx(340.0)
+        assert rep["netted"] == {"battery": 60.0} and rep["clipped"] == {} and rep["unmatched"] == {}
+
+    def test_other_missing_fuels_still_show_up_as_unmatched(self):
+        """貯蔵設備のほかは、受ける発電機が無ければ、いままでどおり帳簿に出る(黙って消さない)。"""
+        net = _two_zone_net()
+        rep = inject_dispatch_by_zone(net, {"tokyo": {"nuclear": 80.0, "pumped_hydro": 20.0}}, {"tokyo": 400.0})["tokyo"]
+        assert rep["injection"]["unmatched"] == {"nuclear": 80.0, "pumped_hydro": 20.0}
+        assert rep["injection"]["netted"] == {} and net.load.at[1, "p_mw"] == pytest.approx(400.0)
 
     def test_requires_zone_column(self):
         net = _mini_net()  # zone列なし

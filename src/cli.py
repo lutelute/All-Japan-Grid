@@ -15,7 +15,7 @@ After ``pip install -e .`` this is the ``ajgrid`` console command:
     ajgrid uc to-pf --islands hokkaido okinawa       # UC dispatch on the canonical grid
     ajgrid solve okinawa --topology snapped --reconnect   # legacy lineage (comparison)
     ajgrid cim --regions okinawa --verify            # export CIM/CGMES L2 from the canonical islands
-    ajgrid validate --all --dir dist/cim_level2      # strict CGMES check
+    ajgrid validate --all                            # strict CGMES check (dist/cim_canonical)
     ajgrid db ingest                                 # raw + restore curation
     ajgrid db enrich --p03 <GML>                     # authoritative P03
     ajgrid db export --verify

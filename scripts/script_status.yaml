@@ -15,6 +15,18 @@
   export_powerflow_pages.py: "A2 旧系譜の潮流ページの書き出し(build_and_solve)"
   run_psdat_powerflow.py: "C3 psdat 系"
   gen_pf_geojson.py: "C3 psdat 系"
+  # 正典を後から書き換えていた段(2026-12-24 に退役)。直しは基底のデータ(data/)へ移した。いまの正典への --write は止まる
+  apply_tepco_connections.py: "正典を後から書き換えていた段(#28)。つながりは data/ にある。阿南紀北の直流だけ src/powerflow/dc_ties.py へ"
+  apply_disclosure_v2.py: "正典を後から書き換えていた段(#29・#39)。公表の接続は data/ の補足にある"
+  route_disclosure_edges.py: "正典を後から書き換えていた段(公表の直線を道筋に直す)。道筋は data/ にある"
+  hunt_fragment_osm_bridges.py: "断片の回収(#34 の 1 波)。1 件ずつ判定した data/reference/fragment_reasons.jsonl へ"
+  hunt_fragment_osm_chains.py: "断片の回収(#34 の 2 波)"
+  hunt_fragment_third_wave.py: "断片の回収(#34 の 3 波)"
+  apply_node_hygiene.py: "孤立点と二重の掃除(#35)。ビルダーが同じ仕事をする(#75)"
+  apply_mixed_voltage_circuits.py: "回線数の補正(#47)。公表の回線数は DB、併架の分け方はビルダー(#85)"
+  apply_circuit_sources.py: "回線数の出典(#44)。公表の回線数は DB(#85)"
+  apply_satellite_connections.py: "航空写真の接続(#36)。同じ所に OSM の線が入った"
+  apply_voltage_corrections.py: "電圧の訂正(#51)。DB の手直しへ移した(#71)"
 
 比較用:  # 旧系譜だが、正典の側が一部を共用しているもの
   export_national_matpower.py: "B1 旧 MATPOWER 書き出し (3)。書き出し部 export_net は 10-24 に src/converter/matpower_case.py へ移し、正本 export_matpower_canonical.py と共用"

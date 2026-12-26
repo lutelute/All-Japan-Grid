@@ -15,7 +15,7 @@ from scripts.validate_cgmes import _files_for_region, validate_model  # noqa: E4
 
 CIM_DIR = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "dist", "cim_level2")
+    "dist", "cim_canonical")
 
 _HAS_OKINAWA = os.path.exists(os.path.join(CIM_DIR, "okinawa_L2_EQ.xml"))
 

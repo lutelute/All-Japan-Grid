@@ -1,34 +1,50 @@
 {
  "_about": "docs/map_gl.html が読む。scripts/build_map_gl_tiles.py が書く。sources の sha256 が今のファイルと違えば作り直す(tests/test_map_gl_tiles.py)。",
  "sources": {
-  "docs/data/map/lines_all.geojson": "ad716a222002e81d3d7b60920b1f4136da4cc22bc1f63df51e1342556656da43",
-  "docs/data/map/subs_all.geojson": "d2bc672a37dc4c32353184ff9585c22f84eb7c04520b89b8fdea10736c3cc15a",
-  "docs/data/plants_utility.geojson": "ace836cb04baa707464938e32b3225289f7ddfbfdaa3ecdfaa77c0be997f1a73",
-  "docs/data/map/regions.json": "9a331ed856eec3171089672dae64bf48a523ac32846ad5d1d307e053b94ee240"
+  "docs/data/map/lines_all.geojson": "7c463e216efbf822c5abce0e79d1c679a9b6b5827165bd00e18e29993013764e",
+  "docs/data/map/subs_all.geojson": "92e76f7f5be92d9322a902d33b2a546b5eb42ad56509348964a2520c8592b261",
+  "docs/data/plants_utility.geojson": "3ac8a9cee729629d775f93f30563852a5498e6567a3a66cb3d053657d1ed192c",
+  "docs/data/map/regions.json": "506f3f01b93cf9f2af685018dd7fa93409d8681534aae7dad2f2cea34a43202f"
  },
  "names_en_from": [
   "data/chubu_substations.geojson",
+  "data/chubu_substations_supplement.geojson",
   "data/chugoku_substations.geojson",
+  "data/chugoku_substations_supplement.geojson",
   "data/hokkaido_substations.geojson",
+  "data/hokkaido_substations_supplement.geojson",
   "data/hokuriku_substations.geojson",
+  "data/hokuriku_substations_supplement.geojson",
   "data/kansai_substations.geojson",
+  "data/kansai_substations_supplement.geojson",
   "data/kyushu_substations.geojson",
+  "data/kyushu_substations_supplement.geojson",
   "data/okinawa_substations.geojson",
+  "data/okinawa_substations_supplement.geojson",
   "data/shikoku_substations.geojson",
+  "data/shikoku_substations_supplement.geojson",
   "data/tohoku_substations.geojson",
+  "data/tohoku_substations_supplement.geojson",
   "data/tokyo_substations.geojson",
   "data/tokyo_substations_supplement.geojson",
   "data/chubu_lines.geojson",
+  "data/chubu_lines_supplement.geojson",
   "data/chugoku_lines.geojson",
+  "data/chugoku_lines_supplement.geojson",
   "data/hokkaido_lines.geojson",
+  "data/hokkaido_lines_supplement.geojson",
   "data/hokuriku_lines.geojson",
   "data/hokuriku_lines_supplement.geojson",
   "data/kansai_lines.geojson",
   "data/kansai_lines_supplement.geojson",
   "data/kyushu_lines.geojson",
+  "data/kyushu_lines_supplement.geojson",
   "data/okinawa_lines.geojson",
+  "data/okinawa_lines_supplement.geojson",
   "data/shikoku_lines.geojson",
+  "data/shikoku_lines_supplement.geojson",
   "data/tohoku_lines.geojson",
+  "data/tohoku_lines_supplement.geojson",
   "data/tokyo_lines.geojson",
   "data/tokyo_lines_supplement.geojson",
   "data/chubu_plants.geojson",
@@ -40,12 +56,11 @@
   "data/okinawa_plants.geojson",
   "data/shikoku_plants.geojson",
   "data/tohoku_plants.geojson",
-  "data/tokyo_plants.geojson",
-  "data/tokyo_plants_supplement.geojson"
+  "data/tokyo_plants.geojson"
  ],
  "outputs": {
-  "docs/data/map/grid.pmtiles": 7905940,
-  "docs/data/map/names_en.json": 58945
+  "docs/data/map/grid.pmtiles": 10794553,
+  "docs/data/map/names_en.json": 60656
  },
  "zoom": [
   3,
@@ -53,315 +68,315 @@
  ],
  "tippecanoe": "tippecanoe v2.79.0",
  "features": {
-  "lines": 17510,
-  "subs": 8406,
-  "plants": 547
+  "lines": 19785,
+  "subs": 9445,
+  "plants": 1079
  },
  "names_en": {
-  "entries": 1350,
-  "osm_conflicts": 26,
+  "entries": 1397,
+  "osm_conflicts": 27,
   "features_with_en": {
-   "lines": 1589,
-   "subs": 1220,
-   "plants": 140
+   "lines": 1451,
+   "subs": 1208,
+   "plants": 168
   }
  },
  "counts": {
   "all": {
    "500": {
-    "lines": 587,
-    "subs": 249,
-    "plants": 547
+    "lines": 325,
+    "subs": 133,
+    "plants": 1079
    },
    "275": {
-    "lines": 1765,
-    "subs": 750,
-    "plants": 547
+    "lines": 1159,
+    "subs": 428,
+    "plants": 1079
    },
    "154": {
-    "lines": 5337,
-    "subs": 2169,
-    "plants": 547
+    "lines": 3636,
+    "subs": 1334,
+    "plants": 1079
    },
    "66": {
-    "lines": 15894,
-    "subs": 7379,
-    "plants": 547
+    "lines": 18630,
+    "subs": 8496,
+    "plants": 1079
    },
    "0": {
-    "lines": 17510,
-    "subs": 8406,
-    "plants": 547
+    "lines": 19785,
+    "subs": 9445,
+    "plants": 1079
    }
   },
   "hokkaido": {
    "500": {
     "lines": 0,
     "subs": 0,
-    "plants": 48
+    "plants": 71
    },
    "275": {
-    "lines": 32,
-    "subs": 15,
-    "plants": 48
+    "lines": 21,
+    "subs": 10,
+    "plants": 71
    },
    "154": {
-    "lines": 185,
-    "subs": 89,
-    "plants": 48
+    "lines": 155,
+    "subs": 69,
+    "plants": 71
    },
    "66": {
-    "lines": 850,
-    "subs": 466,
-    "plants": 48
+    "lines": 930,
+    "subs": 488,
+    "plants": 71
    },
    "0": {
-    "lines": 962,
-    "subs": 584,
-    "plants": 48
+    "lines": 1044,
+    "subs": 595,
+    "plants": 71
    }
   },
   "tohoku": {
    "500": {
-    "lines": 58,
-    "subs": 27,
-    "plants": 107
+    "lines": 34,
+    "subs": 17,
+    "plants": 191
    },
    "275": {
-    "lines": 236,
-    "subs": 104,
-    "plants": 107
+    "lines": 177,
+    "subs": 73,
+    "plants": 191
    },
    "154": {
-    "lines": 755,
-    "subs": 322,
-    "plants": 107
+    "lines": 669,
+    "subs": 249,
+    "plants": 191
    },
    "66": {
-    "lines": 2291,
-    "subs": 1122,
-    "plants": 107
+    "lines": 2630,
+    "subs": 1165,
+    "plants": 191
    },
    "0": {
-    "lines": 2483,
-    "subs": 1277,
-    "plants": 107
+    "lines": 2849,
+    "subs": 1378,
+    "plants": 191
    }
   },
   "tokyo": {
    "500": {
-    "lines": 187,
-    "subs": 83,
-    "plants": 84
+    "lines": 86,
+    "subs": 36,
+    "plants": 106
    },
    "275": {
-    "lines": 529,
-    "subs": 250,
-    "plants": 84
+    "lines": 332,
+    "subs": 122,
+    "plants": 106
    },
    "154": {
-    "lines": 1376,
-    "subs": 623,
-    "plants": 84
+    "lines": 931,
+    "subs": 381,
+    "plants": 106
    },
    "66": {
-    "lines": 4592,
-    "subs": 2167,
-    "plants": 84
+    "lines": 4723,
+    "subs": 2294,
+    "plants": 106
    },
    "0": {
-    "lines": 4844,
-    "subs": 2308,
-    "plants": 84
+    "lines": 4884,
+    "subs": 2450,
+    "plants": 106
    }
   },
   "chubu": {
    "500": {
-    "lines": 89,
-    "subs": 27,
-    "plants": 142
+    "lines": 44,
+    "subs": 17,
+    "plants": 254
    },
    "275": {
-    "lines": 380,
-    "subs": 147,
-    "plants": 142
+    "lines": 239,
+    "subs": 89,
+    "plants": 254
    },
    "154": {
-    "lines": 1115,
-    "subs": 402,
-    "plants": 142
+    "lines": 631,
+    "subs": 224,
+    "plants": 254
    },
    "66": {
-    "lines": 2138,
-    "subs": 817,
-    "plants": 142
+    "lines": 3293,
+    "subs": 1242,
+    "plants": 254
    },
    "0": {
-    "lines": 2458,
-    "subs": 991,
-    "plants": 142
+    "lines": 3412,
+    "subs": 1309,
+    "plants": 254
    }
   },
   "hokuriku": {
    "500": {
-    "lines": 16,
+    "lines": 17,
     "subs": 7,
-    "plants": 47
+    "plants": 102
    },
    "275": {
-    "lines": 87,
-    "subs": 31,
-    "plants": 47
+    "lines": 76,
+    "subs": 25,
+    "plants": 102
    },
    "154": {
-    "lines": 315,
-    "subs": 108,
-    "plants": 47
+    "lines": 259,
+    "subs": 71,
+    "plants": 102
    },
    "66": {
-    "lines": 662,
-    "subs": 295,
-    "plants": 47
+    "lines": 811,
+    "subs": 310,
+    "plants": 102
    },
    "0": {
-    "lines": 735,
+    "lines": 825,
     "subs": 325,
-    "plants": 47
+    "plants": 102
    }
   },
   "kansai": {
    "500": {
-    "lines": 103,
-    "subs": 45,
-    "plants": 60
+    "lines": 70,
+    "subs": 24,
+    "plants": 65
    },
    "275": {
-    "lines": 346,
-    "subs": 137,
-    "plants": 60
+    "lines": 240,
+    "subs": 77,
+    "plants": 65
    },
    "154": {
-    "lines": 758,
-    "subs": 308,
-    "plants": 60
+    "lines": 467,
+    "subs": 145,
+    "plants": 65
    },
    "66": {
-    "lines": 1881,
-    "subs": 829,
-    "plants": 60
+    "lines": 2337,
+    "subs": 1095,
+    "plants": 65
    },
    "0": {
-    "lines": 2167,
-    "subs": 1102,
-    "plants": 60
+    "lines": 2607,
+    "subs": 1349,
+    "plants": 65
    }
   },
   "chugoku": {
    "500": {
-    "lines": 53,
-    "subs": 24,
-    "plants": 39
+    "lines": 30,
+    "subs": 11,
+    "plants": 97
    },
    "275": {
-    "lines": 74,
-    "subs": 30,
-    "plants": 39
+    "lines": 30,
+    "subs": 11,
+    "plants": 97
    },
    "154": {
-    "lines": 207,
-    "subs": 85,
-    "plants": 39
+    "lines": 137,
+    "subs": 50,
+    "plants": 97
    },
    "66": {
-    "lines": 1111,
-    "subs": 480,
-    "plants": 39
+    "lines": 1338,
+    "subs": 610,
+    "plants": 97
    },
    "0": {
-    "lines": 1284,
-    "subs": 545,
-    "plants": 39
+    "lines": 1457,
+    "subs": 670,
+    "plants": 97
    }
   },
   "shikoku": {
    "500": {
-    "lines": 15,
-    "subs": 9,
-    "plants": 20
+    "lines": 12,
+    "subs": 7,
+    "plants": 63
    },
    "275": {
-    "lines": 15,
-    "subs": 9,
-    "plants": 20
+    "lines": 12,
+    "subs": 7,
+    "plants": 63
    },
    "154": {
-    "lines": 144,
-    "subs": 63,
-    "plants": 20
+    "lines": 96,
+    "subs": 43,
+    "plants": 63
    },
    "66": {
-    "lines": 501,
-    "subs": 242,
-    "plants": 20
+    "lines": 622,
+    "subs": 299,
+    "plants": 63
    },
    "0": {
-    "lines": 560,
-    "subs": 264,
-    "plants": 20
+    "lines": 653,
+    "subs": 305,
+    "plants": 63
    }
   },
   "kyushu": {
    "500": {
-    "lines": 66,
-    "subs": 27,
-    "plants": 0
+    "lines": 32,
+    "subs": 14,
+    "plants": 129
    },
    "275": {
-    "lines": 66,
-    "subs": 27,
-    "plants": 0
+    "lines": 32,
+    "subs": 14,
+    "plants": 129
    },
    "154": {
-    "lines": 482,
-    "subs": 169,
-    "plants": 0
+    "lines": 291,
+    "subs": 102,
+    "plants": 129
    },
    "66": {
-    "lines": 1753,
-    "subs": 888,
-    "plants": 0
+    "lines": 1791,
+    "subs": 896,
+    "plants": 129
    },
    "0": {
-    "lines": 1902,
-    "subs": 931,
-    "plants": 0
+    "lines": 1898,
+    "subs": 960,
+    "plants": 129
    }
   },
   "okinawa": {
    "500": {
     "lines": 0,
     "subs": 0,
-    "plants": 0
+    "plants": 1
    },
    "275": {
     "lines": 0,
     "subs": 0,
-    "plants": 0
+    "plants": 1
    },
    "154": {
     "lines": 0,
     "subs": 0,
-    "plants": 0
+    "plants": 1
    },
    "66": {
-    "lines": 115,
-    "subs": 73,
-    "plants": 0
+    "lines": 155,
+    "subs": 97,
+    "plants": 1
    },
    "0": {
-    "lines": 115,
-    "subs": 79,
-    "plants": 0
+    "lines": 156,
+    "subs": 104,
+    "plants": 1
    }
   }
  }

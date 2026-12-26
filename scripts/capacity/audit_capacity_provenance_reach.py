@@ -16,6 +16,8 @@
    （例: 柏崎刈羽 8,212MW = 7号機合計）だが、レコードは号機単位なので同じ値が
    7 レコードに載る。レコード単位で合計すると 73% 過大になる。
    現時点でそれを合計している消費者は無いが、罠として残っている。
+   （2026-12-24 から generators.geojson は発電所 1 か所が 1 地物になり、この重なりは起きない。
+   また変わったときに気づけるよう、数え方は残してある）
 
 usage: python3 scripts/capacity/audit_capacity_provenance_reach.py
 出力: docs/reports/capacity_provenance_reach_<date>.{md,json}

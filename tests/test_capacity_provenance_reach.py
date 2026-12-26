@@ -12,7 +12,6 @@ from __future__ import annotations
 import glob
 import json
 import re
-from collections import defaultdict
 from pathlib import Path
 
 import pytest
@@ -31,57 +30,19 @@ def _gen_source_urls() -> set[str]:
             if l.strip() and "source_url" in l}
 
 
-def _sourced_by_plant() -> dict[str, list[tuple[float, float]]]:
-    by: dict[str, list[tuple[float, float]]] = defaultdict(list)
-    if not APPLIED.exists():
-        return by
-    for ft in json.load(open(APPLIED))["features"]:
-        p = ft["properties"]
-        s = p.get("capacity_mw_sourced")
-        if s not in (None, "", 0):
-            by[str(p.get("name") or "?")].append((float(p.get("capacity_mw") or 0), float(s)))
-    return by
-
-
 @pytest.mark.skipif(not APPLIED.exists(), reason="generators.geojson が無い")
-def test_sourced_values_are_plant_level_not_unit_level():
-    """出典値は発電所全体の値で、号機単位レコードに重複して載る。
+def test_public_generators_are_one_per_plant():
+    """発電機の公開ファイルは、発電所 1 か所に 1 地物。
 
-    → **レコード単位で合計してはいけない**。この性質が変わった（号機按分された）なら
-    このテストが落ちるので、合計してよくなったことに気づける。
+    2026-12-24 までは号機ごとの地物に発電所全体の出典の値が重ねて載っていて、合計すると 73% 多くなった。
     """
-    by = _sourced_by_plant()
-    multi = {k: v for k, v in by.items() if len(v) > 1}
-    if not multi:
-        pytest.fail("複数レコードを持つ発電所が無くなった。"
-                    "出典値が号機単位に按分されたなら、合計禁止の制約を見直せる")
-    # 同じ発電所のレコードは同じ出典値を持つ（＝発電所全体の値が複製されている）
-    for name, vals in multi.items():
-        sourced = {round(s, 3) for _, s in vals}
-        assert len(sourced) == 1, f"{name}: 出典値がレコードごとに違う {sourced}"
-    naive = sum(s for v in by.values() for _, s in v)
-    per_plant = sum(v[0][1] for v in by.values())
-    assert naive > per_plant, "多重計上が消えている（想定と違う）"
-
-
-@pytest.mark.skipif(not APPLIED.exists(), reason="generators.geojson が無い")
-def test_no_consumer_sums_sourced_capacity():
-    """出典値を合計しているコードが増えていないか。
-
-    合計は 73% 過大になるので、`sum(...capacity_mw_sourced...)` のような
-    書き方が現れたら気づけるようにする。
-    """
-    pat = re.compile(r"sum\([^)]*capacity_mw_sourced|capacity_mw_sourced[^\n]{0,40}\.sum\(")
-    offenders = []
-    for f in glob.glob(str(ROOT / "scripts" / "**" / "*.py"), recursive=True) + \
-             glob.glob(str(ROOT / "src" / "**" / "*.py"), recursive=True):
-        if "audit_capacity_provenance_reach" in f:
-            continue          # 監査スクリプト自身は合計してよい（過大を示すのが目的）
-        s = open(f, encoding="utf-8", errors="replace").read()
-        if pat.search(s):
-            offenders.append(Path(f).relative_to(ROOT).as_posix())
-    assert not offenders, ("出典値を合計しているコードがある（73%過大になる）: "
-                           + ", ".join(offenders))
+    feats = json.load(open(APPLIED, encoding="utf-8"))["features"]
+    keys = [f["properties"]["plant"] for f in feats]
+    assert len(keys) == len(set(keys)), "同じ発電所が 2 回入っている"
+    for f in feats:
+        p = f["properties"]
+        if "capacity_mw_sourced" in p:
+            assert p["capacity_mw"] == pytest.approx(float(p["capacity_mw_sourced"]), abs=0.01), p["name"]
 
 
 @pytest.mark.skipif(not CIM_INPUT, reason="CIM入力の plants geojson が無い")

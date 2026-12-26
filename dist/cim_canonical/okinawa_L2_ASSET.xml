@@ -1,0 +1,997 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:cim="http://iec.ch/TC57/2013/CIM-schema-cim16#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:md="http://iec.ch/TC57/61970-552/ModelDescription/1#" xmlns:ajg="https://github.com/lutelute/All-Japan-Grid/CIM/SchemaExtension/1#">
+  <md:FullModel rdf:about="urn:uuid:6540fb6e-b91d-5329-bdb9-26925ab1a3d5">
+    <md:Model.scenarioTime>2026-12-21T21:22:51Z</md:Model.scenarioTime>
+    <md:Model.created>2026-12-26T00:27:34Z</md:Model.created>
+    <md:Model.description>All-Japan-Grid okinawa の線の導体数と地中の区間。okinawa_L2_EQ.xml の ACLineSegment に付く。プロファイルはこのデータセットのもので、CGMES 2.4.15 の標準のプロファイルではない。</md:Model.description>
+    <md:Model.version>2026122600</md:Model.version>
+    <md:Model.profile>https://github.com/lutelute/All-Japan-Grid/CIM/LineAsset/1/0</md:Model.profile>
+    <md:Model.modelingAuthoritySet>https://github.com/lutelute/All-Japan-Grid#okinawa</md:Model.modelingAuthoritySet>
+    <md:Model.DependentOn rdf:resource="urn:uuid:26a1ddff-d4b1-5814-9090-7a79e48a0345"/>
+  </md:FullModel>
+  <cim:WireSpacingInfo rdf:ID="_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3">
+    <cim:IdentifiedObject.name>架空</cim:IdentifiedObject.name>
+    <cim:WireSpacingInfo.isCable>false</cim:WireSpacingInfo.isCable>
+    <cim:WireSpacingInfo.usage rdf:resource="http://iec.ch/TC57/2013/CIM-schema-cim16#WireUsageKind.transmission"/>
+  </cim:WireSpacingInfo>
+  <cim:WirePosition rdf:ID="_50256fa8-73e4-540d-99be-b8f7d0b9e996">
+    <cim:IdentifiedObject.name>A 相</cim:IdentifiedObject.name>
+    <cim:WirePosition.WireSpacingInfo rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+    <cim:WirePosition.phase rdf:resource="http://iec.ch/TC57/2013/CIM-schema-cim16#SinglePhaseKind.A"/>
+  </cim:WirePosition>
+  <cim:WirePosition rdf:ID="_919cce89-8bbc-5804-9564-0c64559b38b0">
+    <cim:IdentifiedObject.name>B 相</cim:IdentifiedObject.name>
+    <cim:WirePosition.WireSpacingInfo rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+    <cim:WirePosition.phase rdf:resource="http://iec.ch/TC57/2013/CIM-schema-cim16#SinglePhaseKind.B"/>
+  </cim:WirePosition>
+  <cim:WirePosition rdf:ID="_72d4cb5e-d61a-5a5d-86c2-ea277de737b5">
+    <cim:IdentifiedObject.name>C 相</cim:IdentifiedObject.name>
+    <cim:WirePosition.WireSpacingInfo rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+    <cim:WirePosition.phase rdf:resource="http://iec.ch/TC57/2013/CIM-schema-cim16#SinglePhaseKind.C"/>
+  </cim:WirePosition>
+  <cim:WireSpacingInfo rdf:ID="_747f0de9-673d-5510-ba05-04953162f072">
+    <cim:IdentifiedObject.name>地中</cim:IdentifiedObject.name>
+    <cim:WireSpacingInfo.isCable>true</cim:WireSpacingInfo.isCable>
+    <cim:WireSpacingInfo.usage rdf:resource="http://iec.ch/TC57/2013/CIM-schema-cim16#WireUsageKind.transmission"/>
+  </cim:WireSpacingInfo>
+  <cim:WirePosition rdf:ID="_1d7a602b-d11b-50d5-8cf4-00618ce00847">
+    <cim:IdentifiedObject.name>A 相</cim:IdentifiedObject.name>
+    <cim:WirePosition.WireSpacingInfo rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+    <cim:WirePosition.phase rdf:resource="http://iec.ch/TC57/2013/CIM-schema-cim16#SinglePhaseKind.A"/>
+  </cim:WirePosition>
+  <cim:WirePosition rdf:ID="_6d7a17e7-6bd3-56d0-9e32-1623a7e1e816">
+    <cim:IdentifiedObject.name>B 相</cim:IdentifiedObject.name>
+    <cim:WirePosition.WireSpacingInfo rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+    <cim:WirePosition.phase rdf:resource="http://iec.ch/TC57/2013/CIM-schema-cim16#SinglePhaseKind.B"/>
+  </cim:WirePosition>
+  <cim:WirePosition rdf:ID="_fe98d6ed-4883-59a8-a034-e22be2229c35">
+    <cim:IdentifiedObject.name>C 相</cim:IdentifiedObject.name>
+    <cim:WirePosition.WireSpacingInfo rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+    <cim:WirePosition.phase rdf:resource="http://iec.ch/TC57/2013/CIM-schema-cim16#SinglePhaseKind.C"/>
+  </cim:WirePosition>
+  <cim:WireSpacingInfo rdf:ID="_aaf12a94-c93e-569e-ac1d-111c82cff037">
+    <cim:IdentifiedObject.name>架空 1 導体</cim:IdentifiedObject.name>
+    <cim:WireSpacingInfo.isCable>false</cim:WireSpacingInfo.isCable>
+    <cim:WireSpacingInfo.phaseWireCount>1</cim:WireSpacingInfo.phaseWireCount>
+    <cim:WireSpacingInfo.usage rdf:resource="http://iec.ch/TC57/2013/CIM-schema-cim16#WireUsageKind.transmission"/>
+  </cim:WireSpacingInfo>
+  <cim:WirePosition rdf:ID="_4f19b5e1-2369-5060-b581-a51b9c99fe6e">
+    <cim:IdentifiedObject.name>A 相</cim:IdentifiedObject.name>
+    <cim:WirePosition.WireSpacingInfo rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+    <cim:WirePosition.phase rdf:resource="http://iec.ch/TC57/2013/CIM-schema-cim16#SinglePhaseKind.A"/>
+  </cim:WirePosition>
+  <cim:WirePosition rdf:ID="_657788c1-dd2d-5025-83ec-a179beb4063b">
+    <cim:IdentifiedObject.name>B 相</cim:IdentifiedObject.name>
+    <cim:WirePosition.WireSpacingInfo rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+    <cim:WirePosition.phase rdf:resource="http://iec.ch/TC57/2013/CIM-schema-cim16#SinglePhaseKind.B"/>
+  </cim:WirePosition>
+  <cim:WirePosition rdf:ID="_a8593465-c5bf-5333-ab00-0d3d6570bb14">
+    <cim:IdentifiedObject.name>C 相</cim:IdentifiedObject.name>
+    <cim:WirePosition.WireSpacingInfo rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+    <cim:WirePosition.phase rdf:resource="http://iec.ch/TC57/2013/CIM-schema-cim16#SinglePhaseKind.C"/>
+  </cim:WirePosition>
+  <cim:ACLineSegment rdf:about="#_0a1a9ffb-9e0f-59d4-8207-fd376cc22ca1">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_d7311b5e-e06f-5c9d-9643-af976fc740b6">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_402e5fdc-377d-5344-9d1f-806be8e297c8">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_81920e38-c760-570e-bb9e-3e34ed11308b">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_980d0584-dcec-5830-8784-cbab9e5d4703">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_91ccadc5-c2b9-5b7b-a2a8-fc866471162b">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_c1321c2a-3aab-5eff-98f5-6cea4841f013">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_5f1929b0-171e-5388-b239-ec6fcf7e2932">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_a4729e22-5fd9-5041-aae5-b25283ed27e5">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_abfd77a4-c3a6-5596-ac77-e183504dccdc">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_98e1f599-7471-5be0-8d43-a2c3b0404c34">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_fad78cfa-d278-593b-ab98-cfb95b5e6978">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_9e10432a-378f-514c-8b44-457df3fbcc04">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_fe642bb5-8a2b-5920-be61-3b812da70c37">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_3616bf9d-c737-51b4-a8df-8eb7889baad8">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_c5502931-fcd6-568d-a501-347466d47288">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_ba6dbf06-6478-5601-91ff-024743d95a2d">
+    <ajg:ACLineSegment.cableLength>0.86</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.86</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_7e03f5cd-cfeb-56db-8bd0-2026b6b68b31">
+    <ajg:ACLineSegment.cableLength>0.86</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.86</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_4cbebfff-39ab-5abb-bda7-a2553ac5a1a3">
+    <ajg:ACLineSegment.cableLength>0.934</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.934</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_ae5a0cd9-3fe1-552d-ac65-d0377c0caede">
+    <ajg:ACLineSegment.cableLength>0.807</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.807</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_60ec2b2b-ca5a-55ef-9985-4acddfd1c3ea">
+    <ajg:ACLineSegment.cableLength>0.807</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.807</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_1fae966d-47a0-5844-bdef-0bd6725d6d86">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_4e985985-2d05-5f76-88ea-77a5c6e1aebf">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_31af61cc-3c5c-5638-bbce-f9965e33a8c1">
+    <ajg:ACLineSegment.conductorsSource>osm</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_fba2a946-7c7a-5abf-af95-fa683da2d405">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_c3a658e1-d77a-50c6-acb0-326c94b97a50">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_d7003822-0b37-5eab-ab2a-1cc08de616c2">
+    <ajg:ACLineSegment.cableLength>0.96</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.519</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_87fea6db-e073-57ae-a833-5d4672e4bd62">
+    <ajg:ACLineSegment.cableLength>0.96</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.519</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_9fc6f8cc-5597-5f89-a3ea-6c855ec995db">
+    <ajg:ACLineSegment.cableLength>1.329</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_9a2e6641-80a5-57b7-9bc1-91b239878e9e">
+    <ajg:ACLineSegment.cableLength>1.329</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_5bec215f-0765-580f-bfd5-3a96c5fab68d">
+    <ajg:ACLineSegment.cableLength>0.352</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.352</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_02ba0aac-2cb1-56a4-9b7c-dd8a94f28274">
+    <ajg:ACLineSegment.cableLength>0.352</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.352</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_c8dfe5a8-faa4-5bbf-bddb-658a1d420dd3">
+    <ajg:ACLineSegment.cableLength>0.696</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.696</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_4cc9a68c-bf74-5696-8259-8795d6e7e42d">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_42d1b2bd-137c-55ea-8bfd-7a390ebcd427">
+    <ajg:ACLineSegment.cableLength>0.285</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_9797d9b5-f505-5e88-936e-e2299f6ece89">
+    <ajg:ACLineSegment.cableLength>0.818</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_625afc0b-0f2b-5cfe-87b2-88b84fdf91c3">
+    <ajg:ACLineSegment.cableLength>0.818</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_ef3eb76c-d137-5d22-b842-44485e6c142e">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_a108ac31-4d88-5eb1-8f74-794f2e837853">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_74edb6d0-3c6b-50db-86d8-e1c2860a17cf">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_64ba2d80-03eb-5764-80e0-f4e378f02bb4">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_0c12bed9-85f8-55b4-8bfc-0d1c86e3ff39">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_5ed13e3c-b494-54b7-a6ea-ff2888ae143f">
+    <ajg:ACLineSegment.cableLength>0.782</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.782</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_0ea80481-92d1-5754-910e-cb452f8a68bc">
+    <ajg:ACLineSegment.cableLength>1.202</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_99d61b1a-dc8c-5df9-b04d-3ded6ae8405c">
+    <ajg:ACLineSegment.cableLength>1.202</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_e595052f-2890-525d-b6ba-02b85edc6349">
+    <ajg:ACLineSegment.cableLength>1.626</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>1.626</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_9d44cbaf-e3db-5709-99d4-33c4634aa239">
+    <ajg:ACLineSegment.cableLength>3.677</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>1.564</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_bc71db38-7696-5003-b23c-f59e472b26ae">
+    <ajg:ACLineSegment.cableLength>0.091</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_b13ae988-36fc-52be-88cc-fe9a7ae3381b">
+    <ajg:ACLineSegment.cableLength>0.091</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_b14a7a8a-645f-5d9e-8e36-3ca47bb55122">
+    <ajg:ACLineSegment.cableLength>0.105</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_e9298ddf-c3a1-5ef2-9e73-5c54505fe828">
+    <ajg:ACLineSegment.cableLength>0.105</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_8634f1e7-819a-5a03-bd66-25382b98effa">
+    <ajg:ACLineSegment.cableLength>0.594</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.594</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_7a0e20b6-6329-5667-aa59-95bb2d2a63ce">
+    <ajg:ACLineSegment.cableLength>0.181</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_cb724af0-bef1-5a4d-9e7c-efd02dd30bc0">
+    <ajg:ACLineSegment.cableLength>0.181</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_bdddac97-57eb-5429-8521-2b87357bb526">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_41f90d30-0d1d-548e-85a5-92cd9164bf97">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_d1213ca9-8d62-58a4-80c9-be6e33c7eacd">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_79131877-a7ab-5b97-83d4-6ceb56d74b43">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_17838043-c242-52c9-998f-382c57a20014">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_41a57f41-2fae-5c0a-9013-40fc45ca1637">
+    <ajg:ACLineSegment.cableLength>0.443</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.443</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_0a0516a0-6383-59ad-8a6b-f9f3e22c9d30">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_f0f66c55-830a-5a40-a1e3-e2c802445f44">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_d54d37a6-c180-575c-be4b-debd2ec36bb1">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_ef0d3884-e308-59e4-bcf1-d6d2f00e7b54">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_2d42cb0a-9bbc-5748-b4ff-1e8de8af5cec">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_1c412d9a-1f08-55ea-9229-eb1e28daee25">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_966d9fc7-4b72-54b1-b606-b0a316bf0cba">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_b017de46-8048-5eb4-827f-36440999ac13">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_b7d93f13-dd53-5642-bbcc-a5325402295f">
+    <ajg:ACLineSegment.cableLength>1.733</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>1.733</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_95bd01ef-3ac1-5f1b-86a3-40b47a89007e">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_3cf73ef6-8498-5ef2-836e-362ae892daff">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_ee0d6d6b-ea09-5888-bd4b-f54c98bab899">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_6ca3e532-a872-5127-93b6-21fd51b3e101">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_06f3910c-77db-5134-8c09-87ee37484137">
+    <ajg:ACLineSegment.cableLength>2.901</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>2.901</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_ddd1bffe-093a-5bcc-9037-ff4483ebfde7">
+    <ajg:ACLineSegment.cableLength>2.901</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>2.901</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_6d92a06f-3916-52b2-981b-1ba533e9aa92">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_9cd02e5d-e395-5629-aef5-ddb71ec4ce64">
+    <ajg:ACLineSegment.cableLength>0.825</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.825</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_4144e319-35b8-5839-99b0-651556fdf2ff">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_41832ca3-49ae-5de5-a23a-bbcfde0f9d63">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_bccd7fca-c3fa-5218-b506-c184e83ed790">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_357c63a9-9230-593d-95b9-2626afb4b808">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_4fb60775-672a-56d4-a4ce-66729a1f5e89">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_8f23e629-c8f1-51ee-a211-d2fd89416c6b">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_3eb9c2e8-e921-5dba-823d-a39666c34567">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_478abf8d-19e2-5d77-a1e7-939da93f68c3">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_66447ecf-69f4-593e-98b8-1adcf83b81bf">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_46288fb6-52cf-5017-866c-5d556df89f37">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_c8d82d47-986c-57c7-9110-9576213f6145">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_77f8a12b-2836-5fa8-9d4b-860fa3ef0bf9">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_2887e0cc-c8e0-57df-a830-d3687e526e35">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_e88c4ed5-173f-58d1-bd16-3b2aecd611fa">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_cae5cbbd-5a92-5d16-90f9-6736262ca539">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_77baf4e4-ddeb-5dd6-9c32-75c4d232b030">
+    <ajg:ACLineSegment.estimatedRouteLength>2.231</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_28c8b9be-7b2f-5987-b080-4168f1a0c779">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_296cb885-142e-5f84-a288-74acf254c97a">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_43a93f67-eb85-5433-9df4-84c3d1a20f7c">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_da782e7c-9fdf-5fa7-bc6f-bd384c7a2a24">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_41c1c950-b4df-516d-ab34-4d252955269c">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_a180286a-49d1-5348-8aad-37e73b80fd00">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_0682d518-6575-5dc2-98b6-1800f892f172">
+    <ajg:ACLineSegment.estimatedRouteLength>0.012</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_5c2f75dd-50f3-5e9d-93a1-88d97e56378d">
+    <ajg:ACLineSegment.estimatedRouteLength>0.012</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_6431c15e-2a84-5815-8bf5-88db13c0ef6a">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_b27bca79-2dc5-5d08-8898-0c54374ca7a0">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_cd0024f9-9dbf-54d2-8535-3ce9f5d5f415">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_0629733b-2316-5ba6-83b6-b80a63c3a991">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_30f905d2-6562-5782-a207-f286165b9a51">
+    <ajg:ACLineSegment.cableLength>0.694</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_370d97a5-fd5b-5870-a280-80f513e52099">
+    <ajg:ACLineSegment.cableLength>4.556</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>4.556</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_ad3dba0e-6faa-5413-8b5a-c790abae250c">
+    <ajg:ACLineSegment.cableLength>4.556</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>4.556</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_50752e94-284f-5d05-b308-0aa84224bb09">
+    <ajg:ACLineSegment.cableLength>0.129</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_ca64899a-b0c1-5532-bd46-a8b0f6eb294b">
+    <ajg:ACLineSegment.cableLength>0.129</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_00e386a2-f5b5-5df1-9361-f43fd91895fb">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_330b9a97-bc4f-5421-bee5-cd70352d2f23">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_5d22574f-33f8-50c6-9f21-f0e9e1048922">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_7c4ef378-6388-5521-89e0-2982fdb5a1cb">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_8cabcf96-5db4-5772-82af-6fac0b4ab5cd">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_59484b5d-e62d-5697-ab80-ec6bc671ef7f">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_7c22555f-657f-5d6a-b58e-64c9ccd1aa2b">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_e44e6eee-0159-585a-a4e5-8f0ddda6dc79">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_d6d7f9a4-b454-5d55-b1c5-96ef1433a239">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_f79876df-8f04-5e31-ab07-9981202d87e7">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_44014be6-3edb-51e6-9ed5-bdedbfbfc206">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_b768d57e-4157-59fa-a9a9-7927e200c8e4">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_05b8770a-a61a-5090-9cb5-ef1bc334b1c5">
+    <ajg:ACLineSegment.estimatedRouteLength>0.474</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_7ec97313-0d32-5f86-aa94-8ee874caac63">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_bbac5879-a6d8-51b8-abbf-d72b652b5984">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_42b9c83e-3df2-59a8-8aaf-b7f9e21f89ee">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_6a59a64e-c98a-52f3-91f8-7081f79d76a2">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_091e80f3-b19f-5b6f-92df-5ca43cc4e1f4">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_2ba31646-417c-5d75-a4b8-503a865a9335">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_3b6892b9-eccb-54e1-8970-7a97fe5a6e09">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_94823d69-03f7-512b-a18a-2b4891ab6880">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_ce5b0fbe-4a55-5635-a794-8f530864b5a2">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_d8fb34b2-ac0f-53b3-b71a-b91b9e974bd2">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_cf5969cc-5a88-53d5-954a-3a12d24f1581">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_7e8f3c76-c2a8-5242-aef4-917239addfe4">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_9f19f717-7a76-5f7a-a5cb-2eeef6c40443">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_d1c0ff98-c084-578a-b20a-ae641e0c137f">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_804ba17f-bcf9-5d95-a9a6-7b238db773db">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_38b08397-330c-5651-b573-78182d0699e0">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_69ff4f17-813c-5a80-a0c3-e21d52f8d343">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_6946afa2-0099-5c49-82ee-403e1f232e9a">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_48f47427-664d-5a4f-b822-d4799fc63af4">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_a7681c46-df62-55a1-8296-87a609d529ab">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_e7fa4592-c81a-55cc-94e2-43c1f53d2e72">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_6870f974-9bba-5867-b6c5-3f0ee61b634c">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_b598b984-3c75-5d67-9198-282342a25c3a">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_3c2e50a1-917a-5167-9084-2f6d73db8aa8">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_e7c68b1f-ae02-5642-9001-4b0d2a2946d9">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_bb42d032-4955-51c2-9a10-16e6fe208836">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_b0159038-26e9-5eb3-8158-fa70a16d0f52">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_76a17be4-2822-54dd-af22-a9673663a94e">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_749464b8-9b15-5f35-967f-4cc43636b84d">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_953efdce-7d0a-5e0e-b631-aa0b482a420e">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_6e9a64f6-c0a7-5c34-bfd1-d23868a70bf6">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_b131c36e-d7e4-5b49-9fad-5852e6cccce2">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_506b14fa-a6b3-50ab-a070-a5a9a6249db0">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_1315ec2c-a9f5-5bca-b8f5-78738518fd7d">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_15599907-4e02-5520-9d6d-5a4c6d345d27">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_f20c9193-2286-55ea-8903-0673aac248ca">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_5296bfa8-e571-5e34-b7dd-042c7c23449d">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_9efc4da5-638b-5864-af99-598e81801235">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_2e110dcf-47f3-5546-8f17-65039883bc7d">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_cfcc7bb8-5ccc-5ea0-b248-a1cda09854ba">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_83e9b51f-c7d1-5e67-aee9-f5d3e7b7635c">
+    <ajg:ACLineSegment.estimatedRouteLength>0.352</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_ce978b54-8557-5b1d-91da-0a354b31c29b">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_aa131860-ecc4-5936-a6bf-2c2a045102da">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_8bd4e05a-a817-5c5b-ae7b-5406b433bf8c">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_bf19e6f4-03e6-5ea1-9e0b-ec00b48ad5b5">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_62f7f113-e772-567c-aae6-b253070d9436">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_54ba3be6-0f18-5e4b-afb4-c6a4079ae62a">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_d0f58e7b-6667-5d69-8825-01d208ba89a2">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_07d54fa7-0df4-58d8-9184-2d8cc36ac877">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_0e8e43a2-7798-52d9-96c5-faa9ef2ea06e">
+    <ajg:ACLineSegment.cableLength>1.632</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>1.632</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_23e3c446-0233-5167-aeea-8fed904791fe">
+    <ajg:ACLineSegment.cableLength>2.557</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>2.557</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_6a27e3b4-545a-5fc5-994f-31b2ac426559">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_868549a6-fb22-5a79-9c5d-5b883ebfe544">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_e74d90f8-99c3-50a3-9541-3d1ba25d080c">
+    <ajg:ACLineSegment.cableLength>7.928</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>7.928</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_3f1ac6ac-838f-590e-9ba4-534706801f26">
+    <ajg:ACLineSegment.cableLength>7.928</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>7.928</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_a61d7763-8433-52bf-a34b-f20f71c8be06">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_d3b989bd-c7f7-5bc8-ba3d-0956099c5f21">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_d3dfb6e0-9353-52e1-b2c9-1231f381e48f">
+    <ajg:ACLineSegment.cableLength>2.651</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_43fd2570-083b-5236-8a3f-73522efb54eb">
+    <ajg:ACLineSegment.cableLength>2.651</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_413128c6-124e-5abc-b05d-7548710d3a5d">
+    <ajg:ACLineSegment.cableLength>0.936</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_44df13bd-4f2f-59e4-9f58-d24170827a9a">
+    <ajg:ACLineSegment.cableLength>0.936</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_3cdd6886-b884-531e-8865-6a092611c3fa">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_c2ee8bbc-bebe-5b48-94b8-9bdabb134d65">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_929565f8-b427-5590-b889-b9f193abc3b2">
+    <ajg:ACLineSegment.cableLength>0.808</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.808</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_fe7dd824-fc3b-50a7-882b-4f262fbc9310">
+    <ajg:ACLineSegment.cableLength>0.808</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.808</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_d637df33-37f2-5584-be04-70bfa74ac2f2">
+    <ajg:ACLineSegment.cableLength>0.841</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_f7b78c5e-8482-54ad-a001-c82ff6e13897">
+    <ajg:ACLineSegment.cableLength>0.841</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_13b22ed4-eed2-5a4b-a517-da00f1997bc3">
+    <ajg:ACLineSegment.cableLength>1.802</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.642</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_d5058335-ec12-5b43-8a00-ca50ebd5d581">
+    <ajg:ACLineSegment.cableLength>1.802</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>0.642</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_f006cf32-ad59-51fa-ad57-252e9a876dc0">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_c12fa644-b664-585f-bc34-86d00a9941a9">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_9fc2a94b-1f3c-5cfb-a827-40b40c2b0952">
+    <ajg:ACLineSegment.cableLength>1.437</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>1.437</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_fd677552-6cc0-5c4e-a773-7a425e4cf316">
+    <ajg:ACLineSegment.cableLength>1.76</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>1.76</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_a27b9ef2-e7f4-57fa-9724-9b86cd395c0d">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_dabbbfe2-c894-57b2-bb82-3d5217ad8e1f">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_f683b2ec-78f2-5a17-8a45-d7586fdacf2f">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_b58bd609-b794-5394-9e53-35873fe04a3e">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_d20a80cc-0ed9-50da-b984-01039297494d">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_8958e8c9-8c8e-5dbb-98ed-10b568f06fc8">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_378b6e5b-8343-5ada-aae7-0c66c99a5b71">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_dc8e9fe3-a981-5681-99fa-1bff9e21db32">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_952de463-ee92-5978-a213-429027084e48">
+    <ajg:ACLineSegment.cableLength>2.035</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>2.035</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_8888868c-b731-5d94-9b69-7d0f0590fa65">
+    <ajg:ACLineSegment.cableLength>2.035</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>2.035</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_637b7586-e596-5947-a73b-c2475530540f">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_9cd9bc16-c40f-51e4-815e-0ccf03b18c80">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_1976d3aa-b12e-5d69-8c74-47df2717b91e">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_83c40710-a3d9-5a7c-82d4-86bf95fc09f7">
+    <ajg:ACLineSegment.cableLength>2.483</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>2.483</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_4175558c-14f2-52f8-9825-850c510a1365">
+    <ajg:ACLineSegment.cableLength>0.774</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_4c651ab5-ff34-5ccf-8df3-fb209560b2fb">
+    <ajg:ACLineSegment.cableLength>0.774</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_a452870e-3d17-532f-95c8-065577e11080">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_3e3286bc-8494-5aaf-90cf-c7f6f8536447">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_b6a2287b-a53a-5c4d-a48f-363df9750bd9">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_cdd73fb9-a0eb-538b-9b19-8ad9f6858763">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_a23e76d7-ce7b-509e-90da-f31f2e31c79e">
+    <ajg:ACLineSegment.cableLength>0.051</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_71061aef-f85c-5a3e-9e12-843dfa09e98a">
+    <ajg:ACLineSegment.cableLength>0.051</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_4996e921-7a83-56f7-9c14-6006e1ad2900">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_b085dcda-2b1e-5ba8-bc06-3e53b3ff8f99">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_108f34fa-594b-5a7d-ae2d-cd57b3b55362">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_33a572ec-1181-5bb3-b215-2fe517c77a54">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_8a8b31f0-a722-56f6-a5d4-9f54a6407603">
+    <ajg:ACLineSegment.cableLength>2.217</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>2.217</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_98a80293-8d83-5c40-bfb0-8ecc76ba00f2">
+    <ajg:ACLineSegment.cableLength>2.217</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>2.217</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_2d3b09e3-7449-5094-9a60-5fc111772d51">
+    <ajg:ACLineSegment.cableLength>0.172</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_404148a3-1d16-55d0-b357-60820616aee5">
+    <ajg:ACLineSegment.cableLength>0.172</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_eefcc593-6091-5f1c-894b-f4ed8aaccf05">
+    <ajg:ACLineSegment.cableLength>0.172</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_53c14d5b-4021-5c9e-8e0c-e5450168d007">
+    <ajg:ACLineSegment.cableLength>0.172</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_8b052601-6eab-521d-a235-4468c52ea0d7">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_9729e96d-f2d8-590a-8209-c967694fc189">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_63350b6a-61ac-55e6-a930-ad3445884f7a">
+    <ajg:ACLineSegment.cableLength>8.524</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>8.524</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_f375ab9a-88c0-5c75-8d32-ddec60916bd9">
+    <ajg:ACLineSegment.cableLength>8.524</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>8.524</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_16cd909d-aba6-5061-8439-599657fb391b">
+    <ajg:ACLineSegment.cableLength>3.124</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>3.124</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_90030fc9-fbd4-5f6a-9402-f953f459eab0">
+    <ajg:ACLineSegment.cableLength>3.124</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>3.124</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_dea5d56a-b85c-5e6b-bd02-b2b9fa3a2b3c">
+    <ajg:ACLineSegment.cableLength>4.418</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_96d44216-231b-55de-9818-e5d894593341">
+    <ajg:ACLineSegment.cableLength>4.418</ajg:ACLineSegment.cableLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_28d194e9-d321-5276-b5f0-360e282bb54f">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_7f0ae80f-8703-520a-9230-33073a400809">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_c9145352-e869-5388-a90d-15c140818e89">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_500cea80-d7ca-553e-8ab9-f675df2a908e">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_c1bc85ac-03d4-5f0e-a0b2-7f3e6cf70150">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_4fd68f1e-6f33-5b22-9891-da0ed8c530dd">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_640ab2c6-fde6-5655-bb8e-9673bfc0b3a2">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_e49cf13e-cc72-5392-9d4b-e5ac0e65a17d">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_b1c5b8a9-d245-54ae-aa9a-319051a4908b">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_9881aee6-6eac-50ed-98d0-bd554d8f7c00">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_db79a8ae-368b-55af-adea-0af49e1b547d">
+    <ajg:ACLineSegment.cableLength>4.544</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>4.544</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_a22edb4c-33eb-57f1-b6f5-67079f2d7fb6">
+    <ajg:ACLineSegment.cableLength>4.544</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>4.544</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_ef9e6cdc-c9b2-5680-ae79-2b09066269e9">
+    <ajg:ACLineSegment.cableLength>4.544</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>4.544</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_96a2cdca-ace6-5aec-b43c-8485e2a5f69d">
+    <ajg:ACLineSegment.conductorsSource>tag</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_22dc6826-fac0-5806-857b-9877fb241183">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_81296be0-0938-5bae-a532-df84012d1044">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_21b27c6d-689a-5899-bc6c-05623f756cda">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_0422c2ec-b333-56a0-b47c-66492b167a70">
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_746679b1-9ecb-5dd1-b4dd-e2ffca6c4be3"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_4a233df3-476d-5d67-8a80-fb4e19cb7ad0">
+    <ajg:ACLineSegment.conductorsSource>osm</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_4ee4289f-27a0-5596-a412-90174374144f">
+    <ajg:ACLineSegment.conductorsSource>osm</ajg:ACLineSegment.conductorsSource>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_aaf12a94-c93e-569e-ac1d-111c82cff037"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_6e4f119a-ec47-5541-bcfe-5d1604699e4b">
+    <ajg:ACLineSegment.cableLength>3.52</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>3.52</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+  <cim:ACLineSegment rdf:about="#_d8494da5-9d62-58e2-bb93-3c1c064c03f0">
+    <ajg:ACLineSegment.cableLength>3.52</ajg:ACLineSegment.cableLength>
+    <ajg:ACLineSegment.estimatedRouteLength>3.52</ajg:ACLineSegment.estimatedRouteLength>
+    <cim:PowerSystemResource.AssetDatasheet rdf:resource="#_747f0de9-673d-5510-ba05-04953162f072"/>
+  </cim:ACLineSegment>
+</rdf:RDF>

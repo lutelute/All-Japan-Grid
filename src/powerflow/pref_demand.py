@@ -33,7 +33,7 @@ def load_pref_demand() -> dict:
         return json.load(f)
 
 
-def pref_zone_gwh(nodes: List[dict], freq_fix: bool = True,
+def pref_zone_gwh(nodes: List[dict], freq_fix: Optional[bool] = None,
                   ) -> Tuple[Dict[Tuple[str, str], float], dict]:
     """built全ノードから {(zone, pref): 需要GWh} と帳簿を作る。
 
@@ -53,7 +53,7 @@ def pref_zone_gwh(nodes: List[dict], freq_fix: bool = True,
     data = load_pref_demand()
     demand = {p: rec["total_gwh"] for p, rec in data["prefectures"].items()}
 
-    # in-place・冪等(buildと同一処理の先行適用)。freq_fix=介入#38の貫通
+    # in-place・冪等(buildと同一処理の先行適用)。freq_fix=介入#38の貫通(None は既定)
     reattribute_node_regions(nodes, freq_fix=freq_fix)
 
     # 県×zone(再属性後ラベル)の sub ノード数(全国)

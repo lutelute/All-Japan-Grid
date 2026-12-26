@@ -68,6 +68,10 @@ voltage_weights:
   22: 0.066
   0: 0.50    # Default/unknown voltage
 
+# 変電塔(名前に「変電塔」の付く、柱の上などの小さな変電所)の重み。同じ級の変電所に対する倍率。
+# 公表の変圧器の一覧で、変電塔 8 か所の容量は 0.08〜0.82 MW(中央値 0.3 MW)、22・33 kV の配電用変電所は 5 MW
+tower_weight: 0.06
+
 # Generation scaling
 # Target generation = total_demand * (1 + reserve_margin)
 # ext_grid absorbs the residual mismatch

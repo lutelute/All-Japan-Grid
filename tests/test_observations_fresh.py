@@ -34,6 +34,24 @@ def test_obs_compare_does_not_stack_publication_years():
     assert all(l.get("src") for l in d["lines"]), "どの公表から来たか(src)が無い"
 
 
+def test_each_observation_is_counted_once_and_carries_its_fiscal_year():
+    """東京電力は、同じ線の同じ実績を基幹・154 kV の表と地域別の表の両方に載せている。2026-12-26 まで両方を数え、
+    説明の年度も「2024 年度」と書いたままだった(実際は大半が 2025 年度)。"""
+    flow_map = ROOT / "docs" / "data" / "flow_map"
+    d = json.loads((flow_map / "obs_compare.json").read_text(encoding="utf-8"))
+    src = {}
+    for l in d["lines"]:
+        k = (l["util"], l["name"], l["kv"], l["from"], l["to"], *l["obs"].values())
+        assert src.setdefault(k, l["src"]) == l["src"], f"同じ実績を 2 つのファイルから数えている: {k[:5]}"
+    years = d["scorecard"]["fiscal_years"]
+    assert sum(years.values()) == len(d["lines"]) and all(y.isdigit() for y in years)
+    local = json.loads((flow_map / "obs_local.json").read_text(encoding="utf-8"))
+    assert all(v["fy"].isdigit() for v in local["lines"].values())
+    assert not any(k.startswith("'") for k in local["lines"]), "表計算ソフトの文字列の印が線名に残っている"
+    for doc in (d, local):
+        assert f"{max(years, key=years.get)} 年度" in doc["note"]
+
+
 def test_fetcher_exits_nonzero_on_network_failure(tmp_path, monkeypatch):
     # 通信の失敗は終了コード 2。「該当リンクなし」(いつもの未発見)は 0 のまま(2026-10-24)
     import sys

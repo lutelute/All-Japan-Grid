@@ -19,6 +19,11 @@ import numpy as np
 MAX_MISMATCH = 1e8   # p.u.。収束していく反復でこの大きさの不平衡は出ない
 _TINY = 1e-200       # これより小さい非ゼロの対角は非正規化数 = 発散の末期
 
+#: 本物の解とみなす許容誤差(MVA)。MATPOWER の既定(100 MVA 基準で 1e-8 pu)と同じ値。pandapower の既定 1e-8 MVA は、
+#: 長さ数 m の線(アドミタンス 4.6e8 pu)のある網では倍精度の丸め誤差より小さく、解けていても「収束しない」になる
+#: (2026-12-24 の東の島: 不平衡は 4 回で 8.6e-8 MVA まで下がり、そこで止まる)。
+AC_TOL_MVA = 1e-6
+
 
 def _guarded(orig):
     def spsolve(A, b, *a, **k):

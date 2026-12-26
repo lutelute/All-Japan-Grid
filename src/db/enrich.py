@@ -176,9 +176,13 @@ def enrich_p03(db: GridDatabase, region: str, p03_plants, max_dist_km=2.0
     """Match OSM plants to the P03 national dataset, into the C layer.
 
     The DB-native form of ``enrich_plants_p03``: each OSM plant is matched
-    to its nearest P03 record within ``max_dist_km`` and missing
+    to its nearest P03 record **of the same kind** (distance limit per kind,
+    ``P03_MATCH_KM``, capped by ``max_dist_km``) and missing
     name/capacity/operator/fuel filled as ``p03_db`` enrichments
     (+ ``_enriched_by=p03``, ``_p03_distance_km``).
+
+    ⚠ P03 の使用許諾条件は「非商用」なので、配布する data/*_plants.geojson には入れない
+    (scripts/enrich_plants_p03.py の冒頭)。手元の DB で照らし合わせるときだけに使う。
 
     ``p03_plants`` is the parsed P03 list (each ``{name, lat, lon,
     capacity_mw, operator, fuel_type}``) — produced on the server by
@@ -187,7 +191,7 @@ def enrich_p03(db: GridDatabase, region: str, p03_plants, max_dist_km=2.0
     *authoritative* generator data — this enricher is the entry point to
     Pillar 3 (docs/VISION.md).
     """
-    from scripts.enrich_plants_p03 import haversine, normalize_operator
+    from scripts.enrich_plants_p03 import nearest_same_kind, normalize_operator
 
     rows = []
     matched = enriched = 0
@@ -195,13 +199,10 @@ def enrich_p03(db: GridDatabase, region: str, p03_plants, max_dist_km=2.0
         if not isinstance(geom, dict) or not geom.get("coordinates"):
             continue
         lon, lat = geom["coordinates"][0], geom["coordinates"][1]
-        best_d, best = float("inf"), None
-        for p in p03_plants:
-            d = haversine(lat, lon, p["lat"], p["lon"])
-            if d < best_d:
-                best_d, best = d, p
-        if best is None or best_d > max_dist_km:
+        hit = nearest_same_kind(lat, lon, props.get("fuel_type"), p03_plants, max_dist_km)
+        if hit is None:
             continue
+        best_d, best = hit
         matched += 1
 
         fields = {}

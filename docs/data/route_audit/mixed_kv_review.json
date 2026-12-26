@@ -24,19 +24,8 @@
    "judgement": "misconnect",
    "why": "変電所の無い所で電圧の違う線が交差するか同じ鉄塔に載り、正典がそこで枝をつないでいる。第二浜岡幹線 500 kV に 77 kV の線をつないでいる",
    "photo": "nas03 PWS_DB/osm_jp_power/20261107_audit_photos/chubu_34.67553_138.15922.png",
-   "canon": "split",
-   "canon_nodes": [
-    [
-     "chubu_jct_34.6755:138.1592:500",
-     500.0,
-     3
-    ],
-    [
-     "chubu_jct_34.6755:138.1592:77",
-     77.0,
-     1
-    ]
-   ],
+   "canon": "none",
+   "canon_nodes": [],
    "powerflow": "none",
    "osm_kind": "crossing",
    "canon_at_review": "split",
@@ -59,19 +48,8 @@
    "judgement": "misconnect",
    "why": "変電所の無い所で電圧の違う線が交差するか同じ鉄塔に載り、正典がそこで枝をつないでいる",
    "photo": "nas03 PWS_DB/osm_jp_power/20261107_audit_photos/chubu_34.87901_137.46841.png",
-   "canon": "split",
-   "canon_nodes": [
-    [
-     "chubu_jct_34.879:137.4684:275",
-     275.0,
-     4
-    ],
-    [
-     "chubu_jct_34.879:137.4684:77",
-     77.0,
-     1
-    ]
-   ],
+   "canon": "none",
+   "canon_nodes": [],
    "powerflow": "none",
    "osm_kind": "crossing",
    "canon_at_review": "split",
@@ -97,12 +75,12 @@
    "canon": "one",
    "canon_nodes": [
     [
-     "kansai_jct_35.0584:134.746:66",
-     275.0,
+     "kansai_jct_35.0584:134.746:33",
+     33.0,
      3
     ]
    ],
-   "powerflow": "43a",
+   "powerflow": "none",
    "osm_kind": "inferred",
    "canon_at_review": "one",
    "powerflow_at_review": "43a"
@@ -122,20 +100,9 @@
    "judgement": "unclear",
    "why": "市街地や分岐で、写真だけでは決められない",
    "photo": "nas03 PWS_DB/osm_jp_power/20261107_audit_photos/chubu_35.06841_137.06690.png",
-   "canon": "split",
-   "canon_nodes": [
-    [
-     "chubu_jct_35.0684:137.0669:77",
-     77.0,
-     1
-    ],
-    [
-     "chubu_jct_35.0684:137.0669:275",
-     275.0,
-     1
-    ]
-   ],
-   "powerflow": "colocated",
+   "canon": "none",
+   "canon_nodes": [],
+   "powerflow": "none",
    "canon_at_review": "split",
    "powerflow_at_review": "colocated"
   },
@@ -155,19 +122,8 @@
    "judgement": "misconnect",
    "why": "変電所の無い所で電圧の違う線が交差するか同じ鉄塔に載り、正典がそこで枝をつないでいる",
    "photo": "nas03 PWS_DB/osm_jp_power/20261107_audit_photos/chubu_35.67311_136.08920.png",
-   "canon": "split",
-   "canon_nodes": [
-    [
-     "chubu_jct_35.6731:136.0892:154",
-     154.0,
-     1
-    ],
-    [
-     "hokuriku_jct_35.6731:136.0892:275",
-     275.0,
-     1
-    ]
-   ],
+   "canon": "none",
+   "canon_nodes": [],
    "powerflow": "none",
    "osm_kind": "crossing",
    "canon_at_review": "split",
@@ -225,14 +181,8 @@
    "judgement": "misconnect",
    "why": "変電所の無い所で電圧の違う線が交差するか同じ鉄塔に載り、正典がそこで枝をつないでいる",
    "photo": "nas03 PWS_DB/osm_jp_power/20261107_audit_photos/kyushu_32.45961_130.70809.png",
-   "canon": "one",
-   "canon_nodes": [
-    [
-     "kyushu_jct_32.4596:130.7081:220",
-     220.0,
-     4
-    ]
-   ],
+   "canon": "none",
+   "canon_nodes": [],
    "powerflow": "none",
    "osm_kind": "crossing",
    "canon_at_review": "one",
@@ -255,20 +205,9 @@
    "judgement": "substation_missing",
    "why": "すぐ近くに変電所か開閉所らしい施設がある。OSM に変電所が無いだけの可能性",
    "photo": "nas03 PWS_DB/osm_jp_power/20261107_audit_photos/kansai_34.15846_136.27198.png",
-   "canon": "split",
-   "canon_nodes": [
-    [
-     "kansai_jct_34.1585:136.272:154",
-     154.0,
-     3
-    ],
-    [
-     "kansai_jct_34.1585:136.272:77",
-     77.0,
-     1
-    ]
-   ],
-   "powerflow": "colocated",
+   "canon": "none",
+   "canon_nodes": [],
+   "powerflow": "none",
    "canon_at_review": "split",
    "powerflow_at_review": "colocated"
   },
@@ -295,11 +234,11 @@
    "canon_nodes": [
     [
      "chubu_jct_34.8369:136.5183:77",
-     154.0,
+     77.0,
      3
     ]
    ],
-   "powerflow": "43a",
+   "powerflow": "none",
    "canon_at_review": "split",
    "powerflow_at_review": "43a"
   },
@@ -318,20 +257,9 @@
    "judgement": "unclear",
    "why": "市街地や分岐で、写真だけでは決められない",
    "photo": "nas03 PWS_DB/osm_jp_power/20261107_audit_photos/chubu_35.10387_136.86075.png",
-   "canon": "split",
-   "canon_nodes": [
-    [
-     "chubu_jct_35.1039:136.8607:77",
-     77.0,
-     1
-    ],
-    [
-     "chubu_jct_35.1039:136.8607:154",
-     154.0,
-     1
-    ]
-   ],
-   "powerflow": "colocated",
+   "canon": "none",
+   "canon_nodes": [],
+   "powerflow": "none",
    "canon_at_review": "split",
    "powerflow_at_review": "colocated"
   },
@@ -353,19 +281,8 @@
    "judgement": "misconnect",
    "why": "変電所の無い所で電圧の違う線が交差するか同じ鉄塔に載り、正典がそこで枝をつないでいる",
    "photo": "nas03 PWS_DB/osm_jp_power/20261107_audit_photos/chubu_35.14915_137.34435.png",
-   "canon": "split",
-   "canon_nodes": [
-    [
-     "chubu_jct_35.1492:137.3444:154",
-     154.0,
-     3
-    ],
-    [
-     "chubu_jct_35.1492:137.3444:77",
-     77.0,
-     1
-    ]
-   ],
+   "canon": "none",
+   "canon_nodes": [],
    "powerflow": "none",
    "osm_kind": "crossing",
    "canon_at_review": "split",
@@ -392,12 +309,12 @@
    "canon": "one",
    "canon_nodes": [
     [
-     "chubu_jct_35.2331:136.7553:66",
-     154.0,
+     "chubu_jct_35.2331:136.7553:77",
+     77.0,
      3
     ]
    ],
-   "powerflow": "43a",
+   "powerflow": "none",
    "canon_at_review": "split",
    "powerflow_at_review": "43a"
   },
@@ -422,11 +339,11 @@
    "canon_nodes": [
     [
      "chubu_jct_35.4641:137.0143:77",
-     154.0,
+     77.0,
      3
     ]
    ],
-   "powerflow": "43a",
+   "powerflow": "none",
    "osm_kind": "inferred",
    "canon_at_review": "one",
    "powerflow_at_review": "43a"
@@ -483,20 +400,9 @@
    "judgement": "unclear",
    "why": "市街地や分岐で、写真だけでは決められない",
    "photo": "nas03 PWS_DB/osm_jp_power/20261107_audit_photos/tokyo_35.82604_139.78193.png",
-   "canon": "split",
-   "canon_nodes": [
-    [
-     "tokyo_jct_35.826:139.7819:66",
-     66.0,
-     1
-    ],
-    [
-     "tokyo_jct_35.826:139.7819:154",
-     154.0,
-     1
-    ]
-   ],
-   "powerflow": "colocated",
+   "canon": "none",
+   "canon_nodes": [],
+   "powerflow": "none",
    "canon_at_review": "split",
    "powerflow_at_review": "colocated"
   },
@@ -517,16 +423,11 @@
    "judgement": "misconnect",
    "why": "変電所の無い所で電圧の違う線が交差するか同じ鉄塔に載り、正典がそこで枝をつないでいる",
    "photo": "nas03 PWS_DB/osm_jp_power/20261107_audit_photos/tokyo_36.27430_139.60370.png",
-   "canon": "split",
+   "canon": "one",
    "canon_nodes": [
     [
      "tokyo_jct_36.2743:139.6037:66",
      66.0,
-     3
-    ],
-    [
-     "tokyo_jct_36.2743:139.6037:154",
-     154.0,
      3
     ]
    ],
@@ -552,20 +453,15 @@
    "judgement": "unclear",
    "why": "市街地や分岐で、写真だけでは決められない",
    "photo": "nas03 PWS_DB/osm_jp_power/20261107_audit_photos/tokyo_36.31568_139.33113.png",
-   "canon": "split",
+   "canon": "one",
    "canon_nodes": [
-    [
-     "tokyo_jct_36.3157:139.3311:66",
-     66.0,
-     3
-    ],
     [
      "tokyo_jct_36.3157:139.3311:154",
      154.0,
      3
     ]
    ],
-   "powerflow": "colocated",
+   "powerflow": "none",
    "canon_at_review": "split",
    "powerflow_at_review": "colocated"
   },
@@ -587,17 +483,12 @@
    "judgement": "misconnect",
    "why": "変電所の無い所で電圧の違う線が交差するか同じ鉄塔に載り、正典がそこで枝をつないでいる",
    "photo": "nas03 PWS_DB/osm_jp_power/20261107_audit_photos/hokuriku_36.48971_136.54366.png",
-   "canon": "split",
+   "canon": "one",
    "canon_nodes": [
     [
      "hokuriku_jct_36.4897:136.5437:154",
      154.0,
-     3
-    ],
-    [
-     "hokuriku_jct_36.4897:136.5437:66",
-     66.0,
-     1
+     4
     ]
    ],
    "powerflow": "none",
@@ -622,17 +513,12 @@
    "judgement": "misconnect",
    "why": "変電所の無い所で電圧の違う線が交差するか同じ鉄塔に載り、正典がそこで枝をつないでいる",
    "photo": "nas03 PWS_DB/osm_jp_power/20261107_audit_photos/tohoku_37.33051_140.34098.png",
-   "canon": "split",
+   "canon": "one",
    "canon_nodes": [
     [
      "tohoku_jct_37.3305:140.341:66",
      66.0,
      3
-    ],
-    [
-     "tokyo_jct_37.3305:140.341:154",
-     154.0,
-     1
     ]
    ],
    "powerflow": "none",
@@ -658,20 +544,9 @@
    "judgement": "substation_missing",
    "why": "すぐ近くに変電所か開閉所らしい施設がある。OSM に変電所が無いだけの可能性",
    "photo": "nas03 PWS_DB/osm_jp_power/20261107_audit_photos/chugoku_34.50338_133.53940.png",
-   "canon": "split",
-   "canon_nodes": [
-    [
-     "chugoku_jct_34.5034:133.5394:110",
-     110.0,
-     3
-    ],
-    [
-     "chugoku_jct_34.5034:133.5394:66",
-     66.0,
-     1
-    ]
-   ],
-   "powerflow": "colocated",
+   "canon": "none",
+   "canon_nodes": [],
+   "powerflow": "none",
    "canon_at_review": "split",
    "powerflow_at_review": "colocated"
   },
@@ -700,8 +575,8 @@
      3
     ],
     [
-     "kansai_jct_34.6704:135.0828:66",
-     66.0,
+     "kansai_jct_34.6704:135.0828:22",
+     22.0,
      1
     ]
    ],
@@ -734,7 +609,7 @@
      3
     ]
    ],
-   "powerflow": "43a",
+   "powerflow": "none",
    "canon_at_review": "one",
    "powerflow_at_review": "43a"
   },
@@ -763,7 +638,7 @@
      3
     ]
    ],
-   "powerflow": "43a",
+   "powerflow": "none",
    "osm_kind": "inferred",
    "canon_at_review": "one",
    "powerflow_at_review": "43a"
@@ -792,7 +667,7 @@
      1
     ],
     [
-     "chubu_jct_35.2:138.5619:77",
+     "chubu_sub_1467",
      77.0,
      1
     ]
@@ -848,16 +723,11 @@
    "judgement": "misconnect",
    "why": "変電所の無い所で電圧の違う線が交差するか同じ鉄塔に載り、正典がそこで枝をつないでいる。東京(50 Hz)と中部(60 Hz)の線を軽井沢でつないでいる",
    "photo": "nas03 PWS_DB/osm_jp_power/20261107_audit_photos/tokyo_36.52332_138.61718.png",
-   "canon": "split",
+   "canon": "one",
    "canon_nodes": [
     [
      "tokyo_jct_36.5233:138.6172:66",
      66.0,
-     3
-    ],
-    [
-     "chubu_jct_36.5233:138.6172:77",
-     77.0,
      3
     ]
    ],
@@ -868,7 +738,7 @@
   }
  ],
  "fields": {
-  "canon": "正典での形(split=電圧ごとに別の点で、正典の中ではつながっていない / one=1 つの点に電圧の違う枝)",
+  "canon": "正典での形(split=2 つ以上の点で、正典の中ではつながっていない / one=1 つの点 / none=その座標に点が無い)",
   "powerflow": "潮流計算の網でのつながり(colocated=同じ座標の変圧器 / 43a=介入#43a の変圧器 / none=変圧器なし)"
  }
 }
