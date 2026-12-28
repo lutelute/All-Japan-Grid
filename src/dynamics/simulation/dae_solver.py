@@ -463,6 +463,7 @@ class DAESolver:
             h_step = t_next - t_cur
 
             # ── Apply/clear faults before this step ─────────────────────
+            switched = False
             for fe in fault_events:
                 fid = id(fe)
                 # Apply fault
@@ -470,6 +471,7 @@ class DAESolver:
                         and fe not in active_faults):
                     self._apply_fault_ybus(fe)
                     active_faults.append(fe)
+                    switched = True
 
                 # Clear fault
                 if (abs(t_cur - fe.t_clear) < 1e-10 and fe in active_faults):
@@ -477,11 +479,19 @@ class DAESolver:
                     cleared_faults.add(fid)
                     if not active_faults:
                         self._clear_fault_ybus()
+                        switched = True
 
             # ── Apply generic events ─────────────────────────────────────
             for t_ev, fn in generic_events:
                 if abs(t_cur - t_ev) < 1e-10:
                     fn(self.system)
+                    switched = True
+
+            # Bus voltages jump when the network changes while the states do
+            # not. Re-solve them here: the step below starts from f(x_n, V_n),
+            # and with the old V_n it would lag the event by half a step.
+            if switched:
+                V_cur, _ = self.solve_algebraic(x_cur, V_cur)
 
             # ── Integration step ─────────────────────────────────────────
             x_new, V_new, ok = self.step_trapezoidal(x_cur, V_cur, h_step)
