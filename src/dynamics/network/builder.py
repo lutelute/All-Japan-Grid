@@ -1095,6 +1095,7 @@ def assign_generators(
     raw_plants: List[Tuple[float, float, str, float, str]] = []  # (lon, lat, fuel, cap, name)
 
     # 1. OSM GeoJSON
+    from src.powerflow.service_state import idle_plant
     for region in REGIONS:
         plant_path = os.path.join(plants_data_dir, f"{region}_plants.geojson")
         if not os.path.exists(plant_path):
@@ -1103,6 +1104,8 @@ def assign_generators(
             gj = json.load(fh)
         for feat in gj.get("features", []):
             props = feat.get("properties", {})
+            if idle_plant(props, copies=True):   # 廃止・休止、OSM から消えた写し、同じ敷地の 2 つ目の地物
+                continue
             fuel = _norm_fuel(props.get("fuel_type") or "unknown")
             if fuel in ("unknown", "other"):
                 continue

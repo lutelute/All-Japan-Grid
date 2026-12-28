@@ -4,6 +4,11 @@
 Parses the P03 GML file, builds a spatial index, and matches P03 plants
 to OSM plants by proximity. Fills in missing name, capacity, and operator.
 
+⚠ 国土数値情報 P03(発電施設)の使用許諾条件は「非商用」(https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P03.html)。
+このリポジトリの網のデータは商用にも使える条件(ODbL)で配っているので、**発電所の層(data/*_plants.geojson)には
+入れない**(2026-12-23 に、それまでの写しを全部外した。scripts/refresh_plant_layer.py)。手元で照らし合わせる
+ときだけに使う。
+
 Usage:
     python scripts/enrich_plants_p03.py
     python scripts/enrich_plants_p03.py --max-distance 1.0  # km threshold
@@ -18,7 +23,10 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-P03_GML = os.path.join(ROOT, "data", "external", "P03-13", "GML", "P03-13-g.xml")
+P03_GML = next((p for p in (os.path.join(ROOT, "data", "external", "P03-13", "P03-13-g.xml"),
+                            os.path.join(ROOT, "data", "external", "P03-13", "GML", "P03-13-g.xml"))
+                if os.path.exists(p)),
+               os.path.join(ROOT, "data", "external", "P03-13", "P03-13-g.xml"))
 DATA_DIR = os.path.join(ROOT, "data")
 
 REGIONS = [
@@ -36,13 +44,23 @@ NS = {
 P03_FUEL_MAP = {
     "ThermalPowerPlant": "thermal",  # further classified by burningType
     "GeneralHydroelectricPowerPlant": "hydro",
-    "PumpedStorageHydroelectricPowerPlant": "pumped_hydro",
+    "PumpedStorageHydroelectricPlant": "pumped_hydro",
     "NuclearPowerPlant": "nuclear",
     "GeothermalPowerPlant": "geothermal",
     "WindPowerPlant": "wind",
     "PhotovoltaicPowerPlant": "solar",
     "BiomassPowerStation": "biomass",
 }
+
+#: ksj:generatingPower の単位。仕様書は kW とだけ書くが、実データは種類で違う(公表の出力と照らして確かめた):
+#: 一般水力は kW、原子力は 万 kW、火力・揚水・地熱・風力・太陽光・バイオマスは MW
+P03_UNIT_MW = {"GeneralHydroelectricPowerPlant": 0.001, "NuclearPowerPlant": 10.0}
+MAX_PLANT_MW = 9000.0            # > 柏崎刈羽
+
+#: 同じ発電所とみなす距離(km)。種類が同じときだけ。以前は種類を見ずに 2 km 以内の最寄りの名前・会社・出力を
+#: 写していたので、太陽光に火力 600 MW の出力が付くなど、名前を写した 1,644 件のうち 376 件が種類の違う発電所だった
+P03_MATCH_KM = {"solar": 0.1, "wind": 0.2, "biomass": 0.3, "hydro": 0.3, "pumped_hydro": 0.3, "geothermal": 0.3,
+                "coal": 0.5, "gas": 0.5, "oil": 0.5, "mixed": 0.5, "nuclear": 1.5}
 
 # Thermal sub-types (burningType or fuel)
 THERMAL_FUEL_MAP = {
@@ -90,6 +108,35 @@ def haversine(lat1, lon1, lat2, lon2):
     return haversine_distance(lat1, lon1, lat2, lon2)
 
 
+def capacity_mw_of(elem_type, text):
+    """generatingPower の文字 → MW。0 以下(30 MW 未満か不明の印)と、ありえない大きさは None。"""
+    try:
+        raw = float(text)
+    except (ValueError, TypeError):
+        return None
+    if raw <= 0:
+        return None
+    mw = raw * P03_UNIT_MW.get(elem_type, 1.0)
+    if mw > MAX_PLANT_MW:         # MW の種類なのに kW で書かれた行(36,200 → 36.2 MW)
+        mw = raw / 1000.0
+    return mw if 0.01 <= mw <= MAX_PLANT_MW else None
+
+
+def nearest_same_kind(lat, lon, fuel, p03_plants, max_dist_km):
+    """同じ種類の P03 の発電所のうち、いちばん近いもの (距離 km, 地物)。P03_MATCH_KM より遠ければ None。"""
+    from src.powerflow.plant_terminals import same_kind
+
+    best = None
+    for p in p03_plants:
+        kind = p.get("fuel_type") or "unknown"
+        if not same_kind(fuel, kind):
+            continue
+        d = haversine(lat, lon, p["lat"], p["lon"])
+        if d <= min(max_dist_km, P03_MATCH_KM.get(kind, 0.3)) and (best is None or d < best[0]):
+            best = (d, p)
+    return best
+
+
 def parse_p03(gml_path):
     """Parse P03 GML into list of plant dicts."""
     print(f"  Parsing {gml_path}...")
@@ -124,22 +171,11 @@ def parse_p03(gml_path):
             cap_str = el.findtext("ksj:generatingPower", namespaces=NS) or ""
             burning = el.findtext("ksj:burningType", namespaces=NS) or ""
 
-            # Parse capacity. ksj:generatingPower is 最大出力 in **kW**
-            # per the KSJ P03 spec — taking it as MW shipped a 36.2 MW
-            # mega-solar as 36,200 "MW" (181 GW of phantom fleet across
-            # its duplicates; ledger 2026-06-11 entry 27). Convert kW->MW,
-            # treat <=0 as the dataset's "unknown" sentinel (absence, not
-            # a value), and bound to a plausible plant range.
-            capacity = None
-            if cap_str:
-                try:
-                    kw = float(cap_str)
-                    if kw > 0:
-                        mw = kw / 1000.0
-                        if 0.01 <= mw <= 9000.0:   # 10 kW .. > Kashiwazaki-Kariwa
-                            capacity = mw
-                except (ValueError, TypeError):
-                    pass
+            # Parse capacity. The unit depends on the plant type (P03_UNIT_MW).
+            # A row whose value is far too large for MW is in kW — taking it as
+            # MW shipped a 36.2 MW mega-solar as 36,200 "MW" (181 GW of phantom
+            # fleet across its duplicates; ledger 2026-06-11 entry 27).
+            capacity = capacity_mw_of(elem_type, cap_str)
 
             # Refine thermal fuel type
             actual_fuel = fuel_type
@@ -188,17 +224,11 @@ def match_and_enrich(osm_path, p03_plants, max_dist_km):
         osm_lon, osm_lat = coords[0], coords[1]
         props = feat["properties"]
 
-        # Find nearest P03 plant
-        best_dist = float("inf")
-        best_p03 = None
-        for p03 in p03_plants:
-            d = haversine(osm_lat, osm_lon, p03["lat"], p03["lon"])
-            if d < best_dist:
-                best_dist = d
-                best_p03 = p03
-
-        if best_p03 is None or best_dist > max_dist_km:
+        # Find nearest P03 plant of the same kind
+        hit = nearest_same_kind(osm_lat, osm_lon, props.get("fuel_type"), p03_plants, max_dist_km)
+        if hit is None:
             continue
+        best_dist, best_p03 = hit
 
         matched += 1
         changed = False

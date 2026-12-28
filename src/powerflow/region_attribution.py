@@ -10,9 +10,10 @@
 「座標→都道府県→一般送配電エリア」で再割当する(=現実の回復)。
 
 県→エリア対応(供給区域の県ベース近似):
-  - 静岡県のみ富士川で東西分割(lon >= 138.62 → tokyo / それ以外 chubu)
-  - 未処理の細部(開示): 三重県熊野地方の一部=関西、岐阜県飛騨の一部(神岡等)=北陸、
-    兵庫県赤穂の一部=中国、新潟県妙高の一部=中部。いずれも県単位の主エリアに寄せる
+  - 静岡県は富士川で東西に分ける
+  - 県の中で会社の供給区域が分かれる所(嶺南・小豆島・今治の島・熊野)は supply_area_exception(介入#72)
+  - 未処理の細部(開示): 岐阜県飛騨の一部(神岡等)=北陸、兵庫県赤穂の一部=中国、新潟県妙高の一部=中部。
+    いずれも県単位の主エリアに寄せる
 
 県ポリゴン: data/reference/japan_prefectures_simplified.geojson
   (国土地理院 Global Map Japan v2 由来 dataofjapan/land を簡略化・出典はファイル内_meta)
@@ -53,6 +54,10 @@ PREF_AREA = {
 }
 
 FUJIKAWA_LON = 138.62   # 静岡の周波数境界(富士川)の経度近似
+
+#: 介入#72: 県の中で供給区域が分かれる所(嶺南・小豆島・今治の島・熊野・富士川の両岸)を会社の区域で分ける。
+#: 環境変数 AGJ_SUPPLY_AREA=pref で、県の主エリアに寄せる元の近似に戻る
+SUPPLY_AREA_DEFAULT = os.environ.get("AGJ_SUPPLY_AREA", "detail")
 
 # エリア→(同期島, 周波数)。**周波数を跨ぐ再属性は禁止**するためのガード。
 # 理由: 供給区域の県近似は50/60Hz境界で実態と乖離する — 新信濃変換所(東京電力
@@ -468,17 +473,58 @@ def prefecture_of(lat: float, lon: float) -> Optional[str]:
     return best
 
 
+def supply_area_exception(pref: str, lat: float, lon: float) -> Optional[str]:
+    """介入#72: 県の主エリアと違う会社の供給区域に入る所なら、その会社のエリア。違わなければ None。
+
+    境目は、各社が公表している変電所の一覧(変圧器の空き容量)の会社名と位置で確かめた(2026-12-22)。
+      福井県の嶺南(美浜・若狭・小浜・おおい・高浜)= 関西。敦賀市は北陸(関西の東の端は嶺南変電所の東経 135.97 度、
+        北陸の西の端は西敦賀変電所の 136.05 度)
+      三重県の南の端(熊野市の木本より南・御浜・紀宝)= 関西
+      香川県の小豆島・豊島・直島 = 中国(直島・土庄・草壁・豊島の各変電所)
+      愛媛県の今治市の島と上島町 = 中国(伯方・大三島・生名の各変電所)
+      静岡県は富士川の河道で分ける(定数 FUJIKAWA_LON は河口の近似で、富士宮市が西側に入っていた)
+    """
+    if pref == "静岡県":
+        return shizuoka_side(lat, lon)
+    if pref == "福井県" and lon < 135.985:
+        return "kansai"
+    if pref == "三重県" and lat < 33.90:
+        return "kansai"
+    if pref == "香川県" and lat > 34.43:
+        return "chugoku"
+    if pref == "愛媛県" and lat > 34.14 and lon > 132.9:
+        return "chugoku"
+    return None
+
+
 def area_of_coord(lat: float, lon: float) -> Optional[str]:
     """座標の一般送配電エリア(hokkaido..okinawa)。"""
     pref = prefecture_of(lat, lon)
     if pref is None:
         return None
+    if SUPPLY_AREA_DEFAULT != "pref":
+        area = supply_area_exception(pref, lat, lon)
+        if area:
+            return area
     if pref == "静岡県":
         return "tokyo" if lon >= FUJIKAWA_LON else "chubu"
     return PREF_AREA.get(pref)
 
 
-def reattribute_node_regions(nodes: List[dict], freq_fix: bool = True,
+def pref_flips_default() -> bool:
+    """県で決める 50/60 Hz の付け替え(介入#38・#42)を既定で使うか。
+
+    2026-12-23 に退役した。この付け替えは、どの地域の抜き出しに入っていたかだけで決まっていた地域の印を、県の
+    周波数で直すものだった。いまはビルダーが周波数のタグ・会社名・つながる線を見て、地物ごとに所属を決める
+    (介入#66・#67)。県の周波数と違う島に残るのは根拠のある設備(JR 東海の 60 Hz の送電線、佐久間の 50 Hz 側、
+    県境の東北電力の設備など)だけなので、県で付け替えると誤る(新しい網で計画された 11 点はすべて誤り)。
+    ``AGJ_FREQ_MEMBERSHIP=legacy`` で #66・#67 を切ったときだけ、前と同じように使う。
+    """
+    from src.powerflow import freq_membership
+    return not freq_membership.enabled()
+
+
+def reattribute_node_regions(nodes: List[dict], freq_fix: Optional[bool] = None,
                              mixed_pref: bool = False,
                              edges: Optional[List[dict]] = None) -> Dict:
     """ノード列の region を領土ベースで再割当する(in-place)。
@@ -486,9 +532,10 @@ def reattribute_node_regions(nodes: List[dict], freq_fix: bool = True,
     - 元のラベルは region_src に退避(初回のみ・監査用)
     - **周波数を跨ぐ移動は原則スキップ**(AREA_FREQ参照 — 50/60Hz境界の県近似は
       実態と乖離するため。skipped_freq に計上して開示)
-    - freq_fix=True(既定・介入#38 2026-08-30): 座標の県の周波数が一意
+    - freq_fix=True(介入#38 2026-08-30): 座標の県の周波数が一意
       (UNIFORM_FREQ_PREFS)で是正先エリアの周波数と一致する場合に限り、
-      跨ぎ再属性を実行する(freq_fixed に計上して開示)。False=旧挙動(回帰比較用)
+      跨ぎ再属性を実行する(freq_fixed に計上して開示)。None(既定)は
+      pref_flips_default() に従う = 2026-12-23 からは使わない
     - mixed_pref=True(介入#42 2026-09-02・既定OFF=正典側で適用済みのため): 混在県
       (長野・新潟・静岡)の跨ぎ候補を境界資産+ホワイトリスト+切断ガードで再属性する。
       **edges が無いと切断ガード(C)を実行できないので無効化して警告する**
@@ -498,6 +545,8 @@ def reattribute_node_regions(nodes: List[dict], freq_fix: bool = True,
                 "mixed_pref_fixed": {...}, "mixed_pref_vetoed": {reason: n},
                 "mixed_pref_note": str|None}
     """
+    if freq_fix is None:
+        freq_fix = pref_flips_default()
     n_changed = 0
     changes: Dict[str, int] = {}
     skipped: Dict[str, int] = {}

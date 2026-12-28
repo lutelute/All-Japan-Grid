@@ -212,11 +212,14 @@ def _resolve_home_region(props: dict, geometry: Optional[dict],
                          candidates: list[str]) -> str:
     """複数地域スライスに出現した発電所の帰属地域を決める。
 
-    優先順: (1) operatorタグの10電力管内（東京電力→tokyo 等。
+    優先順: (0) 層の ``grid_area``(公表の実績のエリアか会社の承継を根拠に決めたもの)、
+    (1) operatorタグの10電力管内（東京電力→tokyo 等。
     「東京電力リニューアブルパワー」等の派生社名も包含一致で拾う）、
     (2) 発電所Pointのbbox内側マージン最大の地域（境界より奥にある方）、
     (3) 候補の先頭（REGIONS順の初出）。
     """
+    if props.get("grid_area") in candidates:
+        return props["grid_area"]
     operator = props.get("operator") or ""
     for op_name, region in OPERATOR_REGION.items():
         if op_name in operator and region in candidates:
@@ -253,6 +256,7 @@ class LoadStats:
     n_capacity_defaulted: int = 0      # 容量欠損を capacity_defaults で補完した台数
     n_capacity_patched: int = 0        # capacity_patches.yaml で個別補正した台数
     n_skipped_small: int = 0           # MIN_UNIT_MW 未満で除外
+    n_idle: int = 0                    # 廃止・休止・同じ敷地の 2 つ目の地物として数えなかった件数
     n_storage_units: int = 0           # is_storage な発電機（揚水等）
     storage_capacity_mwh: float = 0.0
     n_pumped_reclassified: int = 0     # 参照リストでhydro→揚水に再分類した台数
@@ -277,6 +281,27 @@ class LoadStats:
             d["n_unique_units"] = self.n_thermal_loaded - self.n_duplicates
             d["unique_capacity_mw"] = self.thermal_capacity_mw - self.duplicate_capacity_mw
         return d
+
+
+def _patch_for(name: str, patches: list) -> Optional[dict]:
+    """名前に部分一致する最初の capacity_patches の行。"""
+    return next((pt for pt in patches if pt["match"] in name), None)
+
+
+def _not_a_unit(props: dict, patches: list) -> bool:
+    """発電機に数えない地物か(介入#80 の印。src/powerflow/service_state.idle_plant)。
+
+    発電所の層は「いま」の状態で書いてある。シナリオの年度にはまだ動いていた発電所(松島火力など)は、
+    capacity_patches に正の容量があれば、廃止の印があっても残す。
+    """
+    from src.powerflow.service_state import idle_plant
+
+    why = idle_plant(props, copies=True)
+    if why is None:
+        return False
+    patch = _patch_for(props.get("name") or "", patches)
+    kept = patch and float(patch.get("capacity_mw") or 0) > 0 and why not in ("osm_removed", "same_site")
+    return not kept
 
 
 def load_national_thermal_generators(
@@ -328,7 +353,7 @@ def load_national_thermal_generators(
             region_data[r] = json.load(f)
         for feat in region_data[r]["features"]:
             oid = feat["properties"].get("osm_id")
-            if oid is not None:
+            if oid is not None and not _not_a_unit(feat["properties"], capacity_patches):
                 occurrences.setdefault(oid, []).append(
                     (r, feat["properties"], feat.get("geometry"))
                 )
@@ -345,6 +370,9 @@ def load_national_thermal_generators(
         for i, feat in enumerate(data["features"]):
             props = feat["properties"]
             stats.n_features_scanned += 1
+            if _not_a_unit(props, capacity_patches):
+                stats.n_idle += 1
+                continue
             raw_cap = props.get("capacity_mw")
             try:
                 cap = float(raw_cap) if raw_cap else 0.0
@@ -356,11 +384,7 @@ def load_national_thermal_generators(
             fuel = FUEL_MAP.get(rf, "unknown")
             # 個別パッチ: 容量欠損の補完に加え、override指定で正値の名板補正・
             # 燃料誤タグ補正(fuel)・帰属補正(region)も行う（出典はYAMLのnote）
-            name_for_patch = props.get("name") or ""
-            patch = next(
-                (pt for pt in capacity_patches if pt["match"] in name_for_patch),
-                None,
-            )
+            patch = _patch_for(props.get("name") or "", capacity_patches)
             if patch and patch.get("fuel"):
                 fuel = patch["fuel"]
             # 太陽光・風力はシナリオ参照値を使用するためOSMエントリは除外
@@ -376,7 +400,7 @@ def load_national_thermal_generators(
             if cap < MIN_UNIT_MW:
                 stats.n_skipped_small += 1
                 continue
-            assigned_region = (patch.get("region") if patch else None) or r
+            assigned_region = (patch.get("region") if patch else None) or props.get("grid_area") or r
             # 重複帰属の解決（UC入力相当=フィルタ通過コピーのみ統計に計上）
             oid = props.get("osm_id")
             if oid is not None:

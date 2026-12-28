@@ -55,7 +55,7 @@ def main() -> None:
     parser.add_argument(
         "--p03", metavar="GML",
         help="match plants to the P03 国土数値情報 GML at this path -> DB "
-             "(authoritative generator data)")
+             "(非商用の条件のデータ。配布する GeoJSON には入れない。AGJ_ALLOW_P03=1 が要る)")
     args = parser.parse_args()
 
     if not (args.lines or args.audit or args.geocode or args.overpass or args.p03):
@@ -87,6 +87,9 @@ def main() -> None:
         for region in regions:
             p = enrich_overpass(db, region, "plants")
             print(f"[overpass] {region}: plants {p['enriched']}/{p['pending']}")
+    if args.p03 and os.environ.get("AGJ_ALLOW_P03") != "1":
+        sys.exit("国土数値情報 P03 の使用許諾条件は「非商用」です。配布する data/*_plants.geojson に書き出さない、"
+                 "手元だけの DB で使うときに AGJ_ALLOW_P03=1 を付けてください。")
     if args.p03:
         from scripts.enrich_plants_p03 import parse_p03
         p03_plants = parse_p03(args.p03)

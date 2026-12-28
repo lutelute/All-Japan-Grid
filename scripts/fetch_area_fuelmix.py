@@ -13,6 +13,10 @@
   kansai     = jisseki.json(当日のみ・万kW・30分48枠) → 日々の蓄積で埋める
   okinawa    = 燃料別の機械可読公表を未特定(独立島・ほぼ火力のみ) → 対象外
 
+時刻の印: どのエリアも 30 分のコマの始まり(0:00〜23:30)。九州だけはコマの終わり(0:30〜24:00)なので、30 分戻して
+時台に入れる(2026-12-26 まで戻しておらず、九州の 1 時間値は 30 分早い値だった。でんき予報の 1 時間値と比べて、
+ほかの 7 エリアが合うことも確かめた)。直した読み方で取った控えには "parse": 2 を付ける。
+
 出力: data/realtime/fuelmix_YYYYMMDD.json (untracked・蓄積)
   {date, unit:"MW", zones:{zone:{fuels:{fuel:[24h MW]}, source_url, updated}}}
   既存ファイルにはzone単位でマージ(関西の当日蓄積が翌日消えないように)。
@@ -105,8 +109,23 @@ def _get(url: str) -> str | None:
         return None
 
 
+def hour_means(rows: list, slot_end: bool) -> dict[str, list]:
+    """[(名前, "h:mm", 値)] → {名前: [24 個の時間平均]}。slot_end なら、時刻の印は 30 分のコマの終わり(0:30 が最初)。"""
+    slot: dict[str, dict[int, list]] = {}
+    for name, hm, v in rows:
+        h, m = (int(x) for x in hm.split(":")[:2])
+        slot.setdefault(name, {}).setdefault((h * 60 + m - (30 if slot_end else 0)) // 60, []).append(v)
+    return {name: [round(sum(hh[h]) / len(hh[h]), 1) if h in hh else None for h in range(24)] for name, hh in slot.items()}
+
+
+def labels_slot_end(times) -> bool:
+    """1 日ぶんの時刻の印が、30 分のコマの終わりか(最初が 0:30 で、0:00 が無い)。1 時間ごとの表は当たらない。"""
+    marks = {tuple(int(x) for x in t.split(":")[:2]) for t in times}
+    return (0, 30) in marks and (0, 0) not in marks
+
+
 def parse_eria_csv(text: str, target: dt.date) -> dict | None:
-    """eria_jukyu形式CSV → {fuel: [24h MW]}。30分値は時間平均。
+    """eria_jukyu形式CSV → {fuel: [24h MW]}。30分値は時間平均。時刻の印がコマの終わり(九州)なら 30 分戻す。
 
     方言吸収: 列名はNFKC正規化(九州の全角「火力（ＬＮＧ）」等・中部CSVで既知の罠)、
     ヘッダは DATE / 年月日 の両様式、日付は YYYY/MM/DD・YYYY/M/D・YYYYMMDD の3様式。
@@ -131,33 +150,19 @@ def parse_eria_csv(text: str, target: dt.date) -> dict | None:
     tgts = {target.strftime("%Y/%m/%d"),
             f"{target.year}/{target.month}/{target.day}",
             target.strftime("%Y%m%d")}
-    slot: dict[str, dict[int, list]] = {}
+    rows, times = [], []
     for ln in lines:
         ps = [c.strip('"') for c in ln.split(",")]
-        if len(ps) < 3 or ps[0] not in tgts:
+        if len(ps) < 3 or ps[0] not in tgts or not re.match(r"\d+:\d\d", ps[1]):
             continue
-        m = re.match(r"(\d+):", ps[1])
-        if not m:
-            continue
-        h = int(m.group(1))
+        times.append(ps[1])
         for i, key in colmap.items():
-            if i >= len(ps):
-                continue
             try:
-                v = float(ps[i])
-            except ValueError:
+                rows.append((key, ps[1], float(ps[i])))
+            except (IndexError, ValueError):
                 continue
-            slot.setdefault(key, {}).setdefault(h, []).append(v)
-    if not slot.get("demand"):
-        return None
-    out = {}
-    for key, hh in slot.items():
-        arr = [None] * 24
-        for h, vs in hh.items():
-            if 0 <= h < 24 and vs:
-                arr[h] = round(sum(vs) / len(vs), 1)
-        out[key] = arr
-    return out
+    out = hour_means(rows, labels_slot_end(times))
+    return out if out.get("demand") else None
 
 
 def fetch_kansai_today() -> tuple[dict | None, str | None]:
@@ -191,23 +196,39 @@ def fetch_kansai_today() -> tuple[dict | None, str | None]:
 # 公表された月は --date YYYYMMDD を付けて取り直す(そのときは東北も取りに行く)。
 HOURLY_SKIP = frozenset({"tohoku"})
 
+PARSE = 2                                    # 読み方の版。2 = 時刻の印がコマの終わりのエリアを 30 分戻す(2026-12-26)
+SLOT_END_ZONES = frozenset({"kyushu"})       # 版 1 の控えが 30 分早い値になっているエリア
 
-def fetch_date(date: dt.date, skip=frozenset()) -> dict:
-    """{zone: {fuels, source_url, updated}} — 取れたzoneのみ。skip のエリアは取りに行かない。"""
+
+def old_reading(zone: str, rec: dict) -> bool:
+    """30 分早い値のまま控えてある、古い読み方の記録か。"""
+    return zone in SLOT_END_ZONES and (rec or {}).get("parse", 1) < PARSE
+
+
+def fetch_date(date: dt.date, skip=frozenset(), only=None, pages: dict | None = None) -> dict:
+    """{zone: {fuels, source_url, updated}} — 取れたzoneのみ。skip のエリアは取りに行かない。only があればそのエリアだけ。
+
+    pages は、同じ実行の中で取った月次 CSV の控え({URL: 中身})。同じ月の日を続けて取るとき、公表を 1 回だけ取りに行く。
+    """
     ym, ymd = date.strftime("%Y%m"), date.strftime("%Y%m%d")
+    pages = {} if pages is None else pages
     zones: dict[str, dict] = {}
     for zone, pat in MONTHLY.items():
-        if zone in skip:
+        if zone in skip or (only and zone not in only):
             continue
         url = pat.format(ym=ym)
-        txt = _get(url)
-        time.sleep(0.5)
+        if url not in pages:
+            pages[url] = _get(url)
+            time.sleep(0.5)
+        txt = pages[url]
         if not txt:
             continue
         fuels = parse_eria_csv(txt, date)
         if fuels:
-            zones[zone] = {"fuels": fuels, "source_url": url,
+            zones[zone] = {"fuels": fuels, "source_url": url, "parse": PARSE,
                            "updated": dt.datetime.now().isoformat(timespec="seconds")}
+    if only and "hokkaido" not in only:
+        return zones
     url = HOKKAIDO.format(ymd=ymd)
     txt = _get(url)
     if txt:
@@ -216,7 +237,7 @@ def fetch_date(date: dt.date, skip=frozenset()) -> dict:
             zones["hokkaido"] = {"fuels": fuels, "source_url": url,
                                  "updated": dt.datetime.now().isoformat(timespec="seconds")}
     # 関西: 当日のみ配信 — 要求日が今日のときだけ
-    if date == dt.date.today():
+    if date == dt.date.today() and not only:
         fuels, date_s = fetch_kansai_today()
         if fuels and date_s == date.strftime("%Y/%m/%d"):
             zones["kansai"] = {"fuels": fuels, "source_url": KANSAI_TODAY,
@@ -255,33 +276,22 @@ def fetch_kohyo04_flows(date: dt.date) -> dict | None:
     except Exception as ex:  # noqa: BLE001
         print(f"  ! kohyo04: {ex}")
         return None
+    return parse_kohyo04(txt, date)
+
+
+def parse_kohyo04(txt: str, date: dt.date) -> dict | None:
+    """公表 04 の CSV → {link_key: [24h 順方向計画潮流MW]}。時刻の印は 30 分のコマの終わり(00:30〜24:00)。"""
     tgt = date.strftime("%Y/%m/%d")
-    slot: dict[str, dict[int, list]] = {}
+    rows = []
     for ln in txt.splitlines():
         ps = [c.strip('"') for c in ln.split(",")]
-        if len(ps) < 9 or ps[0] != tgt:
-            continue
-        key = KOHYO04_LINKS.get(ps[2])
-        if not key:
-            continue
-        m = re.match(r"(\d+):", ps[1])
-        if not m:
+        if len(ps) < 9 or ps[0] != tgt or not re.match(r"\d+:\d\d", ps[1]) or ps[2] not in KOHYO04_LINKS:
             continue
         try:
-            v = float(ps[7])   # 順方向計画潮流(MW)
+            rows.append((KOHYO04_LINKS[ps[2]], ps[1], float(ps[7])))   # 順方向計画潮流(MW)
         except ValueError:
             continue
-        slot.setdefault(key, {}).setdefault(int(m.group(1)), []).append(v)
-    if not slot:
-        return None
-    out = {}
-    for key, hh in slot.items():
-        arr = [None] * 24
-        for h, vs in hh.items():
-            if 0 <= h < 24 and vs:
-                arr[h] = round(sum(vs) / len(vs), 1)
-        out[key] = arr
-    return out
+    return hour_means(rows, slot_end=True) or None
 
 
 def load_fuelmix(date_str: str) -> dict | None:
@@ -293,11 +303,22 @@ def load_fuelmix(date_str: str) -> dict | None:
 
 
 def ensure_fuelmix(date_str: str) -> dict | None:
-    """蓄積を読み、無ければその場でfetchして保存して返す(export側の入口)。"""
+    """蓄積を読み、無ければその場でfetchして保存して返す(export側の入口)。
+
+    古い読み方で控えた九州(30 分早い値)は、そのエリアだけ取り直す。取れなければ、その日の九州は使わない。
+    """
     cur = load_fuelmix(date_str)
-    if cur and cur.get("zones"):
-        return cur
     date = dt.datetime.strptime(date_str, "%Y%m%d").date()
+    if cur and cur.get("zones"):
+        old = {z for z, rec in cur["zones"].items() if old_reading(z, rec)}
+        if old:
+            got = fetch_date(date, only=old)
+            print(f"  燃料別の実績: {', '.join(sorted(old))} は時刻が 30 分早い古い控え → "
+                  + ("取り直した" if set(got) == old else "取り直せなかったので、この日は使わない"))
+            cur["zones"] = {z: rec for z, rec in {**cur["zones"], **got}.items() if not old_reading(z, rec)}
+            if got:
+                (STORE / f"fuelmix_{date_str}.json").write_text(json.dumps(cur, ensure_ascii=False))
+        return cur
     zones = fetch_date(date)
     if not zones:
         return cur
@@ -315,7 +336,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", action="append", default=None,
                     help="YYYYMMDD(複数可)。省略時=前日と当日")
+    ap.add_argument("--zone", nargs="+", choices=[*MONTHLY, "hokkaido"], default=None,
+                    help="このエリアだけを取り直す(月次 CSV は、同じ月なら 1 回だけ取りに行く)")
     args = ap.parse_args()
+    pages: dict = {}
     if args.date:
         dates = [dt.datetime.strptime(x, "%Y%m%d").date() for x in args.date]
         skip = frozenset()
@@ -326,7 +350,7 @@ def main() -> int:
     STORE.mkdir(parents=True, exist_ok=True)
     for date in dates:
         ds = date.strftime("%Y%m%d")
-        zones = fetch_date(date, skip=skip)
+        zones = fetch_date(date, skip=skip, only=args.zone, pages=pages)
         p = STORE / f"fuelmix_{ds}.json"
         cur = {"date": ds, "unit": "MW", "zones": {},
                "note": ("各一般送配電事業者「エリア需給実績」(燃料別・30分値)を"
@@ -336,7 +360,8 @@ def main() -> int:
         if p.exists():
             cur = json.loads(p.read_text())
         cur["zones"].update(zones)     # zone単位マージ(既存の関西蓄積等を保持)
-        merge_kohyo04(cur, date)
+        if not args.zone:
+            merge_kohyo04(cur, date)
         p.write_text(json.dumps(cur, ensure_ascii=False))
         got = sorted(cur["zones"].keys())
         n_h = {z: sum(1 for v in cur["zones"][z]["fuels"].get("demand", [])

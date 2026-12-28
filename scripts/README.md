@@ -95,10 +95,10 @@ python scripts/enrich_all.py --dry-run   # 実行計画のみ
 |---|---|
 | `export_powerflow_pages.py` | **潮流パイプラインの司令塔**（`build_and_solve`）。Pages 潮流タブ用データ一式を生成 |
 | `regen_powerflow_snapped.sh` | 潮流結果の再生成 → ステージング → `--promote` で `docs/data/powerflow/` 差し替え |
-| `export_substations_geojson.py` | 詳細ポップアップ用の全属性付き変電所 GeoJSON（`data/` 直読み、電圧推定ロジック込み → `docs/data/substations.geojson`） |
-| `export_generators_geojson.py` | P03 GML + `data/reference/generator_defaults.yaml` → `docs/data/generators.geojson`。**⚠ 現在 ImportError**（依存 `src/parser` が git 履歴に一度も収載されておらず起動不可。出力済みの generators.geojson は追跡済みで配信は継続。修理方針は `REVIEW_FINDINGS.md`） |
+| `export_substations_geojson.py` | 詳細ポップアップ用の全属性付き変電所 GeoJSON（`data/` 直読み → `docs/data/substations.geojson`。電圧は 公表の一覧 → OSM のタグ → 近くの線 → 設備の種類 の順に決め、`voltage_source` に書く） |
+| `export_generators_geojson.py` | 発電所の層 `data/*_plants.geojson` + `data/reference/generator_defaults.yaml` → `docs/data/generators.geojson`（動いている 10 MW 以上を 1 か所 1 回。`apply_capacity_sources.py` のあとに回す） |
 | `export_cim.py` | CIM/CGMES **Level 1**（EQ+GL カタログ）→ `dist/cim/` |
-| `export_cim_level2.py` | CIM/CGMES **Level 2**（EQ/TP/SSH/SV/GL 求解可能ケース）→ `dist/cim_level2/` |
+| `export_cim_level2.py` | CIM/CGMES **Level 2**（正典の 4 島・EQ/TP/SSH/SV/GL・zip）→ `dist/cim_canonical/`。対応表は [docs/CIM_PROFILE.md](../docs/CIM_PROFILE.md) |
 | `build_static_site.py` | Pages 地図レイヤ用の軽量 GeoJSON（`subs_*` / `lines_*` / `plants_*`） |
 | `slim_geojson.py` | GeoJSON 軽量化（プロパティ削減） |
 | `gen_pf_geojson.py` | 潮流結果 → `pf_buses.geojson` / `pf_branches.geojson` |
@@ -175,23 +175,25 @@ python scripts/diagnostics/test_west_reactive.py
 `cog -I . -r scripts/README.md` で作り直す（`scripts/scripts_index.py`）。説明は各ファイルの冒頭の 1 行。
 
 <!-- [[[cog import cog, scripts.scripts_index as si; cog.out(si.table()) ]]] -->
-直下 280 本(サブフォルダは上の各節)。🔒 = Snakefile・CI・tests・src・launchd が名前で参照(動かすなら参照元も直す)。
+直下 312 本(サブフォルダは上の各節)。🔒 = Snakefile・CI・tests・src・launchd が名前で参照(動かすなら参照元も直す)。
 
-状態: 現役 68・旧系譜 14・比較用 1・退役 9・記録 10・起動不可 1・未分類 177。現役 = 正典の手順・毎時の処理・Snakefile・CI・CLI、または(旧系譜でない)ダッシュボードのカードが呼ぶ / 旧系譜 = 旧系譜の網を組む関数を import / 退役・比較用・記録 = `scripts/script_status.yaml` / 起動不可 = import 先が無い / 未分類 = 手で使う道具。どれも消さない。
+状態: 現役 75・旧系譜 14・比較用 1・退役 20・記録 10・未分類 192。現役 = 正典の手順・毎時の処理・Snakefile・CI・CLI、または(旧系譜でない)ダッシュボードのカードが呼ぶ / 旧系譜 = 旧系譜の網を組む関数を import / 退役・比較用・記録 = `scripts/script_status.yaml` / 起動不可 = import 先が無い / 未分類 = 手で使う道具。どれも消さない。
 
 
-<details><summary><b>取得 / fetch</b>(18 本)</summary>
+<details><summary><b>取得 / fetch</b>(23 本)</summary>
 
 | スクリプト | 状態 | 説明 |
 |---|---|---|
-| `fetch_area_fuelmix.py` | 現役 | 各社「エリア需給実績」(燃料別・30分値)の取得 → zone×hour×燃料MW. |
+| `fetch_area_fuelmix.py` 🔒 | 現役 | 各社「エリア需給実績」(燃料別・30分値)の取得 → zone×hour×燃料MW. |
 | `fetch_capacity_tables.py` |  | 一般送配電事業者の「予想潮流・空容量一覧表」を取得する(介入#45 の較正入力). |
-| `fetch_denkiyoho.py` | 現役 | でんき予報(10 社の当日需要実績と当日の予測値・1時間値)の準リアルタイム取得. |
+| `fetch_denkiyoho.py` 🔒 | 現役 | でんき予報(10 社の当日需要実績と当日の予測値・1時間値)の準リアルタイム取得. |
 | `fetch_estat_mesh.py` 🔒 |  | Fetch 2020-census 1 km mesh population (e-Stat GIS, stats T001140). |
 | `fetch_fit.py` |  | FIT/FIP 事業計画認定情報を47都道府県ぶん取得する。 |
-| `fetch_hks.py` |  | OCCTO「ユニット別発電実績公開システム」(HKS) から30分値の発電実績を取得する。 |
+| `fetch_hks.py` | 現役 | OCCTO「ユニット別発電実績公開システム」(HKS) から30分値の発電実績を取得する。 |
 | `fetch_occto_kohyo.py` 🔒 | 現役 | Fetch OCCTO's public wide-area CSV API (no registration required). |
+| `fetch_occtonet_bulk.py` 🔒 |  | OCCTO 系統情報サービス(occtonet3)の「情報ダウンロード」(CF01S010C)から CSV をまとめて取って保存する. |
 | `fetch_orphan_supplements.py` | 旧系譜<br><sub>旧系譜の網を組む関数を import</sub> | I3: fetch the ways our extracts missed around isolated-fragment tips. |
+| `fetch_osm_power.py` |  | OSM から送電線・鉄塔・route=power の relation を取り直す(2026-11-07)。 |
 | `fetch_osm_refresh.py` |  | OSM再抽出(2026-08 大工事): lines+substations を osm_id+全タグ付きで再取得する。 |
 | `fetch_plants.py` 🔒 |  | Fetch power plant (power=plant) data from OpenStreetMap via Overpass API. |
 | `fetch_rei_gridmap.py` |  | 自然エネルギー財団「洋上風力開発エリア&送電線マップ」のArcGIS層を取得する. |
@@ -199,9 +201,12 @@ python scripts/diagnostics/test_west_reactive.py
 | `fetch_subdivided.py` |  | Subdivided OSM fetcher for large regions (Hokkaido, Tokyo, etc.). |
 | `fetch_system_disclosure.py` 🔒 | 現役 | 系統情報の公表（一般送配電事業者10社）を取得する。 |
 | `fetch_transformer_lists.py` |  | 全国の変電所変圧器台帳(非公開・私的検証用)を各社の「空容量・予想潮流一覧」から作る. |
+| `osm_bbox_supplement.py` |  | 地域の外接矩形を広げた分の OSM を、日付の決まった抽出(.osm.pbf)から足す(2026-11-09)。 |
 | `osm_fetch_progress.py` | 記録<br><sub>C5 03-04</sub> | OSM Fetch Progress Monitor — real-time progress bar for all regions. |
 | `osm_node_topology.py` |  | B路線プロトタイプ: 生OSM(ノード参照)から**正確な**接続トポロジを得る。 |
-| `osmnx_ab.py` | 記録<br><sub>C5 A/B 比較の記録</sub> | osmnx(標準ツール)で OSM node-sharing トポロジを取得し、我々の手法とA/B。 |
+| `osm_pbf_to_power_json.py` 🔒 |  | OSM の抽出(.osm.pbf)から、送電線・鉄塔・route=power を Overpass の JSON と同じ形で書き出す(2026-11-07)。 |
+| `osm_refresh_inplace.py` 🔒 | 現役 | 基底の OSM(送電線・変電所)を新しい断面に更新する。地物の並び順は変えない(2026-12-22)。 |
+| `osmnx_ab.py` 🔒 | 記録<br><sub>C5 A/B 比較の記録</sub> | osmnx(標準ツール)で OSM node-sharing トポロジを取得し、我々の手法とA/B。 |
 
 </details>
 
@@ -210,16 +215,16 @@ python scripts/diagnostics/test_west_reactive.py
 | スクリプト | 状態 | 説明 |
 |---|---|---|
 | `apply_capacity_sources.py` 🔒 | 現役 | 出典必須DB(generator_capacity_sources.jsonl)の容量を発電所geojsonに反映(出典付き)。 |
-| `apply_circuit_sources.py` 🔒 | 現役 | 回線数(並列回線 `par`)の出典補完 — 介入#44 候補(2026-09-02). |
+| `apply_circuit_sources.py` 🔒 | 退役<br><sub>回線数の出典(#44)。公表の回線数は DB(#85)</sub> | 回線数(並列回線 `par`)の出典補完 — 介入#44 候補(2026-09-02). |
 | `apply_connections.py` 🔒 | 旧系譜<br><sub>旧系譜の網を組む関数を import</sub> | E3: 人間が承認した接続を supplement に統合し、島削減をA/B検証する — 2026-06-14。 |
-| `apply_disclosure_v2.py` 🔒 | 現役 | 孤立変電所の実証接続 v2 — 公表線路・分岐タップ・変圧器実証・同一敷地同定。 |
-| `apply_mixed_voltage_circuits.py` 🔒 | 現役 | 併架線の回線数を電圧クラスごとに正す — 介入#45 候補(2026-09-21). |
-| `apply_node_hygiene.py` 🔒 | 現役 | 介入#35 — 偽断片のノード衛生(跨region二重登録の解消). オーナー承認 2026-08-26. |
-| `apply_satellite_connections.py` 🔒 | 現役 | 介入#36 — 衛星判読クラスの接続適用(1件ずつオーナー承認制). |
-| `apply_tepco_connections.py` 🔒 | 現役 | TEPCO公表で解決した孤立変電所の接続を、正典を壊さず検証・worklist化する。 |
-| `apply_voltage_corrections.py` 🔒 | 現役 | 介入#51 — 一次資料で誤りと分かった OSM の電圧タグを、正典モデルで直す(1 件ずつ台帳で承認). |
+| `apply_disclosure_v2.py` 🔒 | 退役<br><sub>正典を後から書き換えていた段(#29・#39)。公表の接続は data/ の補足にある</sub> | 孤立変電所の実証接続 v2 — 公表線路・分岐タップ・変圧器実証・同一敷地同定。 |
+| `apply_mixed_voltage_circuits.py` 🔒 | 退役<br><sub>回線数の補正(#47)。公表の回線数は DB、併架の分け方はビルダー(#85)</sub> | 併架線の回線数を電圧クラスごとに正す — 介入#45 候補(2026-09-21). |
+| `apply_node_hygiene.py` 🔒 | 退役<br><sub>孤立点と二重の掃除(#35)。ビルダーが同じ仕事をする(#75)</sub> | 介入#35 — 偽断片のノード衛生(跨region二重登録の解消). オーナー承認 2026-08-26. |
+| `apply_satellite_connections.py` 🔒 | 退役<br><sub>航空写真の接続(#36)。同じ所に OSM の線が入った</sub> | 介入#36 — 衛星判読クラスの接続適用(1件ずつオーナー承認制). |
+| `apply_tepco_connections.py` 🔒 | 退役<br><sub>正典を後から書き換えていた段(#28)。つながりは data/ にある。阿南紀北の直流だけ src/powerflow/dc_ties.py へ</sub> | TEPCO公表で解決した孤立変電所の接続を、正典を壊さず検証・worklist化する。 |
+| `apply_voltage_corrections.py` 🔒 | 退役<br><sub>電圧の訂正(#51)。DB の手直しへ移した(#71)</sub> | 介入#51 — 一次資料で誤りと分かった OSM の電圧タグを、正典モデルで直す(1 件ずつ台帳で承認). |
 | `complement_plants.py` |  | AGJ ↔ JRP 発電所データ相互補完スクリプト |
-| `enrich_all.py` |  | Unified enrichment pipeline for all GeoJSON layers. |
+| `enrich_all.py` 🔒 |  | Unified enrichment pipeline for all GeoJSON layers. |
 | `enrich_lines_endpoints.py` 🔒 |  | Enrich unnamed transmission lines with endpoint-based names. |
 | `enrich_overpass_tags.py` 🔒 |  | Enrich plant features with missing attributes via Overpass API batch tag queries. |
 | `enrich_plants_geocode.py` 🔒 |  | Enrich unnamed plants with reverse-geocoded area names. |
@@ -229,27 +234,34 @@ python scripts/diagnostics/test_west_reactive.py
 | `fix_pptx_math_size.py` |  | marp-pptx が書いた OMML 数式の文字サイズを PowerPoint に効かせる。 |
 | `merge_powerjp_timeseries.py` |  | 24時刻UC潮流(flows_ts_*.json)を flow_map の flows_*.geojson へ結合する. |
 | `migrate_osm_refresh.py` |  | OSM再抽出の移行(大工事フェーズ2): data/osm_refresh/* を data/ へ、名前資産を引き継いで移す。 |
-| `record_osm_snapshot.py` 🔒 | 現役 | OSM断面時刻(osm3s)の記録 — 国際ベンチマーク劣位「OSM時刻未記録」の解消。 |
+| `record_osm_snapshot.py` 🔒 | 現役 | 基底の OSM の断面の日時を、版の記録とデータの目録に書く。 |
 
 </details>
 
-<details><summary><b>監査・検証 / audit & validate</b>(19 本)</summary>
+<details><summary><b>監査・検証 / audit & validate</b>(26 本)</summary>
 
 | スクリプト | 状態 | 説明 |
 |---|---|---|
 | `audit_data_quality.py` 🔒 | 現役<br><sub>ダッシュボードのカード</sub> | Audit data quality across all GeoJSON files. |
+| `audit_dead_end_load.py` 🔒 |  | 行き止まりの先の負荷が、つないでいる線の容量を超えていないかを数える。 |
+| `audit_junction_trafos.py` | 現役 | 潮流計算の網で、変電所でない点(分岐点・鉄塔)に張られた変圧器を数えて一覧にする(2026-11-07)。 |
 | `audit_mixed_pref_flip.py` 🔒 |  | 混在県個別化(介入#42)のドライラン監査 — all.json は変更しない(2026-09-02). |
 | `audit_model_circuit_quality.py` | 現役<br><sub>ダッシュボードのカード</sub> | Rebuild and inspect calculation circuits without changing canonical data. |
+| `audit_route_connectivity.py` | 現役 | 送電線のつながりの点検(2026-11-07)。観測(OSM)と正典(built)の候補を分けて書き出す。 |
 | `audit_site_path_overlaps.py` |  | Find shared saved path segments around reviewed terminals; never delete lines. |
 | `audit_story_connections.py` 🔒 |  | Read-only, reproducible audit of the built graph and its connection evidence. |
 | `audit_substation_plant_overlap.py` 🔒 |  | Audit substation/plant classification overlap in OSM-derived GeoJSON data. |
 | `check_before_after_review.py` |  | Check the offline review UI with Playwright, including every slide and record. |
+| `check_disclosed_connections.py` 🔒 | 現役 | 公表の接続が、正典の網で同じ電圧のまま、公表の回線数ぶんつながっているかを確かめる。 |
 | `check_point_demand_stamp.py` 🔒 | 現役 | 手元の地点需要の表が、正典の版(MODEL_VERSION.json)に記録した表と同じかを確かめる(2026-10-26). |
 | `check_same_site_review.py` |  | Verify all 27 before/after map views and report controls using Playwright. |
+| `check_unverified_lines.py` 🔒 |  | 使っている線か確かめられないのに、網の 2 点を並べて結んでいる線を並べる(介入#86)。 |
 | `compare_observed_derived_impedance.py` |  | 公表インピーダンス(observed)でAGJの線路パラメータ推定(derived)を答え合わせする。 |
 | `compare_station_layers.py` 🔒 |  | SubSLD(構造 DB)と node-breaker 観測層を、同じ変電所ごとに突き合わせる。 |
 | `cross_validate.py` |  | AGJ ↔ JRP データ整合性クロスバリデーション |
 | `match_impedance_to_model.py` |  | 公表インピーダンス（observed）をAGJ建造モデルの枝に対応付ける。 |
+| `match_occto_gsi.py` |  | OSM に線の形が見つからなかった OCCTO の線路を、地理院の電子国土基本図の送電線(ベクトルタイル |
+| `match_occto_osm.py` |  | OCCTO の線路の点線(両端の変電所を結んだ模式・モデルの線の切れ目)に、OSM の送電線があるかを確かめる。 |
 | `reconcile.py` 🔒 | 現役<br><sub>旧系譜の網も組める</sub> | OCCTO-actuals reconciliation report (PLAN_66KV M10-3). |
 | `reconcile_isolated_multi.py` |  | 東京でやった「孤立変電所×TEPCO公表接続の突合」を **関西・北海道・東北** に横展開する。 |
 | `reconcile_isolated_tepco.py` |  | 監査の東京「孤立変電所(A=繋ぐべき)」を、TEPCOの公表接続で突合する。 |
@@ -259,7 +271,7 @@ python scripts/diagnostics/test_west_reactive.py
 
 </details>
 
-<details><summary><b>構築・解析 / build & solve</b>(101 本)</summary>
+<details><summary><b>構築・解析 / build & solve</b>(107 本)</summary>
 
 | スクリプト | 状態 | 説明 |
 |---|---|---|
@@ -269,31 +281,37 @@ python scripts/diagnostics/test_west_reactive.py
 | `build_before_after_review.py` |  | Package the complete story/circuit review as an offline HTML report. |
 | `build_connectivity_audit.py` |  | 建造モデルの連結性を「目で見える」形に落とす監査。 |
 | `build_dashboard_data.py` 🔒 | 現役 | Pages ダッシュボード(docs/index.html)が読む要約 docs/data/dashboard.json を生成する. |
+| `build_desk_demos.py` 🔒 | 現役 | desk の「デモ」と io に出す、1 枚で完結するページを作る(正典のデータを埋め込む)。 |
 | `build_editor_data.py` 🔒 | 現役 | Pre-render the built (snapped) model view to static JSON for the Pages editor. |
 | `build_eggc_explainer.py` | 現役<br><sub>ダッシュボードのカード</sub> | EGGC教材ページをビルドする（テンプレ + トレースデータ → 自己完結HTML）。 |
 | `build_eggc_slides.py` |  | EGGC スライドをビルドする（テンプレ + 図 → 自己完結HTML）。 |
 | `build_fit_geojson.py` |  | 座標化したFIT再エネ設備を地図用GeoJSONにする。 |
 | `build_flow_geojson.py` |  | 線路観測（実測潮流＋運用容量＋インピーダンス）を地図用GeoJSONにする。 |
-| `build_fragment_worklist.py` |  | 断片解消キャンペーンのワークリスト生成 — 孤立成分の素性+証拠候補の棚卸し. |
+| `build_fragment_worklist.py` | 現役 | 断片解消キャンペーンのワークリスト生成 — 孤立成分の素性+証拠候補の棚卸し. |
 | `build_g_table.py` |  | G_DB第2弾: 号機単位のG表(動的定数つき)を出荷する(2026-08-17 並列キャンペーン). |
 | `build_generation_geojson.py` |  | OCCTO ユニット別発電実績（30分値）を地図用に整える。 |
 | `build_generator_geojson.py` |  | 発電所マスタ（大規模層）を地図用GeoJSONにする。 |
 | `build_generator_master.py` |  | 発電所マスタDBを組む（observed層）。 |
 | `build_impedance_slides.py` |  | EGGC スライドをビルドする（テンプレ + 図 → 自己完結HTML）。 |
 | `build_island_candidates.py` | 現役<br><sub>ダッシュボードのカード</sub> | A島の接続候補worklistを生成 — 「一つずつ」レビュー用(オーナー: 100件くらいなら確認できる)。 |
+| `build_line_constants.py` 🔒 |  | 送電線の導体数の表と、級ごとの線路定数を、公表の資料から作る(介入#89・#90)。 |
 | `build_line_observations.py` 🔒 | 現役 | 事業者公表の3様式を「送電線No.」で結合し、線路ごとの観測レコードを作る。 |
 | `build_load_timeseries.py` | 退役<br><sub>B1 (1) の需要時系列</sub> | Generate time-series load multiplier data for MATPOWER power flow. |
+| `build_map_gl_tiles.py` 🔒 | 現役 | MapLibre 版の系統図(docs/map_gl.html)が読むベクタータイルと英語名の表を作る (2026-11-07 試作). |
 | `build_network_geojson.py` |  | 送電網・変電所・発電所を地図ビュー用に軽量化して書き出す。 |
+| `build_occto_line_crosswalk.py` 🔒 |  | OCCTO の地内基幹送電線(潮流実績の線路)を、AGJ のモデルの線(鍵)に対応づける(潮流ビューアーの下ごしらえ). |
+| `build_occto_line_shapes.py` |  | OCCTO の潮流マップの点線(モデルの線の形が無いところ)を、OSM と地理院の送電線の形で埋める台帳を作る。 |
 | `build_pages_editor.py` 🔒 | 現役 | GitHub Pages 用エディタ(docs/editor.html)を **単一の正** から派生生成する。 |
-| `build_reports_index.py` |  | docs/reports/ の索引 INDEX.md を作り直す(月ごと・新しい順)。 |
+| `build_reports_index.py` | 現役 | docs/reports/ の索引 INDEX.md を作り直す(月ごと・新しい順)。 |
 | `build_same_site_review.py` |  | Render the same-site experiment as an offline HTML evidence report. |
 | `build_static_site.py` 🔒 | 現役 | Build lightweight static GeoJSON files for GitHub Pages. |
 | `build_station_db.py` 🔒 |  | 変電所の構内結線(node-breaker)の観測層を、電力だけに絞った日本の PBF から作る。 |
 | `build_structures_batch.py` 🔒 | 現役 | 変電所内部構造(node-breaker)の地域一括生成 — 構造DBの正典生成器. |
 | `build_subsld_batch.py` |  | SubSLD法の全所展開 — 実証ペア図PNGの地域一括生成(オーナー指示 2026-08-26). |
-| `build_substation_properties.py` 🔒 | 現役 | 変電所プロパティ層 — 電圧階級・回線数・導体数の全国集約(オーナー指示 2026-08-26). |
+| `build_substation_properties.py` 🔒 | 現役 | 変電所プロパティ層 — 電圧階級ごとの線・回線数・導体数・変圧器の台数を、正典から数える(オーナー指示 2026-08-26)。 |
 | `build_substation_structure.py` 🔒 |  | 変電所内部構造(node-breaker)の実証ビルダー — GridStitch P2 プロトタイプ. |
 | `build_topology_dataset.py` |  | トポロジ接続データ構築: 全点(鉄塔/変電所点/線頂点)をノード、共有OSMノードを辺として |
+| `build_viewer_overlays.py` |  | 系統図ビューアー(docs/map.html)の「重ねて見る」で使う小さな表を作る(2026-11-07). |
 | `gen_agc_24h_profile.py` |  | 周波数セキュリティの24時間断面 — 慣性・N-1・nadirの日内プロファイル. |
 | `gen_agc_map_anim.py` |  | 事故→UFLS→復帰 を地図の上で見せるアニメGIF(苫東厚真トリップ・北海道). |
 | `gen_agc_story_fig.py` |  | AGCの「事故→復帰」ドラマを1枚で見せる注釈付き波形図(全史デッキ用). |
@@ -341,16 +359,16 @@ python scripts/diagnostics/test_west_reactive.py
 | `gen_uc_stack_anim.py` |  | UC 24時間ディスパッチ積み上げGIF — 燃料別発電の一日(2026-08-30). |
 | `gen_west_ac_map.py` |  | 西日本フルAC初成立の記念図 — vm熱地図 + 誤帰属検挙マップ(2026-08-30). |
 | `gen_west_ac_onset_anim.py` |  | 第6幕アニメ: 発散が育つ(#38前) → 収束する(#38後) — NR反復の可視化GIF. |
-| `gen_ybus_from_db.py` 🔒 |  | Ybus 可視化を **DB更新済みの建造モデル** から生成する(正典ソース)。 |
+| `gen_ybus_from_db.py` 🔒 | 現役 | Ybus 可視化を **DB更新済みの建造モデル** から生成する(正典ソース)。 |
 | `gen_ybus_national.py` | 記録<br><sub>B5 論文図(最近傍近似)。正典の Ybus は gen_ybus_from_db.py</sub> | Generate fig_ybus_national.png: all-Japan combined Ybus sparsity + block structure. |
-| `gen_ybus_numeric.py` 🔒 |  | 数値 Ybus の正典生成器 — built 正典から検証済みアドミタンス行列を出荷する. |
+| `gen_ybus_numeric.py` 🔒 | 現役 | 数値 Ybus の正典生成器 — built 正典から検証済みアドミタンス行列を出荷する. |
 | `gen_ybus_white.py` | 記録<br><sub>B5 論文図(最近傍近似)</sub> | Regenerate fig_ybus_all.png with WHITE background. |
-| `hunt_fragment_osm_bridges.py` 🔒 | 現役 | 断片解消キャンペーン第一波 — OSM実線ブリッジの検出と回収. |
-| `hunt_fragment_osm_chains.py` 🔒 | 現役 | 断片解消キャンペーン第二波 — OSM way連鎖の追跡回収. |
-| `hunt_fragment_third_wave.py` 🔒 | 現役 | 断片解消キャンペーン第三波 — 継ぎ目緩和の OSM way 連鎖回収 + 同一敷地同定の提案(ドライラン専用). |
+| `hunt_fragment_osm_bridges.py` 🔒 | 退役<br><sub>断片の回収(#34 の 1 波)。1 件ずつ判定した data/reference/fragment_reasons.jsonl へ</sub> | 断片解消キャンペーン第一波 — OSM実線ブリッジの検出と回収. |
+| `hunt_fragment_osm_chains.py` 🔒 | 退役<br><sub>断片の回収(#34 の 2 波)</sub> | 断片解消キャンペーン第二波 — OSM way連鎖の追跡回収. |
+| `hunt_fragment_third_wave.py` 🔒 | 退役<br><sub>断片の回収(#34 の 3 波)</sub> | 断片解消キャンペーン第三波 — 継ぎ目緩和の OSM way 連鎖回収 + 同一敷地同定の提案(ドライラン専用). |
 | `rebuild_ab.py` | 記録<br><sub>C5 A/B 比較の記録</sub> | geojson再生成のA/B: 現行lines vs 再生成lines(電圧伝播+鉄塔fetch由来)で |
-| `rebuild_geojson.py` |  | geojson再生成(②): node-ref生OSMから lines geojson を作り直す。 |
-| `route_disclosure_edges.py` 🔒 | 現役 | 実証接続(直線コード)をOSM実線形へ吸着する — 断片=公表線そのもの の場合のみ。 |
+| `rebuild_geojson.py` 🔒 |  | geojson再生成(②): node-ref生OSMから lines geojson を作り直す。 |
+| `route_disclosure_edges.py` 🔒 | 退役<br><sub>正典を後から書き換えていた段(公表の直線を道筋に直す)。道筋は data/ にある</sub> | 実証接続(直線コード)をOSM実線形へ吸着する — 断片=公表線そのもの の場合のみ。 |
 | `run_agc_from_uc.py` |  | UC → 潮流 → AGC の運用チェーンを1コマンドで通す（論文実証・2026-08-29）. |
 | `run_cpf.py` 🔒 | 旧系譜<br><sub>ダッシュボードのカードあり(旧系譜と注記)</sub> | Continuation Power Flow (CPF) — voltage-stability / PV-curve analysis. |
 | `run_dynamics_alljapan.py` |  | All-Japan-Grid 電力系統動態解析スイート |
@@ -383,16 +401,16 @@ python scripts/diagnostics/test_west_reactive.py
 
 </details>
 
-<details><summary><b>書き出し・公開 / export & publish</b>(28 本)</summary>
+<details><summary><b>書き出し・公開 / export & publish</b>(32 本)</summary>
 
 | スクリプト | 状態 | 説明 |
 |---|---|---|
 | `export_cim.py` 🔒 | 現役 | Export All-Japan-Grid GeoJSON to CIM/CGMES RDF/XML (EQ + GL profiles). |
-| `export_cim_level2.py` 🔒 | 現役<br><sub>旧系譜の網も組める</sub> | Export Level-2 CGMES (a solvable power-flow case) per region. |
+| `export_cim_level2.py` 🔒 | 現役<br><sub>旧系譜の網も組める</sub> | 解ける潮流の網を CIM/CGMES 2.4.15(Level 2)で書き出す。 |
 | `export_day_flows.py` 🔒 | 現役 | 指定日の実績需要(でんき予報)で24時刻の全ノーダル潮流を計算し日付別断面を出力. |
 | `export_eggc_trace.py` |  | EGGC(証拠ゲート付き系統コンフレーション)の適用過程を、教材用に**実データで**書き出す。 |
 | `export_flow_map_data.py` 🔒 | 現役 | 潮流方向・発電稼働率マップ(docs/flow_map.html)のデータをエクスポートする. |
-| `export_generators_geojson.py` 🔒 | 起動不可<br><sub>import 先が無い: src.parser.generator_parser</sub> | Export generator data from P03 GML to GeoJSON with enriched attributes. |
+| `export_generators_geojson.py` 🔒 | 現役 | 発電機の公開ファイル docs/data/generators.geojson を、発電所の層(data/{region}_plants.geojson)から作る。 |
 | `export_loops.py` 🔒 | 現役 | ループ(閉路)構造の抽出 — 運用ビュー用(オーナー指示 2026-08-28「ループとかも見れるの?」). |
 | `export_map_tiers_from_built.py` 🔒 | 現役 | 系統図/エリアタブの地図タイルを **DB更新済み建造モデル** から再生成する (idempotent)。 |
 | `export_matpower_canonical.py` 🔒 | 現役 | 配布する MATPOWER ケースの出力 — built 正典+標準注入で 4 島. |
@@ -400,19 +418,23 @@ python scripts/diagnostics/test_west_reactive.py
 | `export_national_matpower.py` 🔒 | 比較用<br><sub>B1 旧 MATPOWER 書き出し (3)。書き出し部 export_net は 10-24 に src/converter/matpower_case.py へ移し、正本 export_matpower_canonical.py と共用</sub> | Export the national model as MATPOWER cases — .mat + CSV tables (N4). |
 | `export_obs_compare.py` 🔒 | 現役 | 観測潮流(公表実績の年統計)とモデルの潮流を、線ごとに突き合わせる(潮流マップの「観測と比べる」)。 |
 | `export_obs_local.py` 🔒 | 現役 | 線クリック用の観測実績オーバーレイ(年統計=集計値)を生成する. |
+| `export_occto_today.py` 🔒 | 現役 | OCCTO の当日の潮流実績を、io のページ「OCCTO 潮流実績」(docs/occto_flow.html)用の JSON にする. |
+| `export_osm_routes.py` 🔒 | 現役 | 系統図ビューアーの「路線」「鉄塔」「横断検索」の層を書き出す(2026-11-07)。 |
 | `export_other_freq_layer.py` |  | Export the OTHER-frequency equipment of each region as a reference layer. |
 | `export_powerflow_pages.py` 🔒 | 退役<br><sub>A2 旧系譜の潮流ページの書き出し(build_and_solve)</sub> | Export power flow results as GeoJSON for GitHub Pages visualization. |
 | `export_pulse.py` | 現役 | 「日本の送電網、いま」用の軽い断面 pulse.json / pulse.png を書き出す. |
-| `export_subsld_pages.py` 🔒 | 現役 | SubSLD の Pages 機能化 — 全所コンパクトJSONの書き出し(オーナー指示 2026-08-27). |
+| `export_subsld_pages.py` 🔒 | 現役 | SubSLD(変電所の中の図 docs/subsld.html)のデータを 1 つの JSON に書き出す(オーナー指示 2026-08-27)。 |
 | `export_subsld_ways.py` 🔒 | 現役 | SubSLD Pages ビューア用の実線形エクスポート(オーナーFB 2026-08-27). |
-| `export_substations_geojson.py` |  | Export enriched substation data from OSM GeoJSON with voltage inference. |
+| `export_substations_geojson.py` 🔒 | 現役 | Export enriched substation data from OSM GeoJSON with voltage inference. |
 | `export_zone_case.py` 🔒 | 現役 | 電力会社エリア単位のケース書き出し(``ajgrid zone``). |
 | `make_dashboard_thumbs.py` 🔒 | 現役<br><sub>ダッシュボードのカード</sub> | ダッシュボードのツールカードに載せる静止画を作る. |
 | `make_dataset_bundle.py` |  | All-Japan-Grid — 配布用データセットバンドル (.zip) を生成する。 |
 | `make_readme_gifs.py` |  | README のデモ GIF を、Pages のページをブラウザで操作して撮り直す。 |
+| `publish_stamp.py` 🔒 | 現役 | 公開する GeoJSON に出典の表示と透かしを入れる / 他所のデータに AJG 由来の印があるかを調べる。 |
 | `realtime_cycle.sh` 🔒 | 現役 | でんき予報リアルタイムサイクル: 取得 → NOW断面PF → Pages更新(realtime_publish.sh が main へ公開) |
 | `realtime_publish.sh` 🔒 | 現役 | リアルタイム断面を、作業ツリーのブランチに関係なく origin/main へ公開する。 |
-| `regenerate_all.py` 🔒 | 現役 | 全出力を単一モデルから一括再生成 + MODEL_VERSION 刻印(全面改修 Phase 4)。 |
+| `regenerate_all.py` 🔒 | 現役 | 正典と、正典から作る出力をまとめて作り直し、MODEL_VERSION.json に記録する(全面改修 Phase 4)。 |
+| `regenerate_derived.py` 🔒 | 現役 | regenerate_all.py のあとに、正典から作るほかの出力(派生物)を、古くなった物だけ作り直す。 |
 | `slim_flow_map.py` 🔒 | 現役 | flow_map配信データの軽量化(数値整数化+実線形パスのRDP簡略化20m許容). |
 | `slim_geojson.py` |  | GeoJSON 軽量化スクリプト |
 
@@ -438,7 +460,7 @@ python scripts/diagnostics/test_west_reactive.py
 
 </details>
 
-<details><summary><b>図・動画 / figures</b>(21 本)</summary>
+<details><summary><b>図・動画 / figures</b>(22 本)</summary>
 
 | スクリプト | 状態 | 説明 |
 |---|---|---|
@@ -456,6 +478,7 @@ python scripts/diagnostics/test_west_reactive.py
 | `plot_leadin_gap.py` |  | 「変電所に入っていく線」を使わずに代表点へ直線を引いている箇所を可視化する。 |
 | `plot_leadin_overrun.py` |  | 距離上限を破った leadin / namebind を全国地図に出す（#46 の可視化）。 |
 | `plot_linename_fixable.py` |  | 線名照合と変電所名照合が食い違った線（fixable）を並べて描く（#47）。 |
+| `plot_network_completion.py` 🔒 |  | 2026-12 の網の組み直し(介入#66〜#94)の、前と後の図を描く。 |
 | `plot_ratio_chord_vs_route.py` |  | X_モデルの長さ基準を「弦距離」から「実線形長」に変えると比がどう動くか。 |
 | `plot_synthetic_edges.py` |  | 「直線で無理やり繋いでいる」箇所を全国地図に出す。 |
 | `plot_tower_scale.py` |  | 「線間距離 42 m が必要」がどれほど非現実的かを、鉄塔の実寸で示す。 |
@@ -466,7 +489,7 @@ python scripts/diagnostics/test_west_reactive.py
 
 </details>
 
-<details><summary><b>その他 / other</b>(50 本)</summary>
+<details><summary><b>その他 / other</b>(59 本)</summary>
 
 | スクリプト | 状態 | 説明 |
 |---|---|---|
@@ -476,18 +499,22 @@ python scripts/diagnostics/test_west_reactive.py
 | `calibrate_islands.py` |  | (c) 島変電所のデータ校正 — region/voltage の誤タグを OSM 実タグで精緻化する。 |
 | `capacity_provenance.py` 🔒 |  | 発電所の発電量・容量を **出典必須(provenance-first)** で記録する DB。 |
 | `classify_isolated_subs.py` |  | 連結性監査で出た「孤立変電所」を A/繋ぐべき・B/除外・?/不明 に振り分ける。 |
-| `connection_candidates.py` | 旧系譜<br><sub>旧系譜の網を組む関数を import</sub> | 接続候補ジェネレータ (接続編集ツールのバックエンド) — I6-5新方向 2026-06-14。 |
+| `connection_candidates.py` 🔒 | 旧系譜<br><sub>旧系譜の網を組む関数を import</sub> | 接続候補ジェネレータ (接続編集ツールのバックエンド) — I6-5新方向 2026-06-14。 |
 | `connection_voltage.py` 🔒 |  | Voltage evidence shared by OSM way-chain recovery diagnostics. |
 | `convert_chubu_flow.py` 🔒 | 現役 | 中部PGの潮流実績Excel(xlsm/xlsx)を標準4行ヘッダCSV(cp932)へ変換する。 |
 | `coverage_report.py` 🔒 | 現役 | Provenance & validation coverage report for the unified grid DB. |
 | `d4_island_audit.py` | 旧系譜<br><sub>旧系譜の網を組む関数を import</sub> | D4 island audit — 小規模islandを物理接続の観点で判定する(計測のみ・本番不変)。 |
 | `d4_island_classify.py` | 旧系譜<br><sub>旧系譜の網を組む関数を import</sub> | I6-5 island classifier — build後の実態(degree・近傍build後ノード)で島を分類する。 |
 | `eval_pop_tilt_matrix.py` |  | 介入#40(人口メッシュ傾斜)の再判定行列 — 全国メッシュ整備後の ON/OFF 比較. |
+| `explain_fragments.py` 🔒 | 現役 | 本系統につながっていない塊(断片)の 1 つずつに、つながない理由を付ける。 |
 | `geocode_generators.py` |  | 発電所マスタに座標を付ける（国土地理院ジオコーディングAPI）。 |
 | `interconnector_provenance.py` 🔒 |  | 連系線の運用容量を **出典必須(provenance-first)** で記録する DB。 |
 | `island_classify.py` 🔒 | 旧系譜<br><sub>旧系譜の網を組む関数を import</sub> | 島の分類器 — 島変電所を「なぜ繋がらないか」で仕分け、編集ツール/OSM還元に渡す。 |
 | `island_substations.py` | 記録<br><sub>C5</sub> | 島の実変電所(名前つき・本系統に未接続)を全国で census する。 |
+| `mark_plant_sites.py` 🔒 |  | 線の端と変電所に、それが構内にある発電所の敷地の番号を付ける(介入#83・#84)。 |
 | `n1_screening.py` 🔒 | 現役 | National N-1 screening — top-corridor outages on the island models (S1). |
+| `nas_archive_check.py` |  | 公表データの保管庫が溜まり続けているかを確かめ、結果を保管庫に書く(2026-11-06). |
+| `nas_archive_cycle.sh` |  | 公表データを研究室の保管庫へ定期的に取って置く。計算サーバーの cron から呼ぶ。 |
 | `optimize_sld_layout.py` |  | SLD 配置最適化 — Barycenter反復法による交差最小化. |
 | `parse_impedance.py` |  | 事業者公表の「様式5 インピーダンス」xlsx を正規化CSVに変換する。 |
 | `parse_point_demand.py` 🔒 | 現役 | L_DB第一歩: 変圧器(バンク)潮流実績→地点需要の正規化テーブル(2026-08-17 オーナー「両方並列で」). |
@@ -498,14 +525,19 @@ python scripts/diagnostics/test_west_reactive.py
 | `prune_pages_days.py` 🔒 | 現役 | Pages に上げる前に、潮流マップの日別断面を直近 N 日だけにする(deploy-pages 用)。 |
 | `prune_pages_slides.py` 🔒 | 現役 | Pages に上げる前に、docs/slides の pptx・pdf を各デッキの最新版だけにする(deploy-pages 用)。 |
 | `pv_dynamics_compare.py` |  | PV有無×UC → 動的比較: ①24h系統慣性カーブ ②正午の動揺モード ③正午のS_sc(66-77kV)。 |
-| `readme_numbers.py` |  | README に埋め込む数字を、データから作る(cog から呼ぶ)。 |
+| `readme_numbers.py` |  | README・DATA_CATALOG・docs/DATASET に埋め込む数字を、データから作る(cog から呼ぶ)。 |
+| `refresh_plant_layer.py` 🔒 |  | 発電所の層(data/{region}_plants.geojson)を、新しい OSM と出典つきの台帳から作り直す。並び順は変えない(2026-12-23)。 |
 | `regen_powerflow_snapped.sh` |  | --------------------------------------------------------------------------- |
+| `rekey_day_flows.py` 🔒 |  | 潮流マップの基準を作り直したとき、過去の日別断面を、線の鍵で新しい基準の並びに並べ直す(2026-11-17). |
 | `replay_review_experiments.py` |  | Replay small, controlled review experiments from pinned Git source. |
 | `report_kv66_quality.py` | 旧系譜<br><sub>旧系譜の網を組む関数を import</sub> | Per-region 66 kV-band quality ledger (M4-4 of docs/archive/plans/PLAN_66KV.md). |
+| `report_line_geometry.py` |  | 地図の線の形(直線の区間)を数え、直す前と比べる報告を書く(2026-11-07)。 |
+| `report_osm_completion.py` |  | 鉄塔・番号・回線数の補完の前と後を地域ごとに比べる報告を書く(2026-11-07)。 |
 | `repro_subsld_energization.mjs` |  | Characterize the current GUI classifier using its actual source, without a DOM. |
 | `restore_missing_plants.py` |  | JRP の kyushu/okinawa_plants_lite → AGJ 形式の plants.geojson を生成 |
 | `review_ac_solvability.py` | 現役<br><sub>ダッシュボードのカード</sub> | Replay the frozen east AC/Ybus review without altering the production model. |
 | `score_road_reconnection.py` | 旧系譜<br><sub>旧系譜の網を組む関数を import</sub> | Score fragment-reconnection candidates by road-path plausibility (M9). |
+| `score_sync_flows.py` 🔒 |  | 同時刻の採点: OCCTO の地内基幹送電線の潮流実績(30 分値)と、モデルの日別断面(1 時間値)を同じ時刻で比べる. |
 | `score_transformer_topology.py` 🔒 |  | 変電所内の変圧器の結び方(梯子 / 介入 #48)が正しいかを、各社の公表一覧(全国の変圧器台帳)で採点する。 |
 | `scripts_index.py` 🔒 |  | scripts/ 直下の全スクリプト索引を作る(scripts/README.md の cog から呼ぶ)。 |
 | `site_connection_review.py` | 現役<br><sub>ダッシュボードのカード</sub> | Read and verify saved site/terminal connection evidence; never change a model. |
@@ -518,7 +550,7 @@ python scripts/diagnostics/test_west_reactive.py
 | `sync_realtime_to_nas.sh` | 現役 | ローカル蓄積(data/realtime/)を pws-nas03 のAGJ領域へ退避する。 |
 | `test_pf_quick.m` |  | % Quick PF convergence test for all regions + All-Japan |
 | `today_loop.sh` | 記録<br><sub>C5 08-18 のプレゼン限定</sub> | 今日だけの1時間毎更新ループ(プレゼン用・2026-08-18限定) |
-| `tower_connectivity.py` |  | 全鉄塔(power=tower)をプロットし、接続されていない鉄塔を検証する(geojson再生成の第一歩)。 |
+| `tower_connectivity.py` 🔒 |  | 全鉄塔(power=tower)をプロットし、接続されていない鉄塔を検証する(geojson再生成の第一歩)。 |
 | `transformer_provenance.py` 🔒 |  | 変電所の変圧器(容量・台数・タップ)を **出典必須** で記録する DB — Phase B 本命. |
 
 </details>

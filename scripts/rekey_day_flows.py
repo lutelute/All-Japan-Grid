@@ -10,6 +10,10 @@
 新しい基準の並びに置き直す。鍵が新しい基準に無い線(作り直しで消えた・電圧の変わった線)の値は捨て、
 新しい基準にだけある線は空欄にする。並べ直した日は `rekey` に元の署名・日付・対応した数を書く。
 
+網を組み直して鍵がほとんど残らないときに書くと、当時の値の大半を捨ててしまう。対応する線が 8 割に満たない島があれば
+書かずに止める(`--min-mapped`)。そのときは公開ページに載る直近の日を計算し直し(export_day_flows.py --from-store)、
+それより前の日は当時の計算のまま残す。2026-12-24 に正典を組み直したときは 1〜2 割しか残らなかった。
+
 使い方:
   PYTHONPATH=. python scripts/rekey_day_flows.py --old-ref <基準を作り直す前のコミット> [--skip 20261116 20261117] [--write]
 """
@@ -32,6 +36,12 @@ def _git_json(ref: str, rel: str) -> dict:
     if out.returncode != 0:
         raise SystemExit(f"{ref}:{rel} が読めない: {out.stderr.strip()}")
     return json.loads(out.stdout)
+
+
+def mapped_share(old_keys: list, new_keys: list) -> float:
+    """古い基準の線のうち、鍵が新しい基準にもある割合。"""
+    new = set(new_keys)
+    return round(sum(k in new for k in old_keys) / max(len(old_keys), 1), 3)
 
 
 def remap(day_isl: dict, old_keys: list, new_keys: list, new_sig: str, today: str) -> dict:
@@ -65,6 +75,8 @@ def main() -> int:
     ap.add_argument("--old-ref", required=True, help="基準を作り直す前のコミット(古い flows_<島>.geojson と meta.json を読む)")
     ap.add_argument("--skip", nargs="*", default=[], help="並べ直さない日(計算し直す日)")
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--min-mapped", type=float, default=0.8,
+                    help="古い基準の線のうち、鍵が新しい基準にもある割合がこれに満たない島があれば書かない(既定 0.8)")
     a = ap.parse_args()
     old_meta = _git_json(a.old_ref, "docs/data/flow_map/meta.json")
     new_meta = json.loads((FM / "meta.json").read_text(encoding="utf-8"))
@@ -74,6 +86,12 @@ def main() -> int:
                          _git_json(a.old_ref, f"docs/data/flow_map/flows_{isl}.geojson")["features"]]
         new_keys[isl] = [f["properties"]["k"] for f in
                          json.loads((FM / f"flows_{isl}.geojson").read_text(encoding="utf-8"))["features"]]
+    mapped = {isl: mapped_share(old_keys[isl], new_keys[isl]) for isl in ISLANDS}
+    low = {isl: m for isl, m in mapped.items() if m < a.min_mapped and old_meta[isl]["sig"] != new_meta[isl]["sig"]}
+    if low and a.write:
+        print(f"鍵の残る線が少なすぎる: {low} — 書かない。直近の日を export_day_flows.py --from-store で計算し直すこと",
+              file=sys.stderr)
+        return 1
     today = date.today().isoformat()
     n_files = 0
     stats = {isl: {"rekeyed": 0, "already": 0, "other_sig": 0} for isl in ISLANDS}
@@ -97,7 +115,8 @@ def main() -> int:
         if changed and a.write:
             path.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
             n_files += 1
-    print(json.dumps({"files_written": n_files, "write": a.write, "by_island": stats}, ensure_ascii=False))
+    print(json.dumps({"files_written": n_files, "write": a.write, "mapped_share": mapped, "by_island": stats},
+                     ensure_ascii=False))
     return 0
 
 

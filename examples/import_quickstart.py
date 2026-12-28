@@ -1,58 +1,51 @@
 #!/usr/bin/env python3
-"""Load All-Japan-Grid into your own tools in ~1 line (Pillar 2: interop).
+"""Load a Japanese synchronous island into your own tools in ~1 line (Pillar 2: interop).
 
-The point of publishing standards-based exchange formats (CIM/CGMES, MATPOWER)
-is that *anyone* can pull a region of Japan's grid into a standard solver
-without touching this repo's internals. This script demonstrates the two
-verified pandapower import paths against the **published artifacts** and runs a
-power flow to prove they load and solve.
+The canonical network (``docs/data/built/all.json``) is published in two
+standard exchange formats, CIM/CGMES 2.4.15 and MATPOWER, for its four
+synchronous islands: ``okinawa`` (60 Hz), ``hokkaido`` (50 Hz), ``east``
+(50 Hz) and ``west`` (60 Hz). This script loads one island from each format
+into pandapower and runs an AC power flow, to prove the files load and solve.
 
-Run it (no arguments needed → okinawa)::
-
-    PYTHONPATH=. python3 examples/import_quickstart.py
-    PYTHONPATH=. python3 examples/import_quickstart.py kansai
+    PYTHONPATH=. python3 examples/import_quickstart.py            # okinawa
+    PYTHONPATH=. python3 examples/import_quickstart.py hokkaido
 
 ──────────────────────────────────────────────────────────────────────────────
-One-line recipes (the whole point — copy/paste into your own code)
+One-line recipes (copy/paste into your own code)
 ──────────────────────────────────────────────────────────────────────────────
 
-pandapower ← CGMES / CIM Level 2  (profiles tracked in ``dist/cim_level2/``):
+pandapower ← CGMES / CIM Level 2 (okinawa and the boundary set are tracked in
+``dist/cim_canonical/``; write the others with ``ajgrid cim --regions east``):
 
     from pandapower.converter.cim.cim2pp.from_cim import from_cim
-    net = from_cim(file_list=[
-        "dist/cim_level2/okinawa_L2_EQ.xml",
-        "dist/cim_level2/okinawa_L2_TP.xml",
-        "dist/cim_level2/okinawa_L2_SSH.xml",
-        "dist/cim_level2/okinawa_L2_SV.xml",
-        "dist/cim_level2/okinawa_L2_GL.xml",
-        "dist/cim_level2/AllJapan_EQ_BD.xml",   # boundary set
-        "dist/cim_level2/AllJapan_TP_BD.xml",
-    ])
+    net = from_cim(file_list=["dist/cim_canonical/okinawa_L2.zip",
+                              "dist/cim_canonical/AllJapan_BD.zip"])
 
-pandapower ← MATPOWER ``.mat``  (full sets via GitHub Releases):
+pandapower ← MATPOWER ``.mat`` (write the cases with ``ajgrid matpower``):
 
     from pandapower.converter.matpower.from_mpc import from_mpc
-    net = from_mpc("okinawa.mat")
+    net = from_mpc("dist/matpower_national/okinawa.mat", f_hz=60)
 
-MATLAB / Octave MATPOWER  (needs MATPOWER installed) — *not auto-tested here*:
+MATLAB / Octave MATPOWER (needs MATPOWER installed) — *not auto-tested here*:
 
     mpc = loadcase('okinawa.mat');   results = runpf(mpc);
 
-PyPSA  (``pip install pypsa``) via the PYPOWER bridge — *documented, see
+PyPSA (``pip install pypsa``) via the PYPOWER bridge — *documented, see
 docs/INTEROP.md; not auto-tested here because pypsa is an optional dep*:
 
     import pypsa
     from pandapower.converter.pypower.to_ppc import to_ppc
     n = pypsa.Network(); n.import_from_pypower_ppc(to_ppc(net))
 
-See docs/INTEROP.md for the full matrix (PSS/E, PowerFactory, etc.) and the
-honest caveat: this is a *geographic topology with synthetic electrical
-parameters* — trends and merit order are meaningful; individual-asset operation
-is not. See docs/VISION.md §2.
+See docs/INTEROP.md for the full matrix (PowSyBl, PSS/E, PowerFactory, etc.),
+docs/CIM_PROFILE.md for the class mapping, and the caveat: this is a network
+assembled from public data, with estimated loads, dispatch and per-class line
+constants. Trends are meaningful; individual-asset operation is not.
 """
 from __future__ import annotations
 
 import os
+import subprocess
 import sys
 import tempfile
 import warnings
@@ -62,63 +55,49 @@ warnings.filterwarnings("ignore")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-CIM_DIR = os.path.join(ROOT, "dist", "cim_level2")
-MAT_DIR = os.path.join(ROOT, "output", "matpower_alljapan")
-CGMES_PROFILES = ("EQ", "TP", "SSH", "SV", "GL")
+ISLANDS = {"okinawa": 60, "hokkaido": 50, "east": 50, "west": 60}      # island -> Hz
+CIM_DIR = os.path.join(ROOT, "dist", "cim_canonical")
+MAT_DIR = os.path.join(ROOT, "dist", "matpower_national")
+BOUNDARY = "AllJapan_BD.zip"
 
 
-def load_region_from_cgmes(region: str = "okinawa", cim_dir: str = CIM_DIR):
-    """Load a region's published CIM Level 2 profile set into pandapower.
-
-    Uses the boundary set (``AllJapan_{EQ,TP}_BD.xml``) the way a CGMES
-    consumer is expected to. Returns a pandapower net.
-    """
+def load_island_from_cgmes(island: str = "okinawa", cim_dir: str = CIM_DIR):
+    """Load an island's CGMES set (one zip plus the shared boundary zip) into pandapower."""
     from pandapower.converter.cim.cim2pp.from_cim import from_cim
 
-    files = [os.path.join(cim_dir, f"{region}_L2_{p}.xml")
-             for p in CGMES_PROFILES]
-    files += [os.path.join(cim_dir, "AllJapan_EQ_BD.xml"),
-              os.path.join(cim_dir, "AllJapan_TP_BD.xml")]
+    files = [os.path.join(cim_dir, name) for name in (f"{island}_L2.zip", BOUNDARY)]
     missing = [f for f in files if not os.path.exists(f)]
     if missing:
-        raise FileNotFoundError(
-            f"missing CIM profiles for {region}: {missing[:2]}… — "
-            f"regenerate with `ajgrid cim --regions {region}` "
-            f"or download a Release.")
+        raise FileNotFoundError(f"{os.path.relpath(missing[0], ROOT)} is not there — "
+                                f"write it with `ajgrid cim --regions {island}`")
     return from_cim(file_list=files)
 
 
-def load_region_from_matpower(region: str = "okinawa", mat_path: str | None = None):
-    """Load a region's MATPOWER ``.mat`` into pandapower.
+def load_island_from_matpower(island: str = "okinawa", mat_path: str | None = None):
+    """Load an island's MATPOWER ``.mat`` into pandapower.
 
-    Prefers the published ``output/matpower_alljapan/<region>.mat``; if it is
-    not present (that directory is a build output, not tracked), the case is
-    generated on the fly from the snapped topology into a temp file.
+    ``dist/matpower_national/`` is a build output (not tracked). If the case is
+    not there, it is written to a temporary directory from the canonical network.
     """
     from pandapower.converter.matpower.from_mpc import from_mpc
 
-    if mat_path is None:
-        published = os.path.join(MAT_DIR, f"{region}.mat")
-        mat_path = published if os.path.exists(published) \
-            else _generate_matpower(region)
-    return from_mpc(mat_path)
+    path = mat_path or os.path.join(MAT_DIR, f"{island}.mat")
+    if mat_path is None and not os.path.exists(path):
+        path = _write_matpower(island)
+    return from_mpc(path, f_hz=ISLANDS.get(island, 50))
 
 
-def _generate_matpower(region: str) -> str:
-    """Build a MATPOWER case from the snapped topology → temp .mat path."""
-    from examples.build_snapped_topology import build_network_snapped
-    from src.matpower.exporter import build_matpower_case, save_case_to_matfile
-
-    net = build_network_snapped(region)
-    if net is None or not net.has_elements:
-        raise RuntimeError(f"no network data for {region}")
-    case = build_matpower_case(network=net)
-    out = os.path.join(tempfile.gettempdir(), f"ajgrid_{region}.mat")
-    return save_case_to_matfile(case, out)
+def _write_matpower(island: str) -> str:
+    """Write the canonical MATPOWER case of ``island`` and return the path of the ``.mat``."""
+    out = tempfile.mkdtemp(prefix="ajgrid_mpc_")
+    subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "export_matpower_canonical.py"),
+                    "--islands", island, "--out", out, "--no-validate"],
+                   cwd=ROOT, check=True, capture_output=True, env={**os.environ, "PYTHONPATH": ROOT})
+    return os.path.join(out, f"{island}.mat")
 
 
 def _summarise(net) -> str:
-    n_gen = len(net.gen) + len(net.ext_grid)
+    n_gen = len(net.gen) + len(net.sgen) + len(net.ext_grid)
     return (f"{len(net.bus)} buses, {len(net.line)} lines, "
             f"{len(net.trafo)} trafos, {n_gen} gens (incl. {len(net.ext_grid)} slack)")
 
@@ -138,27 +117,22 @@ def _run_pf(net) -> str:
 
 
 def main(argv=None) -> int:
-    region = (argv or sys.argv[1:] or ["okinawa"])[0]
-    print(f"\n=== Loading '{region}' into pandapower from published formats ===\n")
-
-    print("[1] CIM / CGMES Level 2  (dist/cim_level2/, standards-based)")
-    try:
-        net_cim = load_region_from_cgmes(region)
-        print(f"    from_cim → {_summarise(net_cim)}")
-        print(f"    {_run_pf(net_cim)}")
-    except Exception as exc:  # noqa: BLE001
-        print(f"    SKIP: {type(exc).__name__}: {str(exc)[:100]}")
-
-    print("\n[2] MATPOWER .mat  (output/matpower_alljapan/ or generated)")
-    try:
-        net_mat = load_region_from_matpower(region)
-        print(f"    from_mpc → {_summarise(net_mat)}")
-        print(f"    {_run_pf(net_mat)}")
-    except Exception as exc:  # noqa: BLE001
-        print(f"    SKIP: {type(exc).__name__}: {str(exc)[:100]}")
-
-    print("\nThat's the whole interop story: standard files → standard solver, "
-          "no repo internals.\nSee docs/INTEROP.md for PyPSA / MATLAB / PSS-E.\n")
+    """Load one island from each published format and solve it."""
+    island = (argv or sys.argv[1:] or ["okinawa"])[0]
+    if island not in ISLANDS:
+        print(f"unknown island '{island}'. Choose one of: {', '.join(ISLANDS)}")
+        return 2
+    print(f"\n=== Loading '{island}' into pandapower from the published formats ===\n")
+    for title, load in (("[1] CIM / CGMES Level 2  (dist/cim_canonical/)", load_island_from_cgmes),
+                        ("[2] MATPOWER .mat  (dist/matpower_national/, or written now)", load_island_from_matpower)):
+        print(title)
+        try:
+            net = load(island)
+            print(f"    {_summarise(net)}\n    {_run_pf(net)}\n")
+        except Exception as exc:  # noqa: BLE001
+            print(f"    SKIP: {type(exc).__name__}: {str(exc)[:160]}\n")
+    print("Standard files → standard solver, no repo internals.\n"
+          "See docs/INTEROP.md for PyPSA / PowSyBl / MATLAB / PSS-E.\n")
     return 0
 
 

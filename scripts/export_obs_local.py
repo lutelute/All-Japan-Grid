@@ -6,6 +6,7 @@
 従来どおり非公開。出典=各一般送配電事業者の系統情報公表(潮流実績)。
 """
 import csv, json, re, unicodedata
+from collections import Counter
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OBS = ROOT / "data/external/system_disclosure/normalized/line_observations.csv"
@@ -32,8 +33,11 @@ with OBS.open(encoding="utf-8") as f:
                       "mean": None if mean != mean else round(mean, 1),
                       "p95": round(p95, 1),
                       "max": None if mx != mx else round(mx, 1),
-                      "n": r.get("n_obs")}
+                      "n": r.get("n_obs"), "fy": r.get("year")}
 dst = ROOT / "docs/data/flow_map/obs_local.json"
-dst.write_text(json.dumps({"note": "観測実績の年統計(集計値)。出典=各一般送配電事業者 系統情報公表(潮流実績・2024年度)。生の時系列は収録しない",
+years = Counter(str(v["fy"]) for v in out.values())
+top, n_top = years.most_common(1)[0]
+dst.write_text(json.dumps({"note": "観測実績の年統計(集計値)。出典=各一般送配電事業者 系統情報公表(潮流実績。線ごとに最新の年度で、"
+                                   f"{100 * n_top / len(out):.0f}% は {top} 年度)。生の時系列は収録しない",
                            "lines": out}, ensure_ascii=False))
 print(f"obs_local: {len(out)}線 -> {dst.name} (untracked)")

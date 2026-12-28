@@ -3,13 +3,13 @@
 # 「モデル全体が解ける」は 2026-06-27〜09-01 の 2 か月間、誰も見ていなかった
 # (劣化はデータ側から入る — 08-16 基底刷新で北海道 cap 318% が埋もれた教訓)。
 #
-# 載せるのは okinawa(100 バス)と hokkaido(831 バス)のピーク断面 1 本ずつだけ。
-# east(6.2k)/west(10k)フルは数分〜十数分かかるので載せない(手元の
+# 載せるのは okinawa(148 バス)と hokkaido(966 バス)のピーク断面 1 本ずつだけ。
+# east(7.7k)/west(10k)フルは数分〜十数分かかるので載せない(手元の
 # scripts/uc_to_pf_built.py --islands east west で個別に)。
 #
 # CI 環境には data/structures(銘板・gitignore)と data/external が無い。
 # uc_to_pf_built.py は両方とも「無ければフォールバック」で走る設計
-# (hokkaido の銘板 1 基はヒューリスティック容量へ戻る。閾値はその差も余裕の内)。
+# (銘板の変圧器は、電圧の組ごとの公表容量の中央値へ戻る。閾値はその差も余裕の内)。
 name: verify-matrix
 
 on:

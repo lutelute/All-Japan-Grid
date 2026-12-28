@@ -1,71 +1,27 @@
 {
-  "model_version": "04a150cc",
-  "git_dirty": true,
-  "generated_at": "2026-11-14T18:02:34+00:00",
+  "model_version": "988a50b6",
+  "git_dirty": false,
+  "generated_at": "2026-12-26T00:27:34+00:00",
   "steps": {
     "build_structures": {
       "status": "ok",
-      "elapsed_s": 5.2
+      "elapsed_s": 5.5
     },
     "build_editor_data": {
       "status": "ok",
-      "elapsed_s": 14.1
+      "elapsed_s": 28.6
     },
-    "apply_disclosure_v1": {
+    "explain_fragments": {
       "status": "ok",
       "elapsed_s": 0.7
-    },
-    "apply_disclosure_v2": {
-      "status": "ok",
-      "elapsed_s": 1.0
-    },
-    "route_disclosure": {
-      "status": "ok",
-      "elapsed_s": 0.7
-    },
-    "fragment_recovery": {
-      "status": "ok",
-      "elapsed_s": 2.1
-    },
-    "fragment_recovery_chains": {
-      "status": "ok",
-      "elapsed_s": 20.0
-    },
-    "fragment_recovery_third_wave": {
-      "status": "ok",
-      "elapsed_s": 21.7
-    },
-    "node_hygiene": {
-      "status": "ok",
-      "elapsed_s": 5.4
-    },
-    "mixed_voltage_circuits": {
-      "status": "ok",
-      "elapsed_s": 0.7
-    },
-    "apply_circuit_sources": {
-      "status": "ok",
-      "elapsed_s": 5.1
-    },
-    "satellite_connections": {
-      "status": "ok",
-      "elapsed_s": 0.4
-    },
-    "voltage_corrections": {
-      "status": "ok",
-      "elapsed_s": 0.4
-    },
-    "node_hygiene_final": {
-      "status": "ok",
-      "elapsed_s": 3.0
     },
     "substation_properties": {
       "status": "ok",
-      "elapsed_s": 1.6
+      "elapsed_s": 0.9
     },
     "subsld_pages": {
       "status": "ok",
-      "elapsed_s": 2.0
+      "elapsed_s": 2.4
     },
     "subsld_ways": {
       "status": "ok",
@@ -75,25 +31,41 @@
       "status": "ok",
       "elapsed_s": 0.4
     },
+    "export_substations": {
+      "status": "ok",
+      "elapsed_s": 1.0
+    },
+    "build_static_site": {
+      "status": "ok",
+      "elapsed_s": 1.8
+    },
+    "apply_capacity_sources": {
+      "status": "ok",
+      "elapsed_s": 0.4
+    },
+    "export_generators": {
+      "status": "ok",
+      "elapsed_s": 6.0
+    },
     "export_map_tiers": {
       "status": "ok",
-      "elapsed_s": 6.8
+      "elapsed_s": 6.2
     },
     "run_full_powerflow": {
       "status": "ok",
-      "elapsed_s": 137.8
+      "elapsed_s": 171.3
     },
     "gen_sld": {
       "status": "ok",
-      "elapsed_s": 0.5
+      "elapsed_s": 0.6
     },
     "gen_national_overview": {
       "status": "ok",
-      "elapsed_s": 0.9
+      "elapsed_s": 1.1
     },
     "n1_screening": {
       "status": "ok",
-      "elapsed_s": 187.4
+      "elapsed_s": 241.3
     },
     "export_n1_pages": {
       "status": "ok",
@@ -101,7 +73,7 @@
     },
     "export_matpower_canonical": {
       "status": "ok",
-      "elapsed_s": 130.5
+      "elapsed_s": 167.7
     },
     "export_cim": {
       "status": "ok",
@@ -109,89 +81,73 @@
     },
     "export_cim_canonical": {
       "status": "ok",
-      "elapsed_s": 136.0
-    },
-    "build_static_site": {
-      "status": "ok",
-      "elapsed_s": 1.7
-    },
-    "apply_capacity_sources": {
-      "status": "ok",
-      "elapsed_s": 0.5
+      "elapsed_s": 189.1
     },
     "build_pages_editor": {
       "status": "ok",
-      "elapsed_s": 0.1
+      "elapsed_s": 0.0
     }
   },
   "note": "全出力を単一モデルから一括再生成した版(全面改修Phase4)。git_dirty=true は未コミット変更がある状態での再生成(=コミット推奨)。",
   "osm_snapshot": {
-    "oldest": "2026-06-15T13:35:44Z",
-    "newest": "2026-06-15T14:25:30Z",
-    "n_files_with_timestamp": 76,
-    "n_files_without": 2,
-    "coverage_note": "在庫のOverpass生レスポンス(data/osm_raw/)から読めた断面時刻の範囲。基底geojsonの抽出時刻そのものではない(変換時にosm3sが落ちるため)。時刻の取れないファイルは n_files_without に計上。",
+    "oldest": "2026-12-21T21:22:51Z",
+    "newest": "2026-12-21T21:22:51Z",
+    "n_files_with_timestamp": 30,
+    "n_files_without": 0,
+    "coverage_note": "基底 data/<地域>_{lines,substations,plants}.geojson の先頭にある、OSM の断面の日時(fetched_at)の範囲。日時の無いファイルは n_files_without に数える。",
     "by_region": {
-      "chubu": {
-        "oldest": "2026-06-15T14:06:02Z",
-        "newest": "2026-06-15T14:10:01Z",
-        "n": 9
-      },
-      "chugoku": {
-        "oldest": "2026-06-15T13:52:00Z",
-        "newest": "2026-06-15T13:56:00Z",
-        "n": 9
-      },
       "hokkaido": {
-        "oldest": "2026-06-15T14:15:15Z",
-        "newest": "2026-06-15T14:19:14Z",
-        "n": 9
-      },
-      "hokuriku": {
-        "oldest": "2026-06-15T13:51:00Z",
-        "newest": "2026-06-15T13:52:00Z",
-        "n": 4
-      },
-      "kansai": {
-        "oldest": "2026-06-15T13:57:00Z",
-        "newest": "2026-06-15T14:00:59Z",
-        "n": 9
-      },
-      "kyushu": {
-        "oldest": "2026-06-15T14:02:01Z",
-        "newest": "2026-06-15T14:05:00Z",
-        "n": 9
-      },
-      "okinawa": {
-        "oldest": "2026-06-15T13:44:45Z",
-        "newest": "2026-06-15T13:45:45Z",
-        "n": 4
-      },
-      "power_nodes_reinan.json": {
-        "oldest": "2026-06-15T13:35:44Z",
-        "newest": "2026-06-15T13:35:44Z",
-        "n": 1
-      },
-      "shikoku": {
-        "oldest": "2026-06-15T13:48:51Z",
-        "newest": "2026-06-15T13:49:55Z",
-        "n": 4
+        "oldest": "2026-12-21T21:22:51Z",
+        "newest": "2026-12-21T21:22:51Z",
+        "n": 3
       },
       "tohoku": {
-        "oldest": "2026-06-15T14:10:01Z",
-        "newest": "2026-06-15T14:14:15Z",
-        "n": 9
+        "oldest": "2026-12-21T21:22:51Z",
+        "newest": "2026-12-21T21:22:51Z",
+        "n": 3
       },
       "tokyo": {
-        "oldest": "2026-06-15T14:19:14Z",
-        "newest": "2026-06-15T14:25:30Z",
-        "n": 9
+        "oldest": "2026-12-21T21:22:51Z",
+        "newest": "2026-12-21T21:22:51Z",
+        "n": 3
+      },
+      "chubu": {
+        "oldest": "2026-12-21T21:22:51Z",
+        "newest": "2026-12-21T21:22:51Z",
+        "n": 3
+      },
+      "hokuriku": {
+        "oldest": "2026-12-21T21:22:51Z",
+        "newest": "2026-12-21T21:22:51Z",
+        "n": 3
+      },
+      "kansai": {
+        "oldest": "2026-12-21T21:22:51Z",
+        "newest": "2026-12-21T21:22:51Z",
+        "n": 3
+      },
+      "chugoku": {
+        "oldest": "2026-12-21T21:22:51Z",
+        "newest": "2026-12-21T21:22:51Z",
+        "n": 3
+      },
+      "shikoku": {
+        "oldest": "2026-12-21T21:22:51Z",
+        "newest": "2026-12-21T21:22:51Z",
+        "n": 3
+      },
+      "kyushu": {
+        "oldest": "2026-12-21T21:22:51Z",
+        "newest": "2026-12-21T21:22:51Z",
+        "n": 3
+      },
+      "okinawa": {
+        "oldest": "2026-12-21T21:22:51Z",
+        "newest": "2026-12-21T21:22:51Z",
+        "n": 3
       }
     },
-    "files_without_timestamp": [
-      "data/osm_raw/b_summary 2.json",
-      "data/osm_raw/b_summary.json"
-    ]
+    "files_without_timestamp": []
   },
   "external_inputs": {
     "point_demand": {

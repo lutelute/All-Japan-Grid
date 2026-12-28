@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-20",
+ "generated": "2026-12-26",
  "ybus_version": "5.0.1",
  "changelog": {
   "5.0.1": "base_mva表記バグ修正: 行列はnet.sn_mva(=1MVA)基準puなのにnpz/matがbase_mva=100と誤表記(×100見え・SCRマップ検算で発覚2026-08-17)。base_mvaを実基準(net.sn_mva)で書く。行列値は不変",
@@ -9,27 +9,27 @@
   "4.0.0": "①変圧器の実容量化: 出典必須DB(data/transformer_sources.jsonl, existing銘板のみ)→構造DB(TransformerSpec source=nameplate)→build_island_net の trafo sn_mva/parallel へ接続(電圧ペア厳密一致のみ・枝名に@nameplate刻印) ②applyの階級フォールバック廃止(誤ペアへの銘板付与を防止) ③built名の電圧サフィックス('… 500kV')を吸収する正規化照合 ④meta.trafo_nameplate に適用数と伝播経路を記録",
   "5.0.0": "介入#21(bbox二重抽出のdedup)を既定ON化: ①重複ノード(同一座標6桁+kv)を1バスへ ②重複エッジ(同一バス対+同一経路)を1本へ(parはmax保存・本物の複線par>1は不変)。除去であって接続追加でない。west断片化2531→544成分・線二重計上の是正(境界線インピーダンス半減の解消)。--no-dedup-nodes で v4 相当(dedup無し)を再現可 (docs/reports/default_on_decision_2026-07-10.md)"
  },
- "source": "/Users/shigenoburyuto/dev/github/project_Hayashi/All-Japan-Grid/docs/data/built/all.json",
+ "source": "docs/data/built/all.json",
  "note": "4 frequency islands are asynchronous; the national Ybus is the block-diagonal direct sum of these.",
  "islands": {
   "hokkaido": {
    "island": "hokkaido",
    "f_hz": 50.0,
    "ybus_version": "5.0.1",
-   "fingerprint": "aa53f72aebe30ee5",
-   "n_bus": 831,
-   "nnz": 2671,
-   "density": 0.0038678697464814837,
-   "n_line": 858,
-   "n_trafo": 69,
+   "fingerprint": "0063e76f80f4c1a9",
+   "n_bus": 966,
+   "nnz": 3013,
+   "density": 0.0032288277629892535,
+   "n_line": 965,
+   "n_trafo": 75,
    "trafo_nameplate": {
-    "n_applied": 28,
+    "n_applied": 1,
     "source": "transformer_sources.jsonl(existing) → structures/*.json(source=nameplate) → sn_mva/parallel (v4)"
    },
    "dedup_nodes": {
     "enabled": true,
-    "n_node_merged": 14,
-    "n_edge_dup_removed": 4,
+    "n_node_merged": 0,
+    "n_edge_dup_removed": 0,
     "note": "介入#21(v5既定ON): bbox二重抽出の除去。--no-dedup-nodes=v4相当"
    },
    "site_trafos": {
@@ -42,165 +42,31 @@
     "n_lines": 0,
     "note": "介入#23(既定OFF): 未供用線をin_service=Falseで建てる(out-of-service枝はpandapowerがYbusから自動除外)"
    },
-   "n_components_refs": 22,
+   "n_components_refs": 31,
    "dc": {
     "included": true,
-    "nnz": 2671,
+    "nnz": 3013,
     "aligned": true
    },
    "branch_matrices": {
     "included": true,
-    "n_branch": 927,
+    "n_branch": 1040,
     "order": "lines then trafos (lookup-verified)"
    },
    "backbone": {
     "keep_kv_min": 154.0,
-    "n_bus": 118,
-    "nnz": 1076,
-    "fill_density": 0.0773,
-    "n_dropped_buses": 32,
-    "fingerprint": "9e481677a7147ee5"
+    "n_bus": 108,
+    "nnz": 1200,
+    "fill_density": 0.1029,
+    "n_dropped_buses": 41,
+    "fingerprint": "79ad7655a92438e8"
    },
    "checks": {
     "symmetry_max_abs_err": 0.0,
     "symmetry_rel_err": 0.0,
-    "offdiag_checked": 926,
+    "offdiag_checked": 1033,
     "offdiag_rel_err_median": 0.0,
-    "offdiag_rel_err_p99": 1.494612405617859e-16,
-    "branch_order_mismatches": 0,
-    "reconstruction_rel_err": 0.0,
-    "dc_bus_order_aligned": true,
-    "backbone_symmetry_max_abs_err": 2.278173318171838e-13
-   },
-   "gate": {
-    "pass": true,
-    "cond_max": 1539076.2736974547,
-    "n_islands": 10
-   },
-   "elapsed_s": 4.2
-  },
-  "east": {
-   "island": "east",
-   "f_hz": 50.0,
-   "ybus_version": "5.0.1",
-   "fingerprint": "88d701c336f3a6ca",
-   "n_bus": 6253,
-   "nnz": 20441,
-   "density": 0.0005227876034504238,
-   "n_line": 6467,
-   "n_trafo": 680,
-   "trafo_nameplate": {
-    "n_applied": 134,
-    "source": "transformer_sources.jsonl(existing) → structures/*.json(source=nameplate) → sn_mva/parallel (v4)"
-   },
-   "dedup_nodes": {
-    "enabled": true,
-    "n_node_merged": 291,
-    "n_edge_dup_removed": 175,
-    "note": "介入#21(v5既定ON): bbox二重抽出の除去。--no-dedup-nodes=v4相当"
-   },
-   "site_trafos": {
-    "enabled": false,
-    "n_added": 0,
-    "note": "介入#22(既定OFF): 同名変電所+0.6kmの異電圧階級を連結"
-   },
-   "deenergize_unbuilt": {
-    "enabled": false,
-    "n_lines": 0,
-    "note": "介入#23(既定OFF): 未供用線をin_service=Falseで建てる(out-of-service枝はpandapowerがYbusから自動除外)"
-   },
-   "n_components_refs": 220,
-   "dc": {
-    "included": true,
-    "nnz": 20441,
-    "aligned": true
-   },
-   "branch_matrices": {
-    "included": true,
-    "n_branch": 7147,
-    "order": "lines then trafos (lookup-verified)"
-   },
-   "backbone": {
-    "keep_kv_min": 154.0,
-    "n_bus": 1363,
-    "nnz": 145718,
-    "fill_density": 0.0784,
-    "n_dropped_buses": 375,
-    "fingerprint": "552e83cfbd685521"
-   },
-   "checks": {
-    "symmetry_max_abs_err": 0.0,
-    "symmetry_rel_err": 0.0,
-    "offdiag_checked": 7139,
-    "offdiag_rel_err_median": 0.0,
-    "offdiag_rel_err_p99": 1.6810863377792785e-16,
-    "branch_order_mismatches": 0,
-    "reconstruction_rel_err": 0.0,
-    "dc_bus_order_aligned": true,
-    "backbone_symmetry_max_abs_err": 2.9103830456733704e-11
-   },
-   "gate": {
-    "pass": true,
-    "cond_max": 48803952.63258211,
-    "n_islands": 130
-   },
-   "elapsed_s": 24.6
-  },
-  "west": {
-   "island": "west",
-   "f_hz": 60.0,
-   "ybus_version": "5.0.1",
-   "fingerprint": "e0c1a88d16aff71d",
-   "n_bus": 7985,
-   "nnz": 26087,
-   "density": 0.00040914221993413604,
-   "n_line": 8127,
-   "n_trafo": 999,
-   "trafo_nameplate": {
-    "n_applied": 158,
-    "source": "transformer_sources.jsonl(existing) → structures/*.json(source=nameplate) → sn_mva/parallel (v4)"
-   },
-   "dedup_nodes": {
-    "enabled": true,
-    "n_node_merged": 2335,
-    "n_edge_dup_removed": 2031,
-    "note": "介入#21(v5既定ON): bbox二重抽出の除去。--no-dedup-nodes=v4相当"
-   },
-   "site_trafos": {
-    "enabled": false,
-    "n_added": 0,
-    "note": "介入#22(既定OFF): 同名変電所+0.6kmの異電圧階級を連結"
-   },
-   "deenergize_unbuilt": {
-    "enabled": false,
-    "n_lines": 0,
-    "note": "介入#23(既定OFF): 未供用線をin_service=Falseで建てる(out-of-service枝はpandapowerがYbusから自動除外)"
-   },
-   "n_components_refs": 279,
-   "dc": {
-    "included": true,
-    "nnz": 26087,
-    "aligned": true
-   },
-   "branch_matrices": {
-    "included": true,
-    "n_branch": 9126,
-    "order": "lines then trafos (lookup-verified)"
-   },
-   "backbone": {
-    "keep_kv_min": 154.0,
-    "n_bus": 2104,
-    "nnz": 18479,
-    "fill_density": 0.0042,
-    "n_dropped_buses": 480,
-    "fingerprint": "fb4579110957b7a0"
-   },
-   "checks": {
-    "symmetry_max_abs_err": 0.0,
-    "symmetry_rel_err": 0.0,
-    "offdiag_checked": 9116,
-    "offdiag_rel_err_median": 0.0,
-    "offdiag_rel_err_p99": 7.240311739076587e-17,
+    "offdiag_rel_err_p99": 1.2357241136813e-16,
     "branch_order_mismatches": 0,
     "reconstruction_rel_err": 0.0,
     "dc_bus_order_aligned": true,
@@ -208,23 +74,23 @@
    },
    "gate": {
     "pass": true,
-    "cond_max": 242730410.89613152,
-    "n_islands": 149
+    "cond_max": 9525041.830509905,
+    "n_islands": 12
    },
-   "elapsed_s": 33.4
+   "elapsed_s": 3.4
   },
-  "okinawa": {
-   "island": "okinawa",
-   "f_hz": 60.0,
+  "east": {
+   "island": "east",
+   "f_hz": 50.0,
    "ybus_version": "5.0.1",
-   "fingerprint": "25a68e8cd000e1dc",
-   "n_bus": 100,
-   "nnz": 324,
-   "density": 0.0324,
-   "n_line": 96,
-   "n_trafo": 19,
+   "fingerprint": "6b2c826e18dde67a",
+   "n_bus": 7225,
+   "nnz": 22165,
+   "density": 0.0004246117742843117,
+   "n_line": 7328,
+   "n_trafo": 383,
    "trafo_nameplate": {
-    "n_applied": 0,
+    "n_applied": 10,
     "source": "transformer_sources.jsonl(existing) → structures/*.json(source=nameplate) → sn_mva/parallel (v4)"
    },
    "dedup_nodes": {
@@ -243,42 +109,176 @@
     "n_lines": 0,
     "note": "介入#23(既定OFF): 未供用線をin_service=Falseで建てる(out-of-service枝はpandapowerがYbusから自動除外)"
    },
-   "n_components_refs": 7,
+   "n_components_refs": 405,
    "dc": {
     "included": true,
-    "nnz": 324,
+    "nnz": 22165,
     "aligned": true
    },
    "branch_matrices": {
     "included": true,
-    "n_branch": 115,
+    "n_branch": 7711,
     "order": "lines then trafos (lookup-verified)"
    },
    "backbone": {
-    "keep_kv_min": 132.0,
-    "n_bus": 23,
-    "nnz": 239,
-    "fill_density": 0.4518,
-    "n_dropped_buses": 6,
-    "fingerprint": "01674cdd7d37ba01"
+    "keep_kv_min": 154.0,
+    "n_bus": 1151,
+    "nnz": 46353,
+    "fill_density": 0.035,
+    "n_dropped_buses": 558,
+    "fingerprint": "b3fde56ec219890b"
    },
    "checks": {
     "symmetry_max_abs_err": 0.0,
     "symmetry_rel_err": 0.0,
-    "offdiag_checked": 115,
+    "offdiag_checked": 7641,
     "offdiag_rel_err_median": 0.0,
-    "offdiag_rel_err_p99": 1.8077086135024536e-16,
+    "offdiag_rel_err_p99": 1.4771774549476081e-16,
     "branch_order_mismatches": 0,
     "reconstruction_rel_err": 0.0,
     "dc_bus_order_aligned": true,
-    "backbone_symmetry_max_abs_err": 1.8189894035458565e-12
+    "backbone_symmetry_max_abs_err": 2.9103830456733704e-11
    },
    "gate": {
     "pass": true,
-    "cond_max": 18387.54585476654,
-    "n_islands": 1
+    "cond_max": 1312772839.9036891,
+    "n_islands": 63
    },
-   "elapsed_s": 1.6
+   "elapsed_s": 20.7
+  },
+  "west": {
+   "island": "west",
+   "f_hz": 60.0,
+   "ybus_version": "5.0.1",
+   "fingerprint": "29aa8a1bcd65b064",
+   "n_bus": 9914,
+   "nnz": 31002,
+   "density": 0.0003154219285654897,
+   "n_line": 10143,
+   "n_trafo": 591,
+   "trafo_nameplate": {
+    "n_applied": 8,
+    "source": "transformer_sources.jsonl(existing) → structures/*.json(source=nameplate) → sn_mva/parallel (v4)"
+   },
+   "dedup_nodes": {
+    "enabled": true,
+    "n_node_merged": 0,
+    "n_edge_dup_removed": 2,
+    "note": "介入#21(v5既定ON): bbox二重抽出の除去。--no-dedup-nodes=v4相当"
+   },
+   "site_trafos": {
+    "enabled": false,
+    "n_added": 0,
+    "note": "介入#22(既定OFF): 同名変電所+0.6kmの異電圧階級を連結"
+   },
+   "deenergize_unbuilt": {
+    "enabled": false,
+    "n_lines": 0,
+    "note": "介入#23(既定OFF): 未供用線をin_service=Falseで建てる(out-of-service枝はpandapowerがYbusから自動除外)"
+   },
+   "n_components_refs": 429,
+   "dc": {
+    "included": true,
+    "nnz": 31002,
+    "aligned": true
+   },
+   "branch_matrices": {
+    "included": true,
+    "n_branch": 10734,
+    "order": "lines then trafos (lookup-verified)"
+   },
+   "backbone": {
+    "keep_kv_min": 154.0,
+    "n_bus": 1331,
+    "nnz": 16398,
+    "fill_density": 0.0093,
+    "n_dropped_buses": 732,
+    "fingerprint": "7dfa1d9be51d8cc8"
+   },
+   "checks": {
+    "symmetry_max_abs_err": 0.0,
+    "symmetry_rel_err": 0.0,
+    "offdiag_checked": 10648,
+    "offdiag_rel_err_median": 0.0,
+    "offdiag_rel_err_p99": 1.0441616985041684e-16,
+    "branch_order_mismatches": 0,
+    "reconstruction_rel_err": 0.0,
+    "dc_bus_order_aligned": true,
+    "backbone_symmetry_max_abs_err": 3.637978807091713e-12
+   },
+   "gate": {
+    "pass": true,
+    "cond_max": 3663619632.134413,
+    "n_islands": 221
+   },
+   "elapsed_s": 30.9
+  },
+  "okinawa": {
+   "island": "okinawa",
+   "f_hz": 60.0,
+   "ybus_version": "5.0.1",
+   "fingerprint": "64f1ca760b3e21b3",
+   "n_bus": 148,
+   "nnz": 451,
+   "density": 0.020589846603360117,
+   "n_line": 147,
+   "n_trafo": 9,
+   "trafo_nameplate": {
+    "n_applied": 0,
+    "source": "transformer_sources.jsonl(existing) → structures/*.json(source=nameplate) → sn_mva/parallel (v4)"
+   },
+   "dedup_nodes": {
+    "enabled": true,
+    "n_node_merged": 0,
+    "n_edge_dup_removed": 0,
+    "note": "介入#21(v5既定ON): bbox二重抽出の除去。--no-dedup-nodes=v4相当"
+   },
+   "site_trafos": {
+    "enabled": false,
+    "n_added": 0,
+    "note": "介入#22(既定OFF): 同名変電所+0.6kmの異電圧階級を連結"
+   },
+   "deenergize_unbuilt": {
+    "enabled": false,
+    "n_lines": 0,
+    "note": "介入#23(既定OFF): 未供用線をin_service=Falseで建てる(out-of-service枝はpandapowerがYbusから自動除外)"
+   },
+   "n_components_refs": 9,
+   "dc": {
+    "included": true,
+    "nnz": 451,
+    "aligned": true
+   },
+   "branch_matrices": {
+    "included": true,
+    "n_branch": 156,
+    "order": "lines then trafos (lookup-verified)"
+   },
+   "backbone": {
+    "keep_kv_min": 132.0,
+    "n_bus": 15,
+    "nnz": 81,
+    "fill_density": 0.36,
+    "n_dropped_buses": 9,
+    "fingerprint": "a8534d52e450b3c5"
+   },
+   "checks": {
+    "symmetry_max_abs_err": 0.0,
+    "symmetry_rel_err": 0.0,
+    "offdiag_checked": 155,
+    "offdiag_rel_err_median": 0.0,
+    "offdiag_rel_err_p99": 7.19069785082707e-17,
+    "branch_order_mismatches": 0,
+    "reconstruction_rel_err": 0.0,
+    "dc_bus_order_aligned": true,
+    "backbone_symmetry_max_abs_err": 2.850153339314201e-13
+   },
+   "gate": {
+    "pass": true,
+    "cond_max": 76525.51764989844,
+    "n_islands": 2
+   },
+   "elapsed_s": 1.2
   }
  }
 }

@@ -68,24 +68,24 @@ class TestReattributeNodeRegions:
         assert stats["n_changed"] == 0
         assert stats["skipped_freq"] == {"tokyo->chubu": 1}
 
-    def test_uniform_freq_prefecture_spillover_is_fixed(self):
-        # 山梨(東京電力50Hz領土)へのchubu抽出はみ出し。
-        # 2026-08-30 介入#38(既定ON)以降、山梨は県内の周波数が一意(50Hz)で
-        # 是正先 tokyo と一致するため、跨ぎでも再属性する(freq_fixed で開示)。
-        # 旧挙動(=保持)は freq_fix=False で再現でき、混在県(長野/新潟/静岡)の
-        # ガードは test_frequency_guard_keeps_50hz_claims_in_60hz_prefectures
-        # が引き続き担保している。
+    def test_prefecture_does_not_decide_the_frequency_by_default(self, monkeypatch):
+        # 山梨にある中部の点。所属は地物ごとの根拠(介入#66・#67)で決まっているので、県の周波数では
+        # 付け替えない(#38 は 2026-12-23 に退役)。身延線の JR 東海・日本軽金属の 60 Hz の設備がこれに当たる
         nodes = [{"lat": 35.66, "lon": 138.57, "region": "chubu"}]
         stats = reattribute_node_regions(nodes)
-        assert nodes[0]["region"] == "tokyo"
-        assert stats["freq_fixed"] == {"chubu->tokyo": 1}
-        assert stats["skipped_freq"] == {}
+        assert nodes[0]["region"] == "chubu"
+        assert stats["skipped_freq"] == {"chubu->tokyo": 1} and stats["freq_fixed"] == {}
 
-        # 介入#38 を切れば旧挙動(周波数跨ぎはガード)に戻せること
-        old = [{"lat": 35.66, "lon": 138.57, "region": "chubu"}]
-        stats_old = reattribute_node_regions(old, freq_fix=False)
-        assert old[0]["region"] == "chubu"
-        assert stats_old["skipped_freq"] == {"chubu->tokyo": 1}
+        # #66・#67 を切ると、前の決め方(#38)が既定で戻る。明示の freq_fix=True でも使える
+        for env, arg in ((True, None), (False, True)):
+            if env:
+                monkeypatch.setenv("AGJ_FREQ_MEMBERSHIP", "legacy")
+            else:
+                monkeypatch.delenv("AGJ_FREQ_MEMBERSHIP", raising=False)
+            old = [{"lat": 35.66, "lon": 138.57, "region": "chubu"}]
+            stats = reattribute_node_regions(old, freq_fix=arg)
+            assert old[0]["region"] == "tokyo"
+            assert stats["freq_fixed"] == {"chubu->tokyo": 1}
 
     def test_same_frequency_cross_island_moves_allowed(self):
         # 青函: hokkaido抽出が青森へはみ出し — 同一50Hzなので島所属ごと修正

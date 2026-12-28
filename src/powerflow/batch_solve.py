@@ -58,6 +58,7 @@ def run_powerflow(net, mode: str = "dc") -> dict:
                     if net.converged:
                         result["converged"] = True
                         result["solver"] = solver_opts["algorithm"]
+                        result["tolerance_mva"] = solver_opts["tolerance_mva"]
                         result["q_lims_enforced"] = bool(
                             solver_opts.get("enforce_q_lims", False))
                         break
@@ -74,6 +75,12 @@ def run_powerflow(net, mode: str = "dc") -> dict:
                 result["total_loss_mw"] = float(res["pl_mw"].sum()) if "pl_mw" in res.columns else 0.0
                 result["max_loading_pct"] = float(res["loading_percent"].max()) if "loading_percent" in res.columns else 0.0
                 result["mean_loading_pct"] = float(res["loading_percent"].mean()) if "loading_percent" in res.columns else 0.0
+                if "loading_percent" in res.columns:
+                    result["n_line_overloaded"] = int((res["loading_percent"] > 100).sum())
+            if hasattr(net, "res_trafo") and "loading_percent" in net.res_trafo.columns:
+                lt = net.res_trafo.loc[net.trafo["in_service"], "loading_percent"].dropna()
+                result["n_trafo_overloaded"] = int((lt > 100).sum())
+                result["max_trafo_loading_pct"] = float(lt.max()) if len(lt) else 0.0
             if hasattr(net, "res_bus"):
                 active_bus = net.bus["in_service"]
                 res_bus = net.res_bus.loc[active_bus]

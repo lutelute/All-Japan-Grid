@@ -12,7 +12,8 @@
   外からは何も読まない(書体も端末の書体)
 - 埋め込むのは公開しているものだけ: 正典(docs/data/built・docs/data/map)、OSM の線と変電所(data/*.geojson)、
   連系線の形(docs/data/flow_map/occto_lines.json)、県の形(国土地理院のデータを簡略化したもの)、介入台帳の題
-- 介入 #61 の前の正典は、#61 の直前の main(7f0993b2)を git から読む
+- 「四角のすき間(#61)」の場面は、#61 の直前(7f0993b2)と直後(86c54816)の正典を git から読んで比べる。いまの正典と
+  比べると、2026-12-24 に網の全体を組み直した分まで #61 の変化に見えてしまう
 """
 from __future__ import annotations
 
@@ -38,6 +39,7 @@ DATA = ROOT / "docs" / "data"
 OUT = ROOT / "docs" / "demos"
 TMPL = ROOT / "scripts" / "templates"
 BEFORE_61 = "7f0993b2"   # 介入 #61(PR #175)の直前の main
+AFTER_61 = "86c54816"    # 介入 #61 で新潟の西・佐渡を足した全段の出力
 
 REGIONS = ["hokkaido", "tohoku", "tokyo", "chubu", "hokuriku", "kansai", "chugoku", "shikoku", "kyushu", "okinawa"]
 REGION_JA = {"hokkaido": "北海道", "tohoku": "東北", "tokyo": "東京", "chubu": "中部", "hokuriku": "北陸",
@@ -320,22 +322,29 @@ def _kv(v) -> int:
     return best
 
 
-def _disclosure_class(e: dict) -> str | None:
-    """正典の枝の出どころ(公表の資料・OSM の線の回収など)を、ページで色分けする区分にまとめる"""
-    if e.get("recovery"):
-        return "recovery"
-    c = str(e.get("conn_class") or "")
-    t = str(e.get("disclosure") or "")
-    if c.startswith("disclosure") or t.startswith("系統図判読") or "様式" in t:
-        return "disclosure"
-    if t.startswith("同名"):
-        return "same_name"
-    if t.startswith("OSM実線"):
-        return "recovery"
-    return "other" if t else None
+# 足した線の出どころ(data/*_lines_supplement.geojson の supplement_source)→ ページで色分けする区分
+ADDED_CLASS = {"utility_disclosure": "disclosure", "gsi_trace": "trace", "osm_geometry": "trace", "assumed": "assumed"}
 
 
-def _canon_window(b: dict) -> tuple[list, list]:
+def _added_lines() -> dict:
+    """OSM に無くて足した線の番号(agj:l:…)→ 区分"""
+    out = {}
+    for path in sorted((ROOT / "data").glob("*_lines_supplement.geojson")):
+        for f in load(path)["features"]:
+            p = f["properties"]
+            if p.get("agj_id"):              # 手で足した線(supplement_source=editor)は番号が無く、色分けもしない
+                out[p["agj_id"]] = ADDED_CLASS.get(p.get("supplement_source"))
+    return out
+
+
+def _added_class(e: dict, added: dict) -> str | None:
+    """正典の枝に、足した線が入っていれば、その区分(公表の資料 > 地理院の線の続き > 推定の引込)"""
+    got = {added.get(w) for w in e.get("ways") or []}
+    return next((c for c in ("disclosure", "trace", "assumed") if c in got), None)
+
+
+def _canon_window(b: dict, added: dict | None = None) -> tuple[list, list]:
+    """窓の中の点と枝。added(足した線の区分)を渡すと、枝に区分 c を付ける"""
     nodes, edges = [], []
     for n in b["nodes"]:
         if _in(n["lat"], n["lon"], CLIP):
@@ -347,7 +356,7 @@ def _canon_window(b: dict) -> tuple[list, list]:
                 nm = re.sub(r"\s*\([A-Za-z][^)]*\)", "", nm)
                 nm = re.sub(r"^(東北電力ネットワーク\s*[\(（]株[\)）]|東北電力ネットワーク株式会社|東北電力|東京電力パワーグリッド)\s*", "", nm)
                 nd["n"] = "" if re.match(r"^\w+_(sub|substation)_\d+(\s+\d+kV)?$", nm) else nm[:24]
-            if n.get("supplement"):
+            if str(n.get("uid") or "").startswith("agj:s:"):   # OSM に無くて足した変電所
                 nd["sup"] = 1
             nodes.append(nd)
     for e in b["edges"]:
@@ -355,7 +364,7 @@ def _canon_window(b: dict) -> tuple[list, list]:
         for piece in _clip_cs(cs):
             ed = {"kv": int(round(float(e.get("kv") or 0))), "q": enc(simp(piece, 0.00008)),
                   "k": [round(e["a"][0], 4), round(e["a"][1], 4), round(e["b"][0], 4), round(e["b"][1], 4)]}
-            c = _disclosure_class(e)
+            c = _added_class(e, added or {})
             if c:
                 ed["c"] = c
             edges.append(ed)
@@ -420,20 +429,22 @@ def recipe_data() -> dict:
         n_loose += sum(loose)
         out_ways.append({"kv": w["kv"], "add": w["add"], "e": loose, "q": enc(simp(w["cs"], 0.00008))})
 
-    # 2. 正典(いま)と #61 の前
+    # 2. 正典(いま)と、#61 の前と後
     now = load(DATA / "built" / "all.json")
     before = git_json(BEFORE_61, "docs/data/built/all.json")
-    n_now, e_now = _canon_window(now)
+    after = git_json(AFTER_61, "docs/data/built/all.json")
+    n_now, e_now = _canon_window(now, _added_lines())
     n_old, e_old = _canon_window(before)
+    n_aft, e_aft = _canon_window(after)
     old_keys = {tuple(e["k"]) for e in e_old} | {(e["k"][2], e["k"][3], e["k"][0], e["k"][1]) for e in e_old}
-    for e in e_now:
+    for e in e_aft:
         if tuple(e["k"]) not in old_keys:
             e["new"] = 1
     old_pts = {(n["lon"], n["lat"]) for n in n_old}
-    for n in n_now:
+    for n in n_aft:
         if (n["lon"], n["lat"]) not in old_pts:
             n["new"] = 1
-    for e in e_now + e_old:
+    for e in e_now + e_old + e_aft:
         e.pop("k", None)
 
     # 柏崎刈羽(発電所の一覧から)と、いちばん近い正典の点
@@ -451,7 +462,7 @@ def recipe_data() -> dict:
     kk_info = None
     if kk:
         full_old = [{"lon": n["lon"], "lat": n["lat"], "kv": int(round(float(n.get("kv") or 0)))} for n in before["nodes"]]
-        full_now = [{"lon": n["lon"], "lat": n["lat"], "kv": int(round(float(n.get("kv") or 0)))} for n in now["nodes"]]
+        full_now = [{"lon": n["lon"], "lat": n["lat"], "kv": int(round(float(n.get("kv") or 0)))} for n in after["nodes"]]
         d_old, p_old = _nearest_km(full_old, *kk)
         d_now, p_now = _nearest_km(full_now, *kk)
         kk_info = {"lon": round(kk[0], 4), "lat": round(kk[1], 4), "before_km": d_old, "before": p_old,
@@ -484,12 +495,13 @@ def recipe_data() -> dict:
             "subs": sum(1 for n in n_now if n["s"] and _in(n["lat"], n["lon"])),
             "edges": len(e_now), "nodes_before": sum(1 for n in n_old if _in(n["lat"], n["lon"])),
             "subs_before": sum(1 for n in n_old if n["s"] and _in(n["lat"], n["lon"])),
-            "edges_before": len(e_old), "edges_new": sum(1 for e in e_now if e.get("new")),
-            "nodes_new": sum(1 for n in n_now if n.get("new") and _in(n["lat"], n["lon"])),
+            "edges_before": len(e_old), "nodes_after": sum(1 for n in n_aft if _in(n["lat"], n["lon"])),
+            "subs_after": sum(1 for n in n_aft if n["s"] and _in(n["lat"], n["lon"])), "edges_after": len(e_aft),
             "sup": sum(1 for n in n_now if n.get("sup") and _in(n["lat"], n["lon"])), "cls": dict(cls)}
     return {"made": canon_totals(), "win": WIN, "stat": stat, "outline": outline_enc(), "nat500": nat,
             "ways": out_ways, "subs": subs, "now": {"nodes": n_now, "edges": e_now},
-            "before": {"nodes": n_old, "edges": e_old}, "kk": kk_info, "boxes": boxes,
+            "before": {"nodes": n_old, "edges": e_old}, "after": {"nodes": n_aft, "edges": e_aft},
+            "kk": kk_info, "boxes": boxes,
             "band": {"lat_min": 37.0, "lat_max": WIN["lat_max"] + 1, "lon_min": 137.9, "lon_max": 139.0},
             "ledger": interventions()}
 

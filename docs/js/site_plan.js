@@ -251,7 +251,7 @@
         return hit.length ? hit.sort((a, b) => (b.p95 || 0) - (a.p95 || 0))[0] : null;
     }
     function obsHtml(o) {
-        return '<p class="sp-obs">公表の潮流実績（2024 年度の年統計・線名だけで引いた値で区間は未確認・公表の線名「' + esc(o.key) + '」）: 平均 ' +
+        return '<p class="sp-obs">公表の潮流実績（' + (o.fy ? esc(o.fy) + ' 年度' : '1 年') + 'の年統計・線名だけで引いた値で区間は未確認・公表の線名「' + esc(o.key) + '」）: 平均 ' +
             (o.mean != null ? fmtNum(Math.abs(o.mean)) : "—") + " / p95 " + fmtNum(o.p95) + " / 最大 " +
             (o.max != null ? fmtNum(o.max) : "—") + " MW。出典: " + esc(UTILS[o.util] ? UTILS[o.util][0] : o.util) +
             " の系統情報の公表（AGJ が集計）。</p>";
@@ -1000,7 +1000,7 @@
         const rows = rc.map((c, i) => {
             const o = obsFor(c);
             return "<tr" + (c.key === selKey ? ' class="on"' : "") + "><td>" + (i + 1) + "</td><td>" + (c.type === "sub" ? "変電所" : "送電線（線上の点）") + "</td><td>" +
-                esc(kvText(c.cls)) + "</td><td>" + esc(c.type === "sub" ? cleanName(c.name) : c.name) + (o ? "<br><small>潮流実績 p95 " + fmtNum(o.p95) + " MW（2024 年度・公表の線名「" + esc(o.key) + "」と名前で照合）</small>" : "") +
+                esc(kvText(c.cls)) + "</td><td>" + esc(c.type === "sub" ? cleanName(c.name) : c.name) + (o ? "<br><small>潮流実績 p95 " + fmtNum(o.p95) + " MW（" + (o.fy ? esc(o.fy) + " 年度・" : "") + "公表の線名「" + esc(o.key) + "」と名前で照合）</small>" : "") +
                 '</td><td class="r">' + esc(fmtKm(c.dist)) + "</td><td>" + (c.main ? "本系統" : "本系統外") + "</td>" +
                 (a ? '<td class="r">' + esc(fmtNum(costOf(c, a), 1)) + "</td>" : "") + "</tr>";
         }).join("");
@@ -1043,7 +1043,7 @@
             "<li>標高: 国土地理院 地理院タイル（標高タイル DEM5A・DEM5B・DEM10B）https://maps.gsi.go.jp/development/ichiran.html</li>" +
             "<li>背景地図: 国土地理院 地理院タイル（淡色地図）</li>" +
             (wx ? "<li>気象: Open-Meteo Historical Weather API（ERA5）。年・月の集計はこのページで行った。</li>" : "") +
-            (rc.some(obsFor) ? "<li>潮流実績: 各一般送配電事業者の系統情報の公表（2024 年度）の年統計を AGJ が集計した値（data/flow_map/obs_local.json）。線名だけで照合。</li>" : "") +
+            (rc.some(obsFor) ? "<li>潮流実績: 各一般送配電事業者の系統情報の公表（線ごとに最新の年度）の年統計を AGJ が集計した値（data/flow_map/obs_local.json）。線名だけで照合。</li>" : "") +
             "</ul><p class=\"sp-rep-cap\">このレポートは接続の可否・運用の可否の判定には使えません。検討は各社の系統情報の公表と事前相談・接続検討で行ってください。</p></section>";
         $("sp-rep-page").innerHTML = h;
         const imgs = Array.from($("sp-rep-page").querySelectorAll("img"));

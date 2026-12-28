@@ -10,6 +10,7 @@
   "boundary_voltages_kv": [
     500.0,
     275.0,
+    257.0,
     250.0,
     220.0,
     200.0,
@@ -20,6 +21,7 @@
     110.0,
     100.0,
     77.0,
+    66.6,
     66.0,
     60.0,
     44.0,
@@ -44,29 +46,30 @@
     0.154,
     0.1,
     0.077,
+    0.06,
     0.05
   ],
   "totals": {
-    "substations": 7341,
-    "lines": 40529,
-    "plants": 19169,
-    "transformers": 4351
+    "substations": 7750,
+    "lines": 41660,
+    "plants": 23151,
+    "transformers": 6650
   },
   "regions": [
     {
       "region": "hokkaido",
       "counts": {
         "substations": 488,
-        "lines": 4591,
-        "plants": 436,
-        "transformers": 350,
-        "busbar_sections": 510,
-        "busbar_sections_inferred": 96,
-        "bays": 1486,
-        "switches": 1450
+        "lines": 4614,
+        "plants": 624,
+        "transformers": 424,
+        "busbar_sections": 520,
+        "busbar_sections_inferred": 100,
+        "bays": 1498,
+        "switches": 1486
       },
-      "eq_objects": 32164,
-      "gl_objects": 59313,
+      "eq_objects": 33196,
+      "gl_objects": 60097,
       "base_voltages_kv": [
         500.0,
         275.0,
@@ -80,6 +83,7 @@
         25.0,
         22.0,
         20.0,
+        11.0,
         6.0
       ],
       "eq_file": "hokkaido_EQ.xml",
@@ -88,24 +92,25 @@
     {
       "region": "tohoku",
       "counts": {
-        "substations": 1005,
-        "lines": 7086,
-        "plants": 1342,
-        "transformers": 653,
-        "busbar_sections": 690,
-        "busbar_sections_inferred": 347,
-        "bays": 1619,
-        "switches": 1565
+        "substations": 1080,
+        "lines": 7263,
+        "plants": 1657,
+        "transformers": 842,
+        "busbar_sections": 738,
+        "busbar_sections_inferred": 394,
+        "bays": 1621,
+        "switches": 1580
       },
-      "eq_objects": 50357,
-      "gl_objects": 83208,
+      "eq_objects": 53671,
+      "gl_objects": 86737,
       "base_voltages_kv": [
         500.0,
         275.0,
         250.0,
-        220.0,
         187.0,
         154.0,
+        77.0,
+        66.6,
         66.0,
         33.0,
         25.0,
@@ -126,22 +131,24 @@
     {
       "region": "tokyo",
       "counts": {
-        "substations": 1783,
-        "lines": 8335,
-        "plants": 7207,
-        "transformers": 598,
-        "busbar_sections": 926,
-        "busbar_sections_inferred": 795,
-        "bays": 424,
-        "switches": 421
+        "substations": 1970,
+        "lines": 8743,
+        "plants": 7895,
+        "transformers": 1445,
+        "busbar_sections": 989,
+        "busbar_sections_inferred": 853,
+        "bays": 432,
+        "switches": 430
       },
-      "eq_objects": 62622,
-      "gl_objects": 93403,
+      "eq_objects": 73044,
+      "gl_objects": 103167,
       "base_voltages_kv": [
         500.0,
         275.0,
+        257.0,
         154.0,
         77.0,
+        66.6,
         66.0,
         33.0,
         25.0,
@@ -162,23 +169,22 @@
     {
       "region": "chubu",
       "counts": {
-        "substations": 1172,
-        "lines": 6235,
-        "plants": 3792,
-        "transformers": 585,
-        "busbar_sections": 486,
-        "busbar_sections_inferred": 295,
-        "bays": 582,
-        "switches": 575
+        "substations": 1225,
+        "lines": 6414,
+        "plants": 4429,
+        "transformers": 979,
+        "busbar_sections": 598,
+        "busbar_sections_inferred": 404,
+        "bays": 591,
+        "switches": 590
       },
-      "eq_objects": 45701,
-      "gl_objects": 90636,
+      "eq_objects": 51254,
+      "gl_objects": 94714,
       "base_voltages_kv": [
         500.0,
         275.0,
         200.0,
         154.0,
-        100.0,
         77.0,
         66.0,
         44.0,
@@ -199,17 +205,17 @@
     {
       "region": "hokuriku",
       "counts": {
-        "substations": 271,
-        "lines": 2196,
-        "plants": 432,
-        "transformers": 148,
-        "busbar_sections": 205,
-        "busbar_sections_inferred": 90,
+        "substations": 284,
+        "lines": 2235,
+        "plants": 529,
+        "transformers": 216,
+        "busbar_sections": 222,
+        "busbar_sections_inferred": 107,
         "bays": 452,
-        "switches": 447
+        "switches": 452
       },
-      "eq_objects": 14939,
-      "gl_objects": 26338,
+      "eq_objects": 15972,
+      "gl_objects": 26988,
       "base_voltages_kv": [
         500.0,
         275.0,
@@ -219,6 +225,7 @@
         66.0,
         33.0,
         22.0,
+        11.0,
         6.0,
         1.5,
         1.0
@@ -229,17 +236,17 @@
     {
       "region": "kansai",
       "counts": {
-        "substations": 934,
-        "lines": 4017,
-        "plants": 1518,
-        "transformers": 735,
-        "busbar_sections": 292,
-        "busbar_sections_inferred": 149,
-        "bays": 413,
-        "switches": 413
+        "substations": 959,
+        "lines": 4134,
+        "plants": 1786,
+        "transformers": 961,
+        "busbar_sections": 373,
+        "busbar_sections_inferred": 208,
+        "bays": 458,
+        "switches": 458
       },
-      "eq_objects": 31803,
-      "gl_objects": 53227,
+      "eq_objects": 35035,
+      "gl_objects": 55036,
       "base_voltages_kv": [
         500.0,
         275.0,
@@ -264,17 +271,17 @@
     {
       "region": "chugoku",
       "counts": {
-        "substations": 565,
-        "lines": 3112,
-        "plants": 1173,
-        "transformers": 429,
-        "busbar_sections": 329,
-        "busbar_sections_inferred": 179,
-        "bays": 461,
-        "switches": 457
+        "substations": 571,
+        "lines": 3136,
+        "plants": 1291,
+        "transformers": 678,
+        "busbar_sections": 364,
+        "busbar_sections_inferred": 212,
+        "bays": 465,
+        "switches": 462
       },
-      "eq_objects": 23766,
-      "gl_objects": 43896,
+      "eq_objects": 26275,
+      "gl_objects": 44411,
       "base_voltages_kv": [
         500.0,
         275.0,
@@ -302,17 +309,17 @@
     {
       "region": "shikoku",
       "counts": {
-        "substations": 261,
-        "lines": 1449,
-        "plants": 688,
-        "transformers": 167,
-        "busbar_sections": 144,
-        "busbar_sections_inferred": 87,
+        "substations": 265,
+        "lines": 1457,
+        "plants": 735,
+        "transformers": 300,
+        "busbar_sections": 166,
+        "busbar_sections_inferred": 109,
         "bays": 224,
-        "switches": 223
+        "switches": 224
       },
-      "eq_objects": 10939,
-      "gl_objects": 19538,
+      "eq_objects": 12245,
+      "gl_objects": 19716,
       "base_voltages_kv": [
         500.0,
         220.0,
@@ -330,17 +337,17 @@
     {
       "region": "kyushu",
       "counts": {
-        "substations": 802,
-        "lines": 3391,
-        "plants": 2549,
-        "transformers": 632,
-        "busbar_sections": 403,
-        "busbar_sections_inferred": 231,
-        "bays": 513,
-        "switches": 509
+        "substations": 848,
+        "lines": 3547,
+        "plants": 4170,
+        "transformers": 733,
+        "busbar_sections": 468,
+        "busbar_sections_inferred": 282,
+        "bays": 544,
+        "switches": 540
       },
-      "eq_objects": 29242,
-      "gl_objects": 50709,
+      "eq_objects": 32948,
+      "gl_objects": 55502,
       "base_voltages_kv": [
         500.0,
         220.0,
@@ -354,7 +361,8 @@
         6.6,
         6.0,
         1.5,
-        1.0
+        1.0,
+        0.06
       ],
       "eq_file": "kyushu_EQ.xml",
       "gl_file": "kyushu_GL.xml"
@@ -364,15 +372,15 @@
       "counts": {
         "substations": 60,
         "lines": 117,
-        "plants": 32,
-        "transformers": 54,
+        "plants": 35,
+        "transformers": 72,
         "busbar_sections": 16,
         "busbar_sections_inferred": 11,
         "bays": 8,
         "switches": 8
       },
-      "eq_objects": 1292,
-      "gl_objects": 1715,
+      "eq_objects": 1454,
+      "gl_objects": 1736,
       "base_voltages_kv": [
         132.0,
         66.0,

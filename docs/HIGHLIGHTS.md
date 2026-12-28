@@ -173,7 +173,8 @@ README に載せていた各リリースの要点を、原文のまま移した�
 - 🗄 **`data/*.geojson` are now DB-derived artifacts.** The unified database
   (`ajgrid db ingest` → `data/grid.db`) is the source of truth; the published GeoJSON is
   regenerated from it with per-field provenance markers (`"_src:capacity_mw": "p03_db"`),
-  so authoritative values (国土数値情報 P03) ride in the public files WITHOUT breaking the
+  so authoritative values (then 国土数値情報 P03, dropped on 2026-12-24 for its non-commercial terms;
+  now the operators' own disclosures) ride in the public files WITHOUT breaking the
   mechanical-update loop — re-ingest preserves their sources (regression-pinned).
 - 🧭 **OSM case studies** ([docs/reports/](docs/reports/2026-06-10_fable5_osm_case_studies.md)):
   kansai (map density ≠ electrical usability), hokuriku (attribute gaps break connectivity),

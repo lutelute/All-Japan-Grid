@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """回線数(並列回線 `par`)の出典補完 — 介入#44 候補(2026-09-02).
 
+**退役(2026-12-24)**: 正典を後から書き換える段は無くした。公表の回線数は DB の手直し(data/db/enrichments.jsonl、介入#85)にあり、ビルダーが読む。
+このスクリプトは経緯を読むため・候補を探すために残す。いまの正典への ``--write`` は止める(介入#44 の「退役」)。
+
 背景: 正典 `docs/data/built/all.json` の枝の `par` は OSM の `circuits`/`cables` タグ由来で、
 タグが無い線は 1 回線扱いになる。C① の N-1 スクリーニングで、本四連系(菰池二丁目~福江町
 三丁目 500kV・実系統 2 回線)がモデル上 1 回線=橋になり、開放すると四国 467 バスが分離する
@@ -791,6 +794,8 @@ def main(argv=None) -> int:
                     help="出典の原本を読まず、追跡している台帳(--ledger)だけから適用する。"
                          "原本が手元に無いときは自動でこの道になる(clone した人の再現用)")
     args = ap.parse_args(argv)
+    if args.write and Path(args.built).resolve() == BUILT.resolve():
+        ap.error("退役した段(介入#44)なので、いまの正典には書かない。理由は冒頭の説明と docs/MODEL_INTERVENTIONS.md")
 
     built = json.loads(Path(args.built).read_text(encoding="utf-8"))
     model = Model(built)

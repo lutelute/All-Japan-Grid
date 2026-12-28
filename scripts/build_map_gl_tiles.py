@@ -51,9 +51,9 @@ OUT_MANIFEST = os.path.join(MAP_DIR, "grid_gl.json")
 
 # タイルに残す属性(詳細カードと色分けに使うものだけ。_region_ja は地域の表から引く)
 KEEP = {
-    "lines": ["_voltage_kv", "_display_name", "_region", "_main", "_par"],
+    "lines": ["_voltage_kv", "_display_name", "_region", "_main", "_par", "_ps", "_ks", "_wc", "_ws", "_km", "_ug", "_est"],
     "subs": ["_voltage_kv", "_display_name", "_region", "_main", "name", "voltage_kv",
-             "category_ja", "operator", "operator_en", "frequency_hz"],
+             "category_ja", "operator", "operator_en", "frequency_hz", "_lv", "_tr"],
     "plants": ["_display_name", "_region", "fuel_type", "capacity_mw", "capacity_mw_sourced",
                "capacity_source_url", "capacity_source_note"],
 }
@@ -172,15 +172,17 @@ def main():
             fn = os.path.join(tmp, f"{layer}.geojson")
             with open(fn, "w", encoding="utf-8") as f:
                 json.dump({"type": "FeatureCollection", "features": out}, f, ensure_ascii=False, separators=(",", ":"))
-            layer_args += ["-L", f"{layer}:{fn}"]
-        cmd = [args.tippecanoe, "-o", OUT_PMTILES, "--force", "--quiet",
+            layer_args += ["-L", f"{layer}:{layer}.geojson"]
+        # tippecanoe は使った命令をタイルの metadata に書く。手元のパスが公開されないよう、作業フォルダの中の名前だけで呼ぶ
+        cmd = [args.tippecanoe, "-o", "grid.pmtiles", "--force", "--quiet",
                f"-Z{MIN_ZOOM}", f"-z{MAX_ZOOM}",
                "-r1",                      # 点を間引かない(全ズームに全部の変電所と発電所)
                "--no-feature-limit", "--no-tile-size-limit",
                "--no-tile-stats",          # 属性の統計を metadata に入れない(ページは読まない)
                "-n", "AGJ grid (map_gl)",
                "-A", "All-Japan-Grid / OpenStreetMap contributors"] + layer_args
-        subprocess.run(cmd, check=True)
+        subprocess.run(cmd, check=True, cwd=tmp)
+        shutil.move(os.path.join(tmp, "grid.pmtiles"), OUT_PMTILES)
         version = subprocess.run([args.tippecanoe, "--version"], capture_output=True, text=True)
         version = (version.stdout or version.stderr).strip()
     finally:

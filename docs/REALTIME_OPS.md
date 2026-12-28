@@ -125,7 +125,7 @@ NAS は 160core にしかマウントされていない（Mac 側は未マウン
 
 ```bash
 # 1) 成果物をサーバへ（rtk フック回避のため tar over ssh。rsync は使わない）
-/usr/bin/tar czf - dist/cim dist/cim_level2 dist/matpower_canonical \
+/usr/bin/tar czf - dist/cim dist/cim_canonical dist/matpower_national \
   data/structures data/osm_raw_towers docs/data/powerflow_full docs/data/flow_map \
   | ssh pws-ubuntu-server@10.0.70.42 'cd subsld && tar xzf -'
 

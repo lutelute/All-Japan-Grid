@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """断片解消キャンペーン第一波 — OSM実線ブリッジの検出と回収.
 
+**退役(2026-12-24)**: 正典を後から書き換える段は無くした。断片は 1 件ずつ見て、つなぐものは補足(介入#69・#76)に、つながないものは理由の台帳 data/reference/fragment_reasons.jsonl に入れた。
+このスクリプトは経緯を読むため・候補を探すために残す。いまの正典への ``--write`` は止める(介入#34 の「退役」)。
+
 原則(捏造ゼロ): 接続を「作る」のではなく、**OSMに実在する線(lines_all
 40,087本)のうち、断片ノードと本系統ノードの両方に物理的に接触しているのに
 built抽出で枝にならなかったもの**だけを、実線形ごと回収する。
@@ -96,6 +99,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args()
+    if args.write:
+        ap.error("退役した段(介入#34)なので、いまの正典には書かない。理由は冒頭の説明と docs/MODEL_INTERVENTIONS.md")
 
     built = json.loads((ROOT / "docs/data/built/all.json").read_text())
     nodes, edges = built["nodes"], built["edges"]

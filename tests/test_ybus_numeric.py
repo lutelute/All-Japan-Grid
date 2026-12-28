@@ -6,7 +6,7 @@
      機械精度で一致する
   3. 条件数ゲート(ybus_gate)を通る
   4. .mat / .npz の読み戻しが元行列とバイナリ一致
-  5. 回帰 pin(okinawa: 100バス/nnz324。モデル改善時のみ意図的に更新)
+  5. 回帰 pin(okinawa: 152バス/nnz466。モデル改善時のみ意図的に更新)
 
 okinawa 島(~0.4s)で全ゲートを実行する。
 """
@@ -82,13 +82,17 @@ def test_regression_pin_okinawa(okinawa_ybus):
     v5(2026-07-10): 介入#21既定ONで島内重複ノード1件がdedupされ 99→98
     (docs/reports/default_on_decision_2026-07-10.md)。
     2026-08-16 OSM再抽出の基底データ刷新(0e1bd177)で 98→100・nnz 321→324
-    (n_trafo と dedup 件数は不変)。"""
+    (n_trafo と dedup 件数は不変)。
+    2026-12-24 網の完成(docs/reports/network_completion_2026-12-24.md): 公表の変電所・線を補い 100→152・
+    nnz 324→466。公表に無い 132 kV の級を外して変圧器 19→9(#73・#78)。二重に取り出したノードは
+    正典を組むときにまとめる(#75)ので、ここで消すものは 0 件になった。
+    2026-12-26 鉄塔を共用するだけの線を分け(#94)、推測の引込を網から外した(#79 の見直し)ので 152→148・nnz 466→451。"""
     _out, meta = okinawa_ybus
-    assert meta["n_bus"] == 100
-    assert meta["nnz"] == 324
-    assert meta["n_trafo"] == 19
+    assert meta["n_bus"] == 148
+    assert meta["nnz"] == 451
+    assert meta["n_trafo"] == 9
     assert meta["dedup_nodes"]["enabled"]
-    assert meta["dedup_nodes"]["n_node_merged"] == 1
+    assert meta["dedup_nodes"]["n_node_merged"] == 0
 
 
 def test_v2_version_and_dc(okinawa_ybus):

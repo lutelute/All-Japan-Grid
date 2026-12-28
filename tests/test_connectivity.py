@@ -6,7 +6,9 @@ national.py(潮流)と built_view_all / build_editor_data(表示)が同一権威
   - 越境 stitch は同一電圧階級のみ(~110m)
   - OCCTO AC タイの定義は national.load_interconnections に一本化(6本)
 """
-from src.powerflow.connectivity import compute_connectivity, REGION_ISLAND
+import pytest
+
+from src.powerflow.connectivity import REGION_ISLAND, compute_connectivity, pick_class
 from src.powerflow.national import ISLANDS, load_interconnections
 
 
@@ -81,3 +83,43 @@ def test_ac_tie_definitions_single_source():
     assert len(asyncs) == 4
     ids = {t["id"] for t in ac}
     assert "ic_002" in ids  # 東北-東京
+
+
+def _cross(sub, **attrs):
+    """154 kV の線 A—X—B と 66 kV の線 C—X—D が座標 X で重なる。sub=1 なら X は変電所。"""
+    x = (36.0, 140.0)
+    node = lambda q, kv, sub=0: {"id": f"{q}{kv}", "lat": q[0], "lon": q[1], "kv": kv, "sub": sub,  # noqa: E731
+                                 "region": "tokyo", "name": "", **(attrs if q == x else {})}
+    a, b, c, d, far = (36.1, 140.0), (35.9, 140.0), (36.0, 140.1), (36.0, 139.9), (36.2, 140.0)
+    nodes = [node(x, 154.0, sub), node(x, 66.0, sub), node(a, 154.0), node(b, 154.0), node(far, 154.0),
+             node(c, 66.0), node(d, 66.0)]
+    edges = [{"a": list(p), "b": list(q), "kv": kv} for p, q, kv in
+             ((a, x, 154.0), (x, b, 154.0), (far, a, 154.0), (c, x, 66.0), (x, d, 66.0))]
+    return x, c, compute_connectivity(nodes, edges)
+
+
+def test_lines_crossing_at_a_tower_are_not_connected():
+    """線が交差するだけの塔では、電圧の違う線はつながっていない(介入#57)。変電所なら変圧器でつながる。"""
+    x, c, conn = _cross(sub=0)
+    assert conn["meta"]["components"]["east"] == 2
+    on_main = conn["on_main"]
+    assert on_main("tokyo", x, 154.0) and not on_main("tokyo", x, 66.0)     # 同じ座標でも、66 kV の点は本系統でない
+    assert not on_main("tokyo", c, 66.0) and not on_main("chubu", x, 154.0)
+    assert on_main("tokyo", list(x), 0)                                     # 電圧の分からない枝は一番高い電圧の点に着く
+    x, c, conn = _cross(sub=1)
+    assert conn["meta"]["components"]["east"] == 1 and conn["on_main"]("tokyo", x, 66.0)
+
+
+def test_lines_meeting_in_a_yard_without_a_transformer_are_not_connected(monkeypatch):
+    """変圧器が無いと分かっている敷地では、変電所でも電圧の違う線はつながっていない(介入#87)。"""
+    x, c, conn = _cross(sub=1, no_transformer=1)
+    assert conn["meta"]["components"]["east"] == 2 and not conn["on_main"]("tokyo", x, 66.0)
+    assert conn["on_main"]("tokyo", x, 154.0) and conn["on_main"]("tokyo", x, 0)
+    monkeypatch.setenv("AGJ_NO_TRANSFORMER", "off")
+    assert _cross(sub=1, no_transformer=1)[2]["meta"]["components"]["east"] == 1
+
+
+@pytest.mark.parametrize("kv,classes,want", [
+    (66, {66.0, 154.0}, 66.0), (0, {66.0, 154.0}, 154.0), (0, {0.0, 154.0}, 0.0), (77, {66.0, 275.0}, 66.0), (66, {0.0}, 0.0)])
+def test_edge_end_is_read_by_its_voltage(kv, classes, want):
+    assert pick_class(kv, classes) == want

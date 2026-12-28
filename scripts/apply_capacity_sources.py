@@ -4,16 +4,17 @@
     PYTHONPATH=. python scripts/apply_capacity_sources.py
 
 オーナー方針「嘘をつかず必ず引用」を**表示まで貫く**: 出典DBの検証済み容量を
-docs/data の plants_*/generators.geojson に
+docs/data の plants_*.geojson に
   capacity_mw_sourced / capacity_source_url / capacity_source_type /
   capacity_source_conf / capacity_source_note
 として付与し、grid_map の popup/CSV が「公式容量 X MW [出典リンク]」を出せるようにする。
-**元の capacity_mw(OSM/P03)は保持**(比較用=OSM過小値が出典で正される様子が見える)。
+**元の capacity_mw(発電所の層の値)は保持**(比較用=OSM過小値が出典で正される様子が見える)。
 
 突合(2経路・混線しない):
   1. 名前照合 — plant_key が "geo:" 以外のレコード。発電所名の完全一致 + 正規化一致
      (「発電所/株式会社/空白」のみ除去。火力/水力/原子力/第一/第二は温存)。同名は
-     confidence 高(official>wikipedia>) を優先。
+     confidence 高(official>wikipedia>) を優先。plant_key に座標のある行は、そこから 20 km より遠い
+     同名の発電所には当てない(same_place)。
   2. 座標キー照合 — plant_key = "geo:<region>:<lon.4f>,<lat.4f>" のレコード。
      発電所名が全国で非一意(「〇〇市発電所」等の自動命名)な場合の安定キー。
      D層Pointの4桁丸め座標+_regionと完全一致で照合。**geoレコードは名前索引に入れない**
@@ -28,6 +29,7 @@ docs/data の plants_*/generators.geojson に
 base extract(data/直下のOSM生抽出)は触らない。本スクリプトは docs/data の D層のみ更新。
 """
 import json
+import math
 import os
 import re
 import sys
@@ -37,10 +39,9 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from capacity_provenance import load_records  # noqa: E402
 
 DATA = os.path.join(ROOT, "docs", "data")
-TARGETS = ["generators.geojson", "plants_all.geojson", "plants_utility.geojson", "plants_ipp.geojson"]
-# 1 地物限りにするのは発電所の地物のファイルだけ。generators.geojson は号機の地物で、出典の値(発電所全体)を
-# 号機それぞれに持たせる約束(足し合わせない。audit_capacity_provenance_reach の多重計上の注意)のまま
-PLANT_TARGETS = ["plants_all.geojson", "plants_utility.geojson", "plants_ipp.geojson"]
+# どれも発電所の地物のファイル(1 地物が発電所 1 か所)。generators.geojson は、この段の結果から作る
+# (scripts/export_generators_geojson.py。2026-12-24 まで号機ごとの地物で、ここで出典の値を付けていた)
+TARGETS = ["plants_all.geojson", "plants_utility.geojson", "plants_ipp.geojson"]
 CONF_RANK = {"high": 2, "medium": 1, "low": 0}
 
 SOURCED_FIELDS = [
@@ -123,6 +124,23 @@ def fuel_compatible(rec, ft) -> bool:
         return False
 
 
+#: 台帳の行の座標(plant_key)から、これより遠い同名の地物は別の発電所とみる。座標のずれは最大でも数 km
+SAME_NAME_KM = 20.0
+
+
+def same_place(rec, ft) -> bool:
+    """名前レコードの座標と feature の場所が合うか(2026-12-23)。座標の無い行・Point 以外は判定しない(True)。
+
+    実例: 「大河内発電所」は兵庫(関西電力、揚水 1,280MW)と宮崎(九州電力、12MW)にあり、名前だけで当てると
+    宮崎の 66kV に 1,280MW の幻の電源が立った。"""
+    ll = legacy_key_latlon(rec)
+    g = ft.get("geometry") or {}
+    if not ll or g.get("type") != "Point":
+        return True
+    lon, lat = g["coordinates"][:2]
+    return math.hypot((ll[0] - lat) * 110.95, (ll[1] - lon) * 111.32 * math.cos(math.radians(lat))) <= SAME_NAME_KM
+
+
 def choose_record(name_rec, geo_rec, ft):
     """名前照合とgeoキー照合が同一featureで競合したときの優先規則。"""
     if not geo_rec:
@@ -164,13 +182,13 @@ def raises_capacity(rec, ft) -> bool:
 def name_owners(data_dir, by_name, by_norm):
     """名前照合の出典の値を当てる 1 地物を、全ファイル(TARGETS)を通して決める(2026-10-29)。
 
-    出典の値は発電所全体の値。発電所の地物のファイル(PLANT_TARGETS)で、同じ地域・同じ名前の feature が 2 つ以上あるときは、OSM 容量が出典の値に
+    出典の値は発電所全体の値。同じ地域・同じ名前の feature が 2 つ以上あるときは、OSM 容量が出典の値に
     最も近い 1 つに当て、残りには容量を増やす向き(raises_capacity)なら当てない。ファイルごとに決めると、発電事業者だけのファイル(plants_ipp)では同名の
     電力会社の feature が見えず、そこに当ててしまう(川崎火力: JERA と JR東日本)。
     戻り値: {(地域, 出典の名前): (当てる feature の同一性, 同一性の数)}。
     """
     best, idents = {}, {}
-    for tgt in PLANT_TARGETS:
+    for tgt in TARGETS:
         path = os.path.join(data_dir, tgt)
         if not os.path.exists(path):
             continue
@@ -180,7 +198,7 @@ def name_owners(data_dir, by_name, by_norm):
             p = ft.get("properties") or {}
             name = (p.get("_display_name") or p.get("name") or "").strip()
             rec = by_name.get(name) or (by_norm.get(norm(name)) if name else None)
-            if not rec or not fuel_compatible(rec, ft):
+            if not rec or not same_place(rec, ft) or not fuel_compatible(rec, ft):
                 continue
             key = (p.get("_region"), rec["name"])
             ident = feature_ident(ft)
@@ -234,6 +252,8 @@ def main(data_dir=DATA, records=None):
             p = ft.get("properties") or {}
             name = (p.get("_display_name") or p.get("name") or "").strip()
             name_rec = by_name.get(name) or (by_norm.get(norm(name)) if name else None)
+            if name_rec and not same_place(name_rec, ft):
+                name_rec = None
             if name_rec and not fuel_compatible(name_rec, ft):
                 fuel_vetoed.append((name, p.get("fuel_type"), name_rec["name"],
                                     name_rec["value"]))
@@ -243,7 +263,7 @@ def main(data_dir=DATA, records=None):
         for i, ft in enumerate(d.get("features", [])):
             p = ft.get("properties") or {}
             name_rec = name_recs_of[i]
-            own = owners.get((p.get("_region"), name_rec["name"])) if (name_rec and tgt in PLANT_TARGETS) else None
+            own = owners.get((p.get("_region"), name_rec["name"])) if name_rec else None
             if own and own[1] > 1 and feature_ident(ft) != own[0] and raises_capacity(name_rec, ft):
                 name_rec = None
                 name_dup_skipped += 1

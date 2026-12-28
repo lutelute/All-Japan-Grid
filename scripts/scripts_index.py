@@ -69,8 +69,8 @@ def referenced_names() -> str:
 
 # 正典の入口(ここから呼ばれていれば「現役」)。ダッシュボードのカードは別に見る(旧系譜の道具にも
 # 「旧系譜」と注記したカードがあるため、カードから呼ばれているだけでは現役としない)
-ENTRY_FILES = ("scripts/regenerate_all.py", "scripts/realtime_cycle.sh", "scripts/realtime_publish.sh",
-               "Snakefile", ".github/workflows/*.yml", "src/cli.py")
+ENTRY_FILES = ("scripts/regenerate_all.py", "scripts/regenerate_derived.py", "scripts/realtime_cycle.sh",
+               "scripts/realtime_publish.sh", "Snakefile", ".github/workflows/*.yml", "src/cli.py")
 CARD_FILE = "docs/data/tools_catalog.json"
 # 旧系譜の網を組む関数(tests/test_pages_dashboard.py の LEGACY_IMPORT と同じ判定)
 LEGACY_IMPORT = re.compile(

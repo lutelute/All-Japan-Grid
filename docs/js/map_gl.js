@@ -77,10 +77,21 @@
             noname: "名称なし", close: "閉じる", sep: " ・ ",
             r_kv: "電圧", r_region: "地域", r_par: "回線数", r_conn: "つながり", r_shape: "線形",
             main: "本系統", off_main: "本系統から切れている", shape: "正典（built）の枝・形は OpenStreetMap",
+            r_wires: "素導体数", r_len: "長さ", r_ug: "地中・海底", r_est: "推定の道筋", r_lines: "着いている線", r_banks: "変圧器",
+            par_src: { published: "電力会社の公表", manual: "航空写真などで 1 本ずつ確認", tag: "OSM のタグ",
+                       cables: "推定：OSM の導体数 ÷ 3", adjacent: "推定：前後の区間と同じとした" },
+            par_none: "記載なし。1 本の線を 1 回線と数えた",
+            wires_src: { impedance: "電力会社の公表のインピーダンス", capacity: "電力会社の公表の設備容量",
+                         tag: "OSM のタグ", osm: "同じ線のほかの区間の OSM のタグ" },
+            n_circuits: function (n) { return n + " 回線"; }, n_wires: function (n) { return n + " 本"; }, per_phase: "1 相あたり",
+            level: function (kv, l, c) { return (kv > 0 ? kv + " kV" : "電圧不明") + "：" + l + " 線 " + c + " 回線"; },
+            level_wires: function (w) { return "1 相 " + w.join("・") + " 導体"; }, level_ug: function (n) { return "地中を含む線 " + n; },
+            bank: function (h, l, n) { return h + "/" + l + " kV × " + n + " 台"; },
+            published: "電力会社の公表", kv_guess: "推定：つながる先の線の電圧", overhead: "なし（架空）", lp: "（", rp: "）", comma: "、",
             r_cat: "種別", r_op: "運営", r_freq: "周波数",
             r_fuel: "燃料", r_cap_osm: "容量（OSM）", r_cap_src: "公式の容量", src_link: "出典",
             a_fit: "線の全体を見る", a_osm: "OpenStreetMap で見る", a_zoom: "この場所に寄る", a_subsld: "SubSLD で変電所の中を見る",
-            note_line: "線路定数は電圧階級ごとの代表値です（実測ではありません）。",
+            note_line: "「推定」は計算や前後の線から当てた値です。線路定数は、電圧・1 相の導体数・架空か地中か・電力会社ごとの代表値です（この線の実測ではありません）。",
             kv_unknown: "不明", kv_bad: "不明 (電圧タグ異常)",
             no_webgl: "この端末では WebGL が使えないため地図を描けません。Leaflet 版（map.html）を使ってください。",
             failed: "データを読めませんでした",
@@ -104,10 +115,22 @@
             noname: "Unnamed", close: "Close", sep: " · ",
             r_kv: "Voltage", r_region: "Region", r_par: "Circuits", r_conn: "Connection", r_shape: "Geometry",
             main: "Main grid", off_main: "Cut off from the main grid", shape: "Canonical model (built) branch; shape from OpenStreetMap",
+            r_wires: "Conductors per phase", r_len: "Length", r_ug: "Underground / submarine", r_est: "Estimated route",
+            r_lines: "Lines connected", r_banks: "Transformers",
+            par_src: { published: "published by the utility", manual: "checked one by one on aerial photos etc.", tag: "OSM tag",
+                       cables: "estimate: OSM cables ÷ 3", adjacent: "estimate: same as the neighbouring sections" },
+            par_none: "no record; each mapped line counted as one circuit",
+            wires_src: { impedance: "from the utility's published impedance", capacity: "from the utility's published capacity",
+                         tag: "OSM tag", osm: "OSM tag on another section of the same line" },
+            n_circuits: function (n) { return String(n); }, n_wires: function (n) { return String(n); }, per_phase: "",
+            level: function (kv, l, c) { return (kv > 0 ? kv + " kV" : "Unknown voltage") + ": " + l + (l === "1" ? " line, " : " lines, ") + c + (c === "1" ? " circuit" : " circuits"); },
+            level_wires: function (w) { return w.join("/") + " per phase"; }, level_ug: function (n) { return n + " with cable sections"; },
+            bank: function (h, l, n) { return h + "/" + l + " kV × " + n; },
+            published: "published by the utility", kv_guess: "estimate: voltage of the line it joins", overhead: "None (overhead)", lp: " (", rp: ")", comma: ", ",
             r_cat: "Type", r_op: "Operator", r_freq: "Frequency",
             r_fuel: "Fuel", r_cap_osm: "Capacity (OSM)", r_cap_src: "Official capacity", src_link: "source",
             a_fit: "Show the whole line", a_osm: "Open in OpenStreetMap", a_zoom: "Zoom in here", a_subsld: "Inside this substation (SubSLD)",
-            note_line: "Line constants are typical values per voltage class, not measurements.",
+            note_line: "Values marked as estimates are inferred, not recorded. Line constants are typical values per voltage, conductors per phase, overhead or underground, and utility, not measurements of this line.",
             kv_unknown: "Unknown", kv_bad: "Unknown (bad voltage tag)",
             no_webgl: "WebGL is not available on this device, so the map cannot be drawn. Use the Leaflet version (map.html).",
             failed: "Could not load the data",
@@ -375,6 +398,28 @@
     }
     function pointLL(g) { return { lng: g.coordinates[0], lat: g.coordinates[1] }; }
 
+    function note(s) { return s ? '<span class="val-note">' + esc(t("lp") + s + t("rp")) + "</span>" : ""; }
+    function fmtKm(v) { return v < 1 ? Math.round(v * 1000) + " m" : (v < 10 ? (+v).toFixed(1) : String(Math.round(v))) + " km"; }
+    function wiresText(p) {
+        if (!p._wc) return esc(t("kv_unknown"));
+        return esc(t("n_wires")(p._wc)) + note([t("per_phase"), t("wires_src")[p._ws]].filter(Boolean).join(t("comma")));
+    }
+    // 着いている線「275:4/8/2-4/1;66:6/11//2」= 級:線の数/回線数/1 相の導体数/地中の線の数(src/model/canon_sites.py)
+    function levelsText(s) {
+        return String(s).split(";").map(function (x) {
+            var kv = x.split(":")[0], v = (x.split(":")[1] || "").split("/");
+            var more = [v[2] ? t("level_wires")(v[2].split("-")) : "", +v[3] ? t("level_ug")(v[3]) : ""].filter(Boolean).join(t("comma"));
+            return esc(t("level")(kv, v[0], v[1])) + note(more);
+        }).join("<br>");
+    }
+    // 公表の変圧器の台数「275/66x3;66/6x2」。配電用の 6・3 は公表の 6.6・3.3 kV
+    function banksText(s) {
+        return String(s).split(";").map(function (x) {
+            var v = x.split("x"), kv = v[0].split("/");
+            return esc(t("bank")(kv[0], { "6": "6.6", "3": "3.3" }[kv[1]] || kv[1], v[1]));
+        }).join("<br>") + note(t("published"));
+    }
+
     function lineCard(c) {
         var p = c.props;
         var selRef = c.sel;
@@ -382,10 +427,13 @@
             kind: t("k_lines"), color: voltageColor(p._voltage_kv || 0),
             title: nameOf(p, "lines") || t("noname"),
             sub: esc([fmtKv(p._voltage_kv), regionName(p)].filter(Boolean).join(t("sep"))),
-            rows: [[t("r_kv"), esc(fmtKv(p._voltage_kv))], [t("r_region"), esc(regionName(p))],
-                   [t("r_par"), p._par ? esc(String(p._par)) : "—"],
+            rows: [[t("r_kv"), esc(fmtKv(p._voltage_kv)) + (p._ks ? note(t("kv_guess")) : "")], [t("r_region"), esc(regionName(p))],
+                   [t("r_par"), p._par ? esc(t("n_circuits")(p._par)) + note(t("par_src")[p._ps] || t("par_none")) : "—"],
+                   [t("r_wires"), wiresText(p)],
+                   [t("r_len"), p._km ? esc(fmtKm(p._km)) : "—"],
+                   [t("r_ug"), p._ug ? esc(fmtKm(p._ug)) : t("overhead")],
                    [t("r_conn"), p._main === false ? t("off_main") : t("main")],
-                   [t("r_shape"), t("shape")]],
+                   [t("r_shape"), t("shape")]].concat(p._est ? [[t("r_est"), esc(fmtKm(p._est))]] : []),
             actions: [{ text: t("a_fit"), onClick: function () { if (selRef) fitWhole(selRef, 0, null); } },
                       { text: t("a_osm"), href: osmLink(c.lngLat), blank: true }],
             note: t("note_line"),
@@ -399,6 +447,8 @@
         if (p.operator) rows.push([t("r_op"), esc(state.lang === "en" && p.operator_en ? p.operator_en : p.operator)]);
         if (p.frequency_hz) rows.push([t("r_freq"), esc(p.frequency_hz + " Hz")]);
         if (p._main != null) rows.push([t("r_conn"), p._main ? t("main") : t("off_main")]);
+        if (p._lv) rows.push([t("r_lines"), levelsText(p._lv)]);
+        if (p._tr) rows.push([t("r_banks"), banksText(p._tr)]);
         return {
             kind: t("k_subs"), color: voltageColor(p._voltage_kv || 0),
             title: nameOf(p, "subs") || t("noname"),

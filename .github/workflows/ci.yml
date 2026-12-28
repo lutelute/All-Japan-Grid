@@ -46,7 +46,7 @@ jobs:
       # README の数字(規模・介入件数・版)はデータから cog で生成している。モデルを作り直して
       # 数字が変わったのに README を書き直していなければ落ちる → `cog -I . -r README.md` で直す
       - name: README numbers match the data
-        run: python -m cogapp -I . --check README.md
+        run: python -m cogapp -I . --check README.md DATA_CATALOG.md docs/DATASET.md
       - name: Full suite incl. 旧系譜の記録 sweep (weekly)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         env:
@@ -82,6 +82,13 @@ jobs:
           git status --short
           git diff --stat --exit-code -- . ':!docs/data/MODEL_VERSION.json' ':!docs/reports/circuit_sources_*'
           git diff --quiet -- docs/data/built/all.json && echo "正典 docs/data/built/all.json はコミットとバイト一致"
+      # 正典や設定を変えたのに、そこから作るほかの出力(地図のタイル・感度・点検の記録など)を作り直し忘れていないか。
+      # 流すのではなく、作ったときの入力の指紋(docs/data/derived_fingerprints.json)を、いまのファイルと比べるだけ。
+      # 日別断面は毎時の処理が書き換えるので見ない。直し方は docs/REPRODUCIBILITY.md の「正典を変えた PR でやること」
+      - name: 派生物が、いまの正典と設定から作った物か
+        env:
+          PYTHONPATH: .
+        run: python scripts/regenerate_derived.py --check --skip day_flows
       # 落ちたときは、作り直した側のファイルとライブラリの版を残す(手元で比べる)
       - name: 違いを残す(落ちたとき)
         if: failure()

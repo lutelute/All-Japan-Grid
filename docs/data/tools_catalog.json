@@ -452,8 +452,7 @@
       ],
       "doc": "docs/INTEROP.md",
       "source": "examples/import_quickstart.py",
-      "lineage": "snapped",
-      "lineage_note": "読むのは CIM Level 2 と地域別の .mat で、どちらも旧系譜（スナップ済みトポロジ）から書いたものです。正典の全国ケースは「データセットをダウンロード」と「MATPOWER ケースを書き出す」から。"
+      "lineage": "built"
     },
     {
       "id": "cim",
@@ -466,7 +465,7 @@
         "CIM",
         "CGMES"
       ],
-      "doc": "docs/CIM_MAPPING.md",
+      "doc": "docs/CIM_PROFILE.md",
       "source": "scripts/export_cim_level2.py",
       "lineage": "mixed",
       "lineage_note": "既定（--topology canonical）は正典の 4 島から書き出します。同じスクリプトで旧系譜（地域別のスナップ済みの網・--topology snapped）も比較用に書けます。"

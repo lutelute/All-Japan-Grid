@@ -32,6 +32,7 @@ os.chdir(os.path.join(os.path.dirname(__file__), ".."))
 from src.uc.pf_injection import (  # noqa: E402
     inject_dispatch,
     scale_loads_to,
+    settle_storage,
     uc_snapshot,
 )
 from src.uc.scenario import build_national_scenario  # noqa: E402
@@ -132,8 +133,9 @@ def main() -> int:
         snap_h = uc_snapshot(uc, scn.generators, hh, region=region)
         # 元のnetは触らず時刻ごとに複製へ注入（単一断面なら複製不要）
         net_h = _copy.deepcopy(net) if len(hours_list) > 1 else net
-        ratio = scale_loads_to(net_h, float(net_dem[hh]))
-        inj = inject_dispatch(net_h, snap_h)
+        placed, netted = settle_storage(net_h, snap_h)
+        ratio = scale_loads_to(net_h, float(net_dem[hh]) - sum(netted.values()))
+        inj = inject_dispatch(net_h, placed)
         ac = run_powerflow(net_h, "ac")
         row = {
             "hour": hh,

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """TEPCO公表で解決した孤立変電所の接続を、正典を壊さず検証・worklist化する。
 
+**退役(2026-12-24)**: 正典を後から書き換える段は無くした。公表の接続は data/*_supplement.geojson(介入#69)にあり、ビルダーが読む。
+このスクリプトは経緯を読むため・候補を探すために残す。いまの正典への ``--write`` は止める(介入#28 の「退役」)。
+
 reconcile_isolated_tepco.py が出した★解決(孤立変電所→線→本系統変電所)を、
 built/all.json に足したら「本系統外」が幾つ減るかを**ドライラン**で確かめる
 (docs/data/built/ は書き換えない)。既存の reconnector.py は最寄りbus合成接続=
@@ -41,6 +44,8 @@ def main() -> int:
     ap.add_argument("--revert", action="store_true",
                     help="バックアップから all.json を復元(③無効化)")
     args = ap.parse_args()
+    if args.write:
+        ap.error("退役した段(介入#28)なので、いまの正典には書かない。理由は冒頭の説明と docs/MODEL_INTERVENTIONS.md")
 
     if args.revert:
         if BAK.exists():

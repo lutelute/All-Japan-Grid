@@ -82,24 +82,32 @@ def test_okinawa_builder_pins(okinawa_topo):
     # 主成分シェアは 0.941(floor 0.80)を維持している。
     # (78->79 real, 21->22 jct, 114->115 branches, 6->7 components,
     # 37->38 multi)。n_gens / max_parallel は不変。
-    assert m["n_real_subs"] == 79
-    assert m["n_junctions"] == 22
-    assert m["n_branches"] == 115
-    assert m["n_gens"] == 22
-    assert m["n_components"] == 7
-    assert m["multi_circuit_branches"] == 38
-    assert m["max_parallel"] == 5
+    # 2026-12-24 網の完成(docs/reports/network_completion_2026-12-24.md): 沖縄電力の公表の一覧にあって基底に
+    # 無かった変電所と線を補い(#69)、引込と線の続きを足した(#76・#79)。公表に無い 132 kV の級は
+    # 外した(#73・#78)。回線数は公表の値で入れた(#85)ので、2 回線以上の枝が 38 → 107 本になった。
+    # (79->104 real, 22->48 jct, 115->160 branches, 22->27 gens, 7->8 components)
+    # 2026-12-26: 鉄塔を共用するだけの線を分け(#94)、推測の引込を網から外した(#79 の見直し)。鉄塔から出て同じ
+    # 鉄塔へ戻る輪の分を回線数に足さない(#85 の追補)ので、5 回線の枝は 4 回線になった。
+    # (48->44 jct, 160->156 branches, 8->9 components, 107->106 multi, max_parallel 5->4)
+    assert m["n_real_subs"] == 104
+    assert m["n_junctions"] == 44
+    assert m["n_branches"] == 156
+    assert m["n_gens"] == 27
+    assert m["n_components"] == 9
+    assert m["multi_circuit_branches"] == 106
+    assert m["max_parallel"] == 4
 
 
 def test_okinawa_quality_floors(okinawa_topo):
     m = okinawa_topo
-    assert m["largest_comp_share"] >= 0.80
+    assert m["largest_comp_share"] >= 0.90    # 2026-12-26: 0.939
     assert m["unknown_kv_share"] <= 0.03
     # circuits/cables tags must keep driving the parallel counts.
     # Floor recalibrated 0.40 -> 0.38 (ledger 85): tip joints and explicit
     # lead-ins are evidence-less single-circuit edges by design, diluting
     # the share (measured 0.3855) without weakening the tag-driven counts.
-    assert m["evidenced_circuit_share"] >= 0.38
+    # 2026-12-24: 公表の回線数を way のタグへ入れた(#85)ので 0.39 → 0.84。下限も上げる
+    assert m["evidenced_circuit_share"] >= 0.80
     # voltage provenance: tags must dominate any inference. The okinawa
     # prop count went 1 -> 0 at ledger 91 (the last untagged segment now
     # joins via its name-claimed tip and merges into the tagged corridor,
@@ -114,29 +122,42 @@ def test_okinawa_tag_coverage():
     assert t["voltage_fill"] >= 0.90
     # circuits is the unexploited direct evidence of parallel circuits —
     # if this jumps after a refetch, the builder should start consuming it.
-    assert t["circuits_fill"] >= 0.40
+    # 2026-12-24: 公表の値で埋めて 0.84(#85)
+    assert t["circuits_fill"] >= 0.80
 
 
 def test_okinawa_solved_quality():
     s = solved_metrics("okinawa")
     assert s["dc_converged"] is True
     assert s["ac_converged"] is True
-    # 4 = main island + genuinely separate islands (Miyako etc.); the
+    # 3 = main island + genuinely separate islands (Miyako etc.); the
     # pipeline deliberately does NOT fabricate >5 km sea-strait bridges —
     # real islands are solved in place via multi_slack.
-    assert s["n_components"] == 4
-    assert s["synthetic_rate"] <= 0.13       # phase-10c: 9/81 = 11.1%
-    # full-model okinawa sags to 0.647: voltage propagation typed the
-    # northern 66 kV spur (喜瀬/松田) that previously hid at an inferred
-    # higher class — honest physics on a long uncompensated radial. The
-    # AC product is the backbone model, asserted at >= 0.95 below.
-    assert 0.60 < s["ac_vm_min"] <= 1.05
+    # (4 → 3: 2026-12-24 の網の完成で、本島の断片が 1 つ本系統につながった)
+    assert s["n_components"] == 3
+    assert s["synthetic_rate"] <= 0.05       # 2026-12-26: 6/153 = 3.9% (phase-10c は 11.1%)
+    # 0.647 (2026-06) → 0.770 (2026-08) → 0.934 (2026-12-24): 北部の 66 kV が 1 回線の長い枝
+    # だったのを、公表の回線数と欠けていた線で直した。
+    assert 0.90 < s["ac_vm_min"] <= 1.05
 
 
-def test_okinawa_backbone_product_quality():
+def test_okinawa_keeps_the_66kv_layer_when_asked_for_a_backbone():
+    """沖縄の 132 kV は母線が 20 に届かないので、基幹だけの網に絞らず 66 kV まで残す。
+
+    2026-12-24 まではここで「132 kV だけの網の電圧 >= 0.95」を見ていた(母線 23)。公表に無い 132 kV の級を
+    外した(#73・#78)ところ 132 kV の母線が reduce_to_backbone の下限 20 を割り、しきい値が 66 kV へ下がる。
+    基幹の網の電圧は、154 kV 以上に絞れる四国で見る(下の試験)。"""
     s = solved_metrics("okinawa", backbone_kv=154.0)
     assert s["dc_converged"] is True and s["ac_converged"] is True
-    assert s["ac_vm_min"] >= 0.95            # measured 1.006 (2026-06-10)
+    assert s["backbone"]["effective_min_kv"] == 66.0 and s["backbone"]["reduced"] is False
+    assert s["ac_vm_min"] >= 0.90
+
+
+def test_shikoku_backbone_product_quality():
+    s = solved_metrics("shikoku", backbone_kv=154.0)
+    assert s["backbone"]["effective_min_kv"] == 154.0 and s["backbone"]["reduced"] is True
+    assert s["dc_converged"] is True and s["ac_converged"] is True
+    assert s["ac_vm_min"] >= 0.95            # 2026-12-24: 1.005(前の版 0.990)
 
 
 # ── quality floors on a second (mid-size) region ─────────────────────────────
@@ -144,10 +165,11 @@ def test_okinawa_backbone_product_quality():
 def test_shikoku_quality_floors():
     m = topology_metrics("shikoku")
     # 2026-06 baseline: 56 components, 56.8% coverage, 31.9% unknown kv.
+    # 2026-12-24: 47 components, 63.1% coverage, 4.8% unknown kv(網の完成)。下限を締めた。
     # Floors are set below baseline; improvements tighten them, regressions trip.
-    assert m["n_components"] <= 70
-    assert m["largest_comp_share"] >= 0.50
-    assert m["unknown_kv_share"] <= 0.40
+    assert m["n_components"] <= 60
+    assert m["largest_comp_share"] >= 0.58
+    assert m["unknown_kv_share"] <= 0.10
 
 
 # ── report rendering / baseline diff (no data dependency) ────────────────────

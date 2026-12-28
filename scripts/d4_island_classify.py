@@ -27,8 +27,9 @@ from scipy.spatial import cKDTree
 from src.powerflow.snapped_topology import build_network_snapped
 
 
-def _xy(lat: float, lon: float):
-    return (lon * 111.0 * math.cos(math.radians(lat)), lat * 111.0)
+def _xy(lat: float, lon: float, lat0: float):
+    """1 つの緯度 ``lat0`` の縮みを使う平面の座標(km)。端ごとの緯度で縮めると、南北の差が東西の差に化ける。"""
+    return (lon * 111.0 * math.cos(math.radians(lat0)), lat * 111.0)
 
 
 def classify(region: str, near_km: float = 0.3, far_km: float = 5.0):
@@ -47,7 +48,8 @@ def classify(region: str, near_km: float = 0.3, far_km: float = 5.0):
     main = set(comps[0])
     islands = comps[1:]
     main_ids = sorted(main)
-    main_xy = np.array([_xy(*pos[n]) for n in main_ids])
+    lat0 = float(np.mean([pos[n][0] for n in main_ids]))
+    main_xy = np.array([_xy(*pos[n], lat0) for n in main_ids])
     tree = cKDTree(main_xy)
 
     buckets = {"isolated_sub": [], "weld": [], "mid": [], "far": []}
@@ -63,7 +65,7 @@ def classify(region: str, near_km: float = 0.3, far_km: float = 5.0):
             })
             continue
         inodes = [n for n in isl if n in pos]
-        ixy = np.array([_xy(*pos[n]) for n in inodes])
+        ixy = np.array([_xy(*pos[n], lat0) for n in inodes])
         d, idx = tree.query(ixy)
         k = int(d.argmin())
         mind = float(d[k])

@@ -161,6 +161,21 @@ class Substation:
             ``_src:<field>`` / ``_srcurl:<field>`` markers, e.g.
             ``{"name": {"src": "nominatim", "url": "https://…"}}``.
             None when the feature carried no markers (Phase 1-B 出典透過).
+        uid: Identity of the source feature (``w123`` / ``n123`` / ``r123`` for
+            OSM, ``agj:…`` for features added from disclosures). The same
+            station carries the same uid in every region extract, so copies can
+            be recognised across regions (介入#75). Empty for line junctions.
+        plants: Sites (``w123`` / ``r123``) of the power plants whose yard this
+            point is in — where generators attach (介入#83). Set on switchyards
+            and on the line vertices that end inside a plant.
+        no_transformer: Lines of different voltages meet in this yard but
+            nothing transforms between them (cable risers, switching stations,
+            customers fed twice) — one bus per class, no transformer (介入#87).
+        kind: Empty for utility substations. Sites with no demand of their own
+            (power-plant yards, switching/converter stations, cable risers;
+            the keys of ``src.powerflow.site_kind.NO_LOAD_KINDS``) are skipped
+            by the load allocation (介入#82); customers' own substations are
+            ``industrial`` / ``traction`` (介入#93).
     """
 
     id: str
@@ -175,6 +190,10 @@ class Substation:
     grid_class: str = ""
     description: str = ""
     provenance: Optional[dict] = None
+    uid: str = ""
+    plants: tuple = ()
+    no_transformer: bool = False
+    kind: str = ""
 
     def __post_init__(self) -> None:
         """Validate fields after initialization."""

@@ -489,7 +489,8 @@ def builder_hook(net, bus_of, nodes, edges, coord_nodes, nameplates, freq,
                  implicit_stepdown: bool) -> Dict:
     """build_island_net から 1 箇所で呼ばれる入口。kv_class を常に付け、#43a はフラグ時のみ。"""
     stats = assign_line_classes(net, bus_of, nodes, edges, coord_nodes)
-    unknown = {int(b) for i, b in bus_of.items() if not float(nodes[i].get("kv") or 0)}
+    known = {int(b) for i, b in bus_of.items() if float(nodes[i].get("kv") or 0)}
+    unknown = {int(b) for b in bus_of.values()} - known
     net._unknown_kv_buses = unknown
     ledger, reclass = [], []
     if implicit_stepdown:

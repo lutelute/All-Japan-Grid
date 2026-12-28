@@ -22,5 +22,6 @@ def test_status_rules():
     assert st("export_matpower_canonical.py") == "現役"          # 正典の手順・CLI が呼ぶ
     assert st("realtime_publish.sh") == "現役"
     assert st("uc_to_pf.py") == "退役"                           # 台帳で指定
-    assert st("export_generators_geojson.py") == "起動不可"      # src.parser が無い(C2)
+    assert st("export_generators_geojson.py") == "現役"          # 発電所の層から作る(2026-12-24 に書き直した)
+    assert st("apply_node_hygiene.py") == "退役"                 # 正典を後から書き換えていた段
     assert st("run_cpf.py") == "旧系譜"                          # カードはあるが旧系譜(と注記)

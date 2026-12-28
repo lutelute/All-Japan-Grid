@@ -19,7 +19,6 @@
     77.0,
     66.0,
     33.0,
-    30.0,
     22.0,
     6.6
   ],
@@ -29,67 +28,144 @@
       "files": {
         "EQ": [
           "okinawa_L2_EQ.xml",
-          1032
+          2357
         ],
         "TP": [
           "okinawa_L2_TP.xml",
-          200
+          1008
         ],
         "SSH": [
           "okinawa_L2_SSH.xml",
-          647
+          1136
         ],
         "SV": [
           "okinawa_L2_SV.xml",
-          101
+          469
         ],
         "GL": [
           "okinawa_L2_GL.xml",
-          201
+          2539
         ]
       },
-      "buses": 100,
-      "lines": 96,
-      "trafos": 19,
-      "loads": 78,
-      "gens": 28,
+      "buses": 148,
+      "lines": 147,
+      "trafos": 9,
+      "loads": 91,
+      "gens": 30,
+      "ext_grids": 9,
+      "shunts": 91,
+      "substations": 96,
+      "junctions": 43,
+      "line_containers": 105,
+      "circuits": 258,
+      "transformer_units": 9,
+      "machines": 30,
+      "equivalent_injections": 0,
+      "topological_islands": 9,
+      "line_routes": 136,
+      "skipped_line_rows": {
+        "dc": 0,
+        "tie": 0
+      },
       "base_voltages": [
         132.0,
         66.0
       ],
+      "own_base_voltages": [],
+      "model_ids": {
+        "EQ": "26a1ddff-d4b1-5814-9090-7a79e48a0345",
+        "TP": "e65d6087-1659-59fa-acbd-8300eed2236e",
+        "SSH": "56ed33ee-b88e-5d63-9ce4-75807126f782",
+        "SV": "85b2aad7-3c62-5301-bc15-60ce74978909",
+        "GL": "0331ac55-4c5e-5890-911e-8a07087c887e"
+      },
+      "warnings": [],
+      "zip": {
+        "name": "okinawa_L2.zip",
+        "bytes": 291173
+      },
+      "asset": [
+        "okinawa_L2_ASSET.xml",
+        270
+      ],
+      "asset_zip": {
+        "name": "okinawa_L2_ASSET.zip",
+        "bytes": 8423
+      },
       "solve_mode": "canonical-dc",
       "lineage": "canonical (docs/data/built/all.json)",
-      "verify": "OK gen=28 ext=7 vmin=0.972"
+      "canon_sha256": "805308d52f13c7f68735838289a085b709a7f7d96aa8d46031f95406d95d98f7",
+      "verify": "OK gen=30 ext=9 vmin=0.988",
+      "verify_detail": {
+        "files": [
+          "okinawa_L2.zip",
+          "AllJapan_BD.zip"
+        ],
+        "references": 9620,
+        "dangling": 0,
+        "duplicated": 0,
+        "read_back": {
+          "bus": 148,
+          "line": 258,
+          "trafo": 9,
+          "load": 91,
+          "shunt": 91,
+          "gen": 30,
+          "sgen": 0,
+          "ext_grid": 9,
+          "ward": 0
+        },
+        "difference": {
+          "vm_pu": 0.0,
+          "va_degree": 0.0,
+          "loss_mw": 0.0
+        }
+      }
     },
     {
       "region": "hokkaido",
       "files": {
         "EQ": [
           "hokkaido_L2_EQ.xml",
-          8827
+          15511
         ],
         "TP": [
           "hokkaido_L2_TP.xml",
-          1720
+          6546
         ],
         "SSH": [
           "hokkaido_L2_SSH.xml",
-          5523
+          7936
         ],
         "SV": [
           "hokkaido_L2_SV.xml",
-          861
+          2937
         ],
         "GL": [
           "hokkaido_L2_GL.xml",
-          1721
+          40031
         ]
       },
-      "buses": 860,
-      "lines": 854,
-      "trafos": 103,
-      "loads": 573,
-      "gens": 417,
+      "buses": 966,
+      "lines": 965,
+      "trafos": 75,
+      "loads": 434,
+      "gens": 607,
+      "ext_grids": 31,
+      "shunts": 434,
+      "substations": 555,
+      "junctions": 334,
+      "line_containers": 577,
+      "circuits": 1591,
+      "transformer_units": 130,
+      "machines": 607,
+      "equivalent_injections": 0,
+      "topological_islands": 31,
+      "line_routes": 861,
+      "skipped_line_rows": {
+        "dc": 0,
+        "tie": 0
+      },
       "base_voltages": [
         275.0,
         187.0,
@@ -98,82 +174,204 @@
         33.0,
         22.0
       ],
+      "own_base_voltages": [],
+      "model_ids": {
+        "EQ": "79fcfb62-d3c5-5e1e-a2a2-e2a60b7bd408",
+        "TP": "beebce55-4b1a-54ad-bde6-ab747a836bef",
+        "SSH": "266de160-41b5-53c4-9bf8-89e6f9a5af3d",
+        "SV": "6160d1ba-8269-5db2-8c6c-b5d18e410a5b",
+        "GL": "a6666a63-58ba-59b8-a52b-a4b6658f0afb"
+      },
+      "warnings": [],
+      "zip": {
+        "name": "hokkaido_L2.zip",
+        "bytes": 2741361
+      },
+      "asset": [
+        "hokkaido_L2_ASSET.xml",
+        1619
+      ],
+      "asset_zip": {
+        "name": "hokkaido_L2_ASSET.zip",
+        "bytes": 43486
+      },
       "solve_mode": "canonical-dc",
       "lineage": "canonical (docs/data/built/all.json)",
-      "verify": "OK gen=417 ext=22 vmin=0.723"
+      "canon_sha256": "805308d52f13c7f68735838289a085b709a7f7d96aa8d46031f95406d95d98f7",
+      "verify": "OK gen=607 ext=31 vmin=0.728",
+      "verify_detail": {
+        "files": [
+          "hokkaido_L2.zip",
+          "AllJapan_BD.zip"
+        ],
+        "references": 87465,
+        "dangling": 0,
+        "duplicated": 0,
+        "read_back": {
+          "bus": 966,
+          "line": 1591,
+          "trafo": 130,
+          "load": 434,
+          "shunt": 434,
+          "gen": 607,
+          "sgen": 0,
+          "ext_grid": 31,
+          "ward": 0
+        },
+        "difference": {
+          "vm_pu": 0.0,
+          "va_degree": 0.0,
+          "loss_mw": 0.0
+        }
+      }
     },
     {
       "region": "east",
       "files": {
         "EQ": [
           "east_L2_EQ.xml",
-          84071
+          140043
         ],
         "TP": [
           "east_L2_TP.xml",
-          12782
+          57921
         ],
         "SSH": [
           "east_L2_SSH.xml",
-          54224
+          77798
         ],
         "SV": [
           "east_L2_SV.xml",
-          6392
+          26591
         ],
         "GL": [
           "east_L2_GL.xml",
-          12783
+          139266
         ]
       },
-      "buses": 6391,
-      "lines": 6546,
-      "trafos": 754,
-      "loads": 3534,
-      "gens": 8253,
+      "buses": 7225,
+      "lines": 7329,
+      "trafos": 383,
+      "loads": 3078,
+      "gens": 9320,
+      "ext_grids": 406,
+      "shunts": 3078,
+      "substations": 3706,
+      "junctions": 3123,
+      "line_containers": 4193,
+      "circuits": 14402,
+      "transformer_units": 954,
+      "machines": 9320,
+      "equivalent_injections": 0,
+      "topological_islands": 406,
+      "line_routes": 6204,
+      "skipped_line_rows": {
+        "dc": 0,
+        "tie": 1
+      },
       "base_voltages": [
         500.0,
         275.0,
-        220.0,
         154.0,
-        77.0,
         66.0,
         33.0,
         22.0
       ],
+      "own_base_voltages": [],
+      "model_ids": {
+        "EQ": "bd2ac859-b74c-5465-9b87-6f2cb75c2f58",
+        "TP": "6314cbaa-6525-5168-9176-6da2d9d15477",
+        "SSH": "490af220-05bb-5ebd-a7f4-1f4028b11d17",
+        "SV": "fe86b67e-2b89-5581-a1bd-3128b61ce8c8",
+        "GL": "30240eaf-ae2e-5c24-8a37-dd86fdf31225"
+      },
+      "warnings": [],
+      "zip": {
+        "name": "east_L2.zip",
+        "bytes": 16384431
+      },
+      "asset": [
+        "east_L2_ASSET.xml",
+        14446
+      ],
+      "asset_zip": {
+        "name": "east_L2_ASSET.zip",
+        "bytes": 367401
+      },
       "solve_mode": "canonical-dc",
       "lineage": "canonical (docs/data/built/all.json)",
-      "verify": "OK gen=8253 ext=243 vmin=0.854"
+      "canon_sha256": "805308d52f13c7f68735838289a085b709a7f7d96aa8d46031f95406d95d98f7",
+      "verify": "OK gen=9320 ext=406 vmin=0.951",
+      "verify_detail": {
+        "files": [
+          "east_L2.zip",
+          "AllJapan_BD.zip"
+        ],
+        "references": 572440,
+        "dangling": 0,
+        "duplicated": 0,
+        "read_back": {
+          "bus": 7225,
+          "line": 14402,
+          "trafo": 954,
+          "load": 3078,
+          "shunt": 3078,
+          "gen": 9320,
+          "sgen": 0,
+          "ext_grid": 406,
+          "ward": 0
+        },
+        "difference": {
+          "vm_pu": 0.0,
+          "va_degree": 0.0,
+          "loss_mw": 0.0
+        }
+      }
     },
     {
       "region": "west",
       "files": {
         "EQ": [
           "west_L2_EQ.xml",
-          93716
+          179710
         ],
         "TP": [
           "west_L2_TP.xml",
-          15764
+          74618
         ],
         "SSH": [
           "west_L2_SSH.xml",
-          58918
+          96437
         ],
         "SV": [
           "west_L2_SV.xml",
-          7883
+          32892
         ],
         "GL": [
           "west_L2_GL.xml",
-          15763
+          182901
         ]
       },
-      "buses": 7882,
-      "lines": 7987,
-      "trafos": 971,
-      "loads": 3931,
-      "gens": 8130,
+      "buses": 9914,
+      "lines": 10150,
+      "trafos": 591,
+      "loads": 3816,
+      "gens": 10672,
+      "ext_grids": 429,
+      "shunts": 3816,
+      "substations": 4707,
+      "junctions": 4575,
+      "line_containers": 6843,
+      "circuits": 19045,
+      "transformer_units": 1270,
+      "machines": 10672,
+      "equivalent_injections": 2,
+      "topological_islands": 429,
+      "line_routes": 8716,
+      "skipped_line_rows": {
+        "dc": 2,
+        "tie": 5
+      },
       "base_voltages": [
         500.0,
         275.0,
@@ -186,9 +384,56 @@
         33.0,
         22.0
       ],
-      "solve_mode": "canonical-dc+fold6",
+      "own_base_voltages": [],
+      "model_ids": {
+        "EQ": "d0cb11c4-ff0b-5697-b7d9-16ccd603b8e0",
+        "TP": "ce8c767f-aa63-5121-bb62-7a342ea1b635",
+        "SSH": "48671080-814a-55ea-89e9-6e5596917902",
+        "SV": "2f54e373-9cf0-540a-b50f-2f9a8d053961",
+        "GL": "c5ed8c0c-b95a-5da5-aaa6-4c97d20651a4"
+      },
+      "warnings": [],
+      "zip": {
+        "name": "west_L2.zip",
+        "bytes": 21372551
+      },
+      "asset": [
+        "west_L2_ASSET.xml",
+        19085
+      ],
+      "asset_zip": {
+        "name": "west_L2_ASSET.zip",
+        "bytes": 485609
+      },
+      "solve_mode": "canonical-dc",
       "lineage": "canonical (docs/data/built/all.json)",
-      "verify": "OK gen=8130 ext=296 vmin=0.731"
+      "canon_sha256": "805308d52f13c7f68735838289a085b709a7f7d96aa8d46031f95406d95d98f7",
+      "verify": "OK gen=10672 ext=429 vmin=0.898",
+      "verify_detail": {
+        "files": [
+          "west_L2.zip",
+          "AllJapan_BD.zip"
+        ],
+        "references": 734792,
+        "dangling": 0,
+        "duplicated": 0,
+        "read_back": {
+          "bus": 9914,
+          "line": 19045,
+          "trafo": 1270,
+          "load": 3816,
+          "shunt": 3816,
+          "gen": 10672,
+          "sgen": 0,
+          "ext_grid": 429,
+          "ward": 2
+        },
+        "difference": {
+          "vm_pu": 0.0,
+          "va_degree": 0.0,
+          "loss_mw": 0.0
+        }
+      }
     }
   ]
 }

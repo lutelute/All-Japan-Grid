@@ -36,6 +36,7 @@ from scripts.run_full_powerflow_from_db import (
     build_island_net,
 )
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = "dist/ybus"
 ISLANDS = [("hokkaido", 50.0), ("east", 50.0), ("west", 60.0),
            ("okinawa", 60.0)]
@@ -611,7 +612,8 @@ def main():
         json.dump({"generated": date.today().isoformat(),
                    "ybus_version": YBUS_VERSION,
                    "changelog": CHANGELOG,
-                   "source": BUILT,
+                   # 手元の絶対パスは書かない(公開のファイルなので)
+                   "source": os.path.relpath(BUILT, ROOT),
                    "note": "4 frequency islands are asynchronous; the national "
                            "Ybus is the block-diagonal direct sum of these.",
                    "islands": metas}, f, ensure_ascii=False, indent=1)

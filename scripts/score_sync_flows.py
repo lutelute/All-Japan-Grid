@@ -43,6 +43,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from src.powerflow.day_state import same_net  # noqa: E402
 from src.powerflow.zone_closure import hourly_instant  # noqa: E402
 
 FM = ROOT / "docs" / "data" / "flow_map"
@@ -102,8 +103,8 @@ def model_hourly(days_dir: Path, days: list[str], base_dir: Path = FM) -> tuple[
         d = json.loads(p.read_text(encoding="utf-8"))
         used.append(day)
         for isl, D in (d.get("islands") or {}).items():
-            if D.get("base_sig") != meta.get(isl, {}).get("sig"):
-                print(f"  ! {day} {isl}: 線構成の署名が基準と違う → 使わない")
+            if not same_net(D, meta.get(isl)):
+                print(f"  ! {day} {isl}: 網の署名が基準と違う → 使わない")
                 continue
             if isl not in keys_of:
                 base = json.loads((base_dir / f"flows_{isl}.geojson").read_text(encoding="utf-8"))

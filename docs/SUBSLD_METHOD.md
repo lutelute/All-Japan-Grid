@@ -20,7 +20,7 @@
 | 段 | 名前 | 実装 | 生成物 |
 |---|---|---|---|
 | 1. 抽出 | **GridStitch P2**（既存名） | `scripts/build_substation_structure.py` `extract_structure` / `scripts/build_structures_batch.py` | 構造DB `data/structures/{region}.json`（node-breaker: Site/VoltageLevel/BusbarSection/Bay/Terminal/TransformerSpec・全国約4秒） |
-| 2. 集約 | **プロパティ層** | `scripts/build_substation_properties.py` | `docs/data/substation_properties.json`（電圧階級・回線数circuits・導体数wires・条数cables を変電所ごとに集約）+ built subノードの `sub_props` |
+| 2. 集約 | **プロパティ層** | `scripts/build_substation_properties.py` | `docs/data/substation_properties.json`（変電所ごと・電圧の級ごとの線・回線数・導体数を**正典の枝**から、変圧器の台数を会社の公表から、構内の母線・ベイ・変圧器の数を構造DBから。2026-12-25 までは構造DBの端子に OSM のタグを当てて数えていた）+ built subノードの `sub_props` |
 | 3. 描画 | **SubSLD**（実証ペア図） | `scripts/build_substation_structure.py` `render_figure` | PNG: 左 **GeoPane** × 右 **SLDPane** |
 
 ## ペア図の構成要素

@@ -1,34 +1,38 @@
 {
  "hokkaido": {
   "ac": true,
-  "n_lines": 854,
-  "n_genbus": 82,
-  "obs_dir_match": 6,
-  "obs_dir_mismatch": 4,
-  "sig": "5e0292299958"
+  "n_lines": 965,
+  "n_genbus": 115,
+  "obs_dir_match": 18,
+  "obs_dir_mismatch": 8,
+  "sig": "c95968a794e9",
+  "model_sig": "f645e24ab4c2"
  },
  "east": {
   "ac": true,
-  "n_lines": 6538,
-  "n_genbus": 486,
-  "obs_dir_match": 22,
-  "obs_dir_mismatch": 8,
-  "sig": "3fbdf49c981d"
+  "n_lines": 7327,
+  "n_genbus": 730,
+  "obs_dir_match": 169,
+  "obs_dir_mismatch": 49,
+  "sig": "ec8483e1ca7e",
+  "model_sig": "64fef5dabffe"
  },
  "west": {
   "ac": true,
-  "n_lines": 7982,
-  "n_genbus": 637,
-  "obs_dir_match": 15,
-  "obs_dir_mismatch": 5,
-  "sig": "2b29f0d24fa6"
+  "n_lines": 10142,
+  "n_genbus": 986,
+  "obs_dir_match": 93,
+  "obs_dir_mismatch": 39,
+  "sig": "733938c8914e",
+  "model_sig": "210591a5ca69"
  },
  "okinawa": {
   "ac": true,
-  "n_lines": 96,
-  "n_genbus": 10,
-  "obs_dir_match": 0,
-  "obs_dir_mismatch": 0,
-  "sig": "e4c3aa444b7e"
+  "n_lines": 147,
+  "n_genbus": 9,
+  "obs_dir_match": 6,
+  "obs_dir_mismatch": 1,
+  "sig": "1c450160707f",
+  "model_sig": "a892dc6198df"
  }
 }

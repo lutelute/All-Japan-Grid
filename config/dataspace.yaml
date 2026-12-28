@@ -46,12 +46,12 @@ providers:
     title: 国土数値情報 発電施設（P03）
     custodian: 国土交通省
     location: "https://nlftp.mlit.go.jp/ksj/gml/data/P03/P03-13/P03-13.zip"
-    license: 国土数値情報利用約款。生GMLの再配布不可
+    license: 国土数値情報利用約款。発電施設(P03)の利用条件は「非商用」。生GMLの再配布不可
     redistribute_raw: false
-    redistribute_derived: true     # enrichments.jsonl のderived属性のみ
+    redistribute_derived: false    # 2026-12-24 から。公開データは ODbL なので、派生した属性も入れない
     connector: null                # 既存の scripts/db/enrich.py --p03 経路を使用
     granularity: 発電所単位（2013年版、名板陳腐化に注意）
-    notes: 既存DB機械更新ループ（fetch→ingest→enrich→export）が取得経路の正本
+    notes: 2026-12-24 に発電所の層から外した(data/reference/plant_layer_fixes.jsonl)。手元での照らし合わせにだけ使う
 
   nas03_generation_records:
     title: 電力需給実績（エリア別・電源種別、研究室NAS03 PWS_DB）

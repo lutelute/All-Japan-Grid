@@ -71,14 +71,14 @@ patches:
     region: tokyo
     note: 福島復興大型IGCC広野（543MW）。地理は福島=東北bboxだが売電先・系統とも
       東京電力EP（公知）→ エリア需給実績では東京エリア計上。UC帰属を系統エリアへ
-  - match: Nakoso IGCC
+  - match: 勿来IGCC
     region: tokyo
     note: 同・勿来IGCC（525MW）。広野と同じ福島復興電源スキーム
   - match: 葛根田地熱
-    capacity_mw: 110
+    capacity_mw: 30
     override: true
-    note: 東北電力 葛根田1号80+2号30=110MW（公表値）。OSMは坑井ポイント10重複
-      （ローダーの地熱同名集約で1機化した上で本パッチがサイト計を与える、台帳㉑）
+    note: 東北自然エネルギー 葛根田2号のみ 30MW。1号(50MW)は2022年10月に廃止(2026-12-23 訂正。
+      以前の 110=1号80+2号30 は、1号の出力も誤り)。OSMの蒸気の基地10か所は、層の plant_site で1か所にまとめた
 
   # 沖縄: 実フリート化(2026-07-07) — 旧・合成火力(石油1,680+石炭200MW)への
   # 一本化を廃止し、出典付き実フリートへ統一。UC(scenario)とPF(capacity_bridge)
@@ -92,7 +92,7 @@ patches:
     capacity_mw: 440
     override: true
     note: 沖縄電力 石炭(金武町) 22万kW×2=440MW。出典DB p03:金武火力発電所(high)
-  - match: Gushikawa Power
+  - match: 具志川火力
     capacity_mw: 312
     override: true
     note: 具志川火力(沖縄電力 石炭+バイオマス混焼) 15.6万kW×2=312MW。出典DB p03:具志川火力発電所(high)

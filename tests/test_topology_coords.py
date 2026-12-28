@@ -77,4 +77,5 @@ def test_built_model_actually_shares_coordinates():
     assert st["n_shared_coords"] > 1000, st
     # 座標→単一IDに潰すと消えるノードが実際に大量にある
     # 介入#58(地域をまたぐ写しを 1 つにまとめる)で 3,000 余り → 2,295 に減った。残りは多電圧の変電所(電圧ごとの点)など
-    assert st["n_would_be_lost"] > 2000, st
+    # 2026-12-24: 写しの整理(#75)と、公表に無い級を外した分(#73・#78)で 1,425 になった
+    assert st["n_would_be_lost"] > 1000, st

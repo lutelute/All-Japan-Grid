@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """介入#51 — 一次資料で誤りと分かった OSM の電圧タグを、正典モデルで直す(1 件ずつ台帳で承認).
 
+**退役(2026-12-24)**: 正典を後から書き換える段は無くした。電圧の訂正は DB の手直し(data/db/enrichments.jsonl、介入#71)にあり、ビルダーが読む。
+このスクリプトは経緯を読むため・候補を探すために残す。いまの正典への ``--write`` は止める(介入#51 の「退役」)。
+
 根拠(①): 各社の空容量・予想潮流一覧(変圧器と送電線の一覧)。変電所の変圧器が持たない電圧の線・母線は、
 OSM のタグの誤り。下の CORRECTIONS 表が承認台帳(②)を兼ね、根拠・推論・確かめられないことを書く。
 status="approved" だけ当てる。
@@ -136,6 +139,8 @@ def main() -> int:
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--revert", action="store_true")
     a = ap.parse_args()
+    if a.write:
+        ap.error("退役した段(介入#51)なので、いまの正典には書かない。理由は冒頭の説明と docs/MODEL_INTERVENTIONS.md")
     built = json.loads(BUILT.read_text())
     if a.revert:
         revert(built)

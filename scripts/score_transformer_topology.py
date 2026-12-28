@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import re
 import sys
 import unicodedata
@@ -56,9 +57,67 @@ def kvc(v) -> int | None:
         return None
 
 
+#: 関西電力送配電の一覧の地区のうち、ほかの会社の区域にあるもの(東海・北陸の水力発電所と、その変電所)
+ELSEWHERE = {"海": "chubu", "陸": "hokuriku"}
+#: 同じ名前の変電所が 2 つの地区の一覧にあるとき、その地区の変電所とみなす距離
+AREA_KM = 40.0
+
+
+def list_area(r: dict) -> str:
+    """一覧の行の地区。会社の中の同じ名前の別の変電所(兵庫と和歌山の三田、福岡と熊本の大川など)を見分けるのに使う。
+
+    関西電力送配電は行の頭の記号の漢字(神 CE なら神戸)、ほかの会社は県や地区ごとのファイル。会社全体の一覧
+    (基幹系統の一覧と、変圧器の種類で表を分けている沖縄電力)は ""。"""
+    if r["agj_region"] == "kansai":
+        m = re.match(r"[^\x00-\x7f]", r.get("row_text") or "")
+        return m.group() if m else ""
+    f = Path(r.get("source_file") or "").name
+    return "" if r["agj_region"] == "okinawa" or "kikan" in f or f.startswith("500_275kV") else f
+
+
+def _km(a, b) -> float:
+    return math.hypot((a[0] - b[0]) * 111.2, (a[1] - b[1]) * 111.2 * math.cos(math.radians((a[0] + b[0]) / 2)))
+
+
+def one_place(points) -> bool:
+    """座標が全部同じ敷地とみなせる近さか(1 km 前後)。"""
+    pts = list(points)
+    return all(abs(a[0] - b[0]) + abs(a[1] - b[1]) <= 0.012 for a in pts for b in pts)
+
+
+class AreaPlaces:
+    """一覧の地区ごとの場所。名前が 1 つの地区にだけ載り、変電所も 1 か所だけのものの座標から覚える。
+
+    地区の中の変電所はたがいに近い(離島と道東を除くと、99% は 3 番目に近い変電所まで 30 km 以内)。同じ名前が 2 つの
+    地区の一覧にあるときは、変電所ごとに、いちばん近い地区の行だけを当てる。東京電力PG は、都と多摩の両方の一覧に
+    同じ変電所を載せるので、足し合わせると台数が 2 倍になる。"""
+
+    def __init__(self, listed: dict, spots: dict):
+        """listed: (地域, 名前の鍵) → {地区: 行}、spots: (地域, 名前の鍵) → [(緯度, 経度), …]。"""
+        self.at = defaultdict(dict)
+        for (region, name), by in listed.items():
+            areas = [a for a in by if a and a not in ELSEWHERE]
+            pts = spots.get((region, name)) or []
+            if len(areas) == 1 and pts and one_place(pts):
+                self.at[region, areas[0]][name] = tuple(pts[0][:2])
+
+    def km(self, key: tuple, area: str, at) -> float:
+        """地区 ``area`` の、名前の違う変電所のうち、``at`` に 3 番目に近いものまでの距離(覚えの無い地区は無限大)。"""
+        d = sorted(_km(at, q) for name, q in self.at[key[0], area].items() if name != key[1])
+        return d[min(2, len(d) - 1)] if d else math.inf
+
+    def area_of(self, key: tuple, areas, at) -> str | None:
+        """その名前が載っている地区のうち、場所 ``at`` の変電所のもの。どれからも遠ければ None。"""
+        areas = [a for a in areas if a and a not in ELSEWHERE]
+        if len(areas) < 2:
+            return areas[0] if areas else ""
+        best = min(areas, key=lambda a: (self.km(key, a, at), a))
+        return best if self.km(key, best, at) <= AREA_KM else None
+
+
 def load_registry(path: Path, meta: dict | None = None) -> dict:
-    """(region, 正規化名) → 公表の組の集合(三巻線は 3 組に展開)。meta を渡すと出典(事業者・URL)を集める。"""
-    out = defaultdict(set)
+    """(region, 正規化名) → {一覧の地区: 公表の組の集合}(三巻線は 3 組に展開)。meta を渡すと出典(事業者・URL)を集める。"""
+    out = defaultdict(lambda: defaultdict(set))
     for r in csv.DictReader(open(path, encoding="utf-8")):
         vs = sorted({v for v in (kvc(r.get("hv_kv")), kvc(r.get("lv_kv")), kvc(r.get("tv_kv"))) if v},
                     reverse=True)
@@ -69,8 +128,8 @@ def load_registry(path: Path, meta: dict | None = None) -> dict:
             m["source_url"].add(r.get("source_url") or "")
         for i, a in enumerate(vs):
             for b in vs[i + 1:]:
-                out[key].add((a, b))
-    return out
+                out[key][list_area(r)].add((a, b))
+    return {k: dict(v) for k, v in out.items()}
 
 
 def score(registry: dict, structures_dir: Path) -> tuple[dict, list]:
@@ -86,9 +145,10 @@ def score(registry: dict, structures_dir: Path) -> tuple[dict, list]:
         for s in json.loads(p.read_text())["structures"]:
             spots[(p.stem, site_norm(s["site"]["name"]))].append((s["site"]["lat"], s["site"]["lon"]))
 
+    places = AreaPlaces(registry, spots)
+
     def ambiguous(key):
-        pts = spots.get(key, [])
-        return any(abs(a[0] - b[0]) + abs(a[1] - b[1]) > 0.012 for a in pts for b in pts)
+        return not one_place(spots.get(key, []))
     for p in sorted(structures_dir.glob("*.json")):
         if p.name == "summary.json" or "_site_" in p.name:
             continue
@@ -101,7 +161,11 @@ def score(registry: dict, structures_dir: Path) -> tuple[dict, list]:
             # 公表一覧から足した階級(kv_source="published")は数えない(OSM と構造 DB の判断の採点なので)
             levels = sorted({int(v["nominal_kv"]) for v in s["voltage_levels"]
                              if v["nominal_kv"] and v.get("kv_source") != "published"}, reverse=True)
-            truth_all = registry[key]
+            by, at = registry[key], (s["site"]["lat"], s["site"]["lon"])
+            area = places.area_of(key, by, at)
+            truth_all = set().union(by.get("", ()), by.get(area, ()))
+            if not truth_all:                              # 一覧にあるのは、遠くの同じ名前の変電所だけ
+                continue
             truth = {pr for pr in truth_all if pr[0] in levels and pr[1] in levels}
             ladder = set(zip(levels, levels[1:]))
             obs = observed.get(s["site"]["site_id"])
@@ -179,27 +243,228 @@ def export_pair_capacity(path_csv: Path, out: Path, min_sites: int = 5) -> dict:
     MVA として扱う(力率 1 の近似)。"""
     import statistics
     site_cap = defaultdict(float)
+    unit_cap = defaultdict(list)                  # 1 台ぶん(台数を読み取れた行だけ。台数の分だけ並べる)
+    banks = defaultdict(lambda: [0.0, 0])         # 変電所・組ごとの容量と台数(どちらも読み取れた行だけ)
+    seen = {}
     for r in csv.DictReader(open(path_csv, encoding="utf-8")):
         hv, lv = kvc(r.get("hv_kv")), kvc(r.get("lv_kv"))
         try:
             cap = float(str(r.get("capacity_value") or "").replace(",", ""))
         except ValueError:
             continue
-        if hv and lv and hv > lv and cap > 0:     # 6.6/6 kV のように切り捨てで同じ階級になる組は除く
-            site_cap[(r["utility"], r.get("substation_norm") or r["substation_raw"], hv, lv)] += cap
+        site, area = r.get("substation_norm") or r["substation_raw"], list_area(r)
+        n = str(r.get("n_units") or "")
+        n = int(n) if n.isdigit() and 0 < int(n) <= 20 else 0
+        if seen.setdefault((r["utility"], site, hv, lv, header_level(r), n, cap), area) != area:
+            continue                              # 東京電力PG が都と多摩の両方の一覧に載せた、同じ変電所の同じ行
+        if hv is None and lv is None:             # 上位の電圧を書いていない東京電力PG の行。台数ごとの中央値だけに使う
+            hv, lv = 66, header_level(r)
+            if not (lv and n and cap > 0):
+                continue
+            e = banks[r["utility"], site, area, hv, lv]
+        elif hv and lv and hv > lv and cap > 0:   # 6.6/6 kV のように切り捨てで同じ階級になる組は除く
+            site_cap[(r["utility"], site, area, hv, lv)] += cap
+            if not n:
+                continue
+            unit_cap[(hv, lv)] += [cap / n] * n
+            e = banks[r["utility"], site, area, hv, lv]
+        else:
+            continue
+        e[0] += cap
+        e[1] += n
     by = defaultdict(list)
-    for (_u, _s, hv, lv), c in site_cap.items():
+    for (_u, _s, _a, hv, lv), c in site_cap.items():
         by[(hv, lv)].append(c)
     pairs = {f"{hv}/{lv}": {"median_mva": round(statistics.median(v)), "n_sites": len(v)}
+             | ({"unit_median_mva": float(f"{statistics.median(u):.3g}"), "n_units": len(u)} if len(u := unit_cap[hv, lv]) >= min_sites else {})
              for (hv, lv), v in sorted(by.items(), reverse=True) if len(v) >= min_sites}
+    # 配電用と 22・33 kV へ降ろす変圧器: 会社・組・台数(4 台以上は 4)ごとの、変電所の合計の中央値(介入 #93)。台数が多いほど 1 台が
+    # 小さい会社がある(中部の 77/6.6 kV は 2 台で 49・3 台で 28)ので、1 台の中央値 × 台数にはしない
+    count_cap = defaultdict(list)
+    for (u, _s, _a, hv, lv), (c, n) in banks.items():
+        if lv < 40:
+            for who in (u,) if u == "tokyo" and hv == 66 else (u, "national"):     # 級を仮定した行は、全国の中央値に入れない
+                count_cap[who, hv, lv, min(n, 4)].append(c)
+    by_count = defaultdict(lambda: defaultdict(dict))
+    for (u, hv, lv, n), v in sorted(count_cap.items(), key=lambda x: (x[0][0], -x[0][1], -x[0][2], x[0][3])):
+        if len(v) >= min_sites:
+            by_count[u][f"{hv}/{lv}"][n] = float(f"{statistics.median(v):.3g}")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({
-        "note": "電圧の組ごとの、1 変電所あたりの変圧器容量(全台の合計)の中央値。一般送配電 10 社の空容量・予想潮流一覧"
+        "note": "電圧の組ごとの、1 変電所あたりの変圧器容量(全台の合計)の中央値 median_mva と、1 台あたりの中央値 "
+                "unit_median_mva。一般送配電 10 社の空容量・予想潮流一覧"
                 "(非公開の台帳)から集計した統計だけで、変電所ごとの値は含まない。単位は公表の MW を MVA として扱う。"
-                f"{min_sites} 変電所未満の組は書かない。生成: scripts/score_transformer_topology.py --export-capacity。"
-                "使い方: run_full_powerflow_from_db.py(介入 #50)",
-        "pairs": pairs}, ensure_ascii=False, indent=1) + "\n")
+                f"{min_sites} 変電所未満の組は書かない。median_mva_by_count は、下位が 40 kV 未満の変圧器の、会社(national は全国)・"
+                "組・台数(4 は 4 台以上)ごとの、1 変電所あたりの容量の中央値(介入 #93)。東京電力PG の配電用変電所と 22 kV の一覧は"
+                "上位の電圧を書いていないので、66 kV とみなした。生成: scripts/score_transformer_topology.py --export-capacity。"
+                "使い方: full_from_built.trafo_rating(介入 #50・#92)",
+        "pairs": pairs, "median_mva_by_count": by_count}, ensure_ascii=False, indent=1) + "\n")
     return {"pairs": len(pairs)}
+
+
+# 同じ変電所を、公表の一覧と OSM とで違う字体で書いているもの
+FOLD = str.maketrans({"ヶ": "ケ", "ヵ": "カ", "渕": "淵", "嶋": "島", "曾": "曽", "龍": "竜", "濱": "浜", "條": "条",
+                      "舘": "館", "﨑": "崎", "髙": "高", "澤": "沢", "鯵": "鰺", "ノ": "の", "之": "の"})
+CODE_NAME = re.compile(r"(?:[0-9]{3,4}|[0-9A-Z]{4}|名称不明|他社|-)")      # 名前の代わりの符号。変電所と結び付けられない
+NEIGHBOUR = {"tokyo": ("tohoku", "chubu"), "chubu": ("tokyo", "hokuriku", "kansai"), "hokuriku": ("chubu", "kansai"),
+             "kansai": ("chubu", "hokuriku", "chugoku", "shikoku"), "chugoku": ("kansai", "shikoku", "kyushu"),
+             "shikoku": ("chugoku", "kansai"), "tohoku": ("tokyo",), "kyushu": ("chugoku",)}
+
+
+KANJI = "一二三四五六七八九"
+
+
+def name_key(name: str) -> str:
+    """一覧と正典の変電所の名前を突き合わせる鍵。「第1」は「第一」にそろえる。"""
+    s = site_norm(name).translate(FOLD)
+    return re.sub(r"第([1-9])(?![0-9])", lambda m: "第" + KANJI[int(m[1]) - 1], s)
+
+
+def header_level(r: dict) -> int | None:
+    """電圧の無い行の下位の級。東京電力PG は「配電用変電所」「22kV」の見出しの下に、名前と台数だけを書く。"""
+    text = r.get("row_text") or ""
+    return 6 if "配電用変電所" in text else 22 if "22kV" in text else None
+
+
+def bank_rows(path_csv: Path) -> dict:
+    """(地域, 名前の鍵) → {一覧の地区: {"utility", "source", "banks": {(上位, 下位): 台数}}}。
+
+    級の無い行(東京電力PG)は、上位を None にする。1 つの一覧の中で同じ組が 2 行に分かれていれば足す(増設した変圧器を別の
+    行に書く会社がある)。東京電力PG の 22 kV と配電用の両方の見出しに、台数も容量も同じ行がある変電所は、22 kV の行だけを
+    数える(4 か所。台数だけが同じものは別の変圧器で、渋谷なら 22 kV が 3 台・配電用が 3 台)。"""
+    out, caps = {}, {}
+    for r in csv.DictReader(open(path_csv, encoding="utf-8")):
+        name = name_key(r.get("substation_norm") or r["substation_raw"])
+        name = re.sub(r"[0-9,]+$", "", name) or name                          # 「戸塚1,2」「戸塚3,4,5」は 1 つの変電所
+        if not name or CODE_NAME.fullmatch(name):
+            continue
+        hv, lv = (110 if v == 100 else v for v in (kvc(r.get("hv_kv")), kvc(r.get("lv_kv"))))   # 100 kV は 110 kV の級で持つ
+        if hv is None and lv is None:
+            lv = header_level(r)
+        if hv is not None and lv is not None and hv < lv:
+            hv, lv = lv, hv
+        try:
+            n = int(float(r.get("n_units") or ""))
+        except ValueError:
+            continue
+        if lv is None or hv == lv or n < 1:
+            continue
+        area = list_area(r)
+        e = out.setdefault((r["agj_region"], name), {}).setdefault(area, {"utility": r["utility"], "source": set(), "banks": {}})
+        e["source"].add(r["source_url"])
+        if hv is None:
+            row = (n, str(r.get("capacity_value") or "").strip())
+            if row[1] and caps.setdefault((r["agj_region"], name, area), {}).get(28 - lv) == row:
+                if lv == 6:
+                    continue
+                del e["banks"][None, 6]
+            caps.setdefault((r["agj_region"], name, area), {})[lv] = row
+        e["banks"][hv, lv] = e["banks"].get((hv, lv), 0) + n
+    return out
+
+
+def published_site_names(enrichments: Path) -> dict:
+    """(地域, 地物の番号) → 公表の一覧と結び付けた変電所の名前(介入 #73 の ``listed_voltage`` の行の引用から)。"""
+    out = {}
+    for line in open(enrichments, encoding="utf-8"):
+        if '"listed_voltage"' not in line:
+            continue
+        r = json.loads(line)
+        m = re.search(r"公表の変電所「([^」]+)」", r.get("quote") or "")
+        if m:
+            out[r["region"], r["feature_key"]] = m.group(1).split("・")
+    return out
+
+
+#: 電力会社の変圧器の一覧に載らない敷地の種類(正典の点の ``kind``): 鉄道・工場の受電設備と、調相設備
+NOT_LISTED = ("traction", "industrial", "compensation")
+
+
+def export_banks(path_csv: Path, canon: Path, out: Path, enrichments: Path = ROOT / "data/db/enrichments.jsonl") -> dict:
+    """変電所ごとの、電圧の組と変圧器の台数(介入 #92 の入力)。
+
+    鍵は正典の点の ``uid``(OSM の番号か agj の番号)。名前は、公表の一覧と結び付けてある名前(介入 #73)→ 点の名前の順に使う。
+    同じ名前の別の変電所は、一覧の地区と場所の近さ(:class:`AreaPlaces`)、敷地の種類、電圧の級で見分ける。
+    書かないもの: 容量(転載できない会社がある)、符号だけの行、それでも 1 か所に決まらない同じ名前、公表の電圧の級が
+    1 つも合わない所(同じ名前の別の変電所とみる)。敷地が 2 つに分かれている変電所の組は、両方の級がある敷地の 1 つにだけ書く。"""
+    listed = published_site_names(enrichments)
+    spots = defaultdict(dict)           # (地域, 名前の鍵) → {uid: [緯度, 経度, 名前, 級, 種類, 公表の一覧と結び付けてあるか]}
+    for n in json.loads(canon.read_text(encoding="utf-8"))["nodes"]:
+        if not n.get("sub") or not n.get("uid") or n.get("kind") in NOT_LISTED:
+            continue
+        name = re.sub(r"\s*\d+(?:\.\d+)?\s*kV$", "", str(n.get("name") or ""))
+        linked = listed.get((n["region"], n["uid"]))
+        for x in linked or [name]:
+            key = (n["region"], name_key(x))
+            if key[1]:
+                at = spots[key].setdefault(n["uid"], [n["lat"], n["lon"], name, set(), n.get("kind") or "", bool(linked)])
+                at[3].add(kvc(n.get("kv")) or 0)
+    published = bank_rows(path_csv)
+    places = AreaPlaces(published, {k: list(v.values()) for k, v in spots.items()})
+    rows, stat = {}, defaultdict(int)
+
+    def choose(key: tuple, area: str, banks: dict, got: dict) -> dict:
+        """候補の敷地 ``got`` のうち、この行の変電所のもの(1 か所に決まらなければ空)。"""
+        highs = {h for h, _ in banks if h}
+        top = max(highs, default=0)
+        got = {u: s for u, s in got.items() if (highs & s[3] if highs else any(v == 0 or 20 < v < 187 for v in s[3]))}
+        if not got:
+            stat["skipped_other_voltage"] += 1
+            return {}
+        far = {u: places.km(key, area, s) for u, s in got.items()}
+        near = max(15.0, 3 * min(far.values()))
+        for keep in (lambda u, s: not s[4], lambda u, s: s[5], lambda u, s: far[u] <= near, lambda u, s: top and top in s[3],
+                     lambda u, s: u.startswith("agj:s:")):     # 最後は、公表の一覧にある変電所として足した点
+            if one_place(got.values()):
+                break
+            got = {u: s for u, s in got.items() if keep(u, s)} or got
+        if not one_place(got.values()):
+            stat["skipped_same_name"] += 1
+            return {}
+        return got
+
+    for key, by in sorted(published.items()):
+        region, name = key
+        home, whole = spots.get(key) or {}, by.get("")
+        local = [a for a in by if a and a not in ELSEWHERE]
+        owner = {u: places.area_of(key, local, s) for u, s in home.items()} if len(local) > 1 else {}
+        jobs = []                                              # (地区, 台数の行, 候補の敷地)
+        for a in local or [""]:
+            e = by.get(a)
+            if not e:
+                continue
+            banks = dict(e["banks"])
+            if whole and a and (len(local) == 1 or max(h or 0 for h, _ in whole["banks"]) in
+                                {v for u, s in home.items() if owner.get(u) == a for v in s[3]}):
+                for pair, k in whole["banks"].items():         # 会社全体の一覧と地区の一覧の両方にある組は 1 回だけ
+                    banks[pair] = max(k, banks.get(pair, 0))
+            jobs.append((a, e, banks, {u: s for u, s in home.items() if not owner or owner[u] == a}))
+        jobs += [(a, by[a], by[a]["banks"], None) for a in by if a in ELSEWHERE]
+        for area, e, banks, got in jobs:
+            top = max((h for h, _ in banks if h), default=0)
+            if not got and (area in ELSEWHERE or not owner):   # 隣の会社の区域に建つ変電所(東京電力PG の新福島など)
+                for near in ([ELSEWHERE[area]] if area in ELSEWHERE else []) + list(NEIGHBOUR.get(region, ())):
+                    got = {u: s for u, s in spots.get((near, name), {}).items() if top in s[3]}
+                    if got:
+                        break
+            if not got:
+                stat["skipped_no_site"] += 1
+                continue
+            got = choose(key, area, banks, got)
+            stat["matched_sites"] += bool(got)
+            for (h, lo), k in banks.items() if got else ():
+                uid = max(got, key=lambda u: (h in got[u][3], lo in got[u][3], len(got[u][3]), u))
+                r = rows.setdefault(uid, {"uid": uid, "name": got[uid][2], "utility": e["utility"], "banks": {},
+                                          "source_url": min((x for x in e["source"] if x), default=None)})
+                if r["utility"] == e["utility"]:               # 境の変電所が 2 社の一覧にあれば、先に当たった社だけ
+                    r["banks"][h, lo] = k
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        for uid in sorted(rows):
+            r = rows[uid]
+            r["banks"] = [[h, lo, k] for (h, lo), k in sorted(r["banks"].items(), key=lambda x: (-(x[0][0] or 0), -x[0][1]))]
+            f.write(json.dumps({k: v for k, v in r.items() if v is not None}, ensure_ascii=False, separators=(",", ":")) + "\n")
+    return {"listed_sites": sum(map(len, published.values())), "rows": len(rows), **dict(sorted(stat.items()))}
 
 
 def export_missing_levels(rows: list, path: Path) -> dict:
@@ -230,6 +495,9 @@ def main(argv=None) -> int:
                     help="変電所ごとの詳細(非追跡の場所に書く)")
     ap.add_argument("--export-capacity", type=Path, default=None,
                     help="電圧の組ごとの容量の中央値を書き出す(介入 #50 の入力。config/transformer_capacity_by_pair.json)")
+    ap.add_argument("--export-banks", type=Path, default=None,
+                    help="変電所ごとの変圧器の台数を書き出す(介入 #92 の入力。data/reference/transformer_bank_counts.jsonl)")
+    ap.add_argument("--canon", type=Path, default=ROOT / "docs/data/built/all.json", help="--export-banks が名前を照合する正典")
     ap.add_argument("--export-levels", type=Path, default=None,
                     help="構造 DB に無い電圧階級の組を書き出す(data/reference/published_missing_levels.json)")
     ap.add_argument("--export", type=Path, default=None,
@@ -244,6 +512,8 @@ def main(argv=None) -> int:
         agg["export"] = export_corrections(rows, meta, a.export)
     if a.export_capacity:
         agg["export_capacity"] = export_pair_capacity(a.registry, a.export_capacity)
+    if a.export_banks:
+        agg["export_banks"] = export_banks(a.registry, a.canon, a.export_banks)
     if a.export_levels:
         agg["export_levels"] = export_missing_levels(rows, a.export_levels)
     agg = {"generated": date.today().isoformat(), "registry_sites": len(registry),

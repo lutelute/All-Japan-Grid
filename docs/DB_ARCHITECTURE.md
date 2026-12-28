@@ -111,7 +111,9 @@ CREATE TABLE enrichments (
 --   legacy: 'endpoint_matching'|'nominatim'|'geocode_promotion'|'p03'|'overpass'|'jrp_lite'|'legacy_marker'
 --   新規:   'manual'|'audit_fix'
 -- 解決優先順位（D層で適用）:
---   manual > audit_fix > p03 > overpass > jrp_lite > endpoint_matching > geocode_promotion > nominatim > raw値
+--   manual > audit_fix > utility_disclosure > osm_plant_site > osm_generator > (p03) > overpass > jrp_lite >
+--   endpoint_matching > geocode_promotion > nominatim > raw値   (正本 = src/db/geojson_sync.py の SOURCE_PRIORITY)
+--   utility_disclosure = 一般送配電事業者の公表資料。p03 は利用条件が非商用なので 2026-12-24 から使っていない
 
 -- 既存3テーブル（電気属性オーバーレイ）は維持。
 -- id を feature_key 体系に揃える（generator_attributes.id 等）
@@ -159,7 +161,7 @@ scripts/db/export.py   : D層生成 — data/*.geojson（互換形）/ docs/data
 | `data/reference/*.yaml`（手動マスター） | **DB外のまま**（人が編集する正本は YAML が適切。D層生成時の入力） |
 | `config/regions.yaml` | 対象外（設定であってデータではない） |
 | `src/db` 既存3テーブル | 電気属性オーバーレイとして接続（UC/PF ビルダが参照） |
-| P03 GML | 新設 ingest で取り込み → **壊れている `export_generators_geojson.py`
+| P03 GML(**2026-12-24 から使わない**。利用条件が非商用) | 新設 ingest で取り込み → **壊れている `export_generators_geojson.py`
   （src/parser 欠落）の機能をここで吸収・修理** |
 
 ## 6. git 追跡方針（推奨 = b案）
@@ -223,7 +225,7 @@ Step 3 以降は通常作業の合間に1本ずつ。
    既存golden(verify_roundtrip)と不変
 
 **帰結**:
-- **#8 解除**: P03権威値を `data/*.geojson` に `--markers` 焼込→commit→再ingestしても
+- **#8 解除**(例にある P03 の値は 2026-12-24 に層から外した。しくみは公表資料の値にそのまま使っている): P03権威値を `data/*.geojson` に `--markers` 焼込→commit→再ingestしても
   `source=p03_db` が保全される(tests/test_provenance_roundtrip.py が恒久保証)
 - 機械的更新フロー最終形: `fetch → ingest → enrich(DB) → export --markers → commit(派生+来歴)`
 - 移行手順: ①scripts/db/export.py に --markers 追加 ②全10地域を--markersでexport→

@@ -175,7 +175,8 @@ def test_bus_loads_roundtrip_and_method_filter(tmp_path):
 
 def test_measured_utilisation_from_db_signs_and_clamp(tmp_path):
     """occto IC medians -> utilisation: ic_004 flips sign (OCCTO forward
-    is Kansai->Chubu), multi-name ICs sum, and |u|>1 clamps. Verified on
+    is Kansai->Chubu), ic_006 reads the (東) row only (both rows carry the
+    whole tie, so a sum would double it), and |u|>1 clamps. Verified on
     real data: all 9 DB-derived values match the frozen hardcode
     (ledger 54)."""
     from src.db.calibration import upsert_measured_area_stats
@@ -192,12 +193,15 @@ def test_measured_utilisation_from_db_signs_and_clamp(tmp_path):
          "q50_mw": 2756, "p95_mw": 4625, "signed_q50_mw": -2756.0},
         {"area": "関西-中国（西）", "metric": "ic_flow_mw",
          "q50_mw": 2266, "p95_mw": 3743, "signed_q50_mw": -2266.0},
+        {"area": "関門連系線", "metric": "ic_flow_mw",
+         "q50_mw": 9999, "p95_mw": 9999, "signed_q50_mw": -9999.0},
     ])
     u = measured_utilisation_from_db(db_path)
     assert u["ic_001"] == pytest.approx(133 / 900, abs=0.01)
     assert u["ic_004"] == pytest.approx(+2000 / 2530, abs=0.01)  # flipped
-    assert u["ic_006"] == -1.0                                   # clamped sum
-    assert "ic_009" not in u                                     # no rows
+    assert u["ic_006"] == pytest.approx(-2756 / 4850, abs=0.01)  # (東) だけ
+    assert min(u.values()) == -1.0                               # 容量を超える値は 1 で止める
+    assert "ic_008" not in u                                     # no rows
     assert measured_utilisation_from_db("/nonexistent.db") is None
 
 

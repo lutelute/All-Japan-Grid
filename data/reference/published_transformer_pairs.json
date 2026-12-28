@@ -2,6 +2,29 @@
  "note": "各社の空容量・予想潮流一覧(一次資料)の変圧器の電圧の組。今のモデル(観測優先)と食い違う変電所だけ。電圧の組だけで台数・容量は含まない。オーナー判断(2026-10-08「直す」)でモデルに使う。生成: scripts/score_transformer_topology.py --export。使い方: src/model/site_transformers.py(介入 #49)",
  "sites": [
   {
+   "name": "電源名古屋",
+   "regions": [
+    "chubu"
+   ],
+   "structure_sites": [
+    "chubu_site_9920b0dbca8a"
+   ],
+   "lat": 35.26466,
+   "lon": 136.994241,
+   "pairs": [
+    [
+     275,
+     77
+    ]
+   ],
+   "utility": [
+    "chubu"
+   ],
+   "source": [
+    "https://gridmap.powergrid.chuden.co.jp/geo_data/KRSIH011"
+   ]
+  },
+  {
    "name": "三河変電所",
    "regions": [
     "chubu"
@@ -29,6 +52,60 @@
    ]
   },
   {
+   "name": "碧南変電所",
+   "regions": [
+    "chubu"
+   ],
+   "structure_sites": [
+    "chubu_site_3af4f3a4bcf7"
+   ],
+   "lat": 34.840951,
+   "lon": 136.964147,
+   "pairs": [
+    [
+     275,
+     154
+    ],
+    [
+     275,
+     77
+    ]
+   ],
+   "utility": [
+    "chubu"
+   ],
+   "source": [
+    "https://gridmap.powergrid.chuden.co.jp/geo_data/KRSIH016"
+   ]
+  },
+  {
+   "name": "遠江変電所",
+   "regions": [
+    "chubu"
+   ],
+   "structure_sites": [
+    "chubu_site_702f31dd42e4"
+   ],
+   "lat": 34.805411,
+   "lon": 137.700826,
+   "pairs": [
+    [
+     275,
+     154
+    ],
+    [
+     275,
+     77
+    ]
+   ],
+   "utility": [
+    "chubu"
+   ],
+   "source": [
+    "https://gridmap.powergrid.chuden.co.jp/geo_data/KRSIH012"
+   ]
+  },
+  {
    "name": "中信変電所",
    "regions": [
     "chubu"
@@ -53,6 +130,35 @@
    ],
    "source": [
     "https://gridmap.powergrid.chuden.co.jp/geo_data/KRSIH015"
+   ]
+  },
+  {
+   "name": "南勢変電所",
+   "regions": [
+    "chubu",
+    "kansai"
+   ],
+   "structure_sites": [
+    "chubu_site_831e8f4ad42a",
+    "kansai_site_831e8f4ad42a"
+   ],
+   "lat": 34.545805,
+   "lon": 136.538571,
+   "pairs": [
+    [
+     275,
+     77
+    ],
+    [
+     154,
+     77
+    ]
+   ],
+   "utility": [
+    "chubu"
+   ],
+   "source": [
+    "https://gridmap.powergrid.chuden.co.jp/geo_data/KRSIH013"
    ]
   },
   {
@@ -383,6 +489,33 @@
    ]
   },
   {
+   "name": "下川変電所",
+   "regions": [
+    "hokkaido"
+   ],
+   "structure_sites": [
+    "hokkaido_site_e27825c99149"
+   ],
+   "lat": 44.301494,
+   "lon": 142.624421,
+   "pairs": [
+    [
+     100,
+     22
+    ],
+    [
+     100,
+     6
+    ]
+   ],
+   "utility": [
+    "hokkaido"
+   ],
+   "source": [
+    "https://www.hepco.co.jp/network/con_service/public_document/zip/sys_capa_local01.zip"
+   ]
+  },
+  {
    "name": "安足間変電所",
    "regions": [
     "hokkaido"
@@ -403,56 +536,6 @@
    ],
    "source": [
     "https://www.hepco.co.jp/network/con_service/public_document/zip/sys_capa_local03.zip"
-   ]
-  },
-  {
-   "name": "南福井変電所",
-   "regions": [
-    "chubu",
-    "hokuriku"
-   ],
-   "structure_sites": [
-    "hokuriku_site_d83a77582b97",
-    "chubu_site_d83a77582b97"
-   ],
-   "lat": 36.046949,
-   "lon": 136.185349,
-   "pairs": [
-    [
-     77,
-     6
-    ]
-   ],
-   "utility": [
-    "hokuriku"
-   ],
-   "source": [
-    "https://www.rikuden.co.jp/nw_notification/attach/sys_capa_local03_tr_202609_05.csv"
-   ]
-  },
-  {
-   "name": "松任変電所",
-   "regions": [
-    "chubu",
-    "hokuriku"
-   ],
-   "structure_sites": [
-    "hokuriku_site_86e6ac0d92f3",
-    "chubu_site_86e6ac0d92f3"
-   ],
-   "lat": 36.519347,
-   "lon": 136.555332,
-   "pairs": [
-    [
-     77,
-     6
-    ]
-   ],
-   "utility": [
-    "hokuriku"
-   ],
-   "source": [
-    "https://www.rikuden.co.jp/nw_notification/attach/sys_capa_local02_tr_202609_05.csv"
    ]
   },
   {
@@ -575,17 +658,102 @@
    ]
   },
   {
-   "name": "湖東変電所",
+   "name": "西京都変電所",
+   "regions": [
+    "kansai"
+   ],
+   "structure_sites": [
+    "kansai_site_cb54df6bdfe6"
+   ],
+   "lat": 34.969806,
+   "lon": 135.619019,
+   "pairs": [
+    [
+     500,
+     275
+    ],
+    [
+     500,
+     154
+    ],
+    [
+     275,
+     77
+    ]
+   ],
+   "utility": [
+    "kansai"
+   ],
+   "source": [
+    "https://www.kansai-td.co.jp/interchange/takusou/pdf/154kv_more_trans.csv"
+   ]
+  },
+  {
+   "name": "明石変電所",
+   "regions": [
+    "kansai"
+   ],
+   "structure_sites": [
+    "kansai_site_372fb6251361"
+   ],
+   "lat": 34.662386,
+   "lon": 134.979044,
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ],
+   "utility": [
+    "kansai"
+   ],
+   "source": [
+    "https://www.kansai-td.co.jp/interchange/takusou/pdf/154kv_less_trans.csv"
+   ]
+  },
+  {
+   "name": "正法寺変電所",
    "regions": [
     "chubu",
     "kansai"
    ],
    "structure_sites": [
-    "kansai_site_72c49a82abbb",
-    "chubu_site_72c49a82abbb"
+    "kansai_site_bc24b0aff3b6",
+    "chubu_site_bc24b0aff3b6"
    ],
-   "lat": 35.312716,
-   "lon": 136.305976,
+   "lat": 35.257541,
+   "lon": 136.275765,
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ],
+   "utility": [
+    "kansai"
+   ],
+   "source": [
+    "https://www.kansai-td.co.jp/interchange/takusou/pdf/154kv_less_trans.csv"
+   ]
+  },
+  {
+   "name": "湖南変電所",
+   "regions": [
+    "kansai"
+   ],
+   "structure_sites": [
+    "kansai_site_dbde1c61fa8d"
+   ],
+   "lat": 34.937996,
+   "lon": 135.896253,
    "pairs": [
     [
      275,
@@ -785,6 +953,33 @@
    ]
   },
   {
+   "name": "別府変電所",
+   "regions": [
+    "kansai"
+   ],
+   "structure_sites": [
+    "kansai_site_5c04e0b2059d"
+   ],
+   "lat": 34.725119,
+   "lon": 134.852349,
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ],
+   "utility": [
+    "kansai"
+   ],
+   "source": [
+    "https://www.kansai-td.co.jp/interchange/takusou/pdf/154kv_less_trans.csv"
+   ]
+  },
+  {
    "name": "高田変電所",
    "regions": [
     "kansai"
@@ -826,6 +1021,29 @@
      77,
      22
     ],
+    [
+     77,
+     6
+    ]
+   ],
+   "utility": [
+    "kansai"
+   ],
+   "source": [
+    "https://www.kansai-td.co.jp/interchange/takusou/pdf/154kv_less_trans.csv"
+   ]
+  },
+  {
+   "name": "荒井変電所",
+   "regions": [
+    "kansai"
+   ],
+   "structure_sites": [
+    "kansai_site_d39f1b873aba"
+   ],
+   "lat": 34.755661,
+   "lon": 134.803645,
+   "pairs": [
     [
      77,
      6
@@ -1028,6 +1246,33 @@
    ]
   },
   {
+   "name": "男山変電所",
+   "regions": [
+    "kansai"
+   ],
+   "structure_sites": [
+    "kansai_site_a2dcf63ec7d5"
+   ],
+   "lat": 34.865633,
+   "lon": 135.710231,
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ],
+   "utility": [
+    "kansai"
+   ],
+   "source": [
+    "https://www.kansai-td.co.jp/interchange/takusou/pdf/154kv_less_trans.csv"
+   ]
+  },
+  {
    "name": "城東変電所",
    "regions": [
     "kansai"
@@ -1064,6 +1309,33 @@
    ],
    "lat": 34.921957,
    "lon": 135.734991,
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ],
+   "utility": [
+    "kansai"
+   ],
+   "source": [
+    "https://www.kansai-td.co.jp/interchange/takusou/pdf/154kv_less_trans.csv"
+   ]
+  },
+  {
+   "name": "魚住変電所",
+   "regions": [
+    "kansai"
+   ],
+   "structure_sites": [
+    "kansai_site_8e945375d38e"
+   ],
+   "lat": 34.697508,
+   "lon": 134.917459,
    "pairs": [
     [
      77,
@@ -1307,6 +1579,60 @@
    ],
    "lat": 34.665267,
    "lon": 135.492671,
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ],
+   "utility": [
+    "kansai"
+   ],
+   "source": [
+    "https://www.kansai-td.co.jp/interchange/takusou/pdf/154kv_less_trans.csv"
+   ]
+  },
+  {
+   "name": "高畑変電所",
+   "regions": [
+    "kansai"
+   ],
+   "structure_sites": [
+    "kansai_site_57179a1e2c1f"
+   ],
+   "lat": 34.740586,
+   "lon": 134.881567,
+   "pairs": [
+    [
+     77,
+     22
+    ],
+    [
+     77,
+     6
+    ]
+   ],
+   "utility": [
+    "kansai"
+   ],
+   "source": [
+    "https://www.kansai-td.co.jp/interchange/takusou/pdf/154kv_less_trans.csv"
+   ]
+  },
+  {
+   "name": "土山変電所",
+   "regions": [
+    "kansai"
+   ],
+   "structure_sites": [
+    "kansai_site_a21c10951683"
+   ],
+   "lat": 34.7124,
+   "lon": 134.88692,
    "pairs": [
     [
      77,
@@ -1742,19 +2068,96 @@
    ]
   },
   {
-   "name": "海崎変電所",
+   "name": "大分変電所",
    "regions": [
     "kyushu"
    ],
    "structure_sites": [
-    "kyushu_site_b390b96dc33a"
+    "kyushu_site_e3af89bc7234"
    ],
-   "lat": 32.996134,
-   "lon": 131.881219,
+   "lat": 33.229272,
+   "lon": 131.638983,
    "pairs": [
     [
      220,
+     110
+    ],
+    [
+     220,
      66
+    ]
+   ],
+   "utility": [
+    "kyushu"
+   ],
+   "source": [
+    "https://www.kyuden.co.jp/var/rev0/0925/6795/td_oLsu7j3Y.zip"
+   ]
+  },
+  {
+   "name": "阿瀬津変電所",
+   "regions": [
+    "kyushu"
+   ],
+   "structure_sites": [
+    "kyushu_site_4a0a8b352a04"
+   ],
+   "lat": 32.957401,
+   "lon": 129.105234,
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ],
+   "utility": [
+    "kyushu"
+   ],
+   "source": [
+    "https://www.kyuden.co.jp/var/rev0/0925/6795/td_oLsu7j3Y.zip"
+   ]
+  },
+  {
+   "name": "浦桑変電所",
+   "regions": [
+    "kyushu"
+   ],
+   "structure_sites": [
+    "kyushu_site_ffe9fec5e540"
+   ],
+   "lat": 32.987946,
+   "lon": 129.079162,
+   "pairs": [
+    [
+     66,
+     6
+    ]
+   ],
+   "utility": [
+    "kyushu"
+   ],
+   "source": [
+    "https://www.kyuden.co.jp/var/rev0/0925/6795/td_oLsu7j3Y.zip"
+   ]
+  },
+  {
+   "name": "新住用川変電所",
+   "regions": [
+    "kyushu"
+   ],
+   "structure_sites": [
+    "kyushu_site_5b2bdf01f380"
+   ],
+   "lat": 28.280118,
+   "lon": 129.400542,
+   "pairs": [
+    [
+     66,
+     22
+    ],
+    [
+     66,
+     6
     ]
    ],
    "utility": [
@@ -1815,6 +2218,33 @@
    ]
   },
   {
+   "name": "本郷変電所",
+   "regions": [
+    "tohoku"
+   ],
+   "structure_sites": [
+    "tohoku_site_6792979f5ec2"
+   ],
+   "lat": 37.449123,
+   "lon": 139.880502,
+   "pairs": [
+    [
+     66,
+     33
+    ],
+    [
+     66,
+     6
+    ]
+   ],
+   "utility": [
+    "tohoku"
+   ],
+   "source": [
+    "https://nw.tohoku-epco.co.jp/consignment/system/announcement/data/sys_capa_local06_tr_202607_02.csv"
+   ]
+  },
+  {
    "name": "新庄変電所",
    "regions": [
     "tohoku"
@@ -1871,6 +2301,33 @@
    ],
    "source": [
     "https://nw.tohoku-epco.co.jp/consignment/system/announcement/data/sys_capa_local03_tr_202607_02.csv"
+   ]
+  },
+  {
+   "name": "余目変電所",
+   "regions": [
+    "tohoku"
+   ],
+   "structure_sites": [
+    "tohoku_site_006243764c9d"
+   ],
+   "lat": 38.85097,
+   "lon": 139.889994,
+   "pairs": [
+    [
+     66,
+     33
+    ],
+    [
+     66,
+     6
+    ]
+   ],
+   "utility": [
+    "tohoku"
+   ],
+   "source": [
+    "https://nw.tohoku-epco.co.jp/consignment/system/announcement/data/sys_capa_local05_tr_202607_02.csv"
    ]
   },
   {
@@ -2238,12 +2695,12 @@
    ]
   },
   {
-   "name": "岩泉発電所",
+   "name": "岩泉変電所",
    "regions": [
     "tohoku"
    ],
    "structure_sites": [
-    "tohoku_site_7c1332c0732b"
+    "tohoku_site_a0b674a6d45e"
    ],
    "lat": 39.842682,
    "lon": 141.78987,
@@ -2370,6 +2827,33 @@
    ],
    "source": [
     "https://nw.tohoku-epco.co.jp/consignment/system/announcement/data/sys_capa_local03_tr_202607_02.csv"
+   ]
+  },
+  {
+   "name": "岩代変電所",
+   "regions": [
+    "tohoku"
+   ],
+   "structure_sites": [
+    "tohoku_site_2d597e8b9ca2"
+   ],
+   "lat": 37.585974,
+   "lon": 140.510804,
+   "pairs": [
+    [
+     66,
+     33
+    ],
+    [
+     66,
+     6
+    ]
+   ],
+   "utility": [
+    "tohoku"
+   ],
+   "source": [
+    "https://nw.tohoku-epco.co.jp/consignment/system/announcement/data/sys_capa_local06_tr_202607_02.csv"
    ]
   },
   {
@@ -2524,10 +3008,10 @@
     "tokyo"
    ],
    "structure_sites": [
-    "tokyo_site_7141d6d3f563"
+    "tokyo_site_2f5169faa198"
    ],
-   "lat": 35.663203,
-   "lon": 139.840159,
+   "lat": 35.663211,
+   "lon": 139.840174,
    "pairs": [
     [
      275,

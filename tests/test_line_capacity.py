@@ -70,7 +70,10 @@ def test_default_is_off():
 
 
 def test_builder_off_equals_legacy_and_on_scales_by_factor(monkeypatch):
-    """OFF=従来と同一 / ON=各線路が (エリア, 階級) の係数倍。okinawa（96 線・数秒）で実測。"""
+    """OFF=既定と同一 / ON=各線路の容量が、級ごとに 1 組の前の表の定格(max_i_ka_theo)の (エリア, 階級) の係数倍。
+
+    係数は前の表の定格に対する比なので、線ごとの導体・地中で決めた定格(介入#89)には掛けない。okinawa(147 線・数秒)で実測。
+    """
     pytest.importorskip("pandapower")
     import json
     pf = _pf()
@@ -85,7 +88,7 @@ def test_builder_off_equals_legacy_and_on_scales_by_factor(monkeypatch):
     n1, _, s1 = pf.build_island_net("okinawa", nodes, edges, 60.0, {}, cap_calib=True)
     assert not s0["cap_calib"] and not sd["cap_calib"] and s1["cap_calib"]
     assert (nd.line.max_i_ka.to_numpy() == n0.line.max_i_ka.to_numpy()).all(), "既定が従来と違う"
-    ratio = n1.line.max_i_ka.to_numpy() / n0.line.max_i_ka.to_numpy()
+    ratio = n1.line.max_i_ka.to_numpy() / n1.line.max_i_ka_theo.to_numpy()
     kv = n0.bus.loc[n0.line.from_bus.to_numpy(), "vn_kv"].to_numpy()
     for r, k in zip(ratio, kv):
         assert r == pytest.approx(capacity_factor(float(k), "okinawa"), rel=1e-9)

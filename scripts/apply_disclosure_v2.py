@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """孤立変電所の実証接続 v2 — 公表線路・分岐タップ・変圧器実証・同一敷地同定。
 
+**退役(2026-12-24)**: 正典を後から書き換える段は無くした。公表の接続は data/*_supplement.geojson(介入#69)に、阿南紀北の直流 2 本は src/powerflow/dc_ties.py にある。
+このスクリプトは経緯を読むため・候補を探すために残す。いまの正典への ``--write`` は止める(介入#29 の「退役」)。
+
 v1 (apply_tepco_connections.py, 介入#28) は TEPCO東京10件+Wikipedia3件だった。
 v2 は東北の系統情報公表（潮流実績 line/tr・3年分）と、監査から見つかった
 **跨region重複**（同名・同電圧・至近距離で本系統側コピーと孤立コピーが併存）を扱う。
@@ -387,6 +390,8 @@ def main() -> int:
                     help="無効化する証拠クラス（カンマ区切り: disclosure_line,"
                          "disclosure_tap,disclosure_trafo,same_site_identity）")
     args = ap.parse_args()
+    if args.write:
+        ap.error("退役した段(介入#29)なので、いまの正典には書かない。理由は冒頭の説明と docs/MODEL_INTERVENTIONS.md")
 
     if args.revert:
         if BAK.exists():

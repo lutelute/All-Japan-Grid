@@ -1,23 +1,222 @@
-# ユニット別の発電実績(OCCTO)の発電所名 → モデルの発電機の名前(介入 #63 の案の台帳)。
+# 公表されているユニット別の発電実績(OCCTO)の発電所名 → 発電所の層の発電所(介入 #63)。
 #
-# 名前をそろえても結べない発電所だけを書く(src/powerflow/unit_actuals.py の match_plants が先に読む)。
-# zone は公表の「エリア」、hks は公表の「発電所名」そのまま、model はモデルの発電機の名前(OSM 由来)。
-# sure: 確か = 事業者と所在地が一致 / もっともらしい = 所在地と燃料・規模が一致(名前は別の言語・別の呼び方)
-# 2026-11-10 作成。モデルに入っていない発電所(五井・新小野田・姫路天然ガス・田子倉・奥只見・大河内など)は、
-# ここでは結べない(docs/reports/sync_scoreboard_2026-11-10.md の「モデルに無い大型の発電所」)。
+# 公表の発電所名は、層の名前と書き方が違う(号機ごとの名前・会社の古い名前・英語の名前)。名前の似かたで結ぶと、
+# 同じ名前の別の発電所(鹿島・川崎・大崎・姉崎)に付くことがあるので、公表に出てくる名前を全部ここに書く。
+# 2026-12-26 に、286 の名前を、所在地・会社・燃料・出力の大きさで 1 つずつ確かめて書き直した。
+# src/powerflow/unit_actuals.py の match_plants が、この表 → 名前の一致 の順で結ぶ(表に無い新しい名前だけ、名前で結ぶ)。
+#
+#   zone    公表の「エリア」
+#   plant   層(data/{region}_plants.geojson)の発電所の番号。[] は、層に無いので結ばない
+#   units   号機で敷地が分かれるときの {公表のユニット名: 番号}
+#   model   層の名前(網の発電機の名前)。番号を持たない読み手のためのもの
+#   fuel    公表の「発電方式・燃種」に出てくる燃料。無い行は、公表の燃種が空欄
+#   hks     公表の「発電所名」そのまま
+#   island  公表のエリアと違う同期島につながる発電所の、つながる側の島
+#   sure    もっともらしい = 所在地・燃料・規模は合うが、名前(会社)は公表と違う。書いていない行は、確か
+#   note    読む人への注。実績の値は書かない(再配布しない資料なので)
 aliases:
-  - {zone: kansai, hks: "神戸発電所", model: "神鋼神戸発電所", sure: 確か, note: "神戸製鋼所の神戸発電所(石炭)"}
-  - {zone: tokyo, hks: "川崎天然ガス発電所", model: "Kawasaki Natural Gas Power Generation (KNGPG) Plant", sure: 確か}
-  - {zone: chubu, hks: "名古屋発電所", model: "Nakayama Nagoya Power Plant", sure: もっともらしい, note: "中山名古屋共同発電(石炭)。規模が合う"}
-  - {zone: okinawa, hks: "具志川1号", model: "Gushikawa Power Plant", sure: 確か}
-  - {zone: okinawa, hks: "具志川2号", model: "Gushikawa Power Plant", sure: 確か}
-  - {zone: shikoku, hks: "新居浜西火力発電所", model: "Niihama Nishi power station", sure: 確か}
-  - {zone: hokkaido, hks: "釧路火力発電所", model: "Kushiro Power Plant", sure: もっともらしい}
-  - {zone: chugoku, hks: "海田発電所", model: "Kaita power station", sure: 確か, note: "海田バイオマスパワー"}
-  - {zone: kyushu, hks: "ひびき灘石炭・バイオマス発電所", model: "Orix Hibikinada Power Plant", sure: もっともらしい}
-  - {zone: tohoku, hks: "相馬石炭・バイオマス発電所", model: "Orix Soma Energy Power Plant", sure: もっともらしい}
-  - {zone: tokyo, hks: "扇島パワー", model: "扇島パワーステーション", sure: 確か}
-  - {zone: tohoku, hks: "酒田共同火力発電所", model: "酒田火力発電所", sure: もっともらしい, note: "酒田共同火力発電(石炭)。モデルの名前は酒田火力発電所"}
-  - {zone: chugoku, hks: "俣野川発電所", model: "俣野川ダム", sure: 確か, note: "揚水。モデルではダムの名前で入っている"}
-  - {zone: okinawa, hks: "石川石炭火力発電所１号機", model: "石川火力発電所", sure: もっともらしい, note: "電源開発の石川石炭火力。沖縄電力の石川火力と同じ構内"}
-  - {zone: okinawa, hks: "石川石炭火力発電所２号機", model: "石川火力発電所", sure: もっともらしい, note: "同上"}
+  # hokkaido
+  - {zone: hokkaido, plant: "w640622567", model: "京極発電所", fuel: [水力], hks: ["京極発電所"]}
+  - {zone: hokkaido, plant: "w948853450", model: "伊達発電所", fuel: [石油], hks: ["伊達発電所"], note: "層では休止"}
+  - {zone: hokkaido, plant: "agj:p:苫小牧共同火力発電所", model: "苫小牧共同火力発電所", fuel: [石油], hks: ["北海道ﾊﾟﾜｰｴﾝｼﾞﾆｱﾘﾝｸﾞ株式会社　苫小牧共同火力発電所3G"]}
+  - {zone: hokkaido, plant: "w623585725", model: "奈井江火力発電所", fuel: [石炭], hks: ["奈井江発電所"], note: "層では休止"}
+  - {zone: hokkaido, plant: "w624384691", model: "新冠発電所", fuel: [水力], hks: ["新冠発電所"]}
+  - {zone: hokkaido, plant: "w937000966", model: "NSC Muroran Works Power Plant", hks: ["日本製鉄（株）室蘭中央発電所 第5号発電設備"], note: "製鉄所の発電所。層の名前は英語"}
+  - {zone: hokkaido, plant: "w115880550", model: "泊発電所", fuel: [原子力], hks: ["泊発電所"]}
+  - {zone: hokkaido, plant: "w620215004", model: "知内発電所", fuel: [石油], hks: ["知内発電所"]}
+  - {zone: hokkaido, plant: "w931796255", model: "石狩湾新港発電所", fuel: [ガス], hks: ["石狩湾新港発電所"]}
+  - {zone: hokkaido, plant: "w605433850", model: "砂川火力発電所", fuel: [石炭], hks: ["砂川発電所"]}
+  - {zone: hokkaido, plant: "w676665815", model: "苫小牧発電所", fuel: [石油], hks: ["苫小牧発電所"]}
+  - {zone: hokkaido, plant: "w605420896", model: "苫東厚真火力発電所", fuel: [石炭], hks: ["苫東厚真発電所"]}
+  - {zone: hokkaido, plant: "w1090803890", model: "釧路火力発電所", hks: ["釧路火力発電所"]}
+  - {zone: hokkaido, plant: "w414985496", model: "高見発電所", fuel: [水力], hks: ["高見発電所"]}
+  # tohoku
+  - {zone: tohoku, plant: "w618344823", model: "上越火力発電所", fuel: [ガス], hks: ["上越火力発電所"], island: west, note: "JERA の発電所。公表のエリアは東北だが、60 Hz の中部の系統へ送っている"}
+  - {zone: tohoku, plant: "w927975752", model: "仙台パワーステーション", fuel: [石炭], hks: ["仙台パワーステーション"]}
+  - {zone: tohoku, plant: "agj:p:仙台港バイオマスパワー発電所", model: "仙台港バイオマスパワー発電所", fuel: [その他], hks: ["仙台港バイオマスパワー発電所"]}
+  - {zone: tohoku, plant: "r12893891", model: "勿来発電所", fuel: [石炭], hks: ["勿来発電所"], note: "常磐共同火力。隣の勿来 IGCC は公表に無い"}
+  - {zone: tohoku, plant: "w1341021071", model: "女川原子力発電所", fuel: [原子力], hks: ["女川原子力発電所"]}
+  - {zone: tohoku, plant: "w104658186", model: "NSC KAMAISHI WORKS power station", fuel: [石炭], hks: ["日本製鉄(株) 釜石火力発電所"], note: "製鉄所の発電所。層の名前は英語"}
+  - {zone: tohoku, plant: "agj:p:東北電力 上越火力発電所", model: "東北電力 上越火力発電所", fuel: [ガス], hks: ["東北電力上越火力発電所１号機"], note: "東北電力の発電所。JERA の上越火力とは別"}
+  - {zone: tohoku, plant: "w934503956", model: "仙台火力発電所", fuel: [ガス], hks: ["東北電力仙台火力発電所４号機"]}
+  - {zone: tohoku, plant: "w638460848", model: "東北電力 八戸火力発電所", fuel: [ガス], hks: ["東北電力八戸火力発電所５号機"]}
+  - {zone: tohoku, plant: "w104299829", model: "原町火力発電所", fuel: [石炭], hks: ["東北電力原町火力発電所１号機", "東北電力原町火力発電所２号機"]}
+  - {zone: tohoku, plant: "w929828153", model: "新仙台火力発電所", fuel: [ガス], hks: ["東北電力新仙台火力発電所３号系列"]}
+  - {zone: tohoku, plant: "w1428285055", model: "東新潟火力発電所", fuel: [ガス], hks: ["東北電力東新潟火力発電所１号機", "東北電力東新潟火力発電所２号機", "東北電力東新潟火力発電所３号系列", "東北電力東新潟火力発電所４号系列"]}
+  - {zone: tohoku, plant: "w341478004", model: "秋田火力発電所", fuel: [石油], hks: ["東北電力秋田火力発電所４号機"], note: "層では休止。2024 年 4 月の公表にだけある"}
+  - {zone: tohoku, plant: "w605420899", model: "能代火力発電所", fuel: [石炭], hks: ["東北電力能代火力発電所１号機", "東北電力能代火力発電所２号機", "東北電力能代火力発電所３号機"]}
+  - {zone: tohoku, plant: "w605420907", model: "東通原子力発電所", fuel: [原子力], hks: ["東通原子力発電所"]}
+  - {zone: tohoku, plant: "r9626992", model: "新地火力発電所", fuel: [石炭], hks: ["相馬共同火力発電株式会社新地火力発電所"]}
+  - {zone: tohoku, plant: "w927981340", model: "Orix Soma Energy Power Plant", fuel: [石炭], hks: ["相馬石炭・バイオマス発電所"], sure: もっともらしい, note: "オリックスの相馬の発電所。所在地・燃料・規模が合う"}
+  - {zone: tohoku, plant: "w570406813", model: "石巻雲雀野発電所", fuel: [石炭], hks: ["石巻雲雀野発電所"]}
+  - {zone: tohoku, plant: "w1587217025", model: "福島いわきバイオマス発電所", fuel: [その他], hks: ["福島いわきバイオマス発電所"]}
+  - {zone: tohoku, plant: "w929016336", model: "福島ガス発電所", fuel: [ガス], hks: ["福島天然ガス発電所"]}
+  - {zone: tohoku, plant: "w354115662", model: "第二沼沢発電所", fuel: [水力], hks: ["第二沼沢発電所"]}
+  - {zone: tohoku, plant: "w1087093559", model: "糸魚川発電所", fuel: [石炭], hks: ["糸魚川発電所"]}
+  - {zone: tohoku, plant: "w605420891", model: "酒田火力発電所", fuel: [石炭], hks: ["酒田共同火力発電所"], note: "層の名前は酒田火力発電所(酒田共同火力発電)"}
+  - {zone: tohoku, plant: "w233220600", model: "下郷水力発電所", fuel: [水力], hks: ["電源開発下郷発電所"], note: "公表のエリアは東北だが、燃料別の実績では東京に入る"}
+  - {zone: tohoku, plant: "n1210028143", model: "奥只見水力発電所", fuel: [水力], hks: ["電源開発奥只見発電所"], note: "公表のエリアは東北だが、燃料別の実績では東京に入る"}
+  - {zone: tohoku, plant: "r13413356", model: "奥清津発電所", fuel: [水力], hks: ["電源開発奥清津発電所"], note: "公表のエリアは東北だが、燃料別の実績では東京に入る"}
+  - {zone: tohoku, plant: "agj:p:奥清津第二発電所", model: "奥清津第二発電所", fuel: [水力], hks: ["電源開発奥清津第二発電所"], note: "公表のエリアは東北だが、燃料別の実績では東京に入る"}
+  - {zone: tohoku, plant: "w158064652", model: "田子倉発電所", fuel: [水力], hks: ["電源開発田子倉発電所(東北)"], note: "公表のエリアは東北だが、燃料別の実績では東京に入る"}
+  # tokyo
+  - {zone: tokyo, plant: "w926402862", model: "日立造船 茨城工場", fuel: [ガス], hks: ["カナデビア株式会社茨城工場第一発電所", "日立造船株式会社茨城工場第一発電所"], note: "会社の名前が日立造船からカナデビアに変わった"}
+  - {zone: tokyo, plant: "w1133676170", model: "市原パワー市原発電所", fuel: [ガス], hks: ["ゼロワットパワー株式会社　市原発電所"]}
+  - {zone: tokyo, plant: "w1198135329", model: "Nakasode Clean power station", fuel: [ガス], hks: ["中袖クリーンパワー発電所"], note: "層の名前は英語"}
+  - {zone: tokyo, plant: "w605327351", model: "五井火力発電所", fuel: [ガス], hks: ["五井火力発電所1号機", "五井火力発電所2号機", "五井火力発電所3号機"]}
+  - {zone: tokyo, plant: "w1030329142", model: "今市発電所", fuel: [水力], hks: ["今市発電所"]}
+  - {zone: tokyo, plant: "w605327355", model: "千葉火力発電所", fuel: [ガス], hks: ["千葉火力発電所１号系列１軸", "千葉火力発電所１号系列２軸", "千葉火力発電所１号系列３軸", "千葉火力発電所１号系列４軸", "千葉火力発電所２号系列１軸", "千葉火力発電所２号系列２軸", "千葉火力発電所２号系列３軸", "千葉火力発電所２号系列４軸", "千葉火力発電所３号系列１軸", "千葉火力発電所３号系列２軸", "千葉火力発電所３号系列３軸"]}
+  - {zone: tokyo, plant: "w404901530", model: "南横浜火力発電所", fuel: [ガス], hks: ["南横浜火力発電所１号機", "南横浜火力発電所２号機", "南横浜火力発電所３号機"]}
+  - {zone: tokyo, plant: "w565401935", model: "品川火力発電所", fuel: [ガス], hks: ["品川火力発電所１号系列１軸", "品川火力発電所１号系列２軸", "品川火力発電所１号系列３軸"]}
+  - {zone: tokyo, plant: "w1030329140", model: "塩原発電所", fuel: [水力], hks: ["塩原発電所"]}
+  - {zone: tokyo, plant: "w1170405848", model: "Shin Anegasaki Power Plant", fuel: [ガス], hks: ["姉崎火力発電所新１号機", "姉崎火力発電所新２号機", "姉崎火力発電所新３号機"], note: "JERA の新姉崎。層の名前は英語"}
+  - {zone: tokyo, plant: "w727005862", model: "安曇水力発電所", fuel: [水力], hks: ["安曇発電所"]}
+  - {zone: tokyo, plant: "w605327357", model: "富津火力発電所", fuel: [ガス], hks: ["富津火力発電所１号系列１軸", "富津火力発電所１号系列２軸", "富津火力発電所１号系列３軸", "富津火力発電所１号系列４軸", "富津火力発電所１号系列５軸", "富津火力発電所１号系列６軸", "富津火力発電所１号系列７軸", "富津火力発電所２号系列１軸", "富津火力発電所２号系列２軸", "富津火力発電所２号系列３軸", "富津火力発電所２号系列４軸", "富津火力発電所２号系列５軸", "富津火力発電所２号系列６軸", "富津火力発電所２号系列７軸", "富津火力発電所３号系列１軸", "富津火力発電所３号系列２軸", "富津火力発電所３号系列３軸", "富津火力発電所３号系列４軸", "富津火力発電所４号系列１軸", "富津火力発電所４号系列２軸", "富津火力発電所４号系列３軸"]}
+  - {zone: tokyo, plant: "w1161552601", model: "Kawasaki Natural Gas Power Generation (KNGPG) Plant", fuel: [ガス], hks: ["川崎天然ガス発電所"]}
+  - {zone: tokyo, plant: "w605327354", model: "川崎火力発電所", fuel: [ガス], hks: ["川崎火力発電所１号系列１軸", "川崎火力発電所１号系列２軸", "川崎火力発電所１号系列３軸", "川崎火力発電所２号系列１軸", "川崎火力発電所２号系列２軸", "川崎火力発電所２号系列３軸"], note: "JERA の発電所。JR 東日本の川崎火力発電所(w79238458)は同じ名前の別の発電所で、公表に無い"}
+  - {zone: tokyo, plant: "w1074675399", model: "常陸那珂共同火力発電所", fuel: [石炭], hks: ["常陸那珂共同火力発電所1号機"]}
+  - {zone: tokyo, plant: "w103827577", model: "常陸那珂火力発電所", fuel: [石炭], hks: ["常陸那珂火力発電所１号機", "常陸那珂火力発電所２号機"]}
+  - {zone: tokyo, plant: "w103812542", model: "広野火力発電所", fuel: [石炭, 石油], hks: ["広野火力発電所２号機", "広野火力発電所５号機", "広野火力発電所６号機"]}
+  - {zone: tokyo, plant: "w588341171", model: "扇島パワーステーション", fuel: [ガス], hks: ["扇島パワー"]}
+  - {zone: tokyo, plant: "w1133603221", model: "新中袖発電所", fuel: [ガス], hks: ["新中袖発電所"]}
+  - {zone: tokyo, plant: "n1210028394", model: "新高瀬川水力発電所", fuel: [水力], hks: ["新高瀬川発電所"]}
+  - {zone: tokyo, plant: "w754317488", model: "日本製鉄鹿島火力発電所", fuel: [石炭], hks: ["日本製鉄 鹿島火力発電所", "日本製鉄 鹿島発電所", "鹿島火力発電所"], note: "製鉄所の中の 2 つの設備。公表の「鹿島火力発電所」(号機の付かない名前・石炭)は鹿島パワーで、JERA の鹿島火力とは別"}
+  - {zone: tokyo, plant: "w216480979", model: "柏崎刈羽原子力発電所", fuel: [原子力], hks: ["東京柏崎刈羽"]}
+  - {zone: tokyo, plant: "w605327352", model: "東扇島火力発電所", fuel: [ガス], hks: ["東扇島火力発電所１号機", "東扇島火力発電所２号機"]}
+  - {zone: tokyo, plant: "r1527911", model: "東海第二発電所", fuel: [原子力], hks: ["東海第二発電所"]}
+  - {zone: tokyo, plant: "w926409968", model: "Tokyo Gas Yokosuka Power Plant", fuel: [ガス], hks: ["株式会社エフビット横須賀パワー　横須賀パワーステーション"], sure: もっともらしい, note: "もとの東京ガス横須賀パワー。所在地・燃料・規模が合う"}
+  - {zone: tokyo, plant: "w1033933077", model: "ENEOS根岸製油所", fuel: [石油], hks: ["根岸 ガス化複合発電所"], note: "製油所のガス化複合発電。2024 年 4 月の公表にだけある"}
+  - {zone: tokyo, plant: "w605327349", model: "横浜火力発電所", fuel: [ガス], hks: ["横浜火力発電所7号系列２軸", "横浜火力発電所7号系列３軸", "横浜火力発電所7号系列４軸", "横浜火力発電所７号系列１軸", "横浜火力発電所７号系列２軸", "横浜火力発電所７号系列３軸", "横浜火力発電所７号系列４軸", "横浜火力発電所８号系列１軸", "横浜火力発電所８号系列２軸", "横浜火力発電所８号系列３軸", "横浜火力発電所８号系列４軸"]}
+  - {zone: tokyo, plant: "w1347097154", model: "JERA 横須賀火力発電所", fuel: [石炭], hks: ["横須賀火力発電所1号機", "横須賀火力発電所2号機"]}
+  - {zone: tokyo, plant: "w1087213711", model: "玉原発電所", fuel: [水力], hks: ["玉原発電所"]}
+  - {zone: tokyo, plant: "w704399794", model: "真岡発電所", fuel: [ガス], hks: ["真岡発電所"]}
+  - {zone: tokyo, plant: "w754094565", model: "神栖火力発電所", fuel: [石炭], hks: ["神栖火力発電所"]}
+  - {zone: tokyo, plant: "w1007511426", model: "神流川水力発電所", fuel: [水力], hks: ["神流川発電所"]}
+  - {zone: tokyo, plant: "w1087202479", model: "葛野川地下発電所", fuel: [水力], hks: ["葛野川発電所"]}
+  - {zone: tokyo, plant: "w605327358", model: "袖ヶ浦火力発電所", fuel: [ガス], hks: ["袖ケ浦火力発電所１号機", "袖ケ浦火力発電所２号機", "袖ケ浦火力発電所３号機", "袖ケ浦火力発電所４号機"]}
+  - {zone: tokyo, plant: "w917145638", model: "鈴川エネルギーセンター", fuel: [石炭], hks: ["鈴川エネルギーセンター発電所"]}
+  - {zone: tokyo, plant: "w658953552", model: "沼原発電所", fuel: [水力], hks: ["電源開発沼原発電所"]}
+  - {zone: tokyo, plant: "w404901529", model: "磯子火力発電所", fuel: [石炭], hks: ["電源開発磯子火力発電所新１号機", "電源開発磯子火力発電所新２号機"]}
+  - {zone: tokyo, plant: "w912485878", model: "鹿島共同発電所", fuel: [ガス, 石油], hks: ["鹿島共同発電所"]}
+  - {zone: tokyo, plant: "w300345952", model: "鹿島火力発電所", fuel: [ガス], hks: ["鹿島火力発電所７号系列１軸", "鹿島火力発電所７号系列２軸", "鹿島火力発電所７号系列３軸"]}
+  - {zone: tokyo, plant: "w1150296189", model: "KSC Chiba IPP", fuel: [ガス], hks: ["ＪＦＥスチール株式会社川鉄千葉クリーンパワーステーション"], note: "層の名前は英語"}
+  - {zone: tokyo, plant: [], fuel: [ガス], hks: ["姉崎火力発電所５号機", "姉崎火力発電所６号機"], note: "発電所の層に無い(建て替え前の号機)。2024 年 4 月の公表にだけある"}
+  - {zone: tokyo, plant: [], fuel: [その他], hks: ["鹿島発電所"], note: "製油所の発電設備(その他)。発電所の層に無い"}
+  # chubu
+  - {zone: chubu, plant: "w955048321", model: "Nakayama Nagoya Power Plant", fuel: [石炭], hks: ["名古屋発電所", "名古屋第二発電所"], sure: もっともらしい, note: "中山名古屋共同発電。燃料と規模が合う"}
+  - {zone: chubu, plant: "w615204119", model: "四日市火力発電所", fuel: [ガス], hks: ["四日市火力発電所"]}
+  - {zone: chubu, plant: "w704198315", model: "コスモ石油 四日市霞発電所", fuel: [その他], hks: ["四日市霞発電所"]}
+  - {zone: chubu, units: {"第一発電所": "agj:p:奥矢作第一発電所", "第二発電所": "agj:p:奥矢作第二発電所"}, model: "奥矢作第二発電所", fuel: [水力], hks: ["奥矢作発電所"], note: "公表の 1 つの名前の下に、離れた 2 つの発電所がある"}
+  - {zone: chubu, plant: "w832823488", model: "奥美濃発電所", fuel: [水力], hks: ["奥美濃発電所"]}
+  - {zone: chubu, plant: "w180359727", model: "川越火力発電所", fuel: [ガス], hks: ["川越火力発電所"]}
+  - {zone: chubu, plant: "r13428843", model: "徳山水力発電所", fuel: [水力], hks: ["徳山発電所"]}
+  - {zone: chubu, plant: "w180359734", model: "新名古屋火力発電所", fuel: [ガス], hks: ["新名古屋火力発電所"]}
+  - {zone: chubu, plant: "agj:p:木曽発電所", model: "木曽発電所", fuel: [水力], hks: ["木曽発電所"], note: "関西電力の発電所。公表のエリアは中部だが、網では会社で決めた関西の区域で数える"}
+  - {zone: chubu, plant: "w605420897", model: "武豊火力発電所", fuel: [石炭], hks: ["武豊火力発電所"]}
+  - {zone: chubu, plant: "w806310370", model: "浜岡原子力発電所", fuel: [原子力], hks: ["浜岡原子力発電所"]}
+  - {zone: chubu, plant: "w605433848", model: "渥美火力発電所", fuel: [石油], hks: ["渥美火力発電所"], note: "層では休止。2024 年 4 月の公表にだけある"}
+  - {zone: chubu, plant: "agj:p:田原バイオマス発電所", model: "田原バイオマス発電所", fuel: [その他], hks: ["田原バイオマス発電所"]}
+  - {zone: chubu, plant: "w180359744", model: "知多火力発電所", fuel: [ガス], hks: ["知多火力発電所"]}
+  - {zone: chubu, plant: "w180359747", model: "知多第二火力発電所", fuel: [ガス], hks: ["知多第二火力発電所"]}
+  - {zone: chubu, plant: "w101926129", model: "碧南火力発電所", fuel: [石炭], hks: ["碧南火力発電所"]}
+  - {zone: chubu, plant: "w177598084", model: "西名古屋火力発電所", fuel: [ガス], hks: ["西名古屋火力発電所"]}
+  - {zone: chubu, plant: "w605420893", model: "豊橋発電所", fuel: [石炭], hks: ["豊橋発電所"]}
+  - {zone: chubu, plant: "w440218167", model: "御母衣水力発電所", fuel: [水力], hks: ["電源開発御母衣発電所"], note: "公表のエリアは中部だが、燃料別の実績では関西に入る"}
+  - {zone: chubu, plant: "w1193242939", model: "新豊根発電所", fuel: [水力], hks: ["電源開発新豊根発電所（中部）"]}
+  - {zone: chubu, plant: "n1210028403", model: "馬瀬川第一水力発電所", fuel: [水力], hks: ["馬瀬川第一発電所"]}
+  - {zone: chubu, plant: [], fuel: [石油], hks: ["出光愛知第3発電所"], note: "発電所の層に無い。2024 年 4 月の公表にだけある"}
+  # hokuriku
+  - {zone: hokuriku, plant: "n1210028804", model: "下小鳥水力発電所", fuel: [水力], hks: ["下小鳥発電所"], note: "関西電力の発電所。公表のエリアは北陸だが、網では会社で決めた関西の区域で数える"}
+  - {zone: hokuriku, plant: "w289146236", model: "七尾大田火力発電所", fuel: [石炭], hks: ["北陸電力 七尾大田火力発電所"]}
+  - {zone: hokuriku, plant: "w605420895", model: "富山新港火力発電所", fuel: [石炭, ガス, 石油], hks: ["北陸電力 富山新港火力発電所"]}
+  - {zone: hokuriku, plant: "w339231657", model: "富山火力発電所", fuel: [石油], hks: ["北陸電力 富山火力発電所"]}
+  - {zone: hokuriku, plant: "w255763556", model: "志賀原子力発電所", fuel: [原子力], hks: ["北陸電力 志賀原子力発電所"]}
+  - {zone: hokuriku, plant: "w605433847", model: "敦賀火力発電所", fuel: [石炭], hks: ["北陸電力 敦賀火力発電所"]}
+  - {zone: hokuriku, plant: "n1210028162", model: "有峰第一水力発電所", fuel: [水力], hks: ["北陸電力 有峰第一発電所"]}
+  - {zone: hokuriku, plant: "w1463458861", model: "有峰第二水力発電所", fuel: [水力], hks: ["北陸電力 有峰第二発電所"]}
+  - {zone: hokuriku, plant: "w643561003", model: "Fukui Mikuni Thermal Power Plant", fuel: [石油], hks: ["北陸電力 福井火力発電所"], note: "層の名前は英語"}
+  - {zone: hokuriku, plant: "n1210028663", model: "手取川第一水力発電所", fuel: [水力], hks: ["電源開発 手取川第一"]}
+  - {zone: hokuriku, plant: "w1136534571", model: "長野水力発電所", fuel: [水力], hks: ["電源開発 長野発電所（北陸）", "電源開発長野発電所（北陸）"]}
+  - {zone: hokuriku, plant: "n1210028499", model: "音沢水力発電所", fuel: [水力], hks: ["音沢発電所"], note: "関西電力の発電所。公表のエリアは北陸だが、網では会社で決めた関西の区域で数える"}
+  # kansai
+  - {zone: kansai, plant: "r12905117", model: "喜撰山発電所", fuel: [水力], hks: ["喜撰山発電所"]}
+  - {zone: kansai, plant: "w605687568", model: "堺港火力発電所", fuel: [ガス], hks: ["堺港発電所"]}
+  - {zone: kansai, plant: "n1210028216", model: "大河内揚水発電所", fuel: [水力], hks: ["大河内発電所"], note: "宮崎県の大河内発電所とは別"}
+  - {zone: kansai, plant: "w605382252", model: "大飯原子力発電所", fuel: [原子力], hks: ["大飯発電所"]}
+  - {zone: kansai, plant: "w169031922", model: "奥吉野発電所", fuel: [水力], hks: ["奥吉野発電所"]}
+  - {zone: kansai, plant: "w842717570", model: "奥多々良木発電所", fuel: [水力], hks: ["奥多々良木発電所"]}
+  - {zone: kansai, plant: "agj:p:姫路天然ガス発電所", model: "姫路天然ガス発電所", fuel: [ガス], hks: ["姫路天然ガス発電所"]}
+  - {zone: kansai, plant: "w364849743", model: "姫路第一発電所", fuel: [ガス], hks: ["姫路第一発電所"]}
+  - {zone: kansai, plant: "w367261461", model: "姫路第二発電所", fuel: [ガス], hks: ["姫路第二発電所"]}
+  - {zone: kansai, plant: "w472081615", model: "御坊火力発電所", fuel: [石油], hks: ["御坊発電所"]}
+  - {zone: kansai, plant: "w449155824", model: "敦賀原子力発電所", fuel: [原子力], hks: ["敦賀発電所2号機"]}
+  - {zone: kansai, plant: "w937491676", model: "NSC Hirohata Works Power Plant", hks: ["日本製鉄(株) 広畑発電所 第7号発電設備"], note: "製鉄所の発電所。層の名前は英語"}
+  - {zone: kansai, plant: "r19446982", model: "泉北天然ガス発電所", fuel: [ガス], hks: ["泉北天然ガス第一発電所"]}
+  - {zone: kansai, plant: "w619500784", model: "泉北天然ガス発電所", fuel: [ガス], hks: ["泉北天然ガス第二発電所"]}
+  - {zone: kansai, plant: "w242706111", model: "相生バイオマス発電所", fuel: [その他], hks: ["相生バイオマス発電所"]}
+  - {zone: kansai, units: {"１号機": "w456491991", "２号機": "w456491991", "3号機": "agj:p:神鋼神戸発電所 3号・4号機", "4号機": "agj:p:神鋼神戸発電所 3号・4号機"}, model: "神鋼神戸発電所 1号・2号機", fuel: [石炭], hks: ["神戸発電所"], note: "神戸製鋼所の発電所。1・2 号機と 3・4 号機は別の敷地"}
+  - {zone: kansai, plant: "w605420905", model: "美浜原子力発電所", fuel: [原子力], hks: ["美浜発電所"]}
+  - {zone: kansai, plant: "w605420894", model: "舞鶴火力発電所", fuel: [石炭], hks: ["舞鶴発電所"]}
+  - {zone: kansai, plant: "w926802571", model: "Nakayama Steel Works Funamachi Power Station", fuel: [ガス], hks: ["船町発電所"], note: "中山製鋼所の発電所。層の名前は英語"}
+  - {zone: kansai, plant: "w1131765186", model: "酉島エネルギーセンター", fuel: [ガス], hks: ["酉島エネルギーセンター発電所"]}
+  - {zone: kansai, plant: "w217390429", model: "電源開発 池原水力発電所", fuel: [水力], hks: ["電源開発池原発電所（関西）"]}
+  - {zone: kansai, plant: "w605382256", model: "高砂火力発電所", fuel: [石炭], hks: ["電源開発高砂火力発電所"]}
+  - {zone: kansai, plant: "w456491990", model: "高浜原子力発電所", fuel: [原子力], hks: ["高浜発電所"]}
+  - {zone: kansai, plant: [], fuel: [ガス], hks: ["南港発電所"], note: "発電所の層に無い。2024 年 4 月の公表にだけある"}
+  - {zone: kansai, plant: [], fuel: [石油], hks: ["赤穂発電所"], note: "発電所の層に無い。2024 年 4 月の公表にだけある"}
+  # chugoku
+  - {zone: chugoku, plant: "w935108321", model: "Tokuyama Shunan Power East Power Plant", fuel: [石炭], hks: ["トクヤマ東発電所第3号発電所"], note: "層の名前は英語"}
+  - {zone: chugoku, plant: "w605433849", model: "三隅火力発電所", fuel: [石炭], hks: ["三隅発電所第１号機", "三隅発電所第２号機"]}
+  - {zone: chugoku, plant: "n1210028771", model: "俣野川水力発電所", fuel: [水力], hks: ["俣野川発電所"], note: "揚水。「俣野川ダム」は別の小水力"}
+  - {zone: chugoku, plant: "n1210028568", model: "南原水力発電所", fuel: [水力], hks: ["南原発電所"]}
+  - {zone: chugoku, plant: "w605420890", model: "大崎火力発電所", fuel: [石炭], hks: ["大崎発電所第１号１軸"], note: "長期の停止中"}
+  - {zone: chugoku, units: {"5号機": "agj:p:UBE 宇部石炭火力発電所", "6号": "agj:p:UBE三菱セメント 宇部発電所"}, model: "UBE三菱セメント 宇部発電所", fuel: [石炭], hks: ["宇部興産発電所"], note: "5 号機と 6 号機は、層では別の発電所"}
+  - {zone: chugoku, plant: "w605382253", model: "島根原子力発電所", fuel: [原子力], hks: ["島根原子力発電所第２号機"]}
+  - {zone: chugoku, plant: "w605420900", model: "新小野田火力発電所", fuel: [石炭], hks: ["新小野田発電所第１号機", "新小野田発電所第２号機"]}
+  - {zone: chugoku, plant: "w605420904", model: "柳井火力発電所", fuel: [ガス], hks: ["柳井発電所第１号系列上位", "柳井発電所第１号系列下位", "柳井発電所第２号系列"]}
+  - {zone: chugoku, plant: "w1065679950", model: "水島MZ発電所", fuel: [石炭], hks: ["水島MZ"]}
+  - {zone: chugoku, plant: "w605687591", model: "水島火力発電所", fuel: [ガス], hks: ["水島発電所第１号機", "水島発電所第３号機"]}
+  - {zone: chugoku, plant: "w1139079271", model: "Mizushima Refinery B Power Station", fuel: [その他], hks: ["水島製油所　B工場"], note: "層の名前は英語"}
+  - {zone: chugoku, plant: "w1203481634", model: "Kaita power station", hks: ["海田発電所"], note: "海田バイオマスパワー。層の名前は英語"}
+  - {zone: chugoku, plant: "w605687579", model: "玉島火力発電所", fuel: [ガス, 石油], hks: ["玉島発電所第１号機", "玉島発電所第２号機", "玉島発電所第３号機"]}
+  - {zone: chugoku, plant: "w1164217236", model: "Hofu Biomass Chogoku Air Water Yamaguchi Power Plant", fuel: [石炭], hks: ["防府バイオマス発電所"], note: "層の名前は英語"}
+  - {zone: chugoku, plant: "w605382259", model: "竹原火力発電所", fuel: [石炭], hks: ["電源開発竹原火力発電所新１号機", "電源開発竹原火力発電所３号機"]}
+  - {zone: chugoku, plant: "w941506365", model: "Marifu Refinery Power Station", fuel: [その他], hks: ["麻里布 第２発電所"], note: "製油所の発電所。層の名前は英語"}
+  # shikoku
+  - {zone: shikoku, plant: "w456491989", model: "伊方原子力発電所", fuel: [原子力], hks: ["四国電力　伊方発電所"]}
+  - {zone: shikoku, plant: "w605687599", model: "坂出火力発電所", fuel: [ガス, 石油], hks: ["四国電力　坂出発電所"]}
+  - {zone: shikoku, plant: "w987037351", model: "本川発電所", fuel: [水力], hks: ["四国電力　本川発電所"]}
+  - {zone: shikoku, plant: "w605382258", model: "橘湾発電所", fuel: [石炭], hks: ["四国電力　橘湾発電所"]}
+  - {zone: shikoku, plant: "w704208234", model: "西条発電所", fuel: [石炭], hks: ["四国電力　西条発電所"]}
+  - {zone: shikoku, plant: "w704208238", model: "Nyugawa Power Plant", fuel: [石炭], hks: ["壬生川火力発電所"], note: "層の名前は英語"}
+  - {zone: shikoku, plant: "w620975079", model: "Niihama Nishi power station", fuel: [石炭], hks: ["新居浜西火力発電所"], note: "層の名前は英語"}
+  - {zone: shikoku, plant: "w605382257", model: "橘湾火力発電所", fuel: [石炭], hks: ["電源開発橘湾火力発電所"]}
+  - {zone: shikoku, plant: [], fuel: [石油], hks: ["四国電力　阿南発電所"], note: "発電所の層に無い。2024 年 4 月の公表にだけある"}
+  - {zone: shikoku, plant: [], fuel: [石炭], hks: ["土佐発電所"], note: "発電所の層に無い。2024 年 4 月の公表にだけある"}
+  # kyushu
+  - {zone: kyushu, plant: "w925375159", model: "Orix Hibikinada Power Plant", fuel: [石炭], hks: ["ひびき灘石炭・バイオマス発電所"], sure: もっともらしい, note: "オリックスの響灘の発電所。所在地・燃料・規模が合う"}
+  - {zone: kyushu, plant: "agj:p:ひびき発電所", model: "ひびき発電所", fuel: [ガス], hks: ["ひびき発電所"]}
+  - {zone: kyushu, plant: "w244325778", model: "シグマパワー有明三池発電所", fuel: [石炭], hks: ["三池発電所"]}
+  - {zone: kyushu, plant: "w1265332918", model: "Oita Refinery IPP", fuel: [その他], hks: ["大分 第２発電所"], note: "製油所の発電所。層の名前は英語"}
+  - {zone: kyushu, plant: "w216499699", model: "大平水力発電所", fuel: [水力], hks: ["大平発電所"]}
+  - {zone: kyushu, plant: "w233522781", model: "天山水力発電所", fuel: [水力], hks: ["天山発電所"]}
+  - {zone: kyushu, plant: "w756358390", model: "小丸川水力発電所", fuel: [水力], hks: ["小丸川発電所"]}
+  - {zone: kyushu, plant: "w215429864", model: "川内原子力発電所", fuel: [原子力], hks: ["川内原子力発電所"]}
+  - {zone: kyushu, plant: "w216781917", model: "新大分発電所", fuel: [ガス], hks: ["新大分発電所"]}
+  - {zone: kyushu, plant: "w605420902", model: "新小倉火力発電所", fuel: [ガス], hks: ["新小倉発電所"]}
+  - {zone: kyushu, plant: "n10742571251", model: "日本製鉄 大分製鐵所 9 号発電設備", fuel: [石炭], hks: ["日本製鉄（株） 大分製鐵発電所 第9号発電設備"]}
+  - {zone: kyushu, plant: "w216798219", model: "九州電力 松浦火力発電所", fuel: [石炭], hks: ["松浦発電所"], note: "九州電力の発電所"}
+  - {zone: kyushu, plant: "w172644773", model: "玄海原子力発電所", fuel: [原子力], hks: ["玄海原子力発電所"]}
+  - {zone: kyushu, plant: "r12343855", model: "苅田火力発電所", fuel: [石炭], hks: ["苅田発電所"]}
+  - {zone: kyushu, plant: "w216616659", model: "苓北火力発電所", fuel: [石炭], hks: ["苓北発電所"]}
+  - {zone: kyushu, plant: "w216809817", model: "豊前火力発電所", fuel: [石油], hks: ["豊前発電所"], note: "層では休止。2024 年 4 月の公表にだけある"}
+  - {zone: kyushu, plant: "w220707452", model: "松島火力発電所", fuel: [石炭], hks: ["電源開発松島火力発電所"], note: "層では休止"}
+  - {zone: kyushu, plant: "w216798224", model: "電源開発 松浦火力発電所", fuel: [石炭], hks: ["電源開発松浦火力発電所"]}
+  - {zone: kyushu, plant: "w1446178406", model: "株式会社響灘火力発電所", fuel: [石炭], hks: ["響灘火力発電所"]}
+  # okinawa
+  - {zone: okinawa, plant: "w779971958", model: "具志川火力発電所", fuel: [石炭], hks: ["具志川1号", "具志川2号"]}
+  - {zone: okinawa, plant: "w931858690", model: "吉の浦火力発電所", fuel: [ガス], hks: ["吉の浦1号", "吉の浦2号"]}
+  - {zone: okinawa, plant: "w1080136431", model: "牧港火力発電所", fuel: [石油], hks: ["牧港9号", "牧港GT2号"]}
+  - {zone: okinawa, plant: "w779971075", model: "石川火力発電所", fuel: [石油], hks: ["石川1号", "石川2号", "石川GT1号"]}
+  - {zone: okinawa, plant: "w1163447281", model: "Ishikawa J-Power Coal Power Plant", fuel: [石炭], hks: ["石川石炭火力発電所１号機", "石川石炭火力発電所２号機"], note: "電源開発の発電所。隣の沖縄電力の石川火力(石油)とは別"}
+  - {zone: okinawa, plant: "w287815410", model: "金武火力発電所", fuel: [石炭], hks: ["金武1号", "金武2号"]}
