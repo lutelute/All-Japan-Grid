@@ -8,7 +8,7 @@ from src.model.generator import Generator
 from src.uc.benchmark_cases import synthetic_case
 from src.uc.models import DemandProfile, GeneratorSchedule, TimeHorizon, UCParameters, UCResult
 from src.uc.rolling import RollingUCConfig, solve_rolling_uc
-from src.uc.solver import solve_uc
+from src.uc.solver import SPILL_PENALTY, solve_uc
 from src.uc.validation import validate_uc_solution
 
 
@@ -160,6 +160,8 @@ def test_spill_cost_is_retained_in_bound_objective():
     assert r.feasibility_verified
     assert r.primal_bound == pytest.approx(r.solver_objective)
     assert r.solver_objective > r.total_cost + 1e6
+    spill = sum(map(sum, r.regional_spill_mw.values()))
+    assert r.solver_objective == pytest.approx(r.total_cost + SPILL_PENALTY * spill)
     assert r.dual_bound <= r.primal_bound + 1e-3
 
 

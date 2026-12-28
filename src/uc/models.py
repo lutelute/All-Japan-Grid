@@ -385,7 +385,11 @@ class UCResult:
         status: Solver status string (e.g., ``"Optimal"``, ``"Infeasible"``,
             ``"Unbounded"``, ``"Not Solved"``).
         schedules: List of ``GeneratorSchedule`` for each committed generator.
-        total_cost: Total system cost over the planning horizon.
+        total_cost: Operating cost over the planning horizon, without the
+            penalty on regional spill. Do not compare it with ``dual_bound``:
+            ``solver_objective``, ``primal_bound``, ``dual_bound`` and ``gap``
+            include that penalty (``src.uc.solver.SPILL_PENALTY`` per MWh of
+            ``regional_spill_mw``) and are the ones on a common scale.
         solve_time_s: Wall-clock solve time in seconds.
         gap: Relative MIP optimality gap achieved (0.0 = proven optimal).
         warnings: Non-fatal issues encountered during setup or solve.
