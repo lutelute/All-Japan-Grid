@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import cmath
 import math
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -29,6 +30,16 @@ def operating_point(p: float) -> tuple[complex, complex]:
     """端子電圧 1.0 pu・有効電力 p のときの、端子の電圧と電流。"""
     vt = cmath.rect(1.0, math.asin(p * (XT + XL) / EB))
     return vt, (vt - EB) / (1j * (XT + XL))
+
+
+def equal_area_cct(p: float, h: float) -> float:
+    """事故中の出力 0・除去後の網は事故前と同じ、のときの等面積法の CCT。"""
+    vt, i = operating_point(p)
+    e = vt + 1j * XD * i
+    d0, pmax = cmath.phase(e), abs(e) * EB / (XD + XT + XL)
+    du = math.pi - math.asin(p / pmax)
+    dc = math.acos((p * (du - d0) + pmax * math.cos(du)) / pmax)
+    return math.sqrt(4 * h * (dc - d0) / (W * p))
 
 
 def smib(p: float = 0.9, h: float = 3.5) -> tuple[TransientAnalysis, np.ndarray, np.ndarray]:
@@ -65,6 +76,17 @@ def test_speed_at_clearing_does_not_depend_on_the_step(dt, t_fault):
     assert r.gen_data["omega"][k, 0] - 1 == pytest.approx(0.9 * 0.13 / (2 * 3.5), rel=1e-6)
 
 
+@pytest.mark.parametrize("p, h", [(0.9, 3.5), (0.7, 5.0)])
+def test_find_cct_matches_equal_area_with_default_arguments(p, h):
+    ta, x0, v0 = smib(p, h)
+    assert ta.find_cct(x0, v0, FAULT) == pytest.approx(equal_area_cct(p, h), abs=1e-3)
+
+
+def test_find_cct_is_a_duration_not_a_clock_time():
+    ta, x0, v0 = smib()
+    assert ta.find_cct(x0, v0, FAULT, t_fault=0.6) == pytest.approx(equal_area_cct(0.9, 3.5), abs=1e-3)
+
+
 def test_uncleared_fault_does_not_leak_into_the_next_run():
     ta, x0, v0 = smib()
     nominal = ta.system.data.Y_bus.toarray()
@@ -96,3 +118,29 @@ def test_nx_stability_check_leaves_the_network_nominal():
     ta, x0, v0 = smib()
     ta.nx_stability_check(x0, v0, t_clear=10.0, t_end=1.0)
     assert stable(ta, x0, v0, 0.05)
+
+
+@pytest.mark.parametrize("windows, expected", [
+    (((0.0, 0.203), (0.251, 0.402)), 0.203),            # 脱調の帯が広い
+    (((0.0, 0.2125), (0.2138, 0.2214)), 0.2125),        # 帯の幅 1.3 ms。粗い刻み(10 ms)では見えない
+])
+def test_find_cct_returns_the_first_boundary_when_stability_comes_back(windows, expected):
+    """除去を延ばすと 安定→脱調→安定→脱調 となる事故では、最初に脱調する所を返す。"""
+    ta, x0, v0 = smib()
+
+    def fake(_x0, _v0, sc):
+        d = sc.t_clear - sc.t_fault
+        return SimpleNamespace(is_stable=any(a <= d < b for a, b in windows))
+
+    ta.run_scenario = fake
+    assert ta.find_cct(x0, v0, FAULT) == pytest.approx(expected, abs=1e-3)
+
+
+def test_find_cct_bounds():
+    ta, x0, v0 = smib()
+    ta.run_scenario = lambda *_: SimpleNamespace(is_stable=False)
+    assert math.isnan(ta.find_cct(x0, v0, FAULT))
+    ta.run_scenario = lambda *_: SimpleNamespace(is_stable=True)
+    assert ta.find_cct(x0, v0, FAULT, max_tclear=0.3) == 0.3
+    with pytest.raises(ValueError):                  # 除去が模擬の終わりより後になる探し方は断る
+        ta.find_cct(x0, v0, FAULT, max_tclear=1.0, t_end=1.0)
