@@ -154,60 +154,62 @@ def parse_file(path: Path, utility: str) -> tuple[list[dict], list[dict]]:
     return lines, trs
 
 
-NUM_RX = re.compile(r"^-?[\d,]+(?:\.\d+)?$")
+NUM = r"-?[\d,]+(?:\.\d+)?"
+# 行の中でいちばん右にある「数 3 つ」(R, X, Y/2)。数の間の空白は 1 つでもよい。左は番号・電圧・線名・両端、右は備考
+TRIO_RX = re.compile(rf"^(.*\S)\s+({NUM})\s+({NUM})\s+({NUM})(?:\s+(\S.*))?$")
 
 
-def _is_num(tok: str) -> bool:
-    return bool(NUM_RX.match(tok))
+def parse_pdf_text(txt: str, utility: str, source_file: str) -> tuple[list[dict], int]:
+    """``pdftotext -layout`` の文字から送電線の行を読む。(行, 数が 3 つ並ぶのに読めなかった行の数) を返す。
 
+    1 行の形(名前と値は架空):
+      東京 ``基幹500kV 1    500    甲乙線1L    甲開閉所    乙変電所    0.111    2.222    3.3333 1L、2Lを併用運用``
+      関西 ``1    500    甲乙線1L    甲変電所    乙変電所（丙変電所）    0.111 22.222    3.333``
 
-def parse_pdf(path: Path, utility: str) -> tuple[list[dict], list[dict]]:
-    """東京・関西はPDFで公表している。pdftotext -layout が列を空白で揃えるので、
-    2連以上の空白でトークン化し、**右から連続3つの数値**（R, X, Y/2）を探す。
-
-    トークン例:
-      東京 ['基幹500kV 1','500','川内線1L','南いわき開閉所','新いわき開閉所','0.127','3.203','1.632','1L、2Lを併用運用']
-      関西 ['1','500','播磨線1L','北摂変電所','西播変電所','0.558','10.332','4.632']
-    電圧(500)は単独なので連続3数値には含まれず、誤検出しない。
+    番号・電圧・線名・両端は 2 つ以上の空白で分かれるが、値の桁が多いか名前が長い行では、値どうし・値と備考の間が
+    空白 1 つになる。2026-12 までは値も 2 つ以上の空白で分けていたので、そういう行が黙って落ちていた
+    (東京 140 行のうち 37 行、関西 84 行のうち 4 行)。
     """
-    txt = subprocess.run(
-        ["pdftotext", "-layout", str(path), "-"],
-        capture_output=True, text=True, check=True,
-    ).stdout
-    scope = "kikan"
     lines: list[dict] = []
+    dropped = 0
     for raw in txt.split("\n"):
-        toks = [t.strip() for t in re.split(r"\s{2,}", raw.strip()) if t.strip()]
-        if len(toks) < 6:
+        m = TRIO_RX.match(raw.strip())
+        if not m:
             continue
-        # 右から連続3数値を探す
-        trio = None
-        for i in range(len(toks) - 3, -1, -1):
-            if all(_is_num(toks[i + k]) for k in range(3)):
-                trio = i
-                break
-        if trio is None or trio < 3:
-            continue
-        r, x, b2 = (float(toks[trio + k].replace(",", "")) for k in range(3))
-        frm, to = toks[trio - 2], toks[trio - 1]
-        name = toks[trio - 3]
+        left = [t.strip() for t in re.split(r"\s{2,}", m.group(1)) if t.strip()]
         kv = None
-        for t in toks[: trio - 3]:
-            m = re.search(r"(\d{2,3})\s*$", t)
-            if m and 22 <= int(m.group(1)) <= 500:
-                kv = float(m.group(1))
-        if kv is None or not name:
+        for t in left[:-3]:
+            k = re.search(r"(\d{2,3})\s*$", t)
+            if k and 22 <= int(k.group(1)) <= 500:
+                kv = float(k.group(1))
+        if kv is None:
+            # 変圧器の行は「番号・一次・二次」の整数が 3 つ並ぶだけなので数えない
+            dropped += "." in "".join(m.group(2, 3, 4))
             continue
+        name, frm, to = left[-3:]
+        r, x, b2 = (float(v.replace(",", "")) for v in m.group(2, 3, 4))
         lines.append({
-            "utility": utility, "scope": scope,
-            "equipment_no": toks[0], "name": name, "voltage_kv": kv,
-            "note": toks[trio + 3] if len(toks) > trio + 3 else "",
-            "base_mva": 1000, "source_file": str(path.relative_to(ROOT)),
+            "utility": utility, "scope": "kikan",
+            "equipment_no": left[0], "name": name, "voltage_kv": kv,
+            "note": re.split(r"\s{2,}", m.group(5))[0] if m.group(5) else "",
+            "base_mva": 1000, "source_file": source_file,
             "layer": "observed",
             "from_node": frm, "to_node": to,
             "R_pct": r, "X_pct": x, "B_half_pct": b2,
             "anonymized": bool(ANON_RX.search(name) or ANON_RX.search(frm) or ANON_RX.search(to)),
         })
+    return lines, dropped
+
+
+def parse_pdf(path: Path, utility: str) -> tuple[list[dict], list[dict]]:
+    """東京・関西は PDF で公表している。送電線の行だけを読む(東京の変圧器の行は読んでいない)。"""
+    txt = subprocess.run(
+        ["pdftotext", "-layout", str(path), "-"],
+        capture_output=True, text=True, check=True,
+    ).stdout
+    lines, dropped = parse_pdf_text(txt, utility, str(path.relative_to(ROOT)))
+    if dropped:
+        print(f"! {path.name}: 数が 3 つ並ぶのに読めない行が {dropped} 行ある", file=sys.stderr)
     return lines, []
 
 

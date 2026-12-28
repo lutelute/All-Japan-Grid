@@ -99,9 +99,9 @@ utilities:
         link_pattern: 'impedance\.pdf'
         verified: true     # 2026-08-11 実DL成功 impedance.pdf (74,473B / 8ページ)
         format: pdf
-        extracted: 103     # pdftotext -layout で機械抽出成功（parse_impedance.py の parse_pdf）
+        extracted: 140     # pdftotext -layout で機械抽出（parse_impedance.py の parse_pdf）。送電線の行。変圧器の表は読んでいない
         caveat: >-
-          分岐点までの極短区間に R=0.0/X=0.001 の行が2件（新古河線1L/2L）。実データであって
+          分岐点までの極短区間に、R が 0 で X もほぼ 0 の行が2件ある。実データであって
           パースミスではないが、Ybusに素で入れると特異行列を生む。併合かクランプが要る。
       flow_actual:
         link_pattern: 'tyouryu_(kikan|154kV|66kV)\.zip'
@@ -189,7 +189,7 @@ utilities:
         link_pattern: '01_roop_\d{4}_\d\.pdf'
         verified: true     # 2026-08-11 実DL成功 01_roop_2024_1.pdf (93,850B)
         format: pdf
-        extracted: 80      # pdftotext -layout で機械抽出成功。2022/2023/2024年度版のうち最新のみ採用
+        extracted: 84      # pdftotext -layout で機械抽出成功。2022/2023/2024年度版のうち最新のみ採用
       flow_actual:
         link_pattern: 'jisseki_kikan_line_\d{4}_\d{2}\.csv'
         verified: true     # 2026-08-12 確認。潮流実績（送電線）約11.9MB
