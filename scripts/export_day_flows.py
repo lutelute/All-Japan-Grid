@@ -352,12 +352,11 @@ def day_demand(date: dt.date) -> dict[str, dict[int, float]]:
             if hh:
                 out["tokyo"] = hh
 
-    # shikoku: 年次CSV(前日まで)
-    txt = _get("https://www.yonden.co.jp/nw/denkiyoho/csv/juyo_shikoku_2026.csv")
-    if txt:
+    # shikoku: 年ごとの CSV(前日まで)。その年の名前のファイルに無ければ、1 つ前の年のもの(年度で分かれているとき)も見る
+    for year in (date.year, date.year - 1):
         hh = {}
         tgt = f"{date.year}/{date.month:02d}/{date.day:02d}"
-        for ln in txt.splitlines():
+        for ln in (_get(f"https://www.yonden.co.jp/nw/denkiyoho/csv/juyo_shikoku_{year}.csv") or "").splitlines():
             ps = ln.split(",")
             if len(ps) >= 3 and ps[0] == tgt:
                 try:
@@ -366,6 +365,7 @@ def day_demand(date: dt.date) -> dict[str, dict[int, float]]:
                     pass
         if hh:
             out["shikoku"] = hh
+            break
 
     # chubu: keito_jisseki(当日のみ・30分kWh→時間平均MW)
     if date == dt.date.today():

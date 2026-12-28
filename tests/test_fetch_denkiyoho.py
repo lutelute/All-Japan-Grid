@@ -5,8 +5,12 @@
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 
+import pytest
+
+from scripts import export_day_flows as edf
 from scripts import fetch_denkiyoho as fd
 
 # 他社と同じ形の当日の CSV(見出し 1 行目・1 時間値のセクション・5 分値のセクション)
@@ -103,3 +107,13 @@ def test_shikoku_falls_back_to_yearly_csv_when_day_csv_fails(tmp_path, monkeypat
     last = next(iter(json.loads((tmp_path / f"denkiyoho_{fd.D}.json").read_text()).values()))
     assert last["shikoku"]["source"] == fd.FALLBACK["shikoku"] and last["shikoku"]["date"] == "2026/11/24"
     assert last["tohoku"] == {"error": "fetch failed", "source": fd.SOURCES["tohoku"], "reason": "name not known"}
+
+
+@pytest.mark.parametrize("file_year", [2027, 2026])
+def test_day_flows_read_shikoku_from_the_file_of_the_year(monkeypatch, file_year):
+    """日別の断面が読む四国の年ごとの CSV は、名前の年を日付から決める(2026 と直書きしていて、年が明けると読めなくなる)。"""
+    files = {f"https://www.yonden.co.jp/nw/denkiyoho/csv/juyo_shikoku_{file_year}.csv":
+             "2027/01/01,0:00,20,30\n2027/01/01,1:00,21,31\n2027/01/02,0:00,99,99\n"}
+    monkeypatch.setattr(edf, "_get", files.get)
+    monkeypatch.setattr(edf.time, "sleep", lambda s: None)
+    assert edf.day_demand(dt.date(2027, 1, 1)) == {"shikoku": {0: 200.0, 1: 210.0}}
