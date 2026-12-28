@@ -222,7 +222,10 @@ class UCParameters:
             to 0 (offline) — the legacy single-shot assumption.
         initial_history_h: Signed pre-horizon streak per generator
             (``+h`` = continuously ON for h hours, ``-h`` = OFF).
-            Enforces remaining minimum up/down time at the window head.
+            Enforces remaining minimum up/down time at the window head
+            and sets the start-up type (hot/warm/cold) of the first start.
+            A missing unit or 0 means the history is unknown; see
+            ``initial_streak_h``.
             Both fields are the state-carrying interface for
             rolling-horizon solves (src/uc/rolling.py).
         initial_power_mw: Output immediately before the first period, used
@@ -292,6 +295,20 @@ class UCParameters:
                 f"Demand profile length ({len(self.demand.demands)}) "
                 f"does not match time horizon periods ({self.time_horizon.num_periods})"
             )
+
+
+def initial_streak_h(g: Generator, commitment: int, history_h: Optional[int]) -> int:
+    """Signed pre-horizon streak of one unit, the single reading for model and audit.
+
+    ``history_h`` is the unit's entry in ``UCParameters.initial_history_h``.
+    In the hour before the horizon a unit is either on (streak >= 1) or off
+    (<= -1), so 0 cannot be observed and is read like a missing entry: the
+    unit has been in its initial state long enough that no minimum up/down
+    time is left and a start is cold. For a unit that just stopped give -1.
+    """
+    if history_h:
+        return history_h
+    return max(g.min_up_time_h, 1) if commitment else -max(g.min_down_time_h, g.cold_start_h, 1)
 
 
 @dataclass
