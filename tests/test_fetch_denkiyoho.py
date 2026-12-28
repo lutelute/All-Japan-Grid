@@ -107,6 +107,12 @@ def test_shikoku_falls_back_to_yearly_csv_when_day_csv_fails(tmp_path, monkeypat
     last = next(iter(json.loads((tmp_path / f"denkiyoho_{fd.D}.json").read_text()).values()))
     assert last["shikoku"]["source"] == fd.FALLBACK["shikoku"] and last["shikoku"]["date"] == "2026/11/24"
     assert last["tohoku"] == {"error": "fetch failed", "source": fd.SOURCES["tohoku"], "reason": "name not known"}
+    # 会社ごとの停止は zones の reason に出す。決まった文に書くと、再開したあとも公開のファイルに残る(2026-11-26〜12-28)
+    # (取りに行くのをこちらで止めている区域のわけだけは、note の終わりに付く。scripts/stopped_sites.py)
+    note = json.loads((tmp_path / "latest.json").read_text())["note"]
+    for z, why in ((z, fd.stopped(u)) for z, u in fd.SOURCES.items()):
+        note = note.replace(f"。{z}={why}", "")
+    assert "停止" not in note and not any(z in note for z in fd.SOURCES)
 
 
 @pytest.mark.parametrize("file_year", [2027, 2026])

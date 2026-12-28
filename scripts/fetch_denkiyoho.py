@@ -19,11 +19,10 @@
   四国: ページ(/nw/denkiyoho/)の「本日の使用状況データ」juyo_08_YYYYMMDD.csv(他社と同じ形)。
     前は年次 CSV(毎日 0 時に前の日までを足す)を読んでいて、date が毎回前の日だった。
     当日の CSV が取れないときだけ年次 CSV を読む(前の日の値・date も前の日)
-  東北: 2026-11-20 から東北電力ネットワークが「当社ホームページの一部機能の一時停止」で
-    でんき予報を止めている(10-22 の PHP の脆弱性での停止と同じ)。名前
-    setsuden.nw.tohoku-epco.co.jp に A が無く(HTTPS レコードの別名先の負荷分散も空)、
-    毎時「fetch failed」になる。URL は同社のトップページのリンクのままなので、再開すればこのまま取れる
+  東北: 2026-11-20〜11-26 は、東北電力ネットワークが「当社ホームページの一部機能の一時停止」で
+    でんき予報を止めていた(名前が引けず、毎時「fetch failed」)。11-26 14 時の回から、同じ URL で取れている
   九州: 2026-12-29 から自動の取得を休止中(scripts/stopped_sites.py)。zones.kyushu は error = "stopped" と、わけ
+  その日の CSV は 0〜1 時台にはまだ置かれていないことがあり、そのときは 404 になる(関西・東北に多い)
 
   python3 scripts/fetch_denkiyoho.py                       # 毎時の処理(既定の置き場)
   python3 scripts/fetch_denkiyoho.py --out-dir /tmp/dk     # 試し: 蓄積も latest.json もそこへ
@@ -55,7 +54,6 @@ D = TODAY.strftime("%Y%m%d")
 
 SOURCES = {
     "hokkaido": f"https://denkiyoho.hepco.co.jp/area/data/juyo_01_{D}.csv",
-    # 2026-11-20〜 同社がでんき予報を一時停止中(名前が引けない)。再開すればこのまま取れる
     "tohoku": f"https://setsuden.nw.tohoku-epco.co.jp/common/demand/juyo_02_{D}.csv",
     "tokyo": "https://www.tepco.co.jp/forecast/html/images/juyo-d1-j.csv",
     "chubu": "https://powergrid.chuden.co.jp/denki_yoho_content_data/juyo_cepco003.csv",
@@ -186,7 +184,7 @@ def main(argv: list[str] | None = None) -> int:
             "unit": "MW", "zones": {}, "note": (
                 "各一般送配電事業者「でんき予報」当日実績(1時間値・万kW)を10倍でMW化。"
                 "forecast_mw=各社の当日の予測値(関西は予想値)。出典=各社でんき予報(下記URL)。"
-                "tohoku=2026-11-20から同社がでんき予報を一時停止中")}
+                "取れなかった会社は error と reason を書く(その日のCSVは0〜1時台にはまだ無いことがある)")}
     ok = 0
     halted = {z: why for z, url in SOURCES.items() if (why := stopped(url))}
     for zone, why in halted.items():
