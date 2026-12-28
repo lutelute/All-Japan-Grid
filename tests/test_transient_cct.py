@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 import scipy.sparse as sp
 
-from src.dynamics.analysis.transient import TransientAnalysis
+from src.dynamics.analysis.transient import FaultScenario, TransientAnalysis
 from src.dynamics.models.sync_generator import GeneratorParams, SyncGenerator
 from src.dynamics.simulation.dae_solver import DAESolver, FaultEvent, SolverConfig
 from src.dynamics.simulation.dae_system import DAESystem, SystemData
@@ -51,6 +51,10 @@ def smib(p: float = 0.9, h: float = 3.5) -> tuple[TransientAnalysis, np.ndarray,
     return TransientAnalysis(system, SolverConfig(dt=0.01, t_end=5.0)), ini["x0"], v0
 
 
+def stable(ta, x0, v0, length: float) -> bool:
+    return ta.run_scenario(x0, v0, FaultScenario("x", FAULT, 0.1, 0.1 + length, 3.0)).is_stable
+
+
 @pytest.mark.parametrize("dt, t_fault", [(0.01, 0.1), (0.01, 0.6), (0.0025, 0.6)])
 def test_speed_at_clearing_does_not_depend_on_the_step(dt, t_fault):
     """事故中は出力 0 で加速が一定なので、除去の時の速度の偏差は P×長さ/(2H) になる。"""
@@ -59,3 +63,36 @@ def test_speed_at_clearing_does_not_depend_on_the_step(dt, t_fault):
         x0, v0, [FaultEvent(t_fault, t_fault + 0.13, FAULT)])
     k = np.searchsorted(r.t, t_fault + 0.13 - 1e-9)
     assert r.gen_data["omega"][k, 0] - 1 == pytest.approx(0.9 * 0.13 / (2 * 3.5), rel=1e-6)
+
+
+def test_uncleared_fault_does_not_leak_into_the_next_run():
+    ta, x0, v0 = smib()
+    nominal = ta.system.data.Y_bus.toarray()
+    assert stable(ta, x0, v0, 0.05)
+    assert not stable(ta, x0, v0, 10.0)             # 除去が模擬の終わりより後 = 事故が残ったまま終わる
+    assert np.array_equal(ta.system.data.Y_bus.toarray(), nominal)
+    assert np.array_equal(ta.system._Y_dense, nominal)
+    assert stable(ta, x0, v0, 0.05)
+
+
+def test_network_is_restored_when_the_run_raises():
+    ta, x0, v0 = smib()
+    nominal = ta.system.data.Y_bus.toarray()
+    good, calls = ta.system.f, []
+
+    def boom(x, v):
+        calls.append(1)
+        if len(calls) > 60:                          # 事故が入ったあと(0.1 s より後)で止める
+            raise RuntimeError("stop")
+        return good(x, v)
+
+    ta.system.f = boom
+    with pytest.raises(RuntimeError):
+        stable(ta, x0, v0, 10.0)
+    assert np.array_equal(ta.system.data.Y_bus.toarray(), nominal)
+
+
+def test_nx_stability_check_leaves_the_network_nominal():
+    ta, x0, v0 = smib()
+    ta.nx_stability_check(x0, v0, t_clear=10.0, t_end=1.0)
+    assert stable(ta, x0, v0, 0.05)

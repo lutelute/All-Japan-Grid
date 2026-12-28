@@ -410,6 +410,11 @@ class DAESolver:
         Returns
         -------
         SimulationResult
+
+        Notes
+        -----
+        ``system.data.Y_bus`` is back at its nominal value on return, also when
+        a fault was never cleared or the run raised.
         """
         cfg = self.config
         h = cfg.dt
@@ -453,65 +458,71 @@ class DAESolver:
         t_end = cfg.t_end
         last_print_t = 0.0
 
-        while t_cur < t_end - 1e-12:
-            # Determine next step size (snap to critical times)
-            t_next = min(t_cur + h, t_end)
-            for tc in critical_times:
-                if t_cur < tc <= t_next:
-                    t_next = tc
-                    break
-            h_step = t_next - t_cur
+        try:
+            while t_cur < t_end - 1e-12:
+                # Determine next step size (snap to critical times)
+                t_next = min(t_cur + h, t_end)
+                for tc in critical_times:
+                    if t_cur < tc <= t_next:
+                        t_next = tc
+                        break
+                h_step = t_next - t_cur
 
-            # ── Apply/clear faults before this step ─────────────────────
-            switched = False
-            for fe in fault_events:
-                fid = id(fe)
-                # Apply fault
-                if (abs(t_cur - fe.t_fault) < 1e-10 and fid not in cleared_faults
-                        and fe not in active_faults):
-                    self._apply_fault_ybus(fe)
-                    active_faults.append(fe)
-                    switched = True
-
-                # Clear fault
-                if (abs(t_cur - fe.t_clear) < 1e-10 and fe in active_faults):
-                    active_faults.remove(fe)
-                    cleared_faults.add(fid)
-                    if not active_faults:
-                        self._clear_fault_ybus()
+                # ── Apply/clear faults before this step ─────────────────────
+                switched = False
+                for fe in fault_events:
+                    fid = id(fe)
+                    # Apply fault
+                    if (abs(t_cur - fe.t_fault) < 1e-10 and fid not in cleared_faults
+                            and fe not in active_faults):
+                        self._apply_fault_ybus(fe)
+                        active_faults.append(fe)
                         switched = True
 
-            # ── Apply generic events ─────────────────────────────────────
-            for t_ev, fn in generic_events:
-                if abs(t_cur - t_ev) < 1e-10:
-                    fn(self.system)
-                    switched = True
+                    # Clear fault
+                    if (abs(t_cur - fe.t_clear) < 1e-10 and fe in active_faults):
+                        active_faults.remove(fe)
+                        cleared_faults.add(fid)
+                        if not active_faults:
+                            self._clear_fault_ybus()
+                            switched = True
 
-            # Bus voltages jump when the network changes while the states do
-            # not. Re-solve them here: the step below starts from f(x_n, V_n),
-            # and with the old V_n it would lag the event by half a step.
-            if switched:
-                V_cur, _ = self.solve_algebraic(x_cur, V_cur)
+                # ── Apply generic events ─────────────────────────────────────
+                for t_ev, fn in generic_events:
+                    if abs(t_cur - t_ev) < 1e-10:
+                        fn(self.system)
+                        switched = True
 
-            # ── Integration step ─────────────────────────────────────────
-            x_new, V_new, ok = self.step_trapezoidal(x_cur, V_cur, h_step)
-            if not ok:
-                nr_fail_count += 1
+                # Bus voltages jump when the network changes while the states do
+                # not. Re-solve them here: the step below starts from f(x_n, V_n),
+                # and with the old V_n it would lag the event by half a step.
+                if switched:
+                    V_cur, _ = self.solve_algebraic(x_cur, V_cur)
 
-            t_cur = t_next
-            x_cur = x_new
-            V_cur = V_new
-            step_num += 1
+                # ── Integration step ─────────────────────────────────────────
+                x_new, V_new, ok = self.step_trapezoidal(x_cur, V_cur, h_step)
+                if not ok:
+                    nr_fail_count += 1
 
-            # ── Store output ─────────────────────────────────────────────
-            if step_num % cfg.store_every == 0:
-                t_list.append(t_cur)
-                x_list.append(x_cur.copy())
-                V_list.append(V_cur.copy())
+                t_cur = t_next
+                x_cur = x_new
+                V_cur = V_new
+                step_num += 1
 
-            if cfg.verbose and t_cur - last_print_t >= 1.0:
-                print(f"  t = {t_cur:.2f} s  (NR fails so far: {nr_fail_count})")
-                last_print_t = t_cur
+                # ── Store output ─────────────────────────────────────────────
+                if step_num % cfg.store_every == 0:
+                    t_list.append(t_cur)
+                    x_list.append(x_cur.copy())
+                    V_list.append(V_cur.copy())
+
+                if cfg.verbose and t_cur - last_print_t >= 1.0:
+                    print(f"  t = {t_cur:.2f} s  (NR fails so far: {nr_fail_count})")
+                    last_print_t = t_cur
+        finally:
+            # A fault may still be on when the run ends (t_clear after t_end) or
+            # fails. The network belongs to the shared system, so put it back;
+            # otherwise the next DAESolver takes the faulted Y_bus as nominal.
+            self._clear_fault_ybus()
 
         # ── Assemble result arrays ────────────────────────────────────────
         t_arr = np.array(t_list)
