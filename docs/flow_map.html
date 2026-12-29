@@ -460,9 +460,9 @@ async function loadObsCmp(){
   return OBSCMP;}
 const obsOn=()=>document.getElementById("cbObsCmp").checked;
 const obsTag=()=>curDate==="uc"?"uc":"act";
-// 値が 0 のままでも流れていたと確かめて、その時刻を除いた線(zero_h)は、そのことを値のすぐ下に出す。zero_kept_h は、確かめられずに残した 0 の時刻
+// 値が 0 のままでも流れていたと確かめて、その時刻を除いた線(zero_h)は、そのことを値のすぐ下に出す。zero_kept_h は、OCCTO と食い違うが、誤りと決められずに残した 0 の時刻
 const obsZero=o=>o.zero_h?`<br><span style="color:#ffd166">${o.zero_h.toLocaleString()} 時間は値が 0 のままだったので、平均と p95 から除いた</span>`:
-  o.zero_kept_h?`<br><span style="color:#ffd166">${o.zero_kept_h.toLocaleString()} 時間は値が 0 のまま。止まっていたかは確かめられていない(平均と p95 に入っている)</span>`:"";
+  o.zero_kept_h?`<br><span style="color:#ffd166">値が 0 の時刻が続けて ${o.zero_kept_h.toLocaleString()} 時間あります（平均と p95 に入っています）。別の公表（OCCTO）ではそのあいだも流れている時刻が多く、平均は小さく出ているおそれがあります</span>`:"";
 const CONF_JA={A:"A: 線名と両端で経路照合",B:"B: 両端で経路照合(線名なし)",C:"C: 片端+線名(大きさのみ比較)"};
 function obsStyle(f){
   const r=OBSIDX&&OBSIDX[f.properties.k];

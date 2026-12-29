@@ -30,7 +30,7 @@ COVERED = 0.9        # 会社の表と OCCTO のそれぞれで、年度のこ�
 FLOWING = 0.9        # 0 の続きのうち、OCCTO では流れている時刻の割合(仮)
 FLOWING_MW = 12.0    # 流れているとみなす大きさ(仮。切り離した線の計器が 8 MW で止まったまま公表される例より大きく取る)
 SAME_LINE = 0.9      # どちらも 0 でない時刻の相関がこれ以上なら、同じ線の値だとみなす(仮)
-UNSURE = 0.5         # 値の合わない線でも、OCCTO でこの割合より多くの時刻に流れていれば、0 が続くことを注に出す(除かない。仮)
+UNSURE = 0.5         # 除かない続きでも、OCCTO でこの割合より多くの時刻に流れていれば、0 が続くことを注に出す(値は変えない。仮)
 
 
 def nfkc(s: object) -> str:
@@ -82,12 +82,10 @@ def read_tables(names: set[tuple[str, str]]) -> tuple[list[dict], Counter]:
 def judge(v: np.ndarray, o: np.ndarray) -> tuple[float | None, list[tuple[int, int, float]]]:
     """(どちらも 0 でない時刻の相関の大きさ, [(続きの始まり, 終わり, OCCTO で FLOWING_MW を超える時刻の割合)])。
 
-    会社の表が 1 年まるごと 0 なら、比べる値が無いので相関は None(このときだけ、両端の名前で同じ線かを見る)。
+    どちらも 0 でない時刻が MIN_HOURS より少なければ(1 年まるごと 0 の列など)、相関は計算できず None。
     """
     both = np.isfinite(v) & np.isfinite(o) & (v != 0) & (o != 0)
-    corr = abs(float(np.corrcoef(v[both], o[both])[0, 1])) if both.sum() >= MIN_HOURS and np.ptp(v[both]) and np.ptp(o[both]) else 0.0
-    if not np.any(np.nan_to_num(v)):
-        corr = None
+    corr = abs(float(np.corrcoef(v[both], o[both])[0, 1])) if both.sum() >= MIN_HOURS and np.ptp(v[both]) and np.ptp(o[both]) else None
     return corr, [(a, b, float(np.mean(np.abs(np.nan_to_num(o[a:b])) > FLOWING_MW))) for a, b in zero_runs(v)]
 
 
@@ -111,18 +109,18 @@ def main() -> int:
             continue
         corr, runs = judge(v, o)
         tally["比べた列"] += 1
-        same = c["ends"] == ends if corr is None else corr >= SAME_LINE
-        tally["うち 2 つの値が合う列"] += corr is not None and same
+        same = corr is not None and corr >= SAME_LINE      # 相関が計算できない線は、同じ線だと言えないので除かない
+        tally["うち 2 つの値が合う列"] += same
         for s, e, share in runs:
             ok = share >= FLOWING and same
             tally["0 の続き"] += 1
             tally["除く"] += ok
             span = {"utility": c["utility"], "fiscal_year": c["fiscal_year"], "scope": c["scope"], "equipment_no": c["equipment_no"],
                     "start": f"{c['when'][s]:%Y-%m-%d %H}", "hours": int(e - s), "occto_flowing": round(share, 3),
-                    **({"same_line_by": "ends"} if corr is None else {"corr": round(corr, 2)})}
+                    "corr": None if corr is None else round(corr, 2)}
             if ok:
                 spans.append(span)
-            elif share > UNSURE and not same:
+            elif share > UNSURE:
                 unsure.append(span)
             if share > UNSURE:
                 print(f"  {c['utility']} {c['fiscal_year']} {c['scope']} No.{c['equipment_no']} {c['when'][s]:%Y-%m-%d %H} から {e - s} 時刻: "
@@ -134,9 +132,8 @@ def main() -> int:
             "# 会社の公表の潮流実績で 0 と書かれているが、OCCTO の公表では流れている区間(年の平均から除く)。\n"
             "# 作るのは scripts/find_stuck_zero_occto.py、読むのは scripts/build_line_observations.py。\n"
             "# 決まりは docs/reports/obs_stuck_zero_2026-12-30.md の「決まりの替え」の B。潮流の値は書かない。\n"
-            "# occto_flowing は OCCTO の値が 12 MW を超える時刻の割合、corr はどちらも 0 でない時刻の相関\n"
-            "# (1 年まるごと 0 で相関が出ない列だけ、両端の名前が同じことで見る)。\n"
-            "# unsure は、OCCTO では流れている時刻が多いが、2 つの公表の値が合わない線。平均から除かず、0 が続くことだけを画面に出す。\n"
+            "# occto_flowing は OCCTO の値が 12 MW を超える時刻の割合、corr はどちらも 0 でない時刻の相関(計算できない列は null)。\n"
+            "# unsure は、OCCTO では流れている時刻が半分より多いが、決まりには当たらない続き。値は変えず、0 が続くことだけを画面に出す。\n"
             + yaml.safe_dump({"spans": spans, "unsure": unsure}, allow_unicode=True, sort_keys=False), encoding="utf-8")
         print(f"-> {CONFIRMED.relative_to(ROOT)} 除く {len(spans)} 区間・注だけ {len(unsure)} 区間")
     return 0

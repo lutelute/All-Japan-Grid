@@ -112,22 +112,23 @@ def test_occto_needs_agreeing_values_and_flow_above_the_meter_floor():
     idle = _flow(0)
     idle[500:900] = 8.0                                               # 切り離した線の計器が止まった値
     assert judge(v, idle)[1][0][2] < FLOWING
-    assert judge(np.zeros(N), _flow(0))[0] is None                    # 1 年まるごと 0 のときだけ、両端の名前で見る
+    assert judge(np.zeros(N), _flow(0))[0] is None                    # 1 年まるごと 0 の列は、相関が計算できない(除かない)
     few = np.zeros(N)
     few[:50] = 20.0
-    assert judge(few, _flow(0))[0] == 0.0                             # 値が少しでもある列は、両端の名前に頼らない
+    assert judge(few, _flow(0))[0] is None                            # 比べる時刻が足りない列も同じ
 
 
 def test_confirmed_list_has_no_flow_values():
     d = yaml.safe_load(Z.CONFIRMED.read_text(encoding="utf-8"))
     assert d["spans"] and len(Z.load_confirmed()) == len(d["spans"])
-    base = {"utility", "fiscal_year", "scope", "equipment_no", "start", "hours", "occto_flowing"}
+    base = {"utility", "fiscal_year", "scope", "equipment_no", "start", "hours", "occto_flowing", "corr"}
     for r in d["spans"]:
-        assert set(r) - base in ({"corr"}, {"same_line_by"}) and base <= set(r)
-        assert r["hours"] >= Z.MIN_HOURS and r["occto_flowing"] >= 0.9
-        assert r["corr"] >= 0.9 if "corr" in r else r["hours"] >= 8760      # 両端の名前だけで除くのは、1 年まるごと 0 の列
-    # 値の合わない線は除かない(注だけ)。除く一覧と重ならない
-    assert all(set(r) == base | {"corr"} and r["corr"] < 0.9 for r in d["unsure"])
+        assert set(r) == base and r["hours"] >= Z.MIN_HOURS and r["occto_flowing"] >= 0.9
+        assert r["corr"] >= 0.9                                       # 相関が計算できない線は除かない
+    # OCCTO では半分より多くの時刻で流れているが、決まりには当たらない続き(注だけ)。除く一覧と重ならない
+    for r in d["unsure"]:
+        assert set(r) == base and r["occto_flowing"] > 0.5
+        assert r["corr"] is None or r["corr"] < 0.9 or r["occto_flowing"] < 0.9
     assert not set(Z.load_confirmed()) & set(Z.load_confirmed(part="unsure"))
 
 
@@ -140,8 +141,8 @@ def test_public_files_carry_the_year_and_the_dropped_hours():
     assert len(where) == len(d["lines"]), "どの表のどの列の値かが、線ごとに 1 つに決まる"
     cut = [v for v in d["lines"].values() if "zero_h" in v]
     assert cut and all(v["zero_h"] >= Z.MIN_HOURS and int(v["n"]) + v["zero_h"] <= 8784 for v in cut)
-    kept = [v for v in d["lines"].values() if "zero_kept_h" in v]        # 0 が続くが、確かめられずに残した線
-    assert kept and not any("zero_h" in v for v in kept) and all(int(v["n"]) > v["zero_kept_h"] for v in kept)
+    kept = [v for v in d["lines"].values() if "zero_kept_h" in v]        # 0 が続くが、誤りと決められずに残した線
+    assert kept and not any("zero_h" in v for v in kept) and all(int(v["n"]) >= v["zero_kept_h"] for v in kept)
     assert not any(isinstance(x, list) for v in d["lines"].values() for x in v.values())
     c = json.loads((FM / "obs_compare.json").read_text(encoding="utf-8"))
     assert all(r["fy"] for r in c["lines"]) and any("zero_h" in r for r in c["lines"])
