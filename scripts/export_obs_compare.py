@@ -46,6 +46,8 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from scripts.export_obs_local import newest_year  # noqa: E402
+
 FM = ROOT / "docs" / "data" / "flow_map"
 OBS = (Path(os.environ.get("AGJ_SYSTEM_DISCLOSURE") or ROOT / "data/external/system_disclosure")
        / "normalized/line_observations.csv")
@@ -371,23 +373,22 @@ def model_series(island: str) -> tuple[dict, dict]:
 def compare(matched: list[dict], keep: list[dict] = ()) -> list[dict]:
     """照合した線ごとに、観測の統計とモデルの統計を並べる。
 
-    keep に前の obs_compare.json の lines を渡すと、同じ照合の線はモデルの側の値をそこから写す
-    (観測の数え方だけを直したときに、モデルの側の日が増えた分の差を混ぜないため)。
+    keep に前の obs_compare.json の lines を渡すと、モデルの側の値をそこから写す(観測の側だけを直したときに、
+    モデルの側の日が増えた分の差を混ぜないため)。モデルの側の値は、線の鍵・向き・回線数の按分だけで決まる。
     """
-    same = lambda r, keys: (r["util"], r["src"], r["name"], r["from"], r["to"], r["kv"], json.dumps(keys))  # noqa: E731
-    kept = {same(r, r["keys"]): r for r in keep}
+    kept = {(json.dumps(r["keys"]), r.get("circuit_scale", 1.0)): r for r in keep}
     series: dict[str, tuple] = {}
     out = []
     for m in matched:
         keys = [[k, sg] for seg in m["segs"] for k, sg, _ in seg]
-        old = kept.get(same(m, keys))
-        if old is None and m["island"] not in series:
-            series[m["island"]] = model_series(m["island"])
-        uc, act = series.get(m["island"], ({}, {}))
         seg0 = m["segs"][0]
         tot_par = sum(par for _, _, par in seg0)
         # 観測が回線ごと(「1号線」)で、モデルがそれより多い回線をまとめて持つときは按分する
         scale = (m["n_circ_obs"] / tot_par) if m["n_circ_obs"] and tot_par > m["n_circ_obs"] else 1.0
+        old = kept.get((json.dumps(keys), round(scale, 3)))
+        if old is None and m["island"] not in series:
+            series[m["island"]] = model_series(m["island"])
+        uc, act = series.get(m["island"], ({}, {}))
 
         def oriented(src, n):
             vals = []
@@ -455,7 +456,9 @@ def main() -> int:
     obs = load_obs()
     built = json.loads((ROOT / "docs/data/built/all.json").read_text())
     matched, tally = match_all(obs, built)
-    print(f"観測(統計あり) {len(obs)} 本 → 照合 {len(matched)} 本")
+    n = len(matched)
+    matched = newest_year(matched, n="n", fy="fy", util="util", p95=lambda r: r["obs"]["p95"])   # 同じ会社・同じ名前で照合できた中では、新しい年度だけ
+    print(f"観測(統計あり) {len(obs)} 本 → 照合 {n} 本、うち同じ名前の古い年度を除いて {len(matched)} 本")
     for u, t in sorted(tally.items()):
         print(f"  {u:9s} " + " ".join(f"{k}={v}" for k, v in sorted(t.items())))
     if a.summary:

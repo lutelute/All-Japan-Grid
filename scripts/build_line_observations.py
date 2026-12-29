@@ -158,7 +158,10 @@ def read_flow(path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     標準様式はヘッダ4行: 送電線No. / 電圧(kV) / 送電線名 / 潮流正方向。
     東京だけ独自形式（ヘッダ1行）なので自動で振り分ける。
     """
-    raw = pd.read_csv(path, encoding="cp932", header=None, dtype=str)
+    # 東北の 2025 年度の表は UTF-8(BOM つき)。ほかの社と前の年度は CP932(2026-12-30 まで CP932 で決め打ちして読めなかった)
+    with path.open("rb") as f:
+        enc = "utf-8-sig" if f.read(3) == b"\xef\xbb\xbf" else "cp932"
+    raw = pd.read_csv(path, encoding=enc, header=None, dtype=str)
     if str(raw.iloc[0, 0]).strip() in ("日時", "年月日時"):
         return read_flow_tepco(path)
     # ラベルは社と年度で揺れる。関西は2020年度以降で
@@ -473,7 +476,8 @@ def main() -> int:
         ym = (pub[0].astype(float) * 100 + pub[1].astype(float)).fillna(
             pd.to_numeric(out["year"], errors="coerce") * 100)
         out["_pub"] = ym.fillna(0)
-        key = ["utility", "scope", "equipment_no"]
+        # 沖縄はファイル名(tyoryu_YYYY_N)の年が系統区分に入るので、年を抜いた系統区分で同じ線とみなす
+        key = ["utility", out["scope"].str.replace(r"_20\d{2}(?=_|$)", "", regex=True), "equipment_no"]
         latest = out.groupby(key, dropna=False)["_pub"].transform("max")
         out["is_latest"] = out["_pub"] == latest
         out = out.drop(columns=["_pub"])

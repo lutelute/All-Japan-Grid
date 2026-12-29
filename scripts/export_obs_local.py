@@ -8,7 +8,7 @@
 線ごとの欄: fy = 値を数えた表の年度(会社と線で違う)、n = 数えた時刻の数、
 src・col = 値を採った元の表のファイル名と列(0 から)。平均・p95・最大は、どれもこの 1 列の値。
 鍵は線の名前から空白・中黒・括弧を除いたもの(元の表の名前のままではない)で、同じ鍵の列が
-いくつもあるとき(回線ごと・表ごと・年度ごと)は p95 のいちばん大きい列を採る。
+いくつもあるときは、会社ごとに新しい年度の列だけを残し(newest_year)、そのうち p95 のいちばん大きい列を採る。
 zero_kept_h = 0 が続くが、止まっていたかを確かめられず、除かずに残した時刻の数(その線だけ)、
 zero_h = 流れているのに 0 と書かれていたので除いた時刻の数(除いた線だけ。
 docs/reports/obs_stuck_zero_2026-12-30.md)。全体の欄 fy = {会社: {年度: 線の数}}。
@@ -28,11 +28,34 @@ def norm(s):
     return re.sub(r"[\s・()（）]", "", s)
 
 
+FULL_HOURS = 4380      # 値のある時刻がこれより少ない列(年度の半分に届かない)は、新しい年度でも先に採らない(仮)
+
+
+def newest_year(rows: list[dict], n="n_obs", fy="fiscal_year", util="utility",
+                p95=lambda r: r.get("flow_p95_abs_mw")) -> list[dict]:
+    """同じ会社・同じ名前の行から、いちばん新しい年度のものだけを残す(番号や表の区分けが年度で替わった線のため)。
+
+    年度の半分より多くの時刻に値があり、95 % 点が 0 でない行の中で、新しい年度を決める。そういう行が無い線は、
+    全部の行の中で決める。0 の行を分けるのは、流れていた回線の列が新しい年度の表に無く、同じ名前の別の回線
+    (ずっと 0)だけが残った線で、前の年度の値を 0 に替えないため(中部の 2 本)。
+    番号の続く線がほんとうに 0 になったときは、古い行に is_latest = False が付いて先に外れるので、0 が出る。
+    """
+    groups: dict[tuple, list[dict]] = {}
+    for r in rows:
+        groups.setdefault((r.get(util), norm(r.get("name"))), []).append(r)
+    keep = set()
+    for g in groups.values():
+        full = [r for r in g if float(r.get(n) or 0) >= FULL_HOURS and round(float(p95(r) or 0), 1) > 0] or g
+        last = max(float(r.get(fy) or 0) for r in full)
+        keep |= {id(r) for r in g if float(r.get(fy) or 0) == last}     # 年度を決めたら、その年度の行は全部残す
+    return [r for r in rows if id(r) in keep]
+
+
 def collect(rows) -> dict:
     out = {}
-    for r in rows:
-        if r.get("is_latest", "True") == "False":   # 古い年の公表は使わない(build_line_observations)
-            continue
+    # 古い年の公表(is_latest が False)と、値の無い行は使わない
+    rows = [r for r in rows if r.get("is_latest", "True") != "False" and r.get("flow_p95_abs_mw") not in (None, "")]
+    for r in newest_year(rows):
         k = norm(r.get("name"))
         if not k:
             continue
