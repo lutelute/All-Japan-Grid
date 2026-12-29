@@ -414,7 +414,9 @@
                 AGJMap.bindCard(mk, function () { return areaCard(area, a, z, h, col); });
             });
             areaGroup = g;
-            ["price", "demand"].forEach(function (k) { setStatus(k, ""); });
+            var halted = !dd ? [] : Object.keys(AREA_POINTS).filter(function (a) { return ((dd.zones || {})[AREA_POINTS[a][2]] || {}).error === "stopped"; });
+            setStatus("price", "");
+            setStatus("demand", halted.length ? halted.join("・") + ": 自動の取得を休止中" : "");
             g.addTo(map);
             raisePoints();
             updateLegend();

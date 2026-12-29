@@ -37,12 +37,17 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from scripts.stopped_sites import stopped  # noqa: E402
+
 OUT = ROOT / "docs/data/flow_map/days"
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
                     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"}
 
 
 def _get(url: str) -> str | None:
+    if why := stopped(url):
+        print(f"  取りに行かない: {url}: {why}")
+        return None
     try:
         req = urllib.request.Request(url, headers=UA)
         with urllib.request.urlopen(req, timeout=30) as r:
@@ -278,6 +283,10 @@ def _carry_hourly(prev_store: dict, keep) -> dict:
             if (kept := {h: r for h, r in hh.items() if keep(z, int(h))})}
 
 
+#: 自動の取得を休止中の区域と、わけ(day_demand が入れる。結果の stopped と note に書く)
+HALTED: dict[str, str] = {}
+
+
 def day_demand(date: dt.date) -> dict[str, dict[int, float]]:
     """{zone: {hour: MW}} — 取れたzoneのみ返す。"""
     D = date.strftime("%Y%m%d")
@@ -293,6 +302,10 @@ def day_demand(date: dt.date) -> dict[str, dict[int, float]]:
         "okinawa": f"https://www.okiden.co.jp/denki2/juyo_10_{D}.csv",
     }
     for zone, url in dated.items():
+        if why := stopped(url):
+            print(f"  {zone}: 取らない: {why}")
+            HALTED[zone] = why
+            continue
         txt = _get(url)
         time.sleep(0.5)
         if not txt:
@@ -512,6 +525,8 @@ def main() -> int:
             print(f"{args.date}: 入力も線構成も前回と同じ → 作り直さない")
             return 0
     fa_zones = sorted(fm["zones"].keys()) if fm else []
+    # 休止の前に取れた分で全時刻そろう日には書かない
+    halted = {z: why for z, why in HALTED.items() if any(h not in dem.get(z, {}) for h in avail)}
     result = {"date": args.date, "hours": list(range(24)), "islands": {},
               "available_hours": avail, "hour_inputs": sigs,
               "demand_zones": sorted(dem.keys()),
@@ -530,7 +545,10 @@ def main() -> int:
                           if ic else "")
                        + ("。大型の発電所の出力は、電力広域的運営推進機関 ユニット別発電実績公開システムの"
                           "速報値を発電所ごとに合算して当てた(加工あり・介入#63)"
-                          if plants else ""))}
+                          if plants else "")
+                       + "".join(f"。{z}: {why}" for z, why in halted.items()))}
+    if halted:
+        result["stopped"] = halted
     # 対象外の島は既存断面(prevまたは同手法の既出力)から持ち越す
     if prev:
         for isl, dat in (prev.get("islands") or {}).items():

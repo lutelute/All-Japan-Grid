@@ -103,6 +103,9 @@ import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+from scripts.stopped_sites import StoppedSite, refuse  # noqa: E402
+
 OUT = REPO / "data" / "external" / "system_disclosure" / "transformer_lists"
 RAW = OUT / "raw"
 MANIFEST = RAW / "MANIFEST.json"
@@ -121,6 +124,7 @@ COLUMNS = ["utility", "agj_region", "substation_raw", "substation_norm",
 # 取得
 # ---------------------------------------------------------------------------
 def http_get(url: str, timeout: int = 120, tries: int = 3) -> bytes:
+    refuse(url)
     last = None
     for i in range(tries):
         try:
@@ -274,6 +278,12 @@ def fetch(utilities: list[str], prev: dict) -> dict:
     for u in utilities:
         try:
             urls, notes = resolve_sources(u)
+        except StoppedSite as e:   # 自動の取得を休止中の社: 前に取った分と、その記録をそのまま残す
+            files += [f for f in prev.get("files", []) if f["utility"] == u]
+            if u in prev.get("resolve", {}):
+                resolve[u] = prev["resolve"][u]
+            print(f"[{u}] {e}")
+            continue
         except Exception as e:  # 索引ページの取得失敗
             resolve[u] = {"urls": [], "notes": [f"索引の解決に失敗: {e!r}"[:300]], "failed": []}
             print(f"[{u}] 索引の解決に失敗: {e}")

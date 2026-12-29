@@ -258,6 +258,8 @@ def main() -> int:
         rt_meta = {"fetched_at": lat.get("fetched_at"), "zone_hour": {}}
         for z, v in lat.get("zones", {}).items():
             hm = v.get("hourly_mw") or {}
+            if v.get("error") == "stopped":          # 自動の取得を休止中の区域と、わけ(scripts/stopped_sites.py)
+                rt_meta.setdefault("stopped", {})[z] = v.get("reason")
             if not hm:
                 continue
             h = max(hm, key=lambda k: int(k))
