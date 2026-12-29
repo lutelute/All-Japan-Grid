@@ -28,12 +28,16 @@ import argparse
 import datetime as dt
 import json
 import re
+import sys
 import time
 import unicodedata
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.stopped_sites import stopped  # noqa: E402
+
 STORE = ROOT / "data" / "realtime"
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
                     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"}
@@ -90,6 +94,9 @@ KANSAI_NAMES = {
 
 
 def _get(url: str) -> str | None:
+    if why := stopped(url):
+        print(f"  取りに行かない: {url}: {why}")
+        return None
     try:
         req = urllib.request.Request(url, headers=UA)
         with urllib.request.urlopen(req, timeout=30) as r:
@@ -200,6 +207,9 @@ def fetch_date(date: dt.date, skip=frozenset()) -> dict:
         if zone in skip:
             continue
         url = pat.format(ym=ym)
+        if why := stopped(url):
+            print(f"  {zone}: 取らない: {why}")
+            continue
         txt = _get(url)
         time.sleep(0.5)
         if not txt:
@@ -337,6 +347,8 @@ def main() -> int:
             cur = json.loads(p.read_text())
         cur["zones"].update(zones)     # zone単位マージ(既存の関西蓄積等を保持)
         merge_kohyo04(cur, date)
+        if halted := {z: why for z, u in MONTHLY.items() if (why := stopped(u))}:
+            cur["stopped"] = halted    # 取りに行っていない区域と、わけ(休止の前に取れた分は zones に残る)
         p.write_text(json.dumps(cur, ensure_ascii=False))
         got = sorted(cur["zones"].keys())
         n_h = {z: sum(1 for v in cur["zones"][z]["fuels"].get("demand", [])
@@ -347,5 +359,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    import sys
     sys.exit(main())

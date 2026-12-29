@@ -177,7 +177,11 @@
       const md = lang === "ja" ? `${+d.slice(4, 6)}/${+d.slice(6, 8)} ${h}:00` : `${new Date(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8)).toLocaleDateString("en", { month: "short", day: "numeric" })} ${h}:00 JST`;
       const bits = [md];
       const z = D.zones_now || {};
-      if (h === D.now_hour && Object.keys(z).length) bits.push(`${T.demand} ${(Object.values(z).reduce((a, b) => a + b, 0) / 1000).toFixed(1)} GW`);
+      if (h === D.now_hour && Object.keys(z).length) {
+        const out = Object.keys(ZONES).filter(k => !z[k]).map(k => ZONES[k][lang === "ja" ? 2 : 3]);   // 値の無い区域は合計に入っていない
+        const but = !out.length ? "" : lang === "ja" ? `（${out.join("・")}を除く）` : ` (excl. ${out.join(", ")})`;
+        bits.push(`${T.demand} ${(Object.values(z).reduce((a, b) => a + b, 0) / 1000).toFixed(1)} GW${but}`);
+      }
       const fc = (D.cross || {}).fc?.[hi], hk = (D.cross || {}).hokuhon?.[hi];
       if (fc != null) bits.push(`${T.fc} ${Math.abs(fc).toLocaleString()} MW ${fc >= 0 ? T.e2w : T.w2e}`);
       if (hk != null) bits.push(`${T.hk} ${Math.abs(hk).toLocaleString()} MW ${hk >= 0 ? T.h2h : T.h2n}`);

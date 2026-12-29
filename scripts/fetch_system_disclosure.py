@@ -36,6 +36,9 @@ from urllib.parse import urljoin
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.stopped_sites import refuse, stopped  # noqa: E402
+
 CONFIG = ROOT / "config" / "system_disclosure.yaml"
 OUTDIR = Path(os.environ.get("AGJ_SYSTEM_DISCLOSURE") or ROOT / "data" / "external" / "system_disclosure")
 # 出所の記録は追跡しているファイル。毎時の処理は本体の作業ツリーを汚さないよう AGJ_SD_PROVENANCE で
@@ -53,6 +56,7 @@ TIMEOUT = 60
 
 
 def get(url: str) -> bytes:
+    refuse(url)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
         return r.read()
@@ -188,6 +192,12 @@ def main() -> int:
             # direct_url(1 本)と direct_urls(一覧)の両方を読む。中部は一覧で書いてあり、
             # 単数形しか読まなかったので一度も自動では取られていなかった(2026-10-21)
             directs = list(k.get("direct_urls") or []) + ([k["direct_url"]] if k.get("direct_url") else [])
+            # 自動の取得を休止中のサイトは、失敗にも未発見にも数えない(終了コードも変えない)
+            asks = directs or [k.get("index_url") or u.get("index_url") or ""]
+            why = next((w for a in asks if (w := stopped(a))), None)
+            if why:
+                print(f"  取らない: {why}")
+                continue
             if directs:
                 for url in directs:
                     if done(fetch_one(ukey, kkey, url, args.dry_run)) or args.dry_run:
