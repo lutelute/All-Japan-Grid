@@ -4,28 +4,42 @@
 出力: docs/data/flow_map/obs_local.json — 公開(2026-08-18オーナー判断)。
 収録は年統計3値(平均/p95/最大)のみ=集計値。生の時系列(30分値×8760)は
 従来どおり非公開。出典=各一般送配電事業者の系統情報公表(潮流実績)。
+
+線ごとの欄: fy = 値を数えた表の年度(会社と線で違う)、n = 数えた時刻の数、
+zero_h = 流れているのに 0 と書かれていたので除いた時刻の数(除いた線だけ。
+docs/reports/obs_stuck_zero_2026-12-30.md)。全体の欄 fy = {会社: {年度: 線の数}}。
 """
-import csv, json, re, unicodedata
+import csv, json, os, re, unicodedata
+from collections import Counter
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-OBS = ROOT / "data/external/system_disclosure/normalized/line_observations.csv"
+SRC = Path(os.environ.get("AGJ_SYSTEM_DISCLOSURE") or ROOT / "data/external/system_disclosure")
+OBS = SRC / "normalized/line_observations.csv"
+NOTE = ("観測実績の年統計(集計値)。出典=各一般送配電事業者 系統情報公表(潮流実績)。年度は会社と線で違い、線ごとの fy に入れた。"
+        "zero_h は、流れているのに 0 と書かれていたので平均から除いた時刻の数。生の時系列は収録しない")
+
+
 def norm(s):
     s = unicodedata.normalize("NFKC", str(s or ""))
     return re.sub(r"[\s・()（）]", "", s)
-out = {}
-with OBS.open(encoding="utf-8") as f:
-    for r in csv.DictReader(f):
+
+
+def collect(rows) -> dict:
+    out = {}
+    for r in rows:
         if r.get("is_latest", "True") == "False":   # 古い年の公表は使わない(build_line_observations)
             continue
         k = norm(r.get("name"))
-        if not k: continue
+        if not k:
+            continue
         try:
             mean = float(r.get("flow_mean_mw") or "nan")
             p95 = float(r.get("flow_p95_abs_mw") or "nan")
             mx = float(r.get("flow_max_abs_mw") or "nan")
         except ValueError:
             continue
-        if p95 != p95: continue
+        if p95 != p95:
+            continue
         rec = out.get(k)
         if rec is None or p95 > rec["p95"]:
             out[k] = {"util": r.get("utility"), "kv": r.get("voltage_kv"),
@@ -33,7 +47,29 @@ with OBS.open(encoding="utf-8") as f:
                       "p95": round(p95, 1),
                       "max": None if mx != mx else round(mx, 1),
                       "n": r.get("n_obs")}
-dst = ROOT / "docs/data/flow_map/obs_local.json"
-dst.write_text(json.dumps({"note": "観測実績の年統計(集計値)。出典=各一般送配電事業者 系統情報公表(潮流実績・2024年度)。生の時系列は収録しない",
-                           "lines": out}, ensure_ascii=False))
-print(f"obs_local: {len(out)}線 -> {dst.name} (untracked)")
+            if r.get("fiscal_year"):
+                out[k]["fy"] = int(float(r["fiscal_year"]))
+            if int(float(r.get("n_zero_excluded") or 0)):
+                out[k]["zero_h"] = int(float(r["n_zero_excluded"]))
+    return out
+
+
+def years(lines: dict) -> dict:
+    """{会社: {年度: 線の数}}。画面の「何年度の値か」はここから出す(決め打ちにしない)。"""
+    c = Counter((v["util"], v["fy"]) for v in lines.values() if v.get("fy"))
+    out: dict = {}
+    for (u, fy), n in sorted(c.items()):
+        out.setdefault(u, {})[str(fy)] = n
+    return out
+
+
+def main() -> None:
+    with OBS.open(encoding="utf-8") as f:
+        out = collect(csv.DictReader(f))
+    dst = ROOT / "docs/data/flow_map/obs_local.json"
+    dst.write_text(json.dumps({"note": NOTE, "fy": years(out), "lines": out}, ensure_ascii=False))
+    print(f"obs_local: {len(out)}線(0 の区間を除いた線 {sum('zero_h' in v for v in out.values())}) -> {dst.name}")
+
+
+if __name__ == "__main__":
+    main()

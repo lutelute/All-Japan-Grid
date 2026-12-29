@@ -286,6 +286,17 @@
     function obsWidth(p95) { return p95 < 50 ? 1.4 : p95 < 200 ? 2.2 : p95 < 500 ? 3.2 : p95 < 1000 ? 4.4 : 6; }
     var CONF_JA = { A: "線名と両端で照合", B: "両端で照合（線名なし）", C: "片端と線名で照合（区間は不確か）" };
 
+    // 「◯◯ 年度: 北海道・東京・…、△△ 年度: 東北・九州」。会社ごとに、照合した線のいちばん多い年度を書く
+    function obsYears(lines) {
+        var n = {}, by = {};
+        lines.forEach(function (r) { if (r.fy) { n[r.util] = n[r.util] || {}; n[r.util][r.fy] = (n[r.util][r.fy] || 0) + 1; } });
+        Object.keys(UTIL_JA).filter(function (u) { return n[u]; }).forEach(function (u) {
+            var y = Object.keys(n[u]).sort(function (a, b) { return n[u][b] - n[u][a]; })[0];
+            (by[y] = by[y] || []).push(UTIL_JA[u].replace(/電力.*$/, ""));
+        });
+        return Object.keys(by).sort().reverse().map(function (y) { return y + " 年度: " + by[y].join("・"); }).join("、");
+    }
+
     function buildObs(map) {
         return Promise.all([fetchJSON(DATA + "flow_map/obs_compare.json"), loadFlowsNow()]).then(function (res) {
             var obs = res[0], byKey = res[1];
@@ -310,6 +321,7 @@
                     AGJMap.bindCard(ln, function () { return obsCard(r); });
                 });
             });
+            meta.obsYears = obsYears(obs.lines || []);
             meta.obs = "照合できた " + fmt(drawn) + " 本" + (missing ? "（線の形が見つからない区間 " + missing + "）" : "");
             return g;
         });
@@ -323,7 +335,8 @@
             rows: [["平均", fmt(Math.abs(o.mean)) + " MW"], ["上位 5%（p95）", "<b>" + fmt(o.p95) + " MW</b>"],
                    ["最大", fmt(o.max) + " MW"], ["区間", esc((r.from || "?") + " → " + (r.to || "（片端）"))],
                    ["照合", esc(r.conf + ": " + (CONF_JA[r.conf] || ""))]],
-            html: '<p class="agj-card-src">' + SRC.tso + "（2024 年度・ファイル " + esc(r.src || "—") + "）。" +
+            html: '<p class="agj-card-src">' + SRC.tso + "（" + (r.fy ? esc(r.fy) + " 年度・" : "") + "ファイル " + esc(r.src || "—") + "）。" +
+                  (r.zero_h ? "<b>" + fmt(r.zero_h) + " 時間は値が 0 のままだったので、平均と p95 から除きました。</b>" : "") +
                   "生の時系列は載せていません。モデルの線への照合は scripts/export_obs_compare.py。</p>",
             note: "公表の値です（AGJ の計算ではありません）。平均は年の平均から正負を外した値。",
         };
@@ -502,7 +515,7 @@
                     return '<span><i class="ov-line" style="height:' + obsWidth(s[0] - 1) + 'px;background:' + OBS_COLOR + '"></i>' + s[1] + "</span>";
                 }).join("") + "</div>" +
                 '<div class="ov-row"><i class="ov-line" style="height:3px;background:' + OBS_COLOR + ';opacity:.5"></i>薄い線＝区間が不確か</div>',
-                SRC.tso + "（2024 年度）",
+                SRC.tso + (meta.obsYears ? "（" + esc(meta.obsYears) + "）" : ""),
                 esc(meta.obs || ""));
         },
         load: function () {

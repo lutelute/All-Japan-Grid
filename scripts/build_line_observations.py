@@ -13,6 +13,10 @@
 運用容量には安定度限界で決まる線が実在し（四国500kV基幹は全てそれ）、
 理論値で割ると3倍過大評価になるため、この区別が負荷率の正しさを決める。
 
+流れているのに 0 と書かれた区間は、裏の取れたものだけを年の統計から除く
+(scripts/flow_zero_spans.py・docs/reports/obs_stuck_zero_2026-12-30.md)。除いた時刻の数は
+n_zero_excluded、残した時刻の数は n_obs。年度(fiscal_year)は表の中の日時から出す。
+
 使い方:
     python scripts/build_line_observations.py                 # 全社
     python scripts/build_line_observations.py --utility shikoku
@@ -23,12 +27,18 @@ import argparse
 import json
 import os
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.flow_zero_spans import (  # noqa: E402
+    between_flows, fiscal_year, load_confirmed, simultaneous, stamp, zero_runs)
+
 # 置き場は環境変数で変えられる(scripts/fetch_system_disclosure.py と同じ。毎時の処理の worktree から使う)
 SRC = Path(os.environ.get("AGJ_SYSTEM_DISCLOSURE") or ROOT / "data" / "external" / "system_disclosure")
 NORM = SRC / "normalized"
@@ -191,9 +201,14 @@ def read_flow(path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     return pd.DataFrame(meta), ts
 
 
-def summarize_flow(ts: pd.DataFrame, col: int) -> dict:
-    """1線路ぶんの潮流列を要約する。'―' 等の欠測は落とす。"""
-    v = pd.to_numeric(ts.iloc[:, col].astype(str).str.replace(",", ""), errors="coerce").dropna()
+def numeric(ts: pd.DataFrame, col: int) -> np.ndarray:
+    """1線路ぶんの潮流列を数にする。'―' 等の欠測は NaN(時刻の位置は残す)。"""
+    return pd.to_numeric(ts.iloc[:, col].astype(str).str.replace(",", ""), errors="coerce").to_numpy(float)
+
+
+def summarize_flow(values: np.ndarray) -> dict:
+    """1線路ぶんの潮流列を要約する。欠測は落とす。"""
+    v = pd.Series(values).dropna()
     if v.empty:
         return {"n_obs": 0}
     return {
@@ -268,6 +283,33 @@ def read_capacity(path: Path) -> pd.DataFrame:
     return out[out.equipment_no.notna() & (out.equipment_no != "nan")]
 
 
+def exclude_stuck_zeros(rows: list[dict], held: list[dict]) -> list[str]:
+    """裏の取れた 0 の区間を除いて、年の統計を数え直す(rows を書き換える)。答えは知らせの行。
+
+    除くのは、一斉の 0(simultaneous)と、OCCTO で流れていると確かめた一覧の区間だけ。
+    """
+    said = []
+    spans: dict[int, set] = {i: set(h["occto"]) for i, h in enumerate(held) if h["occto"]}
+    for (table, a, b), idx in sorted(simultaneous(held).items()):
+        for i in idx:
+            spans.setdefault(i, set()).add((a, b))
+        said.append(f"  一斉の 0: {table[0]} {table[1]} 年度 {b - a} 時刻 {len(idx)} 列を平均から除いた")
+    for i, cut in spans.items():
+        rec, v = rows[held[i]["row"]], held[i]["values"].copy()
+        for a, b in cut:
+            v[a:b] = np.nan
+        for k in ("flow_mean_mw", "flow_p95_abs_mw", "flow_max_abs_mw", "reverse_share", "load_factor_p95"):
+            rec.pop(k, None)
+        rec.update(summarize_flow(v))
+        rec["n_zero_excluded"] = int(sum(b - a for a, b in cut))
+        op = rec.get("operational_mw")
+        if op and op > 0 and rec.get("flow_p95_abs_mw") is not None:
+            rec["load_factor_p95"] = round(rec["flow_p95_abs_mw"] / op, 3)
+    said.append(f"  流れているのに 0 の区間を除いた線路レコード {len(spans)}(うち OCCTO で確かめた列 "
+                f"{sum(1 for h in held if h['occto'])})")
+    return said
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--utility")
@@ -278,6 +320,8 @@ def main() -> int:
     imp["equipment_no"] = imp.equipment_no.astype(str).str.strip()
 
     rows: list[dict] = []
+    held: list[dict] = []        # 長い 0 の続きがある列(全部の表を読んだあとで、除く区間を決める)
+    confirmed = load_confirmed()
     # 標準様式（社共通の命名）＋ 東京の独自配置（ZIP展開したサブフォルダ）
     # ZIP展開でサブフォルダが挟まる社がある（北海道は2階層下）ので再帰で拾う
     flow_paths = (sorted(SRC.glob("*/flow_actual/**/jisseki_*_line_*.csv"))
@@ -304,6 +348,8 @@ def main() -> int:
         if year is None:
             year = fy_from_stamp(ts.iloc[0, 0]) if len(ts) else None
         year = year or "?"
+        fy = fiscal_year(ts.iloc[:, 0])
+        first = stamp(ts.iloc[0, 0]) if len(ts) else None
 
         # 同じ系統区分の空容量CSV（最新のもの）
         cap = pd.DataFrame()
@@ -344,14 +390,24 @@ def main() -> int:
             if TRANSFORMER_NODE_RX.match(str(m["flow_positive_from"] or "")):
                 continue          # 端点が変圧器バンク = 送電線ではない
             rec = {
-                "utility": utility, "scope": scope, "year": year,
+                "utility": utility, "scope": scope, "year": year, "fiscal_year": fy,
                 "equipment_no": m.equipment_no, "name": m["name"],
                 "voltage_kv": m.voltage_kv,
                 "from_node": m.flow_positive_from, "to_node": m.flow_positive_to,
                 "layer": "observed",
                 "source_flow": _rel(flow_path),
             }
-            rec.update(summarize_flow(ts, m.col))
+            values = numeric(ts, m.col)
+            rec.update(summarize_flow(values))
+            rec["n_zero_excluded"] = 0
+            runs = zero_runs(values)
+            if runs:
+                line = (norm_name(m["name"]), m.flow_positive_from, m.flow_positive_to)
+                held.append({
+                    "row": len(rows), "values": values, "table": (utility, fy, first), "line": line,
+                    "runs": [r for r in runs if between_flows(values, r)],
+                    "occto": [r for r in runs if (utility, fy, scope, str(m.equipment_no),
+                                                  stamp(ts.iloc[r[0], 0]), r[1] - r[0]) in confirmed]})
 
             if not cap.empty:
                 c = cap[cap.equipment_no == m.equipment_no]
@@ -403,6 +459,8 @@ def main() -> int:
                 rec["load_factor_p95"] = round(rec["flow_p95_abs_mw"] / op, 3)
             rows.append(rec)
 
+    for line in exclude_stuck_zeros(rows, held):
+        print(line)
     out = pd.DataFrame(rows)
     # 同じ線(事業者・系統区分・送電線No.)の観測は、公表の年ごとに行がある(関西は 2018〜2025 年の公表)。
     # 表には全部残し、各線の最新の公表に is_latest を付ける。使う側(潮流マップの照合など)はこれだけを読む
@@ -428,6 +486,7 @@ def main() -> int:
     summary = {
         "lines_total": int(len(out)),
         "with_flow": int((out.n_obs > 0).sum()),
+        "with_zero_excluded": int((out.n_zero_excluded > 0).sum()),
         "with_capacity": has("operational_mw"),
         "with_impedance": has("X_pct"),
         "with_all_three": int(

@@ -251,10 +251,24 @@
         return hit.length ? hit.sort((a, b) => (b.p95 || 0) - (a.p95 || 0))[0] : null;
     }
     function obsHtml(o) {
-        return '<p class="sp-obs">公表の潮流実績（2024 年度の年統計・線名だけで引いた値で区間は未確認・公表の線名「' + esc(o.key) + '」）: 平均 ' +
+        return '<p class="sp-obs">公表の潮流実績（' + (o.fy ? esc(o.fy) + " 年度の" : "") + '年統計・線名だけで引いた値で区間は未確認・公表の線名「' + esc(o.key) + '」）: 平均 ' +
             (o.mean != null ? fmtNum(Math.abs(o.mean)) : "—") + " / p95 " + fmtNum(o.p95) + " / 最大 " +
-            (o.max != null ? fmtNum(o.max) : "—") + " MW。出典: " + esc(UTILS[o.util] ? UTILS[o.util][0] : o.util) +
+            (o.max != null ? fmtNum(o.max) : "—") + " MW。" +
+            (o.zero_h ? fmtNum(o.zero_h) + " 時間は値が 0 のままだったので、平均と p95 から除きました。" : "") + "出典: " + esc(UTILS[o.util] ? UTILS[o.util][0] : o.util) +
             " の系統情報の公表（AGJ が集計）。</p>";
+    }
+
+    // 潮流実績の年度の説明。会社ごとに、線のいちばん多い年度を書く(obs_local.json の fy = {会社: {年度: 線の数}})
+    function obsYears(fy) {
+        const by = {};
+        let other = 0;
+        Object.keys(REGION_JA).filter((u) => fy && fy[u]).forEach((u) => {
+            const ys = Object.keys(fy[u]).sort((a, b) => fy[u][b] - fy[u][a]);
+            (by[ys[0]] = by[ys[0]] || []).push(REGION_JA[u]);
+            ys.slice(1).forEach((y) => { other += fy[u][y]; });
+        });
+        const main = Object.keys(by).sort().reverse().map((y) => y + " 年度: " + by[y].join("・")).join("、");
+        return main + (other ? "。これと違う年度の表を使った線が " + fmtNum(other) + " 本あり、年度は線ごとに出します" : "");
     }
 
     // エリアの目安(空き容量の公表ページを選ぶため)。
@@ -1000,7 +1014,7 @@
         const rows = rc.map((c, i) => {
             const o = obsFor(c);
             return "<tr" + (c.key === selKey ? ' class="on"' : "") + "><td>" + (i + 1) + "</td><td>" + (c.type === "sub" ? "変電所" : "送電線（線上の点）") + "</td><td>" +
-                esc(kvText(c.cls)) + "</td><td>" + esc(c.type === "sub" ? cleanName(c.name) : c.name) + (o ? "<br><small>潮流実績 p95 " + fmtNum(o.p95) + " MW（2024 年度・公表の線名「" + esc(o.key) + "」と名前で照合）</small>" : "") +
+                esc(kvText(c.cls)) + "</td><td>" + esc(c.type === "sub" ? cleanName(c.name) : c.name) + (o ? "<br><small>潮流実績 p95 " + fmtNum(o.p95) + " MW（" + (o.fy ? esc(o.fy) + " 年度・" : "") + "公表の線名「" + esc(o.key) + "」と名前で照合）</small>" : "") +
                 '</td><td class="r">' + esc(fmtKm(c.dist)) + "</td><td>" + (c.main ? "本系統" : "本系統外") + "</td>" +
                 (a ? '<td class="r">' + esc(fmtNum(costOf(c, a), 1)) + "</td>" : "") + "</tr>";
         }).join("");
@@ -1043,7 +1057,7 @@
             "<li>標高: 国土地理院 地理院タイル（標高タイル DEM5A・DEM5B・DEM10B）https://maps.gsi.go.jp/development/ichiran.html</li>" +
             "<li>背景地図: 国土地理院 地理院タイル（淡色地図）</li>" +
             (wx ? "<li>気象: Open-Meteo Historical Weather API（ERA5）。年・月の集計はこのページで行った。</li>" : "") +
-            (rc.some(obsFor) ? "<li>潮流実績: 各一般送配電事業者の系統情報の公表（2024 年度）の年統計を AGJ が集計した値（data/flow_map/obs_local.json）。線名だけで照合。</li>" : "") +
+            (rc.some(obsFor) ? "<li>潮流実績: 各一般送配電事業者の系統情報の公表（" + esc(Array.from(new Set(rc.map(obsFor).filter((o) => o && o.fy).map((o) => o.fy))).sort().join("・") || "—") + " 年度）の年統計を AGJ が集計した値（data/flow_map/obs_local.json）。線名だけで照合。</li>" : "") +
             "</ul><p class=\"sp-rep-cap\">このレポートは接続の可否・運用の可否の判定には使えません。検討は各社の系統情報の公表と事前相談・接続検討で行ってください。</p></section>";
         $("sp-rep-page").innerHTML = h;
         const imgs = Array.from($("sp-rep-page").querySelectorAll("img"));
@@ -1113,7 +1127,7 @@
             status("地図データを読めませんでした: " + (err && err.message));
             console.error("[site_plan]", err);
         });
-        getJSON(DATA.obs).then((d) => { obsLines = d && d.lines ? indexObs(d.lines) : null; if (site) { renderCands(); renderSelected(); } }).catch(() => {});
+        getJSON(DATA.obs).then((d) => { obsLines = d && d.lines ? indexObs(d.lines) : null; if (d && d.fy) $("sp-obs-fy").textContent = obsYears(d.fy); if (site) { renderCands(); renderSelected(); } }).catch(() => {});
         getJSON(DATA.dash).then((d) => { dashInfo = d; }).catch(() => {});
     }
 
