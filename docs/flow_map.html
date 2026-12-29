@@ -133,9 +133,10 @@
   </div>
   <div class="muted" style="margin-top:2px">UC(fy2023r2)の時刻別ディスパッチによる全線潮流 — 流光=方向
     <span id="diffstat" style="margin-left:10px"></span><span id="dayinfo" style="margin-left:10px"></span></div>
+  <div id="dcnote" style="display:none;margin-top:2px;color:#ffd166"></div>
 </div>
 <div class="panel min" id="ucpanel">
-  <h4 id="uchead">📊 UC稼働率(fy2023・24h) <span class="muted" id="ucmin">▲ひらく</span></h4>
+  <h4 id="uchead">📊 UC稼働率(<span id="ucscn"></span>24h) <span class="muted" id="ucmin">▲ひらく</span></h4>
   <div id="ucwrap">
     <div id="ucsel"></div>
     <div id="ucbody" class="muted">読み込み中…</div>
@@ -259,13 +260,13 @@ async function show(island){
   cur=island;
   document.getElementById("stat").textContent="読み込み中…";
   document.querySelectorAll("#tabs .tab").forEach(t=>t.classList.toggle("on",t.dataset.k===island));
+  document.getElementById("timebar").style.display = island==="now"?"none":"";
   let fl, gn;
   if(island==="all"||island==="now"){
     const sfx = island==="now"?"_now":"";
     const parts=await Promise.all(ALLPARTS.flatMap(k=>[
       fetch(`data/flow_map/flows${sfx}_${k}.geojson`).then(r=>r.json()),
       fetch(`data/flow_map/gens${sfx}_${k}.geojson`).then(r=>r.json())]));
-    document.getElementById("timebar").style.display = island==="now"?"none":"";
     const flParts=parts.filter((_,i)=>i%2===0);
     ALLPARTS.forEach((k,i)=>flParts[i].features.forEach(f=>f.properties._isl=k));
     fl={type:"FeatureCollection",features:flParts.flatMap(d=>d.features)};
@@ -322,7 +323,8 @@ async function show(island){
         if(pr.obs_dir!==undefined)
           rows.push(["観測の向き",pr.obs_dir?"<b style=color:#2eea8f>一致</b>":"<b style=color:#ff5e5e>不一致</b>"]);
         let html=pr.p24?`<canvas class="spark" width="300" height="56"></canvas>`+
-          `<div class="muted" style="font-size:11px;margin-top:2px">24 時間の潮流（黄色 = 選んでいる時刻）</div>`:"";
+          `<div class="muted" style="font-size:11px;margin-top:2px">24 時間の潮流（黄色 = 選んでいる時刻）`+
+          (curDate==="uc"?"<br>最適との差が 1 % 以内で止めた計算なので、1 時間だけ大きく跳ぶことがあります":"")+`</div>`:"";
         // 区間まで照合した観測(obs_compare)があればそちらを出す。線名だけで引いた値は
         // 同名の別区間を拾うことがある(例 南信幹線)ので、照合が無い線にだけ「区間未確認」で出す
         if(obsLocal&&!(OBSIDX&&OBSIDX[pr.k])){
@@ -362,7 +364,7 @@ async function show(island){
   }
   document.getElementById("stat").textContent=statTxt;
   const v=ISLANDS[island]; map.setView([v[0],v[1]],v[2]);
-  if(curDate!=="uc") applyDate(curDate);
+  if(curDate!=="uc") applyDate(curDate); else updateDcNote();
 }
 
 function buildGenLayer(){
@@ -577,9 +579,20 @@ function setHour(h){
   document.getElementById("hourLabel").textContent=String(h).padStart(2,"0")+":00";
   if(lineLayer) lineLayer.setStyle(lineLayer.options.style);
   buildGlow(); renderArrows();
-  updateDiffStat();
+  updateDiffStat(); updateDcNote();
 }
 const ISL_JA={hokkaido:"北海道",east:"東",west:"西",okinawa:"沖縄"};
+// UC の値のうち、交流で解けず直流の値になっている時刻(meta.json の uc.dc_hours)を、その時刻を見ているときに出す
+const hourRuns=hs=>hs.reduce((a,h)=>{const l=a[a.length-1];
+  if(l&&h===l[1]+1) l[1]=h; else a.push([h,h]); return a;},[]).map(([a,b])=>a===b?a:`${a}〜${b}`).join("・");
+async function updateDcNote(){
+  const bm=await baseMeta(), el=document.getElementById("dcnote");
+  const uc=cur!=="now"&&(curDate==="uc"||cmpMode()!=="act");      // 日付の断面だけを見ているときは出さない
+  const t=(uc?(cur==="all"?ALLPARTS:[cur]):[]).map(k=>[ISL_JA[k],((bm[k]||{}).uc||{}).dc_hours||[]])
+    .filter(([,hs])=>hs.includes(HOUR)).map(([n,hs])=>`${n}の ${hourRuns(hs)} 時は、`+
+      "電圧まで含めた計算が解けなかったので、有効電力だけの近い計算の値です");
+  el.textContent=t.join(" / "); el.style.display=t.length?"":"none";
+}
 function updateDayInfo(){
   const el=document.getElementById("dayinfo");
   if(!el) return;
@@ -697,6 +710,7 @@ fetch("data/flow_map/uc_utilization.json").then(r=>r.json()).then(d=>{
   regions.forEach(r=>{const o=document.createElement("option");o.value=r;o.textContent=r;selEl.appendChild(o);});
   selEl.value=regions.includes("tokyo")?"tokyo":regions[0];
   document.getElementById("ucsel").appendChild(selEl);
+  document.getElementById("ucscn").textContent=d.scenario+"・";
   const body=document.getElementById("ucbody");
   function draw(){
     const reg=selEl.value; body.innerHTML=""; body.className="";

@@ -73,7 +73,8 @@ PYTHONPATH=. python scripts/regenerate_all.py            # 全段(約 11 分)
       （`docs/data/powerjp/` は git の外。島ごとに分けて回してよい。交流で解けなかった時刻は「! 交流で解けず」の行と `dc_fallback_hours` に出る。rc と `converged` では分からない）
    3. `python scripts/merge_powerjp_timeseries.py`（線の鍵で結合。1 線でも値が無いか、交流で解けていない時刻があれば、何も書かずに rc 1 で止まる。
       2026-12-30 の値は西の 17〜19 時が直流で、わけを確かめて `--allow-dc` で入れた）
-   4. `python scripts/slim_flow_map.py`
+   4. `python scripts/slim_flow_map.py`。UC の答えを解き直したときは、右下の稼働率の表も
+      `PYTHONPATH=. python scripts/export_flow_map_data.py --uc-utilization` で同じ答えにそろえる（基準の書き出しでは、置いてある答えから一緒に作る）
    5. `PYTHONPATH=. python scripts/export_obs_compare.py`（観測との突き合わせ。公表の表が要る。UC の値が空なら書かずに止まる）
    6. `pytest tests/test_uc_24h.py tests/test_flow_map_integrity.py`
 8. 検証の関門 `scripts/ci/verify_matrix.py`（北海道・沖縄の 18 時と 11 時）の記録

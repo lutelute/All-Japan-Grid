@@ -35,6 +35,23 @@ def test_all_islands_use_the_same_uc_answer():
     assert len({u["sig"] for u in ucs}) == 1
 
 
+def test_utilization_table_uses_the_same_uc_answer():
+    """右下の稼働率の表も、線の 24 時間値と同じ答えから作ること(別のシナリオの答えのままだった)。"""
+    d = json.loads((FM / "uc_utilization.json").read_text(encoding="utf-8"))
+    uc = json.loads((FM / "meta.json").read_text(encoding="utf-8"))["west"]["uc"]
+    assert (d["scenario"], d["uc"]["sig"]) == (uc["scenario"], uc["sig"]), "export_flow_map_data.py --uc-utilization で作り直す"
+    ans = json.loads((ROOT / "data" / "uc" / f"uc_answer_{uc['scenario']}.json").read_text(encoding="utf-8"))["output_mw"]
+    for h in range(24):
+        assert sum(g["dispatch24_mw"][h] for g in d["groups"].values()) == pytest.approx(sum(v[h] for _, v in ans if v), abs=5)
+
+
+def test_page_reads_dc_hours():
+    """直流の値になっている時刻は meta.json から出す。画面に時刻やシナリオの名前を書き込まない。"""
+    s = (ROOT / "docs" / "flow_map.html").read_text(encoding="utf-8")
+    assert "dc_hours" in s and 'id="dcnote"' in s and "17〜19" not in s
+    assert "UC稼働率(fy2023" not in s
+
+
 def test_compare_has_uc_side():
     d = json.loads((FM / "obs_compare.json").read_text(encoding="utf-8"))
     assert d["scorecard"]["groups"]["all"]["uc"], "UC の側の成績が空"
