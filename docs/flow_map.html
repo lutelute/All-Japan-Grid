@@ -327,7 +327,8 @@ async function show(island){
         // 同名の別区間を拾うことがある(例 南信幹線)ので、照合が無い線にだけ「区間未確認」で出す
         if(obsLocal&&!(OBSIDX&&OBSIDX[pr.k])){
           const o=obsLocal[normName((pr.name||"").split(" ")[0])];
-          if(o) html+=`<p class="agj-card-src"><span style="color:#ffd166">観測実績(年統計・線名だけで引いた値=区間は未確認)</span>: `+
+          // 東北の基幹の表は電圧の欄が無いが、どれも 154 kV 以上。66 kV の級の同じ名前の線には出さない
+          if(o&&!(o.util==="tohoku"&&/^jisseki_kikan/.test(o.src)&&pr.kv<100)) html+=`<p class="agj-card-src"><span style="color:#ffd166">観測実績(年統計・線名だけで引いた値=区間は未確認)</span>: `+
                    `平均${o.mean!=null?Math.abs(o.mean).toLocaleString():"—"} / `+
                    `p95 ${o.p95.toLocaleString()} / 最大${o.max!=null?o.max.toLocaleString():"—"} MW`+
                    obsZero(o)+

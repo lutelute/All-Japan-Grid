@@ -82,7 +82,9 @@ def collect(rows) -> dict:
                 out[k]["zero_h"] = int(float(r["n_zero_excluded"]))
             if int(float(r.get("n_zero_unsure") or 0)):
                 out[k]["zero_kept_h"] = int(float(r["n_zero_unsure"]))
-    return out
+    # 東北の基幹の表は、名前の頭に「'」が付いている(表計算で文字として読ませる印)。付いたままだと画面が線名で引けない。
+    # 外すと別の会社の線と同じ鍵になるもの(東京の 1 本)だけは、向こうの値を替えないよう、付けたまま残す
+    return {(k[1:] if k[:1] == "'" and k[1:] not in out else k): v for k, v in out.items()}
 
 
 def years(lines: dict) -> dict:

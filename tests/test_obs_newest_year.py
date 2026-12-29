@@ -1,5 +1,6 @@
 """線ごとの年統計で、新しい年度の表を読めて、同じ名前では新しい年度を採ること。"""
 import json
+from pathlib import Path
 
 import pytest
 
@@ -7,6 +8,7 @@ from scripts.build_line_observations import numeric, read_flow
 from scripts.export_obs_compare import compare
 from scripts.export_obs_local import collect, newest_year
 
+ROOT = Path(__file__).resolve().parents[1]
 TABLE = ("送電線No.,1\n送電線名,試験線\n電圧[kV],66\n潮流正方向,甲→乙\n"
          "日時,潮流実績[MW]\n2025/4/1 0:00,10\n2025/4/1 1:00,-20\n")
 
@@ -62,6 +64,16 @@ def test_other_utilities_and_names_are_kept_apart():
 def test_collect_takes_largest_p95_within_newest_year():
     out = collect([row(fy="2024", p95="900"), row(fy="2025", p95="30"), row(fy="2025", p95="40")])
     assert [v["p95"] for v in out.values()] == [40.0]
+
+
+def test_leading_mark_is_dropped_unless_another_company_has_the_name():
+    out = collect([row(name="'甲線"), row(name="'乙線", p95="90"), row(name="乙線", p95="3", util="tokyo")])
+    assert {k: v["util"] for k, v in out.items()} == {"甲線": "tohoku", "'乙線": "tohoku", "乙線": "tokyo"}
+
+
+def test_public_names_have_no_leading_mark_except_shared_ones():
+    lines = json.loads((ROOT / "docs/data/flow_map/obs_local.json").read_text(encoding="utf-8"))["lines"]
+    assert all(k[1:] in lines for k in lines if k.startswith("'"))
 
 
 def test_model_side_is_carried_over_by_line_keys():

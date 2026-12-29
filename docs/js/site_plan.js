@@ -247,7 +247,9 @@
         if (!obsLines || c.type !== "line") return null;
         const k = normName(String(c.name).split(" ")[0]);
         if (k.length < 2 || k === "送電線" || /kV線$/i.test(k)) return null;
-        const hit = (obsLines[k] || []).filter((o) => o.util === c.region && (!o.kv || kvClass(+o.kv) === c.cls));
+        // 東北の基幹の表は電圧の欄が無いが、どれも 154 kV 以上。66 kV の級の同じ名前の線には出さない
+        const trunk = (o) => o.util === "tohoku" && /^jisseki_kikan/.test(o.src);
+        const hit = (obsLines[k] || []).filter((o) => o.util === c.region && (o.kv ? kvClass(+o.kv) === c.cls : !(trunk(o) && c.cls < 100)));
         return hit.length ? hit.sort((a, b) => (b.p95 || 0) - (a.p95 || 0))[0] : null;
     }
     function obsHtml(o) {
