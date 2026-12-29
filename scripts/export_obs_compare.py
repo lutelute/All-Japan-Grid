@@ -145,7 +145,7 @@ def load_obs() -> list[dict]:
                 rec["fy"] = int(float(r["fiscal_year"]))
             if int(float(r.get("n_zero_excluded") or 0)):   # 流れているのに 0 と書かれていたので除いた時刻
                 rec["zero_h"] = int(float(r["n_zero_excluded"]))
-            if int(float(r.get("n_zero_unsure") or 0)):     # 0 が続くが、止まっていたかを確かめられない時刻(除いていない)
+            if int(float(r.get("n_zero_unsure") or 0)):     # 0 が続き、OCCTO では流れている時刻が多い区間(除いていない)
                 rec["zero_kept_h"] = int(float(r["n_zero_unsure"]))
             rows.append(rec)
     return rows

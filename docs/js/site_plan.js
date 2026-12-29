@@ -255,7 +255,7 @@
             (o.mean != null ? fmtNum(Math.abs(o.mean)) : "—") + " / p95 " + fmtNum(o.p95) + " / 最大 " +
             (o.max != null ? fmtNum(o.max) : "—") + " MW。" +
             (o.zero_h ? fmtNum(o.zero_h) + " 時間は値が 0 のままだったので、平均と p95 から除きました。" : "") +
-            (o.zero_kept_h ? fmtNum(o.zero_kept_h) + " 時間は値が 0 のままです。止まっていたかは確かめられていません（平均と p95 に入っています）。" : "") + "出典: " + esc(UTILS[o.util] ? UTILS[o.util][0] : o.util) +
+            (o.zero_kept_h ? "値が 0 の時刻が続けて " + fmtNum(o.zero_kept_h) + " 時間あります（平均と p95 に入っています）。別の公表（OCCTO）ではそのあいだも流れている時刻が多く、平均は小さく出ているおそれがあります。" : "") + "出典: " + esc(UTILS[o.util] ? UTILS[o.util][0] : o.util) +
             " の系統情報の公表（AGJ が集計）。</p>";
     }
 
