@@ -1,7 +1,7 @@
 """Transient stability analysis for All-Japan-Grid power system dynamics.
 
 Provides fault-clear scenario simulation, critical clearing time (CCT)
-binary search, N-1/N-2 contingency screening, and swing curve plotting.
+search, N-1/N-2 contingency screening, and swing curve plotting.
 
 Stability criterion: max|δ_i - δ_j| < π (180°) for all generator pairs
 at all time points. Exceeding this threshold indicates loss of synchronism.
@@ -50,7 +50,9 @@ class FaultScenario:
     t_fault : float
         Time at which fault is applied (s). Default 0.1 s.
     t_clear : float
-        Fault clearing time (s). Default 0.2 s.
+        Clock time at which the fault is cleared (s), not its duration.
+        If it is before t_fault or after t_end the fault is never cleared.
+        Default 0.2 s.
     t_end : float
         Total simulation duration (s). Default 5.0 s.
     fault_impedance : complex
@@ -87,7 +89,7 @@ class TransientResult:
     max_separation_deg : float
         Maximum pairwise rotor angle separation in degrees.
     cct_s : float
-        Critical clearing time (s). Set to NaN if not computed.
+        Critical fault duration (s). Set to NaN if not computed.
     generator_names : list of str
         Names of the generators.
     """
@@ -146,7 +148,7 @@ def _check_stability(delta_traj: np.ndarray, limit_rad: float = math.pi) -> Tupl
 class TransientAnalysis:
     """Transient stability analysis for a DAE power system model.
 
-    Supports fault-clear scenario simulation, CCT binary search,
+    Supports fault-clear scenario simulation, CCT search,
     N-1/N-2 contingency screening, and swing curve generation.
 
     Parameters
@@ -291,12 +293,19 @@ class TransientAnalysis:
         dt: float = 0.01,
         max_tclear: float = 1.0,
         t_end: float = 5.0,
-        n_bisect: int = 20,
+        t_fault: float = 0.1,
     ) -> float:
-        """Find critical clearing time via binary search.
+        """Find the critical clearing time (fault duration) of a 3-phase bus fault.
 
-        Searches for the largest clearing time t_clear in [dt, max_tclear]
-        for which the system remains stable.
+        All times searched and returned are fault durations, i.e. clearing
+        instant minus fault onset, and the first loss of stability is the one
+        reported. Stability can come back when the fault is cleared later
+        (stable → unstable → stable → unstable), so a plain bisection may
+        settle on a later boundary. Durations are scanned upwards in steps of
+        ``dt`` until the first unstable one; the range from one step below
+        that bracket is then scanned again in steps of ``dt/10``. Unstable
+        windows that are narrower than ``dt/10``, or narrower than ``dt`` and
+        further below, can still be missed.
 
         Parameters
         ----------
@@ -305,55 +314,57 @@ class TransientAnalysis:
         fault_bus : int
             Bus index for the 3-phase fault.
         dt : float
-            Time step and minimum resolution for CCT (s). Default 0.01 s.
+            Shortest fault duration tried and coarse scan step (s); the result
+            is resolved to dt/10. The integration step is
+            ``solver_config.dt``. Default 0.01 s.
         max_tclear : float
-            Upper bound for clearing time search (s). Default 1.0 s.
+            Longest fault duration tried (s). Default 1.0 s.
         t_end : float
             Simulation duration for each candidate (s). Default 5.0 s.
-        n_bisect : int
-            Number of bisection iterations. Default 20.
+        t_fault : float
+            Fault onset (s). Default 0.1 s.
 
         Returns
         -------
         float
-            Critical clearing time (s). Returns NaN if unstable for
-            the minimum clearing time or stable for the maximum.
+            Critical fault duration (s). NaN if already unstable for ``dt``;
+            ``max_tclear`` if no unstable duration was found up to it.
         """
-        t_fault = 0.1  # fixed fault onset
+        if not 0 < dt <= max_tclear:
+            raise ValueError("need 0 < dt <= max_tclear")
+        if t_fault + max_tclear >= t_end:
+            raise ValueError(
+                f"the fault would not be cleared before t_end={t_end} "
+                f"(t_fault={t_fault}, max_tclear={max_tclear})")
 
-        def is_stable_for_tclear(t_clear: float) -> bool:
-            scenario = FaultScenario(
-                name=f"cct_search_tc{t_clear:.4f}",
+        def is_stable_for(duration: float) -> bool:
+            return self.run_scenario(x0, V0, FaultScenario(
+                name=f"cct_search_{duration:.4f}",
                 fault_bus_idx=fault_bus,
                 t_fault=t_fault,
-                t_clear=t_clear,
+                t_clear=t_fault + duration,
                 t_end=t_end,
-            )
-            try:
-                result = self.run_scenario(x0, V0, scenario)
-                return result.is_stable
-            except Exception:
-                return False
+            )).is_stable
 
-        # Check bounds
-        if not is_stable_for_tclear(dt):
+        if not is_stable_for(dt):
             return float("nan")
-        if is_stable_for_tclear(max_tclear):
-            return max_tclear
 
-        # Binary search
+        # Coarse scan upwards for the first unstable duration
         t_lo = dt
-        t_hi = max_tclear
-        for _ in range(n_bisect):
-            t_mid = (t_lo + t_hi) / 2.0
-            if is_stable_for_tclear(t_mid):
-                t_lo = t_mid
-            else:
-                t_hi = t_mid
-            if t_hi - t_lo < dt / 10.0:
+        while True:
+            if t_lo >= max_tclear:
+                return max_tclear
+            t_hi = min(t_lo + dt, max_tclear)
+            if not is_stable_for(t_hi):
                 break
+            t_lo = t_hi
 
-        return float((t_lo + t_hi) / 2.0)
+        # Fine scan from one coarse step below the bracket
+        start = max(dt, t_lo - dt)
+        n = max(1, math.ceil((t_hi - start) / (dt / 10.0) - 1e-6))
+        fine = np.linspace(start, t_hi, n + 1)
+        k = next((i for i in range(1, n) if not is_stable_for(float(fine[i]))), n)
+        return float((fine[k - 1] + fine[k]) / 2.0)
 
     # ── N-1 / N-2 stability screening ─────────────────────────────────────
     def nx_stability_check(
