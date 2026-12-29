@@ -37,7 +37,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.flow_zero_spans import (  # noqa: E402
-    between_flows, fiscal_year, load_confirmed, simultaneous, stamp, zero_runs)
+    fiscal_year, flowed_before, load_confirmed, simultaneous, stamp, zero_runs)
 
 # 置き場は環境変数で変えられる(scripts/fetch_system_disclosure.py と同じ。毎時の処理の worktree から使う)
 SRC = Path(os.environ.get("AGJ_SYSTEM_DISCLOSURE") or ROOT / "data" / "external" / "system_disclosure")
@@ -290,10 +290,11 @@ def exclude_stuck_zeros(rows: list[dict], held: list[dict]) -> list[str]:
     """
     said = []
     spans: dict[int, set] = {i: set(h["occto"]) for i, h in enumerate(held) if h["occto"]}
-    for (table, a, b), idx in sorted(simultaneous(held).items()):
-        for i in idx:
-            spans.setdefault(i, set()).add((a, b))
-        said.append(f"  一斉の 0: {table[0]} {table[1]} 年度 {b - a} 時刻 {len(idx)} 列を平均から除いた")
+    for (table, a), group in sorted(simultaneous(held).items()):
+        for i, cut in group.items():
+            spans.setdefault(i, set()).add(cut)
+        said.append(f"  一斉の 0: {table[0]} {table[1]} 年度 {table[2]} {max(b for _, b in group.values()) - a} 時刻 "
+                    f"{len(group)} 列を平均から除いた")
     for i, cut in spans.items():
         rec, v = rows[held[i]["row"]], held[i]["values"].copy()
         for a, b in cut:
@@ -349,7 +350,6 @@ def main() -> int:
             year = fy_from_stamp(ts.iloc[0, 0]) if len(ts) else None
         year = year or "?"
         fy = fiscal_year(ts.iloc[:, 0])
-        first = stamp(ts.iloc[0, 0]) if len(ts) else None
 
         # 同じ系統区分の空容量CSV（最新のもの）
         cap = pd.DataFrame()
@@ -396,6 +396,7 @@ def main() -> int:
                 "from_node": m.flow_positive_from, "to_node": m.flow_positive_to,
                 "layer": "observed",
                 "source_flow": _rel(flow_path),
+                "col": int(m.col),        # 元の表の列(0 から)。送電線 No. は同じ表の中で重なることがある
             }
             values = numeric(ts, m.col)
             rec.update(summarize_flow(values))
@@ -404,8 +405,8 @@ def main() -> int:
             if runs:
                 line = (norm_name(m["name"]), m.flow_positive_from, m.flow_positive_to)
                 held.append({
-                    "row": len(rows), "values": values, "table": (utility, fy, first), "line": line,
-                    "runs": [r for r in runs if between_flows(values, r)],
+                    "row": len(rows), "values": values, "table": (utility, fy, scope), "line": line,
+                    "runs": [r for r in runs if flowed_before(values, r[0])],
                     "occto": [r for r in runs if (utility, fy, scope, str(m.equipment_no),
                                                   stamp(ts.iloc[r[0], 0]), r[1] - r[0]) in confirmed]})
 

@@ -6,6 +6,9 @@
 従来どおり非公開。出典=各一般送配電事業者の系統情報公表(潮流実績)。
 
 線ごとの欄: fy = 値を数えた表の年度(会社と線で違う)、n = 数えた時刻の数、
+src・col = 値を採った元の表のファイル名と列(0 から)。平均・p95・最大は、どれもこの 1 列の値。
+鍵は線の名前から空白・中黒・括弧を除いたもの(元の表の名前のままではない)で、同じ鍵の列が
+いくつもあるとき(回線ごと・表ごと・年度ごと)は p95 のいちばん大きい列を採る。
 zero_h = 流れているのに 0 と書かれていたので除いた時刻の数(除いた線だけ。
 docs/reports/obs_stuck_zero_2026-12-30.md)。全体の欄 fy = {会社: {年度: 線の数}}。
 """
@@ -16,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = Path(os.environ.get("AGJ_SYSTEM_DISCLOSURE") or ROOT / "data/external/system_disclosure")
 OBS = SRC / "normalized/line_observations.csv"
 NOTE = ("観測実績の年統計(集計値)。出典=各一般送配電事業者 系統情報公表(潮流実績)。年度は会社と線で違い、線ごとの fy に入れた。"
-        "zero_h は、流れているのに 0 と書かれていたので平均から除いた時刻の数。生の時系列は収録しない")
+        "src と col は値を採った元の表のファイル名と列(0 から)。zero_h は、流れているのに 0 と書かれていたので平均から除いた時刻の数。生の時系列は収録しない")
 
 
 def norm(s):
@@ -49,6 +52,8 @@ def collect(rows) -> dict:
                       "n": r.get("n_obs")}
             if r.get("fiscal_year"):
                 out[k]["fy"] = int(float(r["fiscal_year"]))
+            if r.get("source_flow") and r.get("col"):
+                out[k].update(src=os.path.basename(r["source_flow"]), col=int(float(r["col"])))
             if int(float(r.get("n_zero_excluded") or 0)):
                 out[k]["zero_h"] = int(float(r["n_zero_excluded"]))
     return out

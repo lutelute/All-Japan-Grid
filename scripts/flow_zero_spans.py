@@ -4,8 +4,8 @@
 決まりと数えた結果は docs/reports/obs_stuck_zero_2026-12-30.md。除くのは裏の取れた区間だけで、
 裏の取れない 0(ほんとうに止まっていた線など)は、0 MW として平均に残す。
 
-  A. 一斉の 0: 同じ会社・同じ年度の表で、始まりと終わりの時刻が両方とも同じ 0 の続きが、
-     別々の線に MIN_LINES 本以上ある(1 か所の変電所に集まっている組は除く)。表だけから判定する
+  A. 一斉の 0: 同じ表(会社・年度・系統区分)で、同じ時刻に始まる 0 の続きが MIN_LINES 本以上ある。
+     続きの前の 1 週は流れていた列だけを数え、組でいちばん多い終わりの時刻までを除く。表だけから判定する
   B. OCCTO の公表では流れている: 確かめた区間の一覧 config/obs_stuck_zero.yaml に載っているもの
      (一覧を作るのは scripts/find_stuck_zero_occto.py)
 
@@ -22,7 +22,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 CONFIRMED = ROOT / "config" / "obs_stuck_zero.yaml"
 
-MIN_HOURS = 24       # これより短い 0 の続きは見ない(仮)
+MIN_HOURS = 168      # これより短い 0 の続きは見ない(1 週。仮)
 MIN_LINES = 10       # 一斉の 0 と数える、別々の線の数(仮)
 MAX_ONE_PLACE = 0.5  # 組の中で、いちばん多く出る端の変電所の名前が占めてよい割合(仮)
 
@@ -56,38 +56,38 @@ def zero_runs(v: np.ndarray, min_hours: int = MIN_HOURS) -> list[tuple[int, int]
     return [(int(a), int(b)) for a, b in zip(k[::2], k[1::2]) if b - a >= min_hours]
 
 
-def between_flows(v: np.ndarray, run: tuple[int, int]) -> bool:
-    """0 の続きの直前と直後に、0 でない値があるか。
+def flowed_before(v: np.ndarray, start: int, hours: int = MIN_HOURS) -> bool:
+    """0 の続きが始まる前に流れていたか: 前の hours 時刻の半分より多くが 0 でなく、直前の時刻が空欄でない。
 
-    表の端や空欄で切れた続きは、そこで流れが止まった・戻ったとは言えない(ふだんから 0 の線が、
-    多くの列にそろって入る空欄で切れると、始まりと終わりの時刻がそろって見える)。
+    直前が空欄の続きは、いつ止まったのかが分からない。多くの列にそろって入る空欄で切れると、別々の時刻に
+    止まった線や、ふだんから 0 の線の始まりが、そろって見える。
     """
-    a, b = run
-    return a > 0 and b < len(v) and bool(np.isfinite(v[a - 1]) and np.isfinite(v[b]))
+    w = np.nan_to_num(np.asarray(v[max(start - hours, 0):start], float))
+    return len(w) > 0 and bool(np.isfinite(v[start - 1])) and float(np.mean(w != 0)) > 0.5
 
 
-def simultaneous(cols: list[dict], min_lines: int = MIN_LINES, min_hours: int = MIN_HOURS,
-                 max_one_place: float = MAX_ONE_PLACE) -> dict[tuple, list[int]]:
+def simultaneous(cols: list[dict], min_lines: int = MIN_LINES, max_one_place: float = MAX_ONE_PLACE) -> dict[tuple, dict]:
     """一斉の 0(決まりの A)。cols の 1 つは 1 列で、鍵は
 
-        table: (会社, 年度, 最初の時刻)   line: (名前, 端, 端)   runs: zero_runs のうち between_flows のもの
+        table: (会社, 年度, 系統区分)   line: (名前, 端, 端)   runs: zero_runs のうち flowed_before のもの
 
-    答えは {(table, 始まり, 終わり): その組の cols の番号}。
+    答えは {(table, 始まり): {cols の番号: (始まり, 除く終わり)}}。除く終わりは、組でいちばん多い終わりの時刻まで
+    (それより先まで 0 の列は、そろって戻ったあとの分を残す)。
     """
-    groups: dict[tuple, list[int]] = defaultdict(list)
+    groups: dict[tuple, dict[int, int]] = defaultdict(dict)
     for i, c in enumerate(cols):
         for a, b in c["runs"]:
-            if b - a >= min_hours:
-                groups[(c["table"], a, b)].append(i)
+            groups[(c["table"], a)][i] = b
     out = {}
-    for key, idx in groups.items():
-        lines = {cols[i]["line"] for i in idx}
+    for (table, a), ends in groups.items():
+        lines = {cols[i]["line"] for i in ends}
         if len(lines) < min_lines:
             continue
-        ends = Counter(e for _, *es in lines for e in {x for x in es if x})
-        if ends and ends.most_common(1)[0][1] > max_one_place * len(lines):
+        place = Counter(e for _, *es in lines for e in {x for x in es if x})
+        if place and place.most_common(1)[0][1] > max_one_place * len(lines):
             continue                                          # 1 つの変電所が止まったのかもしれない
-        out[key] = idx
+        common = Counter(ends.values()).most_common(1)[0][0]
+        out[(table, a)] = {i: (a, min(b, common)) for i, b in ends.items()}
     return out
 
 
