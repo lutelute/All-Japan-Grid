@@ -254,7 +254,8 @@
         return '<p class="sp-obs">公表の潮流実績（' + (o.fy ? esc(o.fy) + " 年度の" : "") + '年統計・線名だけで引いた値で区間は未確認・公表の線名「' + esc(o.key) + '」）: 平均 ' +
             (o.mean != null ? fmtNum(Math.abs(o.mean)) : "—") + " / p95 " + fmtNum(o.p95) + " / 最大 " +
             (o.max != null ? fmtNum(o.max) : "—") + " MW。" +
-            (o.zero_h ? fmtNum(o.zero_h) + " 時間は値が 0 のままだったので、平均と p95 から除きました。" : "") + "出典: " + esc(UTILS[o.util] ? UTILS[o.util][0] : o.util) +
+            (o.zero_h ? fmtNum(o.zero_h) + " 時間は値が 0 のままだったので、平均と p95 から除きました。" : "") +
+            (o.zero_kept_h ? fmtNum(o.zero_kept_h) + " 時間は値が 0 のままです。止まっていたかは確かめられていません（平均と p95 に入っています）。" : "") + "出典: " + esc(UTILS[o.util] ? UTILS[o.util][0] : o.util) +
             " の系統情報の公表（AGJ が集計）。</p>";
     }
 

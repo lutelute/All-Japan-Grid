@@ -112,15 +112,23 @@ def test_occto_needs_agreeing_values_and_flow_above_the_meter_floor():
     idle = _flow(0)
     idle[500:900] = 8.0                                               # 切り離した線の計器が止まった値
     assert judge(v, idle)[1][0][2] < FLOWING
-    assert judge(np.zeros(N), _flow(0))[0] == 0.0                     # 1 年まるごと 0 は、合うかどうかが分からない
+    assert judge(np.zeros(N), _flow(0))[0] is None                    # 1 年まるごと 0 のときだけ、両端の名前で見る
+    few = np.zeros(N)
+    few[:50] = 20.0
+    assert judge(few, _flow(0))[0] == 0.0                             # 値が少しでもある列は、両端の名前に頼らない
 
 
 def test_confirmed_list_has_no_flow_values():
     d = yaml.safe_load(Z.CONFIRMED.read_text(encoding="utf-8"))
     assert d["spans"] and len(Z.load_confirmed()) == len(d["spans"])
+    base = {"utility", "fiscal_year", "scope", "equipment_no", "start", "hours", "occto_flowing"}
     for r in d["spans"]:
-        assert set(r) == {"utility", "fiscal_year", "scope", "equipment_no", "start", "hours", "occto_flowing", "corr"}
-        assert r["hours"] >= Z.MIN_HOURS and r["occto_flowing"] >= 0.9 and r["corr"] >= 0.9
+        assert set(r) - base in ({"corr"}, {"same_line_by"}) and base <= set(r)
+        assert r["hours"] >= Z.MIN_HOURS and r["occto_flowing"] >= 0.9
+        assert r["corr"] >= 0.9 if "corr" in r else r["hours"] >= 8760      # 両端の名前だけで除くのは、1 年まるごと 0 の列
+    # 値の合わない線は除かない(注だけ)。除く一覧と重ならない
+    assert all(set(r) == base | {"corr"} and r["corr"] < 0.9 for r in d["unsure"])
+    assert not set(Z.load_confirmed()) & set(Z.load_confirmed(part="unsure"))
 
 
 def test_public_files_carry_the_year_and_the_dropped_hours():
@@ -132,6 +140,8 @@ def test_public_files_carry_the_year_and_the_dropped_hours():
     assert len(where) == len(d["lines"]), "どの表のどの列の値かが、線ごとに 1 つに決まる"
     cut = [v for v in d["lines"].values() if "zero_h" in v]
     assert cut and all(v["zero_h"] >= Z.MIN_HOURS and int(v["n"]) + v["zero_h"] <= 8784 for v in cut)
+    kept = [v for v in d["lines"].values() if "zero_kept_h" in v]        # 0 が続くが、確かめられずに残した線
+    assert kept and not any("zero_h" in v for v in kept) and all(int(v["n"]) > v["zero_kept_h"] for v in kept)
     assert not any(isinstance(x, list) for v in d["lines"].values() for x in v.values())
     c = json.loads((FM / "obs_compare.json").read_text(encoding="utf-8"))
     assert all(r["fy"] for r in c["lines"]) and any("zero_h" in r for r in c["lines"])
@@ -141,4 +151,5 @@ def test_pages_do_not_hard_code_the_year():
     for p in ("site_plan.html", "js/site_plan.js", "js/overlay_layers.js", "flow_map.html"):
         assert "2024 年度" not in (ROOT / "docs" / p).read_text(encoding="utf-8"), p
     for p in ("js/site_plan.js", "js/overlay_layers.js", "flow_map.html"):
-        assert "zero_h" in (ROOT / "docs" / p).read_text(encoding="utf-8"), p
+        text = (ROOT / "docs" / p).read_text(encoding="utf-8")
+        assert "zero_h" in text and "zero_kept_h" in text, p

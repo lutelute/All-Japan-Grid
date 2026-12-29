@@ -91,11 +91,14 @@ def simultaneous(cols: list[dict], min_lines: int = MIN_LINES, max_one_place: fl
     return out
 
 
-def load_confirmed(path: Path = CONFIRMED) -> dict[tuple, dict]:
-    """OCCTO で流れていると確かめた区間の一覧 {(会社, 年度, 系統区分, 送電線 No., 始まり, 時刻の数): 行}。"""
+def load_confirmed(path: Path = CONFIRMED, part: str = "spans") -> dict[tuple, dict]:
+    """OCCTO で流れていると確かめた区間の一覧 {(会社, 年度, 系統区分, 送電線 No., 始まり, 時刻の数): 行}。
+
+    part="unsure" は、確かめきれなかった区間(除かずに、0 が続くことだけを画面に出す)。
+    """
     import yaml
     if not path.exists():
         return {}
     d = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     return {(r["utility"], int(r["fiscal_year"]), str(r["scope"]), str(r["equipment_no"]), str(r["start"]),
-             int(r["hours"])): r for r in d.get("spans") or []}
+             int(r["hours"])): r for r in d.get(part) or []}

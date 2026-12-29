@@ -30,14 +30,20 @@ COVERED = 0.9        # 会社の表と OCCTO のそれぞれで、年度のこ�
 FLOWING = 0.9        # 0 の続きのうち、OCCTO では流れている時刻の割合(仮)
 FLOWING_MW = 12.0    # 流れているとみなす大きさ(仮。切り離した線の計器が 8 MW で止まったまま公表される例より大きく取る)
 SAME_LINE = 0.9      # どちらも 0 でない時刻の相関がこれ以上なら、同じ線の値だとみなす(仮)
+UNSURE = 0.5         # 値の合わない線でも、OCCTO でこの割合より多くの時刻に流れていれば、0 が続くことを注に出す(除かない。仮)
 
 
 def nfkc(s: object) -> str:
     return re.sub(r"[\s'’`]", "", unicodedata.normalize("NFKC", str(s or "")))
 
 
-def read_occto(folder: Path) -> dict[tuple[str, str], pd.Series]:
-    """{(会社, 線の名前): 1 時間の平均}。正方向の書き方が 2 通りある線・日の重なる線は捨てる。"""
+def place(s: object) -> str:
+    """「北新得SS」「新信濃変電所」→ 北新得・新信濃(端の名前どうしの突き合わせ用)。"""
+    return re.sub(r"(変電所|開閉所|変換所|発電所|[A-Z]+)$", "", re.sub(r"[（(][^）)]*[）)]", "", nfkc(s)))
+
+
+def read_occto(folder: Path) -> dict[tuple[str, str], tuple[pd.Series, set[str]]]:
+    """{(会社, 線の名前): (1 時間の平均, 両端の名前)}。正方向の書き方が 2 通りある線・日の重なる線は捨てる。"""
     d = pd.concat([pd.read_csv(f, dtype=str, encoding="cp932") for f in sorted(folder.rglob("chinai_flow_*.csv"))])
     clock = [c for c in d.columns if re.fullmatch(r"\d{1,2}:\d{2}", c)]
     lag = pd.to_timedelta([c + ":00" for c in clock]).to_numpy()
@@ -47,7 +53,8 @@ def read_occto(folder: Path) -> dict[tuple[str, str], pd.Series]:
             continue
         t = (pd.to_datetime(q["対象年月日"]).to_numpy().astype("M8[ns]")[:, None] + lag[None]).ravel()
         v = pd.to_numeric(q[clock].stack(future_stack=True), errors="coerce").to_numpy()
-        out[(area, name)] = pd.Series(v, index=t).resample("1h").mean()
+        ends = {place(x) for x in re.split(r"[→⇒]", q["潮流方向(正方向)"].iloc[0])}
+        out[(area, name)] = (pd.Series(v, index=t).resample("1h").mean(), ends)
     return out
 
 
@@ -67,14 +74,20 @@ def read_tables(names: set[tuple[str, str]]) -> tuple[list[dict], Counter]:
             many[(u, fy, nfkc(m["name"]))] += 1
             if (u, nfkc(m["name"])) in names:
                 cols.append({"utility": u, "fiscal_year": fy, "scope": scope_of(path.name), "equipment_no": str(m.equipment_no),
-                             "name": nfkc(m["name"]), "values": numeric(ts, m.col), "when": when})
+                             "name": nfkc(m["name"]), "ends": {place(m.flow_positive_from), place(m.flow_positive_to)},
+                             "values": numeric(ts, m.col), "when": when})
     return cols, many
 
 
-def judge(v: np.ndarray, o: np.ndarray) -> tuple[float, list[tuple[int, int, float]]]:
-    """(どちらも 0 でない時刻の相関の大きさ, [(続きの始まり, 終わり, OCCTO で FLOWING_MW を超える時刻の割合)])。"""
+def judge(v: np.ndarray, o: np.ndarray) -> tuple[float | None, list[tuple[int, int, float]]]:
+    """(どちらも 0 でない時刻の相関の大きさ, [(続きの始まり, 終わり, OCCTO で FLOWING_MW を超える時刻の割合)])。
+
+    会社の表が 1 年まるごと 0 なら、比べる値が無いので相関は None(このときだけ、両端の名前で同じ線かを見る)。
+    """
     both = np.isfinite(v) & np.isfinite(o) & (v != 0) & (o != 0)
     corr = abs(float(np.corrcoef(v[both], o[both])[0, 1])) if both.sum() >= MIN_HOURS and np.ptp(v[both]) and np.ptp(o[both]) else 0.0
+    if not np.any(np.nan_to_num(v)):
+        corr = None
     return corr, [(a, b, float(np.mean(np.abs(np.nan_to_num(o[a:b])) > FLOWING_MW))) for a, b in zero_runs(v)]
 
 
@@ -86,9 +99,10 @@ def main() -> int:
     occto = read_occto(a.occto)
     print(f"OCCTO の線 {len(occto)}")
     cols, many = read_tables(set(occto))
-    spans, tally = [], Counter()
+    spans, unsure, tally = [], [], Counter()
     for c in cols:
-        v, o = c["values"], occto[(c["utility"], c["name"])].reindex(c["when"]).to_numpy()
+        flow, ends = occto[(c["utility"], c["name"])]
+        v, o = c["values"], flow.reindex(c["when"]).to_numpy()
         if many[(c["utility"], c["fiscal_year"], c["name"])] > 1:
             tally["同じ名前の列が 2 つ以上"] += 1
             continue
@@ -97,19 +111,22 @@ def main() -> int:
             continue
         corr, runs = judge(v, o)
         tally["比べた列"] += 1
-        tally["うち 2 つの値が合う列"] += corr >= SAME_LINE
+        same = c["ends"] == ends if corr is None else corr >= SAME_LINE
+        tally["うち 2 つの値が合う列"] += corr is not None and same
         for s, e, share in runs:
-            ok = share >= FLOWING and corr >= SAME_LINE
+            ok = share >= FLOWING and same
             tally["0 の続き"] += 1
             tally["除く"] += ok
-            tally["OCCTO では流れているが、値の合わない列"] += share >= FLOWING and not ok
-            if share >= FLOWING or share > 0.5:
-                print(f"  {c['utility']} {c['fiscal_year']} {c['scope']} No.{c['equipment_no']} {c['when'][s]:%Y-%m-%d %H} から {e - s} 時刻: "
-                      f"OCCTO で {FLOWING_MW:g} MW を超える {share:.3f}、相関 {corr:.2f}{'' if ok else ' → 除かない'}")
+            span = {"utility": c["utility"], "fiscal_year": c["fiscal_year"], "scope": c["scope"], "equipment_no": c["equipment_no"],
+                    "start": f"{c['when'][s]:%Y-%m-%d %H}", "hours": int(e - s), "occto_flowing": round(share, 3),
+                    **({"same_line_by": "ends"} if corr is None else {"corr": round(corr, 2)})}
             if ok:
-                spans.append({"utility": c["utility"], "fiscal_year": c["fiscal_year"], "scope": c["scope"],
-                              "equipment_no": c["equipment_no"], "start": f"{c['when'][s]:%Y-%m-%d %H}", "hours": int(e - s),
-                              "occto_flowing": round(share, 3), "corr": round(corr, 2)})
+                spans.append(span)
+            elif share > UNSURE and not same:
+                unsure.append(span)
+            if share > UNSURE:
+                print(f"  {c['utility']} {c['fiscal_year']} {c['scope']} No.{c['equipment_no']} {c['when'][s]:%Y-%m-%d %H} から {e - s} 時刻: "
+                      f"OCCTO で {FLOWING_MW:g} MW を超える {share:.3f}、相関 {'出ない' if corr is None else f'{corr:.2f}'}、両端が同じ {c['ends'] == ends}{'' if ok else ' → 除かない'}")
     print(dict(tally))
     if a.write:
         import yaml
@@ -117,9 +134,11 @@ def main() -> int:
             "# 会社の公表の潮流実績で 0 と書かれているが、OCCTO の公表では流れている区間(年の平均から除く)。\n"
             "# 作るのは scripts/find_stuck_zero_occto.py、読むのは scripts/build_line_observations.py。\n"
             "# 決まりは docs/reports/obs_stuck_zero_2026-12-30.md の「決まりの替え」の B。潮流の値は書かない。\n"
-            "# occto_flowing は OCCTO の値が 12 MW を超える時刻の割合、corr はどちらも 0 でない時刻の相関。\n"
-            + yaml.safe_dump({"spans": spans}, allow_unicode=True, sort_keys=False), encoding="utf-8")
-        print(f"-> {CONFIRMED.relative_to(ROOT)} {len(spans)} 区間")
+            "# occto_flowing は OCCTO の値が 12 MW を超える時刻の割合、corr はどちらも 0 でない時刻の相関\n"
+            "# (1 年まるごと 0 で相関が出ない列だけ、両端の名前が同じことで見る)。\n"
+            "# unsure は、OCCTO では流れている時刻が多いが、2 つの公表の値が合わない線。平均から除かず、0 が続くことだけを画面に出す。\n"
+            + yaml.safe_dump({"spans": spans, "unsure": unsure}, allow_unicode=True, sort_keys=False), encoding="utf-8")
+        print(f"-> {CONFIRMED.relative_to(ROOT)} 除く {len(spans)} 区間・注だけ {len(unsure)} 区間")
     return 0
 
 

@@ -286,17 +286,20 @@
     function obsWidth(p95) { return p95 < 50 ? 1.4 : p95 < 200 ? 2.2 : p95 < 500 ? 3.2 : p95 < 1000 ? 4.4 : 6; }
     var CONF_JA = { A: "線名と両端で照合", B: "両端で照合（線名なし）", C: "片端と線名で照合（区間は不確か）" };
 
-    // 「◯◯ 年度: 北海道・東京・…、△△ 年度: 東北・九州」。会社ごとにいちばん多い年度を書き、それと違う年度の線の数を添える
+    // 「◯◯ 年度: 北海道・東京・…、△△ 年度: 東北・九州」。会社ごとに、半分より多い線の年度を書き、それと違う年度の線の数を添える。
+    // 半分を超える年度が無い会社は、1 つの年度に見えないように分けて書く
     function obsYears(lines) {
-        var n = {}, by = {}, other = 0;
+        var n = {}, by = {}, mixed = [], other = 0;
         lines.forEach(function (r) { if (r.fy) { n[r.util] = n[r.util] || {}; n[r.util][r.fy] = (n[r.util][r.fy] || 0) + 1; } });
         Object.keys(UTIL_JA).filter(function (u) { return n[u]; }).forEach(function (u) {
-            var y = Object.keys(n[u]).sort(function (a, b) { return n[u][b] - n[u][a]; })[0];
-            (by[y] = by[y] || []).push(UTIL_JA[u].replace(/電力.*$/, ""));
+            var ys = Object.keys(n[u]).sort(function (a, b) { return n[u][b] - n[u][a]; }), y = ys[0], name = UTIL_JA[u].replace(/電力.*$/, "");
+            var all = ys.reduce(function (s, x) { return s + n[u][x]; }, 0);
+            if (n[u][y] * 2 <= all) { ys.sort(); mixed.push(name + "（" + ys[0] + "〜" + ys[ys.length - 1] + " 年度、" + all + " 本）"); return; }
+            (by[y] = by[y] || []).push(name);
             Object.keys(n[u]).forEach(function (x) { if (x !== y) other += n[u][x]; });
         });
         return Object.keys(by).sort().reverse().map(function (y) { return y + " 年度: " + by[y].join("・"); }).join("、") +
-            (other ? "。これと違う年度の線が " + other + " 本あり、年度は線を押すと出ます" : "");
+            (mixed.length ? "、年度が混ざる会社: " + mixed.join("・") : "") + (other ? "。ほかの年度の線も " + other + " 本ある" : "") + "。年度は線ごとに出します";
     }
 
     function buildObs(map) {
@@ -339,6 +342,7 @@
                    ["照合", esc(r.conf + ": " + (CONF_JA[r.conf] || ""))]],
             html: '<p class="agj-card-src">' + SRC.tso + "（" + (r.fy ? esc(r.fy) + " 年度・" : "") + "ファイル " + esc(r.src || "—") + "）。" +
                   (r.zero_h ? "<b>" + fmt(r.zero_h) + " 時間は値が 0 のままだったので、平均と p95 から除きました。</b>" : "") +
+                  (r.zero_kept_h ? "<b>" + fmt(r.zero_kept_h) + " 時間は値が 0 のままです。止まっていたかは確かめられていません（平均と p95 に入っています）。</b>" : "") +
                   "生の時系列は載せていません。モデルの線への照合は scripts/export_obs_compare.py。</p>",
             note: "公表の値です（AGJ の計算ではありません）。平均は年の平均から正負を外した値。",
         };

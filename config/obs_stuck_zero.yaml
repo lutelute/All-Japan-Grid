@@ -1,7 +1,9 @@
 # 会社の公表の潮流実績で 0 と書かれているが、OCCTO の公表では流れている区間(年の平均から除く)。
 # 作るのは scripts/find_stuck_zero_occto.py、読むのは scripts/build_line_observations.py。
 # 決まりは docs/reports/obs_stuck_zero_2026-12-30.md の「決まりの替え」の B。潮流の値は書かない。
-# occto_flowing は OCCTO の値が 12 MW を超える時刻の割合、corr はどちらも 0 でない時刻の相関。
+# occto_flowing は OCCTO の値が 12 MW を超える時刻の割合、corr はどちらも 0 でない時刻の相関
+# (1 年まるごと 0 で相関が出ない列だけ、両端の名前が同じことで見る)。
+# unsure は、OCCTO では流れている時刻が多いが、2 つの公表の値が合わない線。平均から除かず、0 が続くことだけを画面に出す。
 spans:
 - utility: chubu
   fiscal_year: 2025
@@ -22,8 +24,41 @@ spans:
 - utility: chubu
   fiscal_year: 2025
   scope: kikan01
+  equipment_no: '520'
+  start: 2025-04-01 00
+  hours: 8760
+  occto_flowing: 0.938
+  same_line_by: ends
+- utility: chubu
+  fiscal_year: 2025
+  scope: kikan01
   equipment_no: '630'
   start: 2025-04-01 00
   hours: 1546
   occto_flowing: 0.992
   corr: 1.0
+unsure:
+- utility: chubu
+  fiscal_year: 2025
+  scope: kikan01
+  equipment_no: '70'
+  start: 2025-10-06 17
+  hours: 3957
+  occto_flowing: 0.823
+  corr: 0.12
+- utility: chubu
+  fiscal_year: 2025
+  scope: kikan01
+  equipment_no: '71'
+  start: 2025-10-06 17
+  hours: 850
+  occto_flowing: 0.978
+  corr: 0.68
+- utility: chubu
+  fiscal_year: 2025
+  scope: kikan01
+  equipment_no: '71'
+  start: 2025-11-30 21
+  hours: 2633
+  occto_flowing: 0.968
+  corr: 0.68

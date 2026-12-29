@@ -15,7 +15,8 @@
 
 流れているのに 0 と書かれた区間は、裏の取れたものだけを年の統計から除く
 (scripts/flow_zero_spans.py・docs/reports/obs_stuck_zero_2026-12-30.md)。除いた時刻の数は
-n_zero_excluded、残した時刻の数は n_obs。年度(fiscal_year)は表の中の日時から出す。
+n_zero_excluded、残した時刻の数は n_obs。止まっていたかを確かめられず、除かずに残した長い 0 の時刻の数は
+n_zero_unsure。年度(fiscal_year)は表の中の日時から出す。
 
 使い方:
     python scripts/build_line_observations.py                 # 全社
@@ -322,7 +323,7 @@ def main() -> int:
 
     rows: list[dict] = []
     held: list[dict] = []        # 長い 0 の続きがある列(全部の表を読んだあとで、除く区間を決める)
-    confirmed = load_confirmed()
+    confirmed, unsure = load_confirmed(), load_confirmed(part="unsure")
     # 標準様式（社共通の命名）＋ 東京の独自配置（ZIP展開したサブフォルダ）
     # ZIP展開でサブフォルダが挟まる社がある（北海道は2階層下）ので再帰で拾う
     flow_paths = (sorted(SRC.glob("*/flow_actual/**/jisseki_*_line_*.csv"))
@@ -400,15 +401,16 @@ def main() -> int:
             }
             values = numeric(ts, m.col)
             rec.update(summarize_flow(values))
-            rec["n_zero_excluded"] = 0
+            rec["n_zero_excluded"] = rec["n_zero_unsure"] = 0
             runs = zero_runs(values)
             if runs:
+                listed = lambda r, spans: (utility, fy, scope, str(m.equipment_no), stamp(ts.iloc[r[0], 0]), r[1] - r[0]) in spans  # noqa: E731
+                rec["n_zero_unsure"] = int(sum(r[1] - r[0] for r in runs if listed(r, unsure)))
                 line = (norm_name(m["name"]), m.flow_positive_from, m.flow_positive_to)
                 held.append({
                     "row": len(rows), "values": values, "table": (utility, fy, scope), "line": line,
                     "runs": [r for r in runs if flowed_before(values, r[0])],
-                    "occto": [r for r in runs if (utility, fy, scope, str(m.equipment_no),
-                                                  stamp(ts.iloc[r[0], 0]), r[1] - r[0]) in confirmed]})
+                    "occto": [r for r in runs if listed(r, confirmed)]})
 
             if not cap.empty:
                 c = cap[cap.equipment_no == m.equipment_no]

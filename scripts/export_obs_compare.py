@@ -145,6 +145,8 @@ def load_obs() -> list[dict]:
                 rec["fy"] = int(float(r["fiscal_year"]))
             if int(float(r.get("n_zero_excluded") or 0)):   # 流れているのに 0 と書かれていたので除いた時刻
                 rec["zero_h"] = int(float(r["n_zero_excluded"]))
+            if int(float(r.get("n_zero_unsure") or 0)):     # 0 が続くが、止まっていたかを確かめられない時刻(除いていない)
+                rec["zero_kept_h"] = int(float(r["n_zero_unsure"]))
             rows.append(rec)
     return rows
 
@@ -399,7 +401,7 @@ def compare(matched: list[dict], keep: list[dict] = ()) -> list[dict]:
                 vals.append(round(v * scale, 1) if ok else None)
             return vals
         n_act = max((len(act.get(k, [])) for k, _, _ in seg0), default=0)
-        rec = {k: m[k] for k in ("util", "name", "kv", "src", "fy", "zero_h", "from", "to", "island", "conf") if k in m}
+        rec = {k: m[k] for k in ("util", "name", "kv", "src", "fy", "zero_h", "zero_kept_h", "from", "to", "island", "conf") if k in m}
         rec.update({k: m[k] for k in ("path_km", "straight_km", "single_ended") if k in m})
         rec["keys"] = keys
         if scale != 1.0:
