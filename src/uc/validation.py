@@ -8,15 +8,14 @@ the audit reports these semantics rather than claiming stricter SCUC feasibility
 import math
 from collections import defaultdict
 
-from src.uc.models import UCParameters, UCResult
+from src.uc.models import UCParameters, UCResult, initial_streak_h
 
 
 def schedule_cost(g, schedule, *, initial_commitment=0, initial_history_h=None,
                   skip_periods=0):
     """Hourly cost, including the exact downtime category at each startup."""
     state = initial_commitment
-    streak = (initial_history_h if initial_history_h is not None else
-              max(g.min_up_time_h, 1) if state else -max(g.min_down_time_h, g.cold_start_h, 1))
+    streak = initial_streak_h(g, state, initial_history_h)
     cost = 0.0
     for t, (on, power) in enumerate(zip(schedule.commitment, schedule.power_output_mw)):
         event = 0.0
@@ -80,8 +79,7 @@ def validate_uc_solution(params: UCParameters, result: UCResult, *, spill_penalt
     for g in params.generators:
         s = schedules[g.id]
         prev_u = initial_u.get(g.id, 0)
-        streak = initial_hist.get(g.id, max(g.min_up_time_h, 1) if prev_u
-                                  else -max(g.min_down_time_h, g.cold_start_h, 1))
+        streak = initial_streak_h(g, prev_u, initial_hist.get(g.id))
         economic += schedule_cost(g, s, initial_commitment=prev_u, initial_history_h=streak)
         prev_p = initial_p.get(g.id)
         prev_soc = g.initial_soc_fraction * g.storage_capacity_mwh

@@ -8,7 +8,7 @@ from src.model.generator import Generator
 from src.uc.benchmark_cases import synthetic_case
 from src.uc.models import DemandProfile, GeneratorSchedule, TimeHorizon, UCParameters, UCResult
 from src.uc.rolling import RollingUCConfig, solve_rolling_uc
-from src.uc.solver import solve_uc
+from src.uc.solver import SPILL_PENALTY, solve_uc
 from src.uc.validation import validate_uc_solution
 
 
@@ -44,6 +44,27 @@ def test_pre_horizon_downtime_controls_startup_cost(history, expected):
     assert r.feasibility_verified
     assert r.total_cost == pytest.approx(500 + expected)
     assert r.schedules[0].startup_cost == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("on,demand", [(0, [50., 0., 50.]), (1, [0., 0., 50.])])
+@pytest.mark.parametrize("strengthen", [(), ("startup_type",)])
+def test_zero_history_reads_as_unknown_in_model_and_audit(on, demand, strengthen):
+    """0 is not an observable streak: same model, cost and audit as leaving the unit out."""
+    g = unit(hot_start_cost=100, warm_start_cost=300, cold_start_cost=700,
+             warm_start_h=4, cold_start_h=12, min_up_time_h=2, min_down_time_h=2, no_load_cost=500)
+    b = unit(id="b", name="b", fuel_cost_per_mwh=1000)
+    results = [solve_uc(case([g, b], demand, initial_commitment={"g": on}, initial_history_h=h,
+                             strengthen=strengthen)) for h in ({"g": 0}, None)]
+    for r in results:
+        assert r.feasibility_verified, r.validation["errors"]
+    assert results[0].solver_objective == pytest.approx(results[1].solver_objective)
+    assert results[0].validation["economic_cost"] == pytest.approx(results[1].validation["economic_cost"])
+
+
+def test_unit_that_just_stopped_is_given_as_minus_one():
+    g = unit(hot_start_cost=100, warm_start_cost=300, cold_start_cost=700, warm_start_h=4, cold_start_h=12)
+    costs = {h: solve_uc(case([g], [50.], initial_history_h={"g": h})).total_cost for h in (-1, 0)}
+    assert costs == {-1: pytest.approx(600), 0: pytest.approx(1200)}       # hot, cold
 
 
 def test_initial_output_limits_dispatch():
@@ -139,6 +160,8 @@ def test_spill_cost_is_retained_in_bound_objective():
     assert r.feasibility_verified
     assert r.primal_bound == pytest.approx(r.solver_objective)
     assert r.solver_objective > r.total_cost + 1e6
+    spill = sum(map(sum, r.regional_spill_mw.values()))
+    assert r.solver_objective == pytest.approx(r.total_cost + SPILL_PENALTY * spill)
     assert r.dual_bound <= r.primal_bound + 1e-3
 
 

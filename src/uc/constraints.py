@@ -34,7 +34,7 @@ from typing import Dict, List, Optional, Tuple
 import pulp
 
 from src.model.generator import Generator
-from src.uc.models import Interconnection
+from src.uc.models import Interconnection, initial_streak_h
 from src.utils.logging_config import get_logger
 
 logger = get_logger(__name__)
@@ -856,9 +856,7 @@ def add_startup_type_constraints(
             # An ON in the previous L periods means downtime < L.
             # Include the last known pre-horizon ON, even when the look-back
             # reaches before this window. Missing OFF history means fully cold.
-            hist = initial_history_h.get(
-                g.id, 1 if initial_commitment.get(g.id, 0) else -max(Tc, 1),
-            )
+            hist = initial_streak_h(g, initial_commitment.get(g.id, 0), initial_history_h.get(g.id))
             for label, length, window, active in (
                 ("hot", Tw, warm_window, y_hot[(g.id, t)]),
                 ("not_cold", Tc, cold_window,
@@ -917,7 +915,7 @@ def add_startup_type_shutdown_cuts(
         if not g.has_thermal_startup or g.min_up_time_h <= 1 or g.min_down_time_h <= 1:
             continue
         u0 = int(initial_commitment.get(g.id, 0))
-        hist = initial_history_h.get(g.id, 1 if u0 else -max(g.cold_start_h, 1))
+        hist = initial_streak_h(g, u0, initial_history_h.get(g.id))
         for i, t in enumerate(timesteps):
             for label, length, active in (
                 ("hot", g.warm_start_h, y_hot[(g.id, t)]),
