@@ -63,6 +63,19 @@ PYTHONPATH=. python scripts/regenerate_all.py            # 全段(約 11 分)
    過去の日別断面は署名が合わなくなるので、`scripts/rekey_day_flows.py --old-ref <作り直す前のコミット> --skip <計算し直す日> --write`
    で線の鍵で並べ直し（値は当時の計算のまま）、直近の日は `scripts/export_day_flows.py --date <日>` で計算し直す
    （公表データの置き場は `AJG_HKS_DIR`・`AJG_OCCTO_DIR`）。毎時の処理が今日と昨日の断面を書き換えるので、マージの前に main を取り込む
+
+   基準を作り直すと、**UC の 24 時間値（`p24`・`ld24`）は全線から消える**。続けて次の順で入れ直す（2026-11-17 にこの段を抜かし、
+   12-30 まで UC 代表日の画面が 24 時刻とも同じ値だった。`docs/reports/uc_24h_2026-12-30.md`）。
+
+   1. 上の基準（`export_flow_map_data.py`）
+   2. UC の 24 断面を、いまの網で解く。答えは `data/uc/uc_answer_fy2023r2.json` に置いたものを使う（無ければ解いて書く）。
+      `PYTHONPATH=. python scripts/uc_to_pf_built.py --islands hokkaido east west okinawa --all-hours --uc-solution data/uc/uc_answer_fy2023r2.json --dump-line-flows docs/data/powerjp`
+      （`docs/data/powerjp/` は git の外。島ごとに分けて回してよい。交流で解けなかった時刻は「! 交流で解けず」の行と `dc_fallback_hours` に出る。rc と `converged` では分からない）
+   3. `python scripts/merge_powerjp_timeseries.py`（線の鍵で結合。1 線でも値が無いか、交流で解けていない時刻があれば、何も書かずに rc 1 で止まる。
+      2026-12-30 の値は西の 17〜19 時が直流で、わけを確かめて `--allow-dc` で入れた）
+   4. `python scripts/slim_flow_map.py`
+   5. `PYTHONPATH=. python scripts/export_obs_compare.py`（観測との突き合わせ。公表の表が要る。UC の値が空なら書かずに止まる）
+   6. `pytest tests/test_uc_24h.py tests/test_flow_map_integrity.py`
 8. 検証の関門 `scripts/ci/verify_matrix.py`（北海道・沖縄の 18 時と 11 時）の記録
 
 ### 残っていること
