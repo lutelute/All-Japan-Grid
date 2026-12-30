@@ -3,6 +3,7 @@
 
     PYTHONPATH=. python scripts/export_obs_compare.py            # docs/data/flow_map/obs_compare.json
     PYTHONPATH=. python scripts/export_obs_compare.py --summary  # 書き出さずに照合の内訳だけ
+    PYTHONPATH=. python scripts/export_obs_compare.py --keep-model  # 観測の側だけを書き直す(モデルの側の値は今のまま)
 
 観測(observed)と計算(derived)は混ぜない(docs/OBSERVED_VS_DERIVED.md)。このスクリプトは
 どちらの原本も書き換えず、突き合わせの**第三のファイル**を作る。列は *_obs / *_uc / *_act と
@@ -22,8 +23,9 @@ ratio_* に分け、素の名前は作らない。
   6. モデル側の値は、観測の起点側の最初の区間(平行線は合算)の潮流を、観測の from→to の向きに
      揃えて使う。観測が回線ごと(「1号線」)でモデルが複数回線をまとめているときは回線数で按分する
 
-比べる統計: 平均(符号つき)・p95(絶対値)・最大(絶対値)。観測は 2024 年度の 1 時間値 8,760 点、
-モデルは UC(fy2023)の代表日 24 時刻と、実績需要で解いた日別断面の全時刻。**同じ時刻どうしの
+比べる統計: 平均(符号つき)・p95(絶対値)・最大(絶対値)。観測は 1 年度の 1 時間値で、年度は会社と線で
+違う(線ごとの fy)。流れているのに 0 と書かれた区間は除いてあり、除いた時刻の数は zero_h
+(docs/reports/obs_stuck_zero_2026-12-30.md)。モデルは UC(fy2023)の代表日 24 時刻と、実績需要で解いた日別断面の全時刻。**同じ時刻どうしの
 比較ではなく分布の規模の比較**(観測の生の時系列は公開できないため年統計を使う)。
 
 公開範囲: 観測側は年統計 3 値だけ(2026-08-18 オーナー判断で公開可・obs_local.json と同じ)。
@@ -44,8 +46,11 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from scripts.export_obs_local import newest_year  # noqa: E402
+
 FM = ROOT / "docs" / "data" / "flow_map"
-OBS = ROOT / "data/external/system_disclosure/normalized/line_observations.csv"
+OBS = (Path(os.environ.get("AGJ_SYSTEM_DISCLOSURE") or ROOT / "data/external/system_disclosure")
+       / "normalized/line_observations.csv")
 ISLAND_OF = {"hokkaido": "hokkaido", "tohoku": "east", "tokyo": "east", "chubu": "west",
              "hokuriku": "west", "kansai": "west", "chugoku": "west", "shikoku": "west",
              "kyushu": "west", "okinawa": "okinawa"}
@@ -133,11 +138,18 @@ def load_obs() -> list[dict]:
                 continue
             mx = float(r["flow_max_abs_mw"]) if r.get("flow_max_abs_mw") not in ("", None) else None
             # src = 元にした公表ファイルの名前(公表した年月が入る)。画面はこれで「いつの公表か」を出す(2026-10-21)
-            rows.append({"util": r["utility"], "name": r["name"], "kv": kv,
-                         "src": os.path.basename(r.get("source_flow") or ""),
-                         "from": r["from_node"], "to": r["to_node"], "n": int(float(r["n_obs"] or 0)),
-                         "obs": {"mean": round(mean, 1), "p95": round(p95, 1),
-                                 "max": None if mx is None or mx != mx else round(mx, 1)}})
+            rec = {"util": r["utility"], "name": r["name"], "kv": kv,
+                   "src": os.path.basename(r.get("source_flow") or ""),
+                   "from": r["from_node"], "to": r["to_node"], "n": int(float(r["n_obs"] or 0)),
+                   "obs": {"mean": round(mean, 1), "p95": round(p95, 1),
+                           "max": None if mx is None or mx != mx else round(mx, 1)}}
+            if r.get("fiscal_year"):
+                rec["fy"] = int(float(r["fiscal_year"]))
+            if int(float(r.get("n_zero_excluded") or 0)):   # 流れているのに 0 と書かれていたので除いた時刻
+                rec["zero_h"] = int(float(r["n_zero_excluded"]))
+            if int(float(r.get("n_zero_unsure") or 0)):     # 0 が続き、OCCTO では流れている時刻が多い区間(除いていない)
+                rec["zero_kept_h"] = int(float(r["n_zero_unsure"]))
+            rows.append(rec)
     return rows
 
 
@@ -358,15 +370,25 @@ def model_series(island: str) -> tuple[dict, dict]:
     return uc, act
 
 
-def compare(matched: list[dict]) -> list[dict]:
-    series = {isl: model_series(isl) for isl in {m["island"] for m in matched}}
+def compare(matched: list[dict], keep: list[dict] = ()) -> list[dict]:
+    """照合した線ごとに、観測の統計とモデルの統計を並べる。
+
+    keep に前の obs_compare.json の lines を渡すと、モデルの側の値をそこから写す(観測の側だけを直したときに、
+    モデルの側の日が増えた分の差を混ぜないため)。モデルの側の値は、線の鍵・向き・回線数の按分だけで決まる。
+    """
+    kept = {(json.dumps(r["keys"]), r.get("circuit_scale", 1.0)): r for r in keep}
+    series: dict[str, tuple] = {}
     out = []
     for m in matched:
-        uc, act = series[m["island"]]
+        keys = [[k, sg] for seg in m["segs"] for k, sg, _ in seg]
         seg0 = m["segs"][0]
         tot_par = sum(par for _, _, par in seg0)
         # 観測が回線ごと(「1号線」)で、モデルがそれより多い回線をまとめて持つときは按分する
         scale = (m["n_circ_obs"] / tot_par) if m["n_circ_obs"] and tot_par > m["n_circ_obs"] else 1.0
+        old = kept.get((json.dumps(keys), round(scale, 3)))
+        if old is None and m["island"] not in series:
+            series[m["island"]] = model_series(m["island"])
+        uc, act = series.get(m["island"], ({}, {}))
 
         def oriented(src, n):
             vals = []
@@ -380,23 +402,27 @@ def compare(matched: list[dict]) -> list[dict]:
                 vals.append(round(v * scale, 1) if ok else None)
             return vals
         n_act = max((len(act.get(k, [])) for k, _, _ in seg0), default=0)
-        rec = {k: m[k] for k in ("util", "name", "kv", "src", "from", "to", "island", "conf") if k in m}
+        rec = {k: m[k] for k in ("util", "name", "kv", "src", "fy", "zero_h", "zero_kept_h", "from", "to", "island", "conf") if k in m}
         rec.update({k: m[k] for k in ("path_km", "straight_km", "single_ended") if k in m})
-        rec["keys"] = [[k, sg] for seg in m["segs"] for k, sg, _ in seg]
+        rec["keys"] = keys
         if scale != 1.0:
             rec["circuit_scale"] = round(scale, 3)
         rec["obs"] = m["obs"]
         for tag, vals in (("uc", oriented(uc, 24)), ("act", oriented(act, n_act))):
-            st = stats(vals)
-            rec[tag] = st
-            if st and m["obs"]["p95"] > 0:
-                rec[f"ratio_p95_{tag}"] = round(st["p95"] / m["obs"]["p95"], 3)
-                # 片端(C)は符号の決まりが確かめられない。観測の平均がほぼ 0 の線も向きは判定しない
-                if (m["conf"] != "C" and abs(m["obs"]["mean"]) >= 0.1 * m["obs"]["p95"]
-                        and abs(st["mean"]) >= 1):
-                    rec[f"dir_{tag}"] = (st["mean"] > 0) == (m["obs"]["mean"] > 0)
+            judge(rec, tag, old[tag] if old else stats(vals))
         out.append(rec)
     return out
+
+
+def judge(rec: dict, tag: str, st: dict | None) -> None:
+    """観測の統計 rec["obs"] とモデルの統計 st を比べ、比と向きを rec に書く。"""
+    rec[tag] = st
+    if st and rec["obs"]["p95"] > 0:
+        rec[f"ratio_p95_{tag}"] = round(st["p95"] / rec["obs"]["p95"], 3)
+        # 片端(C)は符号の決まりが確かめられない。観測の平均がほぼ 0 の線も向きは判定しない
+        if (rec["conf"] != "C" and abs(rec["obs"]["mean"]) >= 0.1 * rec["obs"]["p95"]
+                and abs(st["mean"]) >= 1):
+            rec[f"dir_{tag}"] = (st["mean"] > 0) == (rec["obs"]["mean"] > 0)
 
 
 def scorecard(recs: list[dict], tally: dict, n_obs: int) -> dict:
@@ -422,27 +448,36 @@ def scorecard(recs: list[dict], tally: dict, n_obs: int) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--summary", action="store_true", help="照合の内訳だけ出して書き出さない")
+    ap.add_argument("--keep-model", action="store_true",
+                    help="モデルの側の値は今の obs_compare.json から写し、観測の側だけを書き直す")
     a = ap.parse_args()
     if not OBS.exists():
         sys.exit(f"{OBS} が無い(非公開データ。手元のチェックアウトで実行する)")
     obs = load_obs()
     built = json.loads((ROOT / "docs/data/built/all.json").read_text())
     matched, tally = match_all(obs, built)
-    print(f"観測(統計あり) {len(obs)} 本 → 照合 {len(matched)} 本")
+    n = len(matched)
+    matched = newest_year(matched, n="n", fy="fy", util="util", p95=lambda r: r["obs"]["p95"])   # 同じ会社・同じ名前で照合できた中では、新しい年度だけ
+    print(f"観測(統計あり) {len(obs)} 本 → 照合 {n} 本、うち同じ名前の古い年度を除いて {len(matched)} 本")
     for u, t in sorted(tally.items()):
         print(f"  {u:9s} " + " ".join(f"{k}={v}" for k, v in sorted(t.items())))
     if a.summary:
         return 0
-    recs = compare(matched)
-    sc = scorecard(recs, tally, len(obs))
-    out = {"note": ("観測(公表実績の年統計・2024 年度)とモデル(UC 代表日 / 実績需要で解いた日別断面)の"
-                    "線ごとの突き合わせ。同時刻の比較ではなく分布の規模の比較。観測は年統計 3 値のみ"
-                    "(生の時系列は収録しない)。出典=各一般送配電事業者 系統情報公表(潮流実績)。"),
+    keep = json.loads((FM / "obs_compare.json").read_text())["lines"] if a.keep_model else ()
+    recs = compare(matched, keep)
+    write(recs, scorecard(recs, tally, len(obs)))
+    return 0
+
+
+def write(recs: list[dict], sc: dict) -> None:
+    out = {"note": ("観測(公表実績の年統計。年度は会社と線で違い、線ごとの fy に入れた)とモデル(UC 代表日 / 実績需要で"
+                    "解いた日別断面)の線ごとの突き合わせ。同時刻の比較ではなく分布の規模の比較。観測は年統計 3 値のみ"
+                    "(生の時系列は収録しない)。zero_h は、流れているのに 0 と書かれていたので除いた時刻の数。"
+                    "出典=各一般送配電事業者 系統情報公表(潮流実績)。"),
            "method": "scripts/export_obs_compare.py の docstring", "scorecard": sc, "lines": recs}
     (FM / "obs_compare.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     g = sc["groups"]["all"]
-    print(f"-> {FM / 'obs_compare.json'}  UC: {g['uc']}  実績需要: {g['act']}")
-    return 0
+    print(f"-> obs_compare.json  UC: {g['uc']}  実績需要: {g['act']}")
 
 
 if __name__ == "__main__":

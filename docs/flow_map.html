@@ -327,10 +327,12 @@ async function show(island){
         // 同名の別区間を拾うことがある(例 南信幹線)ので、照合が無い線にだけ「区間未確認」で出す
         if(obsLocal&&!(OBSIDX&&OBSIDX[pr.k])){
           const o=obsLocal[normName((pr.name||"").split(" ")[0])];
-          if(o) html+=`<p class="agj-card-src"><span style="color:#ffd166">観測実績(年統計・線名だけで引いた値=区間は未確認)</span>: `+
+          // 東北の基幹の表は電圧の欄が無いが、どれも 154 kV 以上。66 kV の級の同じ名前の線には出さない
+          if(o&&!(o.util==="tohoku"&&/^jisseki_kikan/.test(o.src)&&pr.kv<100)) html+=`<p class="agj-card-src"><span style="color:#ffd166">観測実績(年統計・線名だけで引いた値=区間は未確認)</span>: `+
                    `平均${o.mean!=null?Math.abs(o.mean).toLocaleString():"—"} / `+
                    `p95 ${o.p95.toLocaleString()} / 最大${o.max!=null?o.max.toLocaleString():"—"} MW`+
-                   `<br>出典: ${E(o.util)} 系統情報公表(年統計・集計値)</p>`;
+                   obsZero(o)+
+                   `<br>出典: ${E(o.util)} 系統情報公表(${o.fy?o.fy+" 年度・":""}年統計・集計値)</p>`;
         }
         html+=obsPopup(f);   // 区間を照合した観測(モードに関係なく出す)
         AGJMap.showCard(map,{kind:"送電線（潮流）",color:loadColor(ld),title:pr.name||"名称なし",
@@ -459,6 +461,9 @@ async function loadObsCmp(){
   return OBSCMP;}
 const obsOn=()=>document.getElementById("cbObsCmp").checked;
 const obsTag=()=>curDate==="uc"?"uc":"act";
+// 値が 0 のままでも流れていたと確かめて、その時刻を除いた線(zero_h)は、そのことを値のすぐ下に出す。zero_kept_h は、OCCTO と食い違うが、誤りと決められずに残した 0 の時刻
+const obsZero=o=>o.zero_h?`<br><span style="color:#ffd166">${o.zero_h.toLocaleString()} 時間は値が 0 のままだったので、平均と p95 から除いた</span>`:
+  o.zero_kept_h?`<br><span style="color:#ffd166">値が 0 の時刻が続けて ${o.zero_kept_h.toLocaleString()} 時間あります（平均と p95 に入っています）。別の公表（OCCTO）ではそのあいだも流れている時刻が多く、平均は小さく出ているおそれがあります</span>`:"";
 const CONF_JA={A:"A: 線名と両端で経路照合",B:"B: 両端で経路照合(線名なし)",C:"C: 片端+線名(大きさのみ比較)"};
 function obsStyle(f){
   const r=OBSIDX&&OBSIDX[f.properties.k];
@@ -477,13 +482,13 @@ function obsPopup(f){
   const lab=t==="uc"?"モデル(UC 代表日 24 時刻)":"モデル(実績需要の計算・全日付)";
   let s=`<hr style="border-color:#333"><b style="color:#ffd166">観測と比べる</b>: ${r.name}`+
     `<br><span class="muted">${r.from||"?"} → ${r.to||"(片端)"} / ${r.kv}kV / ${CONF_JA[r.conf]}</span>`+
-    `<br>観測(年統計) 平均 ${r.obs.mean} / p95 ${fmt(r.obs.p95)} / 最大 ${fmt(r.obs.max)} MW`;
+    `<br>観測(年統計) 平均 ${r.obs.mean} / p95 ${fmt(r.obs.p95)} / 最大 ${fmt(r.obs.max)} MW`+obsZero(r);
   if(m) s+=`<br>${lab} 平均 ${m.mean} / p95 ${fmt(m.p95)} / 最大 ${fmt(m.max)} MW`+
     `<br>比(p95) <b>×${r["ratio_p95_"+t]}</b>`+
     (r["dir_"+t]===undefined?" / 向きは判定せず":` / 年平均の向き <b style="color:${r["dir_"+t]?"#2eea8f":"#ff7b7b"}">${r["dir_"+t]?"一致":"逆"}</b>`);
   else s+=`<br>${lab}: 値なし`;
   if(r.circuit_scale) s+=`<br><span class="muted">観測は回線ごと → モデルを回線数で按分(×${r.circuit_scale})</span>`;
-  return s+`<br><span class="muted" style="font-size:10px">出典: ${r.util} 系統情報公表(潮流実績・年統計)${r.src?" "+r.src:""}</span>`;
+  return s+`<br><span class="muted" style="font-size:10px">出典: ${r.util} 系統情報公表(潮流実績・${r.fy?r.fy+" 年度の":""}年統計)${r.src?" "+r.src:""}</span>`;
 }
 function updateObsBreakdown(){
   const el=document.getElementById("obsBreakdown");
