@@ -42,6 +42,11 @@
   .leaflet-popup-content{font-size:12px}
   .flowGlow{filter:drop-shadow(0 0 3px rgba(255,209,102,.9))}
   input[type=range]{accent-color:#3d7bd9}
+  /* 幅 1,260px までは、時刻のバーの左が UC 稼働率の枠(右の端 370px)の下に入り、注の頭の字が隠れるので、枠の右から始める */
+  @media (min-width:701px) and (max-width:1260px){
+    #timebar{left:380px!important;right:10px;transform:none!important;width:auto!important;max-width:680px}
+  }
+  @media (min-width:701px) and (max-width:1099px){ #timebar>div:first-child{flex-wrap:wrap} }
   /* スマホ: 地図を主役に。設定は折りたたみ、凡例と UC 稼働率は隠し、時刻のバーは幅いっぱい(io 一新 2026-10-21) */
   @media (max-width:700px){
     #ctrl{width:auto;right:10px;max-height:44vh;overflow:auto}
