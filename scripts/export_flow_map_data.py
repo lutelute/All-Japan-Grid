@@ -8,7 +8,7 @@
   flows_{island}.geojson  線ごとの p_mw(幾何のfrom→to順で符号付き)・loading_pct・
                           obs_dir(観測潮流実績との方向一致: true/false/null)
   gens_{island}.geojson   発電接続バスごとの Pmax合計・Pg合計・稼働率(cf)・主燃料
-  uc_utilization.json     UC(fy2023)の region|fuel別 定格容量・24hコミット/ディスパッチ
+  uc_utilization.json     UC の region|fuel別 定格容量・24h 出力(p24 と同じ答え。--uc-utilization でこれだけ作る)
 
 観測方向の扱い(ライセンス): 観測の生値(MW)は書かない。モデル潮流の向きと
 観測実績の主方向(正逆)の**一致フラグのみ**を出す(検証情報・接続事実の範囲)。
@@ -27,6 +27,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 OUT = ROOT / "docs" / "data" / "flow_map"
+UC_SCENARIO = "fy2023r2"
+UC_ANSWER = ROOT / "data" / "uc" / f"uc_answer_{UC_SCENARIO}.json"
 OBS = ROOT / "data/external/system_disclosure/normalized/line_observations.csv"
 
 
@@ -215,25 +217,29 @@ def export_island(island: str, freq: int, nodes, edges, cfg, pref_gwh,
 
 
 def export_uc_utilization() -> None:
-    """UC(fy2023)の region|fuel 別 定格・24hコミット/ディスパッチ→稼働率."""
-    src = ROOT / "docs/reports/uc_pv_compare_2026-08-17.json"
-    if not src.exists():
-        print("uc_pv_compare が無いため UC稼働率はスキップ")
+    """UC の region|fuel 別 定格・24h 出力→稼働率。線の 24 時間値(p24)と同じ、置いてある UC の答えから作る(解き直さない)。"""
+    from scripts.uc_to_pf_built import uc_answer
+    from src.uc.scenario import build_national_scenario
+    if not UC_ANSWER.exists():
+        print(f"{UC_ANSWER.name} が無いため UC稼働率はスキップ")
         return
-    d = json.loads(src.read_text())["pv"]
-    # 定格 = uc_pv_compare出力のtotal_mw(region|fuel別のシナリオ容量合計・同一解の正)
-    cap = {k: float(v) for k, v in d.get("total_mw", {}).items()}
+    scn = build_national_scenario(scenario=UC_SCENARIO)
+    uc, uc_id = uc_answer(scn, UC_SCENARIO, UC_ANSWER)
+    by = {x.generator_id: x.power_output_mw for x in uc.schedules}
+    cap, mw = defaultdict(float), defaultdict(lambda: [0.0] * 24)
+    for g in scn.generators:
+        k = f"{g.region}|{g.fuel_type}"
+        cap[k] += float(g.capacity_mw)
+        mw[k] = [a + b for a, b in zip(mw[k], by.get(g.id) or [0.0] * 24)]
     out = {}
-    for k, arr in d["dispatch_mw"].items():
-        c = cap.get(k) or (max(d["committed_mw"].get(k, [0])) or 0)
+    for k in sorted(cap):
+        c, arr = cap[k], mw[k]
         out[k] = {"capacity_mw": round(c, 1),
-                  "dispatch24_mw": [round(x, 1) for x in arr],
-                  "committed24_mw": [round(x, 1) for x in
-                                     d["committed_mw"].get(k, [])],
+                  "dispatch24_mw": [round(x, 1) + 0.0 for x in arr],
                   "cf_peak": round(max(arr) / c, 3) if c else None,
                   "cf_mean": round(sum(arr) / 24 / c, 3) if c else None}
     (OUT / "uc_utilization.json").write_text(
-        json.dumps({"scenario": "fy2023(2026-08-17解)", "groups": out},
+        json.dumps({"scenario": UC_SCENARIO, "uc": uc_id, "groups": out},
                    ensure_ascii=False, indent=1))
     print(f"UC稼働率: {len(out)}系列 (region|fuel)", flush=True)
 
@@ -241,6 +247,9 @@ def export_uc_utilization() -> None:
 def main() -> int:
     realtime = "--realtime" in sys.argv
     OUT.mkdir(parents=True, exist_ok=True)
+    if "--uc-utilization" in sys.argv:
+        export_uc_utilization()
+        return 0
     import src.powerflow.point_demand as pdm
     from scripts.run_full_powerflow_from_db import load_demand_config
     from src.powerflow.pref_demand import pref_zone_gwh

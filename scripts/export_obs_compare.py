@@ -356,6 +356,11 @@ def model_series(island: str) -> tuple[dict, dict]:
     base = json.loads((FM / f"flows_{island}.geojson").read_text())
     gk = [f["properties"].get("k", "") for f in base["features"]]
     uc = {f["properties"].get("k"): f["properties"].get("p24") for f in base["features"]}
+    n_empty = sum(1 for v in uc.values() if not v)
+    if n_empty:
+        # 空のまま進むと、UC の側の値と成績が全部 null のファイルを黙って書く(2026-12-07〜30 に起きた)
+        sys.exit(f"{island}: UC の 24 時間値(p24)が無い線が {n_empty}/{len(uc)}。書き出さない。"
+                 "docs/REPRODUCIBILITY.md の手順 7 の (2)〜(4) を先に")
     sig = json.loads((FM / "meta.json").read_text()).get(island, {}).get("sig")
     act: dict[str, list] = defaultdict(list)
     for p in sorted((FM / "days").glob("2*.json")):
@@ -375,6 +380,7 @@ def compare(matched: list[dict], keep: list[dict] = ()) -> list[dict]:
 
     keep に前の obs_compare.json の lines を渡すと、モデルの側の値をそこから写す(観測の側だけを直したときに、
     モデルの側の日が増えた分の差を混ぜないため)。モデルの側の値は、線の鍵・向き・回線数の按分だけで決まる。
+    前の版に値の無い側(UC・実績需要)だけは計算する。
     """
     kept = {(json.dumps(r["keys"]), r.get("circuit_scale", 1.0)): r for r in keep}
     series: dict[str, tuple] = {}
@@ -386,7 +392,7 @@ def compare(matched: list[dict], keep: list[dict] = ()) -> list[dict]:
         # 観測が回線ごと(「1号線」)で、モデルがそれより多い回線をまとめて持つときは按分する
         scale = (m["n_circ_obs"] / tot_par) if m["n_circ_obs"] and tot_par > m["n_circ_obs"] else 1.0
         old = kept.get((json.dumps(keys), round(scale, 3)))
-        if old is None and m["island"] not in series:
+        if not (old and old.get("uc") and old.get("act")) and m["island"] not in series:
             series[m["island"]] = model_series(m["island"])
         uc, act = series.get(m["island"], ({}, {}))
 
@@ -409,7 +415,7 @@ def compare(matched: list[dict], keep: list[dict] = ()) -> list[dict]:
             rec["circuit_scale"] = round(scale, 3)
         rec["obs"] = m["obs"]
         for tag, vals in (("uc", oriented(uc, 24)), ("act", oriented(act, n_act))):
-            judge(rec, tag, old[tag] if old else stats(vals))
+            judge(rec, tag, (old or {}).get(tag) or stats(vals))
         out.append(rec)
     return out
 
@@ -449,7 +455,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--summary", action="store_true", help="照合の内訳だけ出して書き出さない")
     ap.add_argument("--keep-model", action="store_true",
-                    help="モデルの側の値は今の obs_compare.json から写し、観測の側だけを書き直す")
+                    help="モデルの側の値は今の obs_compare.json から写し、観測の側だけを書き直す(値の無い側だけは計算する)")
     a = ap.parse_args()
     if not OBS.exists():
         sys.exit(f"{OBS} が無い(非公開データ。手元のチェックアウトで実行する)")

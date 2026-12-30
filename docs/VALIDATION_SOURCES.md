@@ -41,7 +41,10 @@
 ### 4. 国土地理院 ベクトルタイル（OSMと独立な送電線幾何）
 
 - 構造物レイヤ ftCode **8202=送電線**（ズーム14-17）、電子国土基本図由来
-- `cyberjapandata.gsi.go.jp/xyz/optimal_bvmap-v1/{z}/{x}/{y}.pbf`（提供実験側で収録確認）
+- 取り先は、全国で 1 つのファイル `https://cyberjapandata.gsi.go.jp/xyz/optimal_bvmap-v1/optimal_bvmap-v1.pmtiles`（2026-10-01 時点の内容）。
+  丸ごと取らず、PMTiles の目次を読んで要る範囲だけを読む。取り先と日付は[公式の README](https://github.com/gsi-cyberjapan/optimal_bvmap) で確認（2026-12-30）
+  - 前にここに書いていた 1 枚ずつの形 `…/optimal_bvmap-v1/{z}/{x}/{y}.pbf` は、2023-10-01 時点の内容で更新が止まり、2023 年度末までに公開を止める予定と書かれている
+  - 上の送電線の収録と縮尺は、1 枚ずつの形で確かめたもの。新しいファイルでは確かめていない
 - 出典明示で利用可（政府標準利用規約準拠）→ **幾何ベースのrecall測定**（名前に依らない）の本命
 
 ### 5. その他

@@ -302,6 +302,8 @@ def build_backbone_net(base, threshold_kv=BACKBONE_KV):
 
 
 def _git_head():
+    if os.environ.get("AJG_GIT_HEAD"):      # .git の無い置き場(計算機に写したコード)で回すとき
+        return os.environ["AJG_GIT_HEAD"]
     try:
         return subprocess.run(["git", "rev-parse", "--short", "HEAD"],
                               capture_output=True, text=True,
@@ -359,6 +361,42 @@ def _bounded_ac(net):
     return False
 
 
+def uc_answer(scn, scenario, path=None):
+    """UC の答えと、その身元(シナリオ・終わり方・指紋)を返す。
+
+    path を渡すと、ファイルがあれば解かずに読み、無ければ解いて書く。求解は相対 gap 1% で止まるので、
+    解き直すと答えが少し変わりうる。島や時刻を分けて回すときも、これで同じ答えを使える(2026-12-30)。
+    """
+    import hashlib
+
+    from src.uc.models import GeneratorSchedule, InterconnectionFlow, UCResult
+    p = Path(path) if path else None
+    ids = [g.id for g in scn.generators]
+    if p and p.exists():
+        d = json.loads(p.read_text(encoding="utf-8"))
+        if d["scenario"] != scenario or [r[0] for r in d["output_mw"]] != ids:
+            raise SystemExit(f"{p} は {scenario} のいまの発電機の並びの答えではない(作り直すときは消してから)")
+        uc = UCResult(status=d["status"], termination_reason=d["termination_reason"], gap=d["gap"],
+                      schedules=[GeneratorSchedule(generator_id=i, power_output_mw=v) for i, v in d["output_mw"] if v],
+                      interconnection_flows=[InterconnectionFlow(interconnection_id=i, flow_mw=v)
+                                             for i, v in d["interconnection_mw"]],
+                      regional_spill_mw=d["spill_mw"])
+    else:
+        uc = solve_uc(scn.to_uc_parameters())
+        by = {s.generator_id: s for s in uc.schedules}
+        d = {"scenario": scenario, "status": uc.status, "termination_reason": uc.termination_reason, "gap": uc.gap,
+             "git_head": _git_head(), "date": _dt.date.today().isoformat(),
+             "output_mw": [[i, [float(x) for x in by[i].power_output_mw] if i in by else []] for i in ids],
+             "interconnection_mw": [[f.interconnection_id, [float(x) for x in f.flow_mw]]
+                                    for f in uc.interconnection_flows],
+             "spill_mw": {r: [float(x) for x in v] for r, v in (uc.regional_spill_mw or {}).items()}}
+        if p and uc.is_optimal:
+            p.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    body = json.dumps([d["output_mw"], d["interconnection_mw"], d["spill_mw"]], sort_keys=True).encode()
+    return uc, {"scenario": scenario, "status": uc.status, "termination_reason": uc.termination_reason,
+                "gap": uc.gap, "solved": d["date"], "sig": hashlib.sha256(body).hexdigest()[:12]}
+
+
 def solve_hour(base, mode):
     """1時刻断面を解く — prune ladder(正典と同じ閾値列)+有界ACチェーン。
     AC不成立は正直に dc_fallback と記録する。
@@ -397,6 +435,9 @@ def main():
     ap.add_argument("--dump-line-flows", default=None, metavar="DIR",
                     help="各時刻の全線潮流(p_from_mw/loading)をDIRへダンプ"
                          "(powerjp系タイムスライダー用・flows_ts_<island>.json)")
+    ap.add_argument("--uc-solution", default=None, metavar="FILE",
+                    help="UC の答えの置き場。あれば解かずに読み、無ければ解いて書く"
+                         "(島や時刻を分けて回しても同じ答えを使うため)")
     ap.add_argument("--hours", nargs="*", type=int, default=None,
                     help="解く時刻(0-23)。省略時=島純需要ピーク時刻のみ")
     ap.add_argument("--model", choices=["full", "backbone"], default="full",
@@ -491,6 +532,10 @@ def main():
     ap.add_argument("--lv-aggregate", type=float, default=None, metavar="R_KM",
                     help="介入#43b 降圧点無し66/77kV網の帳簿付き縮約(≤R km)。0=無効。"
                          "省略時=ビルダー既定(LV_AGGREGATE_DEFAULT_KM)")
+    ap.add_argument("--gen-zone-by-operator", action=argparse.BooleanOptionalAction, default=True,
+                    help="介入#26(正典の既定)と同じく、発電機の計上エリアを operator で決める(大飯・高浜は関西)。"
+                         "既定 ON(2026-12-30)。切ると母線の座標のエリアで注入し、UC の関西の原子力 6.6 GW が"
+                         "注入先を失って slack に落ちる(それまでの挙動)")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     from scripts.run_full_powerflow_from_db import (  # noqa: E402
@@ -502,8 +547,8 @@ def main():
 
     print(f"UC求解中... ({args.scenario})")
     scn = build_national_scenario(scenario=args.scenario)
-    uc = solve_uc(scn.to_uc_parameters())
-    print(f"  {uc.status}")
+    uc, uc_id = uc_answer(scn, args.scenario, args.uc_solution)
+    print(f"  {uc.status} ({uc_id['termination_reason']}) 指紋 {uc_id['sig']}")
     if not uc.is_optimal:
         print("UCがOptimalでないため中止")
         return 1
@@ -536,9 +581,11 @@ def main():
 
     report = {"meta": {"date": _dt.date.today().isoformat(),
                        "git_head": _git_head(), "scenario": args.scenario,
+                       "uc": uc_id,
                        "model": "built_full_v4_nameplate",
                        "bridge": bool(args.bridge),
                        "boundary_injection": bool(args.boundary_injection),
+                       "gen_zone_by_operator": bool(args.gen_zone_by_operator),
                        "pref_demand": bool(args.pref_demand),
                        "reactive_comp": (args.reactive_comp is not None),
                        "dedup_nodes": bool(args.dedup_nodes),
@@ -580,12 +627,15 @@ def main():
                           plant_ledger=model_plant_ledger())
         bridge_rep = None
         gen_zone_override = None
+        if args.gen_zone_by_operator and "zone_src" in base.gen.columns:
+            # 別の島の会社の発電機(長野の東京電力の水力など)は、上書きすると誰も注入せず定格のまま残るので、母線のエリアのまま
+            gen_zone_override = {int(i): z for i, z in base.gen["zone_src"].items() if z in regions}
         if args.bridge:
             from src.uc.capacity_bridge import apply_to_net, load_pf_calibration
             calib = load_pf_calibration(scenario_id=args.scenario)
             bridge_rep = apply_to_net(base, calib)
-            gen_zone_override = {int(k): v for k, v
-                                 in bridge_rep["zone_override"].items()}
+            gen_zone_override = {**(gen_zone_override or {}),
+                                 **{int(k): v for k, v in bridge_rep["zone_override"].items()}}
             print(f"  bridge: patched={bridge_rep['patched']} "
                   f"dedup={bridge_rep['dedup_disabled']} "
                   f"retired={bridge_rep['retired']} "
@@ -708,7 +758,8 @@ def main():
             continue
 
         n_ok = 0
-        ts_dump = {"hours": list(hours), "p_mw": None, "loading": None}             if args.dump_line_flows else None
+        ts_dump = ({"hours": list(hours), "uc": uc_id, "p_mw": None, "loading": None}
+                   if args.dump_line_flows else None)
         for t in hours:
             th = time.monotonic()
             net_t = copy.deepcopy(base)
@@ -829,6 +880,11 @@ def main():
                           + net_s.res_trafo.pl_mw.sum()), 1)
             if conv:
                 hrep["tie_mw"] = tie_flows_by_pair(net_s)
+                # 需給の内訳: 発電 + 注入 + slack = 負荷 + 損失。slack には、島の外との融通(--boundary-injection
+                # を付けないとき)・損失・UC の側に無い分が落ちる
+                hrep["balance_mw"] = {k: round(float(getattr(net_s, "res_" + k).p_mw.sum()), 1)
+                                      for k in ("gen", "sgen", "ext_grid", "load", "shunt")
+                                      if len(getattr(net_s, k))}
             if ts_dump is not None and conv:
                 pf = net_s.res_line.p_from_mw.round(1)
                 ld = net_s.res_line.loading_percent.round(1)
@@ -842,6 +898,7 @@ def main():
                     from src.powerflow.line_keys import line_keys
                     ts_dump["keys"] = [str(x) for x in line_keys(net_s)]
                 hi = list(hours).index(t)
+                ts_dump.setdefault("solver", {})[str(t)] = used
                 for li, (pv, lv) in enumerate(zip(pf, ld)):
                     ts_dump["p_mw"][li][hi] = None if pv != pv else float(pv)
                     ts_dump["loading"][li][hi] = None if lv != lv else float(lv)
@@ -860,6 +917,10 @@ def main():
         isl_rep["n_hours"] = len(hours)
         isl_rep["n_converged"] = n_ok
         isl_rep["all_converged"] = (n_ok == len(hours))
+        # n_converged は直流に落ちた時刻も数える(直流は必ず解ける)。交流で解けなかった時刻はここに出す
+        isl_rep["dc_fallback_hours"] = [int(h) for h, v in isl_rep["hours"].items() if v["solver"] == "dc_fallback"]
+        if isl_rep["dc_fallback_hours"]:
+            print(f"  ! 交流で解けず直流の値にした時刻: {isl_rep['dc_fallback_hours']}")
         if not isl_rep["all_converged"]:
             rc = 1
 
