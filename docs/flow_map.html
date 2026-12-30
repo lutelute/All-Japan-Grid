@@ -42,12 +42,15 @@
   .leaflet-popup-content{font-size:12px}
   .flowGlow{filter:drop-shadow(0 0 3px rgba(255,209,102,.9))}
   input[type=range]{accent-color:#3d7bd9}
+  /* 幅 1,260px までは、時刻のバーの左が UC 稼働率の枠(右の端 370px)の下に入り、注の頭の字が隠れるので、枠の右から始める */
+  @media (min-width:701px) and (max-width:1260px){
+    #timebar{left:380px!important;right:10px;transform:none!important;width:auto!important;max-width:680px}
+  }
   /* スマホ: 地図を主役に。設定は折りたたみ、凡例と UC 稼働率は隠し、時刻のバーは幅いっぱい(io 一新 2026-10-21) */
   @media (max-width:700px){
     #ctrl{width:auto;right:10px;max-height:44vh;overflow:auto}
     #legend,#ucpanel{display:none}
     #timebar{left:10px!important;right:10px;transform:none!important;width:auto!important}
-    #timebar>div:first-child{flex-wrap:wrap}
   }
 </style>
 </head>
@@ -111,7 +114,7 @@
   <span style="color:#50a0ff">■ 実績 &lt; UC</span> <span class="muted">太さ = 差の大きさ</span>
 </div>
 <div class="panel" id="timebar" style="bottom:14px;left:58%;transform:translateX(-50%);width:min(680px,58vw)">
-  <div style="display:flex;align-items:center;gap:8px">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
     <select id="selDate" title="日付(実績需要で解いた断面・モデルの計算値)"><option value="uc">UC代表日</option></select>
     <select id="selCmp" title="表示モード" disabled>
       <option value="act" selected>実績需要の計算</option>
@@ -128,8 +131,9 @@
       <input type="checkbox" id="cbObsCmp"> 観測と比べる</label>
     <button id="btnPlay" style="background:#3d7bd9;color:#fff;border:none;border-radius:6px;
       padding:3px 10px;cursor:pointer;white-space:nowrap;flex:none">▶ 再生</button>
-    <input type="range" id="hourSlider" min="0" max="23" value="12" step="1" style="flex:1">
-    <b id="hourLabel" style="min-width:64px;text-align:right">12:00</b>
+    <span style="display:flex;align-items:center;gap:8px;flex:1 1 230px">
+      <input type="range" id="hourSlider" min="0" max="23" value="12" step="1" style="flex:1;min-width:0">
+      <b id="hourLabel" style="min-width:64px;text-align:right">12:00</b></span>
   </div>
   <div class="muted" style="margin-top:2px">UC(fy2023r2)の時刻別ディスパッチによる全線潮流 — 流光=方向
     <span id="diffstat" style="margin-left:10px"></span><span id="dayinfo" style="margin-left:10px"></span></div>

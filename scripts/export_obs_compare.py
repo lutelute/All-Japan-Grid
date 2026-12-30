@@ -122,34 +122,60 @@ def kv_ok(model_kv: float, obs_kv: float) -> bool:
     return obs_kv > 0 and abs(model_kv - obs_kv) <= 0.12 * obs_kv
 
 
+def same_line(r: dict) -> tuple:
+    """公表の表の行 → 年度をまたいで同じ線とみなす鍵(会社・区間まで入った線名・両端の名前。向きは問わない)。"""
+    return r["utility"], norm(r["name"]), *sorted((norm(r["from_node"]), norm(r["to_node"])))
+
+
+def known_voltage(rows: list[dict]) -> dict[tuple, tuple[float, int]]:
+    """電圧の欄がある年度の表から {同じ線の鍵: (電圧, その年度)}。
+
+    関西は 2023 年度の表から電圧の欄が無くなった。線名と両端が同じ線の、前の年度の表に書かれた電圧だけを使い、
+    推測では埋めない。年度によって電圧が違う線は入れない(docs/reports/obs_kansai_voltage_2026-12-30.md)。
+    """
+    seen: dict[tuple, dict[float, int]] = defaultdict(dict)
+    for r in rows:
+        if r.get("voltage_kv") and r.get("from_node") and r.get("to_node"):
+            kv, fy = float(r["voltage_kv"]), int(float(r.get("fiscal_year") or 0))
+            seen[same_line(r)][kv] = max(fy, seen[same_line(r)].get(kv, 0))
+    return {k: next(iter(v.items())) for k, v in seen.items() if len(v) == 1}
+
+
 def load_obs() -> list[dict]:
     rows = []
     with OBS.open(encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            if r.get("is_latest", "True") == "False":   # 古い年の公表は使わない(build_line_observations)
-                continue
-            try:
-                mean = float(r["flow_mean_mw"])
-                p95 = float(r["flow_p95_abs_mw"])
-                kv = float(r["voltage_kv"] or "nan")
-            except (ValueError, KeyError):
-                continue
-            if mean != mean or p95 != p95:
-                continue
-            mx = float(r["flow_max_abs_mw"]) if r.get("flow_max_abs_mw") not in ("", None) else None
-            # src = 元にした公表ファイルの名前(公表した年月が入る)。画面はこれで「いつの公表か」を出す(2026-10-21)
-            rec = {"util": r["utility"], "name": r["name"], "kv": kv,
-                   "src": os.path.basename(r.get("source_flow") or ""),
-                   "from": r["from_node"], "to": r["to_node"], "n": int(float(r["n_obs"] or 0)),
-                   "obs": {"mean": round(mean, 1), "p95": round(p95, 1),
-                           "max": None if mx is None or mx != mx else round(mx, 1)}}
-            if r.get("fiscal_year"):
-                rec["fy"] = int(float(r["fiscal_year"]))
-            if int(float(r.get("n_zero_excluded") or 0)):   # 流れているのに 0 と書かれていたので除いた時刻
-                rec["zero_h"] = int(float(r["n_zero_excluded"]))
-            if int(float(r.get("n_zero_unsure") or 0)):     # 0 が続き、OCCTO では流れている時刻が多い区間(除いていない)
-                rec["zero_kept_h"] = int(float(r["n_zero_unsure"]))
-            rows.append(rec)
+        table = list(csv.DictReader(f))
+    past = known_voltage(table)
+    for r in table:
+        if r.get("is_latest", "True") == "False":   # 古い年の公表は使わない(build_line_observations)
+            continue
+        try:
+            mean = float(r["flow_mean_mw"])
+            p95 = float(r["flow_p95_abs_mw"])
+            kv = float(r["voltage_kv"] or "nan")
+        except (ValueError, KeyError):
+            continue
+        kv_fy = None
+        if kv != kv and same_line(r) in past:
+            kv, kv_fy = past[same_line(r)]
+        if mean != mean or p95 != p95:
+            continue
+        mx = float(r["flow_max_abs_mw"]) if r.get("flow_max_abs_mw") not in ("", None) else None
+        # src = 元にした公表ファイルの名前(公表した年月が入る)。画面はこれで「いつの公表か」を出す(2026-10-21)
+        rec = {"util": r["utility"], "name": r["name"], "kv": kv,
+               "src": os.path.basename(r.get("source_flow") or ""),
+               "from": r["from_node"], "to": r["to_node"], "n": int(float(r["n_obs"] or 0)),
+               "obs": {"mean": round(mean, 1), "p95": round(p95, 1),
+                       "max": None if mx is None or mx != mx else round(mx, 1)}}
+        if r.get("fiscal_year"):
+            rec["fy"] = int(float(r["fiscal_year"]))
+        if kv_fy:                                       # 電圧は、この年度の表の同じ線から
+            rec["kv_fy"] = kv_fy
+        if int(float(r.get("n_zero_excluded") or 0)):   # 流れているのに 0 と書かれていたので除いた時刻
+            rec["zero_h"] = int(float(r["n_zero_excluded"]))
+        if int(float(r.get("n_zero_unsure") or 0)):     # 0 が続き、OCCTO では流れている時刻が多い区間(除いていない)
+            rec["zero_kept_h"] = int(float(r["n_zero_unsure"]))
+        rows.append(rec)
     return rows
 
 
@@ -408,7 +434,7 @@ def compare(matched: list[dict], keep: list[dict] = ()) -> list[dict]:
                 vals.append(round(v * scale, 1) if ok else None)
             return vals
         n_act = max((len(act.get(k, [])) for k, _, _ in seg0), default=0)
-        rec = {k: m[k] for k in ("util", "name", "kv", "src", "fy", "zero_h", "zero_kept_h", "from", "to", "island", "conf") if k in m}
+        rec = {k: m[k] for k in ("util", "name", "kv", "kv_fy", "src", "fy", "zero_h", "zero_kept_h", "from", "to", "island", "conf") if k in m}
         rec.update({k: m[k] for k in ("path_km", "straight_km", "single_ended") if k in m})
         rec["keys"] = keys
         if scale != 1.0:
