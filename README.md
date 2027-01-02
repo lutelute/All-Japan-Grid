@@ -30,8 +30,8 @@ disaster scenarios. Every modelling assumption is listed in the intervention reg
 | ダウンロード / Download | https://lutelute.github.io/All-Japan-Grid/download.html |
 
 <!-- [[[cog cog.out(n.scale()) ]]] -->
-**規模** — OSM から抽出: 送電線 40,529 本・変電所 6,962 か所・発電所 19,169 か所(10 地域)。潮流計算に使う正典モデル(`docs/data/built/`)は 15,605 ノード・17,510 枝。モデルに加えた仮定は介入台帳に 59 件。リリース v1.9.0・配布データセット v1.9.0。
-/ **Scale** — extracted from OSM: 40,529 lines, 6,962 substations, 19,169 plants across 10 regions. The canonical model used for power flow has 15,605 nodes and 17,510 branches; 59 modelling assumptions are listed in the intervention registry. Release v1.9.0, dataset v1.9.0.
+**規模** — OSM から抽出: 送電線 40,529 本・変電所 7,341 か所・発電所 19,169 か所(10 地域)。潮流計算に使う正典モデル(`docs/data/built/`)は 15,605 ノード・17,510 枝。モデルに加えた仮定は介入台帳に 59 件。リリース v1.9.0・配布データセット v1.9.0。
+/ **Scale** — extracted from OSM: 40,529 lines, 7,341 substations, 19,169 plants across 10 regions. The canonical model used for power flow has 15,605 nodes and 17,510 branches; 59 modelling assumptions are listed in the intervention registry. Release v1.9.0, dataset v1.9.0.
 <!-- [[[end]]] -->
 
 ---

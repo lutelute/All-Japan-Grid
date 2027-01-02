@@ -36,9 +36,9 @@ This document defines every column (property) in the All-Japan-Grid distributed 
 
 | 種別 / Kind | フィーチャ数 / Features | ジオメトリ / Geometry |
 |---|---:|---|
-| Substations / 変電所 | 6,962 | `Point`, `Polygon`, `MultiPolygon` |
-| Lines / 送電線 | 40,077 | `LineString` |
-| Plants / 発電所 | 19,138 | `Point` |
+| Substations / 変電所 | 7,341 | `Point`, `Polygon`, `MultiPolygon` |
+| Lines / 送電線 | 40,529 | `LineString` |
+| Plants / 発電所 | 19,169 | `Point` |
 
 > 地域別内訳は [`README.md` の Dataset 表](README.md#dataset--データセット) を参照。
 
@@ -334,6 +334,6 @@ This document defines every column (property) in the All-Japan-Grid distributed 
 4. **`capacity_mw = -1.0` は「容量不明」のセンチネル**。`0` ではない。集計時は正値のみを対象に。
 5. 一部 `fuel_type` に OSM 由来の異常値（URL 等）が残存。既知値以外は `unknown` 扱い推奨。
 6. GeoJSON のプロパティ列名（OSM スキーマ）と dataclass のフィールド名（解析用スキーマ）は**一致しない**。マッピングは `src/server/geojson_parser.py` を参照。
-7. 件数の出典: 本辞書の件数は `data/*.geojson` を実測した値（subs 6,962 / lines 40,077 / plants 19,138）。README の地域別表と整合。
+7. 件数の出典: 本辞書の件数は `data/{region}_{substations,lines,plants}.geojson` を 2027-01-02 に数え直した値（subs 7,341 / lines 40,529 / plants 19,169。`*_supplement.geojson` は含まない）。README の件数と同じ。
 </content>
 </invoke>

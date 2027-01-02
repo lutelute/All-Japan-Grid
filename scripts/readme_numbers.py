@@ -31,7 +31,8 @@ def numbers() -> dict:
         # 系統図マップが描く層(正典 built から書く docs/data/map/。2026-10-21 から)
         "map_lines": _features("map/lines_all.geojson"),
         "map_subs": _features("map/subs_all.geojson"),
-        "substations": _features("substations.geojson"),
+        # substations.geojson は 2026-03 に書き出したきりの写し(6,962)。いまの抽出は subs_all.geojson
+        "substations": _features("subs_all.geojson"),
         "subsld_sites": json.loads((DATA / "subsld_pages.json").read_text(encoding="utf-8"))["n_sites"],
         "plants": _features("plants_all.geojson"),
         "nodes": m.get("n_nodes", 0),
